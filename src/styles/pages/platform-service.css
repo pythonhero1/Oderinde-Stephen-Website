@@ -1,4 +1,10 @@
-@import '../reference-theme.css';
+/*
+ * Reuse the approved site chrome from the existing Business Website
+ * Development page. That stylesheet contains the complete responsive
+ * header, navigation and footer layout exported from the original design.
+ * Service-page rules below remain scoped to #page-entry.
+ */
+@import './business-website-development.css';
 
 #page-entry.platform-service-page {
   --service-blue: #3b82f6;
