@@ -14,12 +14,11 @@ interface Props {
 const { source, priority = false, sizes = '100vw', width, height, ...attributes } = Astro.props;
 const images = import.meta.glob('../../assets/images/*', { eager: true, import: 'default' });
 const image = images[`../../assets/images/${source}`] as ImageMetadata;
-if (!image) throw new Error(`Missing image: ${source}`);
 const small = sizes === '96px';
-const maximum = Math.min(image.width, small ? 192 : 1440);
-const widths = [
-  ...new Set((small ? [96, maximum] : [480, 960, maximum]).filter((value) => value <= maximum)),
-];
+const maximum = image ? Math.min(image.width, small ? 192 : 1440) : 0;
+const widths = image
+  ? [...new Set((small ? [96, maximum] : [480, 960, maximum]).filter((value) => value <= maximum))]
+  : [];
 const isVectorOrAnimated = /\.(svg|gif)$/i.test(source);
 const className = ['responsive-image', attributes.class].filter(Boolean).join(' ');
 const common = {
@@ -32,7 +31,9 @@ const common = {
 };
 ---
 
-{isVectorOrAnimated ? (
+{!image ? (
+  <img src={`/images/${source}`} width={width} height={height} {...common} />
+) : isVectorOrAnimated ? (
   <img
     src={`/images/${source}`}
     width={Number(width) || image.width}

@@ -60,6 +60,56 @@
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
+    "path": "wordpress-development",
+    "title": "WordPress Website Design & Development Services",
+    "description": "WordPress website design, development and redesign for service businesses. Explore relevant work, process, SEO foundations and request a tailored project review.",
+    "type": "service",
+    "updated": "2026-11-26",
+    "component": "PlatformServicePage",
+    "style": "platform-service",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "shopify-development",
+    "title": "Shopify Store Design & Development Services",
+    "description": "Shopify store design, theme customisation and conversion-focused redesign. Improve product discovery, mobile shopping and the route from landing page to checkout.",
+    "type": "service",
+    "updated": "2026-11-26",
+    "component": "PlatformServicePage",
+    "style": "platform-service",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development",
+    "title": "Wix, Wix Studio, Studio Two & Headless Development",
+    "description": "Wix website design and development using Wix Editor, Wix Studio, Studio Two or Wix Headless. Explore responsive builds, redesigns and relevant portfolio work.",
+    "type": "service",
+    "updated": "2026-11-26",
+    "component": "PlatformServicePage",
+    "style": "platform-service",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-to-wordpress-migration",
+    "title": "Wix to WordPress Migration & Website Redesign",
+    "description": "Migrate from Wix to WordPress with a planned content, design, SEO, redirect and domain transition. Protect valuable pages while improving the responsive website.",
+    "type": "service",
+    "updated": "2026-11-26",
+    "component": "PlatformServicePage",
+    "style": "platform-service",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "woocommerce-shopify-migration",
+    "title": "WooCommerce to Shopify & Shopify to WooCommerce Migration",
+    "description": "Move your online store between WooCommerce and Shopify with data mapping, storefront rebuilding, integrations, SEO redirects, testing and controlled launch support.",
+    "type": "service",
+    "updated": "2026-11-26",
+    "component": "PlatformServicePage",
+    "style": "platform-service",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
     "path": "",
     "title": "Website Development & Digital Solutions | Oderinde Stephen",
     "description": "Oderinde Stephen builds professional websites, e-commerce stores and digital automation solutions using WordPress, Shopify and connected business systems.",

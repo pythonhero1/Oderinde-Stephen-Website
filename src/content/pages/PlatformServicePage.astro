@@ -1,0 +1,339 @@
+---
+import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
+import { servicePages, servicePageLinks } from '../../data/service-pages';
+
+const slug = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
+const data = servicePages[slug];
+if (!data) throw new Error(`Missing service-page data for ${slug}`);
+
+const screenshotUrl = (url: string) =>
+  `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200&h=675`;
+const related = servicePageLinks.filter((item) => item.href !== `/${data.path}/`);
+const isInternal = (url: string) => url.startsWith('/');
+---
+
+<article id="page-entry" class="platform-service-page" data-reference-theme>
+  <section class="service-hero page-section section-1">
+    <div class="service-container service-hero-grid">
+      <div class="service-hero-copy">
+        <p class="service-eyebrow">{data.eyebrow}</p>
+        <h1>
+          {data.heroTitle} <span>{data.heroAccent}</span>
+        </h1>
+        <p class="service-lead">{data.intro}</p>
+        <div class="service-actions">
+          <a class="service-button service-button-primary" href="/contact/">
+            Discuss Your Project
+          </a>
+          <a class="service-button service-button-secondary" href="#selected-work">
+            View Relevant Work
+          </a>
+        </div>
+      </div>
+      <div class="service-hero-visual" aria-label={`${data.serviceType} visual`}>
+        <div class="service-browser-bar" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <small>oderindestephen.com</small>
+        </div>
+        <div class="service-platform-art">
+          <span class="service-orbit service-orbit-one" aria-hidden="true"></span>
+          <span class="service-orbit service-orbit-two" aria-hidden="true"></span>
+          <ResponsiveImage
+            source={data.heroImage}
+            alt={data.heroImageAlt}
+            priority
+            sizes="(max-width: 850px) 55vw, 360px"
+          />
+          <p>{data.serviceType}</p>
+        </div>
+      </div>
+    </div>
+    <div class="service-container service-benefits" aria-label="Service strengths">
+      {data.benefits.map((benefit) => (
+        <span>{benefit}</span>
+      ))}
+    </div>
+  </section>
+
+  <section
+    class="service-section service-section-reverse"
+    aria-labelledby="service-challenges-title"
+  >
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>{data.challengeEyebrow}</p>
+        <h2 id="service-challenges-title">{data.challengeTitle}</h2>
+        <div class="service-section-intro">
+          <p>{data.challengeIntro}</p>
+        </div>
+      </header>
+      <div class="service-challenge-grid">
+        {data.challenges.map((challenge, index) => (
+          <article class="service-challenge-card">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{challenge.title}</h3>
+            <p>{challenge.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section" aria-labelledby="service-scope-title">
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>WHAT I CAN HELP YOU WITH</p>
+        <h2 id="service-scope-title">{data.scopeTitle}</h2>
+        <div class="service-section-intro">
+          <p>{data.scopeIntro}</p>
+        </div>
+      </header>
+      <div class="service-scope-grid">
+        {data.services.map((service, index) => (
+          <article class="service-scope-card">
+            <div class="service-card-top">
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <i aria-hidden="true"></i>
+            </div>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            <strong>
+              <i aria-hidden="true"></i>
+              {service.outcome}
+            </strong>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="service-section service-section-reverse"
+    id="selected-work"
+    aria-labelledby="service-portfolio-title"
+  >
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>SELECTED WORK &amp; RELEVANT EXPERIENCE</p>
+        <h2 id="service-portfolio-title">{data.portfolioTitle}</h2>
+        <div class="service-section-intro">
+          <p>{data.portfolioIntro}</p>
+        </div>
+      </header>
+      <div class="service-project-grid">
+        {data.projects.map((project, index) => (
+          <article class="service-project-card">
+            <a
+              class="service-project-image"
+              href={project.url}
+              target={isInternal(project.url) ? undefined : '_blank'}
+              rel={isInternal(project.url) ? undefined : 'noopener noreferrer'}
+              aria-label={`View ${project.title}`}
+            >
+              <div class="service-browser-bar" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <small>
+                  {isInternal(project.url)
+                    ? 'oderindestephen.com'
+                    : new URL(project.url).hostname.replace(/^www\./, '')}
+                </small>
+              </div>
+              {project.image ? (
+                <ResponsiveImage
+                  source={project.image}
+                  alt={`${project.title} website preview`}
+                  sizes="(max-width: 767px) 90vw, (max-width: 1100px) 45vw, 390px"
+                />
+              ) : (
+                <img
+                  src={screenshotUrl(project.url)}
+                  alt={`${project.title} website homepage preview`}
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+              )}
+            </a>
+            <div class="service-project-copy">
+              <p>{project.tag}</p>
+              <h3>{project.title}</h3>
+              <div class="service-project-description">
+                <p>{project.description}</p>
+              </div>
+              <div class="service-project-links">
+                <a
+                  href={project.url}
+                  target={isInternal(project.url) ? undefined : '_blank'}
+                  rel={isInternal(project.url) ? undefined : 'noopener noreferrer'}
+                >
+                  {isInternal(project.url) ? 'Explore portfolio' : 'Visit live website'}
+                </a>
+                {project.caseStudy && <a href={project.caseStudy}>Read case study</a>}
+              </div>
+            </div>
+            <span class="service-project-number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </article>
+        ))}
+      </div>
+      <div class="service-inline-cta">
+        <p>Want to see more work across business and e-commerce websites?</p>
+        <a href="/portfolio/">Explore the complete website portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section" aria-labelledby="service-process-title">
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>HOW THE PROJECT MOVES FORWARD</p>
+        <h2 id="service-process-title">{data.processTitle}</h2>
+        <div class="service-section-intro">
+          <p>{data.processIntro}</p>
+        </div>
+      </header>
+      <div class="service-process-grid">
+        {data.process.map((step, index) => (
+          <article class="service-process-card">
+            <div class="service-process-top">
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <b aria-hidden="true">{index < data.process.length - 1 ? '···' : '✓'}</b>
+            </div>
+            <p>STEP {String(index + 1).padStart(2, '0')}</p>
+            <h3>{step.title}</h3>
+            <div class="service-process-description">
+              <p>{step.description}</p>
+            </div>
+            <strong>
+              <i aria-hidden="true"></i>
+              {step.outcome}
+            </strong>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section service-section-reverse" aria-labelledby="service-decision-title">
+    <div class="service-container service-decision-grid">
+      <div class="service-decision-copy">
+        <p class="service-eyebrow">PLATFORM &amp; PROJECT FIT</p>
+        <h2 id="service-decision-title">{data.decisionTitle}</h2>
+        {data.decisionCopy.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        <a
+          class="service-text-link"
+          href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/"
+        >
+          Read the WordPress vs Shopify vs Wix guide
+        </a>
+      </div>
+      <div class="service-decision-points">
+        {data.decisionPoints.map((point, index) => (
+          <div>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <p>{point}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section" aria-labelledby="related-services-title">
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>RELATED SERVICES</p>
+        <h2 id="related-services-title">{data.relatedTitle}</h2>
+        <div class="service-section-intro">
+          <p>{data.relatedIntro}</p>
+        </div>
+      </header>
+      <nav class="service-related-grid" aria-label="Related website services">
+        {related.map((item) => (
+          <a href={item.href}>
+            <span>Explore service</span>
+            <h3>{item.label}</h3>
+            <p>{item.description}</p>
+          </a>
+        ))}
+      </nav>
+      <p class="service-supporting-links">
+        You can also review{' '}
+        <a href="/business-website-development/">business website development</a>, browse detailed{' '}
+        <a href="/case-studies/">website case studies</a> or compare{' '}
+        <a href="/pricing/">starting prices</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="service-section service-section-reverse" aria-labelledby="service-faq-title">
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>FREQUENTLY ASKED QUESTIONS</p>
+        <h2 id="service-faq-title">Questions About {data.serviceType}.</h2>
+      </header>
+      <div class="service-faq-layout">
+        <aside class="service-guidance-card">
+          <span>NEED PROJECT GUIDANCE?</span>
+          <h3>Not sure what your project needs yet?</h3>
+          <p>
+            Share your current website, goals and main concerns. I will help you identify a suitable
+            scope and the most practical next step.
+          </p>
+          <div>
+            <span>PLATFORM</span>
+            <span>SCOPE</span>
+            <span>RISKS</span>
+          </div>
+          <a class="service-button service-button-primary" href="/contact/">
+            Ask a Project Question
+          </a>
+        </aside>
+        <div class="service-faq-list">
+          {data.faqs.map((faq, index) => (
+            <details>
+              <summary>
+                <span>
+                  {index + 1}. {faq.question}
+                </span>
+                <i aria-hidden="true"></i>
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section service-final-section">
+    <div class="service-container service-final-cta">
+      <p>READY TO DISCUSS YOUR PROJECT?</p>
+      <h2>{data.ctaTitle}</h2>
+      <div>
+        <p>{data.ctaCopy}</p>
+      </div>
+      <div class="service-actions">
+        <a class="service-button service-button-primary" href="/contact/">
+          Request a Project Review
+        </a>
+        <a class="service-button service-button-secondary" href="/pricing/">
+          View Starting Prices
+        </a>
+      </div>
+      <nav aria-label="Project resources">
+        <a href="/portfolio/">Portfolio</a>
+        <a href="/case-studies/">Case studies</a>
+        <a href="/insights/">Insights</a>
+      </nav>
+    </div>
+  </section>
+</article>

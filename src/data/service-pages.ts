@@ -1,0 +1,1107 @@
+export type ServiceProject = {
+  title: string;
+  description: string;
+  url: string;
+  image?: string;
+  caseStudy?: string;
+  tag: string;
+};
+
+export type ServicePageData = {
+  path: string;
+  serviceType: string;
+  eyebrow: string;
+  heroTitle: string;
+  heroAccent: string;
+  intro: string;
+  heroImage: string;
+  heroImageAlt: string;
+  benefits: string[];
+  challengeEyebrow: string;
+  challengeTitle: string;
+  challengeIntro: string;
+  challenges: { title: string; description: string }[];
+  scopeTitle: string;
+  scopeIntro: string;
+  services: { title: string; description: string; outcome: string }[];
+  portfolioTitle: string;
+  portfolioIntro: string;
+  projects: ServiceProject[];
+  processTitle: string;
+  processIntro: string;
+  process: { title: string; description: string; outcome: string }[];
+  decisionTitle: string;
+  decisionCopy: string[];
+  decisionPoints: string[];
+  relatedTitle: string;
+  relatedIntro: string;
+  faqs: { question: string; answer: string }[];
+  ctaTitle: string;
+  ctaCopy: string;
+};
+
+const commonProjects = {
+  pipePatch: {
+    title: 'PipePatchPro',
+    description:
+      'A product-led WordPress website with three repair-kit journeys, Amazon purchase paths and WooCommerce infrastructure.',
+    url: 'https://pipepatchpro.net/',
+    image: 'pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif',
+    caseStudy: '/case-study/pipe-patch-pro-amazon-listing-website/',
+    tag: 'WordPress product website',
+  },
+  born: {
+    title: 'BORN Accelerators',
+    description:
+      'A bilingual launch platform designed around startup and investor journeys while campaign priorities were changing.',
+    url: 'https://bornaccelerators.com/',
+    image: 'born-accelerators-bilingual-website-homepage-de-en-1024x512.gif',
+    caseStudy: '/case-study/born-accelerators-case-study-website/',
+    tag: 'Bilingual WordPress website',
+  },
+  baumgaertner: {
+    title: 'Einbruchschutz Baumgaertner',
+    description:
+      'An 11-page WordPress redesign with responsive rebuilding, on-page SEO, manufacturer proof and production migration.',
+    url: 'https://einbruchschutz-baumgaertner.de/',
+    image: 'einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif',
+    caseStudy: '/case-study/einbruchschutz-baumgaertner-modernizing-website-redesign-case-study/',
+    tag: 'WordPress redesign',
+  },
+  bauhelden: {
+    title: 'Bauhelden',
+    description:
+      'A structured three-page German website redesign refined across desktop, tablet and mobile.',
+    url: 'https://bau-helden.de/',
+    image: 'bau-helden-website-construction-homepage-1024x512.avif',
+    caseStudy: '/case-study/bau-helden-website-redesign-case-study/',
+    tag: 'Responsive WordPress redesign',
+  },
+  agentur: {
+    title: 'Agentur Ostwest',
+    description:
+      'A cleaner bilingual portfolio with simpler navigation and a manageable content workflow for the client.',
+    url: 'https://agenturostwest.de/',
+    image: 'agentur-ostwest-bilingual-website-homepage-1024x512.gif',
+    caseStudy:
+      '/case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio/',
+    tag: 'Bilingual WordPress redesign',
+  },
+};
+
+export const servicePages: Record<string, ServicePageData> = {
+  'wordpress-development': {
+    path: 'wordpress-development',
+    serviceType: 'WordPress website design, development and redesign',
+    eyebrow: 'WORDPRESS DESIGN & DEVELOPMENT',
+    heroTitle: 'WordPress Websites Built to',
+    heroAccent: 'Win Trust and Generate Leads.',
+    intro:
+      'I design, redesign and develop fast, responsive WordPress websites for service businesses, professional brands and growing organisations. Your site is structured around real customer questions, clear calls to action and an editing experience your team can manage after launch.',
+    heroImage: 'website-cms-platform-icon-300x300.png',
+    heroImageAlt: 'WordPress content management platform icon',
+    benefits: [
+      'Custom, responsive design',
+      'Elementor and Divi expertise',
+      'SEO-ready page structure',
+      'Easy content management',
+    ],
+    challengeEyebrow: 'WHEN WORDPRESS NEEDS TO WORK HARDER',
+    challengeTitle: 'A Flexible CMS Is Only Valuable When the Website Supports Your Business.',
+    challengeIntro:
+      'WordPress can support a simple lead-generation site, a multilingual content platform or a complex WooCommerce build. The difference comes from the strategy, structure and technical decisions behind it.',
+    challenges: [
+      {
+        title: 'The design looks generic or outdated',
+        description:
+          'A template can get a site online, but weak hierarchy, inconsistent spacing and unclear messaging make a capable business look less established.',
+      },
+      {
+        title: 'Pages attract traffic but not enquiries',
+        description:
+          'Search visibility and conversion need to work together. Each key page needs focused intent, proof, useful answers and a clear next action.',
+      },
+      {
+        title: 'The dashboard has become difficult to manage',
+        description:
+          'Too many plugins, duplicated sections and fragile page-builder layouts increase maintenance risk and slow down everyday updates.',
+      },
+    ],
+    scopeTitle: 'WordPress Services for New Builds, Redesigns and Growth.',
+    scopeIntro:
+      'Choose a focused engagement or combine the services into a complete website project.',
+    services: [
+      {
+        title: 'Custom WordPress website design',
+        description:
+          'A tailored visual system and page structure aligned with your brand, audience and conversion goals.',
+        outcome: 'A distinctive, credible website',
+      },
+      {
+        title: 'WordPress redesign',
+        description:
+          'Improve an existing site without losing the useful content, URLs and functionality your business already relies on.',
+        outcome: 'Clearer UX and stronger trust',
+      },
+      {
+        title: 'Elementor and Divi development',
+        description:
+          'Responsive page-builder implementation with reusable sections, sensible global styles and cleaner editing.',
+        outcome: 'Faster content updates',
+      },
+      {
+        title: 'WooCommerce development',
+        description:
+          'Product, category, cart and checkout experiences connected to the wider WordPress content journey.',
+        outcome: 'A coherent sales experience',
+      },
+      {
+        title: 'SEO and performance foundations',
+        description:
+          'Descriptive URLs, metadata, internal links, image optimisation and technical checks prepared for ongoing SEO.',
+        outcome: 'A stronger search foundation',
+      },
+      {
+        title: 'Care, fixes and expansion',
+        description:
+          'Responsive repairs, plugin troubleshooting, new landing pages and structured improvements to an existing build.',
+        outcome: 'A site ready to evolve',
+      },
+    ],
+    portfolioTitle: 'Selected WordPress Work With Real Project Context.',
+    portfolioIntro:
+      'These projects show different WordPress needs: product communication, multilingual content, redesign, service-led conversion and long-term client editing.',
+    projects: [
+      commonProjects.pipePatch,
+      commonProjects.born,
+      commonProjects.baumgaertner,
+      commonProjects.bauhelden,
+      commonProjects.agentur,
+      {
+        title: 'Hypnolia',
+        description:
+          'A warm, modern service website migrated from WordPress.com to self-hosted WordPress with stronger local conversion paths.',
+        url: 'https://hypno-lia.com/',
+        tag: 'WordPress migration and redesign',
+      },
+    ],
+    processTitle: 'A WordPress Process That Protects Clarity and Quality.',
+    processIntro:
+      'The build is divided into reviewable stages so design, content, functionality and launch checks remain visible throughout the project.',
+    process: [
+      {
+        title: 'Discovery and audit',
+        description:
+          'Clarify goals, audiences, required features, current content and technical constraints.',
+        outcome: 'A focused project plan',
+      },
+      {
+        title: 'Structure and design direction',
+        description:
+          'Map priority pages, conversion paths and reusable visual patterns before full development.',
+        outcome: 'Approved direction',
+      },
+      {
+        title: 'Responsive development',
+        description:
+          'Build the pages, CMS fields, forms and integrations, then refine desktop, tablet and mobile.',
+        outcome: 'A complete working site',
+      },
+      {
+        title: 'QA, launch and handover',
+        description:
+          'Test links, forms, metadata, performance and accessibility before launch and client handover.',
+        outcome: 'Confident publishing',
+      },
+    ],
+    decisionTitle: 'WordPress Is a Strong Fit When You Need Ownership and Room to Expand.',
+    decisionCopy: [
+      'WordPress is open-source and supports custom themes, plugins, content types, multilingual publishing and WooCommerce. That flexibility is useful when your website must grow beyond a fixed brochure.',
+      'It also requires responsible hosting, updates and plugin choices. I keep the setup proportionate to the project so flexibility does not become unnecessary complexity.',
+    ],
+    decisionPoints: [
+      'You need a content-rich or service-led website',
+      'Your team wants direct control of pages and posts',
+      'You expect custom functionality or integrations later',
+      'You want hosting and data ownership flexibility',
+    ],
+    relatedTitle: 'Compare WordPress With Other Relevant Services.',
+    relatedIntro:
+      'If you are still choosing a platform, compare the editing model, ongoing responsibilities, e-commerce needs and migration cost before committing.',
+    faqs: [
+      {
+        question: 'Do you build WordPress websites from scratch?',
+        answer:
+          'Yes. I can plan the site structure, create the visual direction and build the complete responsive WordPress website. I can also work from an approved Figma design or existing brand system.',
+      },
+      {
+        question: 'Can you redesign my WordPress website without losing content?',
+        answer:
+          'Yes. I first audit the current pages, URLs, forms, plugins and search-critical content. Useful content and functionality are preserved while the layout, hierarchy and responsive experience are rebuilt.',
+      },
+      {
+        question: 'Do you work with Elementor and Divi?',
+        answer:
+          'Yes. I regularly work with Elementor and Divi, including responsive fixes, global styling, reusable templates and full-page development.',
+      },
+      {
+        question: 'Will the website be ready for SEO?',
+        answer:
+          'The build includes SEO foundations such as semantic headings, descriptive URLs, metadata support, crawlable internal links, image alt text and performance-conscious implementation. Ongoing ranking work still depends on content quality, authority and competition.',
+      },
+      {
+        question: 'Can I edit the website after launch?',
+        answer:
+          'Yes. The editing experience is planned around the people who will maintain the site. I can provide a handover and keep reusable content areas straightforward.',
+      },
+      {
+        question: 'Can you add WooCommerce later?',
+        answer:
+          'Usually, yes. WordPress can be expanded with WooCommerce, but the right product structure, hosting and plugin stack should be reviewed before adding store functionality.',
+      },
+      {
+        question: 'How long does a WordPress project take?',
+        answer:
+          'Timing depends on page count, content readiness, functionality and feedback speed. After reviewing your current site or brief, I will provide a defined scope and realistic delivery schedule.',
+      },
+    ],
+    ctaTitle: 'Planning a New WordPress Site or Fixing an Existing One?',
+    ctaCopy:
+      'Send your current website, target pages and business goals. I will help you identify the most useful next step, whether that is a focused redesign, a complete build or a technical improvement plan.',
+  },
+
+  'shopify-development': {
+    path: 'shopify-development',
+    serviceType: 'Shopify store design, development and redesign',
+    eyebrow: 'SHOPIFY DESIGN & DEVELOPMENT',
+    heroTitle: 'Shopify Stores Designed to',
+    heroAccent: 'Make Buying Feel Easy.',
+    intro:
+      'I design and improve Shopify stores with clearer product discovery, persuasive product pages, mobile-first shopping journeys and a storefront that fits your brand. The goal is not simply to change a theme, but to reduce friction between first visit and checkout.',
+    heroImage: 'shopify-neon-badge-e1786951542736.avif',
+    heroImageAlt: 'Shopify platform badge',
+    benefits: [
+      'Conversion-focused storefronts',
+      'Mobile shopping journeys',
+      'Theme customisation',
+      'Product and collection structure',
+    ],
+    challengeEyebrow: 'WHEN A STORE GETS VISITS BUT LOSES SALES',
+    challengeTitle: 'Your Shopify Theme Should Support How Customers Actually Shop.',
+    challengeIntro:
+      'Strong e-commerce design helps people understand the offer, compare products, trust the business and complete checkout with fewer doubts.',
+    challenges: [
+      {
+        title: 'Customers cannot find the right product quickly',
+        description:
+          'Weak collections, filters and navigation create unnecessary searching, particularly on mobile where attention and screen space are limited.',
+      },
+      {
+        title: 'Product pages do not answer buying questions',
+        description:
+          'Images alone rarely close the sale. Benefits, sizing, delivery, returns, reviews and product differences need clear placement.',
+      },
+      {
+        title: 'The theme feels slow or over-customised',
+        description:
+          'Too many apps, duplicated scripts and brittle theme edits can damage speed, consistency and the ability to update the store safely.',
+      },
+    ],
+    scopeTitle: 'Shopify Services From Store Setup to Conversion-Led Redesign.',
+    scopeIntro:
+      'Each engagement is shaped around your catalogue, market, content and operational requirements.',
+    services: [
+      {
+        title: 'Shopify store design',
+        description:
+          'A branded storefront system covering homepage, collections, product templates and supporting pages.',
+        outcome: 'A credible shopping experience',
+      },
+      {
+        title: 'Theme setup and customisation',
+        description:
+          'Configure and adapt a suitable theme without turning routine edits into fragile custom code.',
+        outcome: 'A maintainable storefront',
+      },
+      {
+        title: 'Shopify redesign',
+        description:
+          'Audit the current customer journey and rebuild the areas creating confusion, weak trust or mobile friction.',
+        outcome: 'A clearer route to checkout',
+      },
+      {
+        title: 'Product and collection UX',
+        description:
+          'Organise merchandising, filters, product information and cross-selling around real buying decisions.',
+        outcome: 'Better product discovery',
+      },
+      {
+        title: 'App and integration setup',
+        description:
+          'Connect essential reviews, email, fulfilment, analytics or subscription tools with attention to performance.',
+        outcome: 'A connected store operation',
+      },
+      {
+        title: 'Launch and store optimisation',
+        description:
+          'Test responsive layouts, products, navigation, checkout settings, tracking and critical customer emails.',
+        outcome: 'A launch-ready store',
+      },
+    ],
+    portfolioTitle: 'Selected E-commerce Work Relevant to Shopify Projects.',
+    portfolioIntro:
+      'This selection demonstrates product-led design, catalogue presentation and online-store experience. Projects are not labelled as Shopify unless the platform is documented.',
+    projects: [
+      {
+        title: 'BBalltopia',
+        description:
+          'A basketball retail storefront refined around bestsellers, categories, product quality, reviews and Klaviyo conversion flows.',
+        url: '/portfolio/',
+        image: 'shopify-neon-badge-e1786951542736.avif',
+        tag: 'Shopify store improvement',
+      },
+      {
+        title: 'ValueYourWatch',
+        description:
+          'A premium watch marketplace homepage and shop experience redesigned for stronger hierarchy and buyer trust.',
+        url: 'https://valueyourwatch.com/',
+        tag: 'E-commerce redesign',
+      },
+      {
+        title: 'Venum — Rest of World',
+        description:
+          'International sportswear and equipment retail with a broad catalogue and market-specific storefront.',
+        url: 'https://row.venum.com/',
+        tag: 'Related e-commerce work',
+      },
+      {
+        title: 'Spicy Tattoo Supplies',
+        description:
+          'A specialist product catalogue serving tattoo professionals in the German market.',
+        url: 'https://spicytattoosupplies.de/',
+        tag: 'Related e-commerce work',
+      },
+      {
+        title: 'Alessa Diamond',
+        description:
+          'Jewellery e-commerce experience where visual trust and product presentation are central to the purchase journey.',
+        url: 'https://alessadiamond.com/',
+        tag: 'Related e-commerce work',
+      },
+      {
+        title: 'VRLA Tech',
+        description:
+          'Custom computer retail with specification-heavy products and considered purchase decisions.',
+        url: 'https://vrlatech.com/',
+        tag: 'Related e-commerce work',
+      },
+    ],
+    processTitle: 'From Store Audit to Confident Shopify Launch.',
+    processIntro:
+      'Every stage connects storefront design to catalogue structure, operations and customer decision-making.',
+    process: [
+      {
+        title: 'Store and customer audit',
+        description:
+          'Review analytics, catalogue, navigation, theme limitations, apps and the key purchase journey.',
+        outcome: 'Prioritised opportunities',
+      },
+      {
+        title: 'UX and visual direction',
+        description:
+          'Define information hierarchy, merchandising patterns and the reusable storefront design system.',
+        outcome: 'A conversion-led blueprint',
+      },
+      {
+        title: 'Theme implementation',
+        description:
+          'Build and configure templates, sections, products, collections and required integrations.',
+        outcome: 'A working Shopify store',
+      },
+      {
+        title: 'Commerce QA and launch',
+        description:
+          'Test mobile layouts, payments, shipping, discounts, notifications, analytics and essential redirects.',
+        outcome: 'A safer go-live',
+      },
+    ],
+    decisionTitle: 'Shopify Is Often the Practical Choice for Managed Commerce.',
+    decisionCopy: [
+      'Shopify manages the core commerce platform and infrastructure, which can reduce the technical burden of hosting and software updates. It is a strong fit when the store team values reliable day-to-day commerce operations.',
+      'The full operating cost still includes the plan, paid theme or custom development, apps, payment considerations and ongoing optimisation. I help you keep those choices aligned with actual business needs.',
+    ],
+    decisionPoints: [
+      'You want a managed e-commerce platform',
+      'Your team needs straightforward product and order workflows',
+      'You sell across channels or markets',
+      'You want a large app and integration ecosystem',
+    ],
+    relatedTitle: 'Need a Build, a Redesign or a Platform Move?',
+    relatedIntro:
+      'A Shopify redesign improves the current store. A WooCommerce-to-Shopify migration also requires data mapping, redirects, integration replacement and launch planning.',
+    faqs: [
+      {
+        question: 'Can you build a complete Shopify store?',
+        answer:
+          'Yes. I can support store structure, theme selection or customisation, page design, products and collections, app setup, responsive QA and launch preparation.',
+      },
+      {
+        question: 'Can you redesign my live Shopify store without interrupting sales?',
+        answer:
+          'Yes. Redesign work is normally prepared in an unpublished theme, reviewed and tested before it replaces the live theme. Any data or app changes that affect operations are planned separately.',
+      },
+      {
+        question: 'Do you customise existing Shopify themes?',
+        answer:
+          'Yes. I can configure theme settings, build reusable sections and make focused code changes where the business case justifies them.',
+      },
+      {
+        question: 'Can you improve my product pages?',
+        answer:
+          'Yes. Product-page work can include content hierarchy, variant selection, trust information, delivery and returns, reviews, cross-selling and mobile usability.',
+      },
+      {
+        question: 'Will you install every app I request?',
+        answer:
+          'I first check whether the theme or Shopify already covers the requirement. Each extra app can affect cost, speed and maintenance, so the stack should remain purposeful.',
+      },
+      {
+        question: 'Can you migrate my WooCommerce store to Shopify?',
+        answer:
+          'Yes. That is handled as a separate replatforming project because products, customers, orders, content, integrations, URLs and launch sequencing all need individual planning.',
+      },
+      {
+        question: 'Can you guarantee a conversion-rate increase?',
+        answer:
+          'No responsible designer can guarantee a specific increase without enough traffic, reliable measurement and controlled testing. I can remove common usability problems and build a stronger foundation for measurement and optimisation.',
+      },
+    ],
+    ctaTitle: 'Ready to Improve Your Shopify Store?',
+    ctaCopy:
+      'Share your store URL, catalogue size, target market and the biggest problem you want to solve. I will recommend a focused build, redesign or optimisation scope.',
+  },
+
+  'wix-website-development': {
+    path: 'wix-website-development',
+    serviceType: 'Wix, Wix Studio, Studio Two and Wix Headless development',
+    eyebrow: 'WIX, WIX STUDIO, STUDIO TWO & HEADLESS',
+    heroTitle: 'Wix Websites Built With the',
+    heroAccent: 'Right Level of Flexibility.',
+    intro:
+      'I design and improve Wix websites for small businesses, service brands, stores and teams that want visual control without sacrificing responsive quality. Projects can use the classic Wix Editor, Wix Studio, the newer Studio Two experience or a custom Wix Headless frontend, depending on what the website actually needs.',
+    heroImage: 'wix-studio-neon-badge-e1786964662327.avif',
+    heroImageAlt: 'Wix Studio platform badge',
+    benefits: [
+      'Wix and Wix Studio builds',
+      'Responsive breakpoint control',
+      'Business tools and CMS',
+      'Headless frontend options',
+    ],
+    challengeEyebrow: 'CHOOSE THE WIX PATH THAT FITS THE PROJECT',
+    challengeTitle: 'Wix Is No Longer One Editor With One Type of Website.',
+    challengeIntro:
+      'The best implementation depends on who will edit the site, how custom the layout must be, which Wix business tools are needed and whether a separate frontend is justified.',
+    challenges: [
+      {
+        title: 'The current Wix site looks unfinished',
+        description:
+          'Inconsistent sections, oversized gaps, weak mobile layouts and unclear calls to action can make a self-built site feel less trustworthy.',
+      },
+      {
+        title: 'The editor no longer fits the design ambition',
+        description:
+          'Wix Studio offers stronger responsive controls, while Studio Two introduces a newer editor and code model. Moving should be based on need, not novelty.',
+      },
+      {
+        title: 'The project needs a custom frontend',
+        description:
+          'Wix Headless can keep Wix business capabilities while using a custom frontend, but authentication, hosting and feature parity require careful planning.',
+      },
+    ],
+    scopeTitle: 'Wix Services for Straightforward Sites and Advanced Builds.',
+    scopeIntro:
+      'I select the simplest Wix approach that can deliver the required design, content workflow and business functionality.',
+    services: [
+      {
+        title: 'Wix website design',
+        description:
+          'A polished, manageable website using Wix Editor and the platform’s built-in business tools.',
+        outcome: 'A practical business website',
+      },
+      {
+        title: 'Wix Studio development',
+        description:
+          'Responsive layouts, reusable design assets, CMS-driven pages and stronger breakpoint control.',
+        outcome: 'A more flexible responsive build',
+      },
+      {
+        title: 'Studio Two builds',
+        description:
+          'New projects or eligible transitions using Wix’s gradually rolling-out editor and updated development model.',
+        outcome: 'A future-facing Wix workflow',
+      },
+      {
+        title: 'Wix Headless development',
+        description:
+          'A custom frontend connected to Wix business solutions through the Wix SDK or APIs.',
+        outcome: 'Frontend freedom with Wix backend tools',
+      },
+      {
+        title: 'Wix redesign and responsiveness',
+        description:
+          'Improve desktop, tablet and mobile layouts while preserving required pages, content and functionality.',
+        outcome: 'A more credible experience',
+      },
+      {
+        title: 'Wix stores, bookings and CMS',
+        description:
+          'Configure commerce, appointments, forms, dynamic content and connected customer journeys.',
+        outcome: 'Business tools that work together',
+      },
+    ],
+    portfolioTitle: 'Selected Wix and Visual-Builder Projects.',
+    portfolioIntro:
+      'These projects show the range of Wix work, from focused homepage redesigns to stores, booking-led businesses and responsive service websites.',
+    projects: [
+      {
+        title: 'The Skin Lab',
+        description:
+          'A Wix service website expanded around treatment categories, a booking hub, internship content and interactive consultation ideas.',
+        url: 'https://www.lovetheskinlab.com/',
+        tag: 'Wix service website',
+      },
+      {
+        title: 'Kocozee',
+        description:
+          'A simplified Wix storefront for children’s winter car-seat ponchos with clearer sizing, stronger imagery and direct purchase actions.',
+        url: 'https://kocozee.com/',
+        tag: 'Wix e-commerce',
+      },
+      {
+        title: 'Blu Blu',
+        description:
+          'A focused Wix improvement project connecting a clearer brand presentation with the client’s Treatwell booking journey.',
+        url: 'https://blublu.uk/',
+        tag: 'Wix redesign',
+      },
+      {
+        title: 'Johns Creek Botanicals',
+        description:
+          'A homepage redesign focused on a cleaner first impression and clearer product-led communication.',
+        url: 'https://johnscreekbotanicals.com/',
+        tag: 'Wix homepage design',
+      },
+      {
+        title: 'Content Creator Hub',
+        description:
+          'A business website for creator education, presented as related visual-builder work without an unsupported Wix platform claim.',
+        url: 'https://contentcreatorhub.de/',
+        tag: 'Related business website work',
+      },
+      {
+        title: 'Selected Website Portfolio',
+        description:
+          'Explore more business and e-commerce work across different platforms, industries and project scopes.',
+        url: '/portfolio/',
+        image: 'case-study-on-blue-and-red-background-scaled.avif',
+        tag: 'More selected work',
+      },
+    ],
+    processTitle: 'A Wix Workflow Built Around the Editor You Will Use.',
+    processIntro:
+      'Platform selection happens before visual production so the build does not become more complex than the business requires.',
+    process: [
+      {
+        title: 'Requirements and editor fit',
+        description:
+          'Review content, business tools, integrations, editing needs and responsive expectations.',
+        outcome: 'The right Wix approach',
+      },
+      {
+        title: 'Structure and visual system',
+        description:
+          'Plan page hierarchy, conversion paths, reusable sections, styles and CMS patterns.',
+        outcome: 'A consistent design direction',
+      },
+      {
+        title: 'Responsive implementation',
+        description:
+          'Build across desktop, tablet and mobile, including dynamic content and Wix business tools.',
+        outcome: 'A complete Wix experience',
+      },
+      {
+        title: 'Testing and handover',
+        description:
+          'Check forms, bookings, store journeys, SEO settings, accessibility and editor usability.',
+        outcome: 'A site your team can run',
+      },
+    ],
+    decisionTitle: 'Wix Editor, Studio, Studio Two or Headless?',
+    decisionCopy: [
+      'Wix Editor is suitable for many straightforward business websites. Wix Studio adds more responsive and professional design control. Studio Two is gradually rolling out and should be chosen when access, project needs and its newer workflow align.',
+      'Wix Headless is for projects that need a custom frontend while retaining Wix business capabilities. It adds development responsibility, so it should solve a real limitation rather than simply sounding more advanced.',
+    ],
+    decisionPoints: [
+      'Wix Editor: straightforward sites and simple editing',
+      'Wix Studio: advanced responsive visual builds',
+      'Studio Two: eligible projects using the newer editor model',
+      'Wix Headless: custom frontend with Wix business services',
+    ],
+    relatedTitle: 'Stay on Wix or Move to WordPress?',
+    relatedIntro:
+      'A Wix redesign is often enough when the platform still supports the business. Migration becomes relevant when ownership, content architecture, plugins or custom development needs have materially changed.',
+    faqs: [
+      {
+        question: 'What is the difference between Wix and Wix Studio?',
+        answer:
+          'Wix Editor is designed for straightforward visual website building. Wix Studio offers more advanced responsive controls, design systems, team workflows and development capabilities for professional projects.',
+      },
+      {
+        question: 'What is Wix Studio Two?',
+        answer:
+          'Studio Two is Wix’s newer editor and code model. Wix states that it is rolling out gradually, so availability can vary. I assess access and project fit before recommending it.',
+      },
+      {
+        question: 'What is Wix Headless?',
+        answer:
+          'Wix Headless lets a custom frontend use Wix business capabilities through Wix-managed or self-managed development paths. It is useful when the frontend needs more freedom than an editor-built site.',
+      },
+      {
+        question: 'Can you redesign my current Wix website?',
+        answer:
+          'Yes. I can improve the visual system, page hierarchy, responsive behaviour, content presentation and calls to action while preserving the required content and business tools.',
+      },
+      {
+        question: 'Can you fix only the mobile and tablet versions?',
+        answer:
+          'Yes. I can audit and repair responsive layouts without redesigning the entire desktop site, provided the existing structure allows a reliable fix.',
+      },
+      {
+        question: 'Can you add Wix Stores or bookings?',
+        answer:
+          'Yes. I can configure Wix Stores, bookings, forms, CMS content and related customer journeys, depending on your plan and operational requirements.',
+      },
+      {
+        question: 'Should I use Wix Headless for a normal business website?',
+        answer:
+          'Usually not. A standard Wix or Wix Studio build is often faster and easier to maintain. Headless is most useful when a custom frontend, framework or integration requirement clearly justifies the added complexity.',
+      },
+    ],
+    ctaTitle: 'Not Sure Which Wix Option Fits Your Website?',
+    ctaCopy:
+      'Send your current site, required features and design references. I will recommend whether to improve the existing editor build, move to Wix Studio, consider Studio Two or plan a headless frontend.',
+  },
+
+  'wix-to-wordpress-migration': {
+    path: 'wix-to-wordpress-migration',
+    serviceType: 'Wix to WordPress migration and redesign',
+    eyebrow: 'WIX TO WORDPRESS MIGRATION',
+    heroTitle: 'Move From Wix to WordPress',
+    heroAccent: 'Without Losing the Website’s Value.',
+    intro:
+      'I rebuild Wix websites in WordPress with a planned content, design and SEO transition. The migration covers more than copying text: pages, media, forms, key URLs, mobile behaviour, analytics and launch sequencing all need to work together.',
+    heroImage: 'Oderinde-Stephen-human-picture-with-google-wix-shopify-website-logo.avif',
+    heroImageAlt: 'Website specialist with Wix, search and commerce platform symbols',
+    benefits: [
+      'Page-by-page migration plan',
+      'SEO-aware URL mapping',
+      'Responsive WordPress rebuild',
+      'Launch and redirect checks',
+    ],
+    challengeEyebrow: 'MIGRATION IS A REBUILD, NOT A COPY BUTTON',
+    challengeTitle: 'A Safe Move Protects Content, Search Visibility and Customer Journeys.',
+    challengeIntro:
+      'Wix and WordPress use different themes, apps and content systems. The design is normally recreated in WordPress while the valuable parts of the existing website are deliberately preserved or improved.',
+    challenges: [
+      {
+        title: 'The Wix design cannot simply be exported',
+        description:
+          'Content and media can be transferred in different ways, but the visual layout, Wix apps and editor behaviour usually need to be rebuilt for WordPress.',
+      },
+      {
+        title: 'Changing URLs can damage search traffic',
+        description:
+          'Every important old URL needs a destination. Redirects, metadata, internal links and indexability should be checked before and after launch.',
+      },
+      {
+        title: 'Forms and business tools need replacements',
+        description:
+          'Bookings, stores, members, automations and third-party tools may require new WordPress plugins or a revised workflow.',
+      },
+    ],
+    scopeTitle: 'A Complete Wix-to-WordPress Migration Scope.',
+    scopeIntro:
+      'The exact method depends on site size, blog volume, business functionality and whether the design is being preserved or improved.',
+    services: [
+      {
+        title: 'Content and URL inventory',
+        description:
+          'Record pages, posts, media, forms, metadata, high-value URLs and connected tools before rebuilding.',
+        outcome: 'Nothing important is overlooked',
+      },
+      {
+        title: 'WordPress design rebuild',
+        description:
+          'Recreate or improve the approved visual direction with reusable, responsive WordPress sections.',
+        outcome: 'A familiar but stronger website',
+      },
+      {
+        title: 'Content and media migration',
+        description:
+          'Transfer and format pages, posts and media, with manual review where automated import is insufficient.',
+        outcome: 'Usable WordPress content',
+      },
+      {
+        title: 'SEO transition planning',
+        description:
+          'Map old URLs, preserve key on-page elements and prepare crawlable internal links and redirects.',
+        outcome: 'Reduced migration risk',
+      },
+      {
+        title: 'Forms and integrations',
+        description:
+          'Replace Wix-specific features with appropriate WordPress tools and test the complete user journey.',
+        outcome: 'Business functions restored',
+      },
+      {
+        title: 'Domain switch and monitoring',
+        description:
+          'Coordinate launch, SSL, redirects, analytics and post-launch checks on critical pages.',
+        outcome: 'A controlled transition',
+      },
+    ],
+    portfolioTitle: 'Migration and WordPress Rebuild Experience.',
+    portfolioIntro:
+      'The featured migration is supported by WordPress redesign work that demonstrates content preservation, responsive rebuilding and production launch experience.',
+    projects: [
+      {
+        title: 'Vorsorgen & Vererben',
+        description:
+          'A Wix-to-WordPress migration for a German legal-services website, including responsive rebuilding, contact functionality and domain transition.',
+        url: 'https://www.vorsorgenundvererben.de/',
+        tag: 'Wix to WordPress migration',
+      },
+      commonProjects.baumgaertner,
+      commonProjects.born,
+      commonProjects.agentur,
+      commonProjects.bauhelden,
+      commonProjects.pipePatch,
+    ],
+    processTitle: 'A Migration Process With Clear Checkpoints.',
+    processIntro:
+      'The existing Wix site remains the reference until the WordPress replacement is ready, reviewed and prepared for launch.',
+    process: [
+      {
+        title: 'Audit and migration map',
+        description:
+          'Inventory content, URLs, rankings, functionality, integrations and domain settings.',
+        outcome: 'A documented migration scope',
+      },
+      {
+        title: 'WordPress staging build',
+        description:
+          'Create the new structure and responsive design away from the live Wix website.',
+        outcome: 'A reviewable replacement',
+      },
+      {
+        title: 'Content, functions and redirects',
+        description:
+          'Move content, rebuild forms and tools, and map every priority old URL to its new destination.',
+        outcome: 'A complete transition setup',
+      },
+      {
+        title: 'Launch and verification',
+        description:
+          'Connect the domain, test redirects, forms, analytics and indexing signals, then monitor key pages.',
+        outcome: 'A controlled go-live',
+      },
+    ],
+    decisionTitle: 'When Does Moving From Wix to WordPress Make Sense?',
+    decisionCopy: [
+      'Migration is worthwhile when WordPress solves a clear long-term requirement: deeper content architecture, greater hosting control, a specific plugin ecosystem or development flexibility.',
+      'If the main issue is only visual quality or mobile responsiveness, redesigning the Wix site may be faster and less risky. I can assess both paths before you commit to a rebuild.',
+    ],
+    decisionPoints: [
+      'Your content structure has outgrown the current setup',
+      'You need WordPress-specific plugins or workflows',
+      'You want more control over hosting and technical architecture',
+      'The redesign already justifies rebuilding most pages',
+    ],
+    relatedTitle: 'Compare Migration With a Wix Redesign First.',
+    relatedIntro:
+      'The best recommendation depends on what is broken today and what the business will need over the next few years.',
+    faqs: [
+      {
+        question: 'Can a Wix website be transferred directly to WordPress?',
+        answer:
+          'Not as a complete editable design. Content and media can be migrated using a mix of feeds, tools and manual work, but the Wix layout and Wix-specific apps normally need to be rebuilt in WordPress.',
+      },
+      {
+        question: 'Will I lose my Google rankings?',
+        answer:
+          'Any platform migration carries risk. A careful inventory, URL mapping, 301 redirects, metadata preservation, internal-link review and post-launch monitoring help reduce that risk, but no one can guarantee unchanged rankings.',
+      },
+      {
+        question: 'Can you keep the same design?',
+        answer:
+          'Yes, the design can usually be recreated closely, or improved during the move. Responsive behaviour and platform-specific features may need adjusted implementation.',
+      },
+      {
+        question: 'Can you migrate my Wix blog?',
+        answer:
+          'Yes. The best method depends on the number of posts, media structure and formatting. Imported content is reviewed because automated transfers rarely reproduce every detail perfectly.',
+      },
+      {
+        question: 'What happens to my Wix forms and bookings?',
+        answer:
+          'Wix-specific tools do not move directly. I document each workflow and recommend WordPress replacements or external services, then rebuild and test the required journey.',
+      },
+      {
+        question: 'How is the domain moved?',
+        answer:
+          'The domain can be connected to the new hosting or transferred where appropriate. DNS, email records and SSL need careful handling so the website move does not unnecessarily interrupt other services.',
+      },
+      {
+        question: 'Should I migrate or redesign on Wix?',
+        answer:
+          'If Wix still supports your content, integrations and growth plans, a redesign may be the better investment. Migration is most useful when WordPress solves a genuine platform limitation.',
+      },
+    ],
+    ctaTitle: 'Planning a Move From Wix to WordPress?',
+    ctaCopy:
+      'Send your Wix URL and tell me what must stay, what should improve and why you want to move. I will outline the likely migration scope, key risks and the right next step.',
+  },
+
+  'woocommerce-shopify-migration': {
+    path: 'woocommerce-shopify-migration',
+    serviceType: 'WooCommerce to Shopify and Shopify to WooCommerce migration',
+    eyebrow: 'WOOCOMMERCE ↔ SHOPIFY MIGRATION',
+    heroTitle: 'Move Your Store Between WooCommerce and Shopify',
+    heroAccent: 'With a Controlled Replatforming Plan.',
+    intro:
+      'I help online stores migrate from WooCommerce to Shopify or from Shopify to WooCommerce. The work covers products, customers, historical orders, content, design, integrations, SEO redirects and launch testing so the new platform supports both shoppers and store operations.',
+    heroImage: 'woocommerce-neon-badge-e1786964484271.avif',
+    heroImageAlt: 'WooCommerce e-commerce platform badge',
+    benefits: [
+      'Data migration planning',
+      'Storefront rebuild',
+      'SEO redirect mapping',
+      'Checkout and operations testing',
+    ],
+    challengeEyebrow: 'ECOMMERCE REPLATFORMING WITHOUT GUESSWORK',
+    challengeTitle: 'The Data Import Is Only One Part of a Successful Store Migration.',
+    challengeIntro:
+      'Products and customers may move through CSV, migration tools or APIs. The real project also includes theme rebuilding, app replacement, content, tax and shipping settings, redirects, analytics and operational readiness.',
+    challenges: [
+      {
+        title: 'Not every data type moves the same way',
+        description:
+          'Products, customers, orders, coupons, reviews, pages and subscriptions can have different transfer limits and privacy requirements.',
+      },
+      {
+        title: 'Platform features do not map one-to-one',
+        description:
+          'A WooCommerce plugin may require a Shopify app, while a Shopify app may need a WooCommerce extension or custom workflow.',
+      },
+      {
+        title: 'A rushed switch can affect revenue and SEO',
+        description:
+          'Broken variants, missing images, incorrect shipping, failed payments and unmapped URLs can damage both customer trust and organic traffic.',
+      },
+    ],
+    scopeTitle: 'Migration Services in Both Directions.',
+    scopeIntro:
+      'The project is scoped after reviewing catalogue size, order history, customer data, subscriptions, integrations and the desired storefront design.',
+    services: [
+      {
+        title: 'WooCommerce to Shopify',
+        description:
+          'Prepare data, rebuild the storefront, configure Shopify operations and replace WordPress-specific commerce tools.',
+        outcome: 'A managed-commerce setup',
+      },
+      {
+        title: 'Shopify to WooCommerce',
+        description:
+          'Set up WordPress and WooCommerce, migrate supported store records and recreate required commerce workflows.',
+        outcome: 'More platform control',
+      },
+      {
+        title: 'Data mapping and test migration',
+        description:
+          'Define source and destination fields, clean records and validate representative products and orders first.',
+        outcome: 'Fewer migration surprises',
+      },
+      {
+        title: 'Storefront design rebuild',
+        description:
+          'Recreate or improve homepage, collections, products, cart and supporting content for the new platform.',
+        outcome: 'A coherent new storefront',
+      },
+      {
+        title: 'SEO and redirect plan',
+        description:
+          'Map product, category, page and blog URLs, then validate priority redirects after launch.',
+        outcome: 'Protected discovery paths',
+      },
+      {
+        title: 'Operational launch testing',
+        description:
+          'Test payments, shipping, tax, discounts, emails, analytics, inventory and fulfilment connections.',
+        outcome: 'A store ready to trade',
+      },
+    ],
+    portfolioTitle: 'Selected E-commerce Work Supporting Replatforming Projects.',
+    portfolioIntro:
+      'These examples demonstrate product presentation and store UX. Migration claims are only made where a migration is documented.',
+    projects: [
+      {
+        title: 'BBalltopia',
+        description:
+          'Shopify storefront and lifecycle improvements spanning merchandising, product messaging, reviews, shipping and Klaviyo flows.',
+        url: '/portfolio/',
+        image: 'shopify-neon-badge-e1786951542736.avif',
+        tag: 'Shopify store improvement',
+      },
+      commonProjects.pipePatch,
+      {
+        title: 'ValueYourWatch',
+        description:
+          'A premium watch marketplace redesign focused on homepage hierarchy, shop presentation and responsive confidence.',
+        url: 'https://valueyourwatch.com/',
+        tag: 'E-commerce redesign',
+      },
+      {
+        title: 'Book Muse Club',
+        description:
+          'A books and membership commerce experience combining products with a community-led proposition.',
+        url: 'https://bookmuseclub.com/',
+        tag: 'Related e-commerce work',
+      },
+      {
+        title: 'GymRoos',
+        description:
+          'Fitness retail with product-led navigation and a catalogue designed for direct online purchase.',
+        url: 'https://gymroos.com.au/',
+        tag: 'Related e-commerce work',
+      },
+      {
+        title: 'Volta EV',
+        description:
+          'Electric mobility commerce where technical product information and buying confidence need to work together.',
+        url: 'https://www.voltaev.co.uk/',
+        tag: 'Related e-commerce work',
+      },
+    ],
+    processTitle: 'A Staged Migration That Can Be Tested Before Cutover.',
+    processIntro:
+      'The source store stays authoritative until the destination has passed data, storefront and operational checks.',
+    process: [
+      {
+        title: 'Replatforming audit',
+        description:
+          'Document data volume, integrations, content, SEO URLs, operations and the reasons for switching.',
+        outcome: 'A realistic migration plan',
+      },
+      {
+        title: 'Destination build and test import',
+        description:
+          'Configure the new platform and validate a representative data sample before full migration.',
+        outcome: 'Confirmed mappings',
+      },
+      {
+        title: 'Full migration and QA',
+        description:
+          'Transfer agreed records, rebuild the design and test products, customers, orders and integrations.',
+        outcome: 'A launch-ready destination',
+      },
+      {
+        title: 'Cutover and monitoring',
+        description:
+          'Run final data steps, connect the domain, activate redirects and monitor orders and priority URLs.',
+        outcome: 'A controlled platform switch',
+      },
+    ],
+    decisionTitle: 'Choose the Platform That Fits Your Operating Model.',
+    decisionCopy: [
+      'Shopify manages more of the core commerce infrastructure and can simplify routine platform operations. WooCommerce offers deeper WordPress integration and more control over hosting, code and the surrounding content system.',
+      'Neither platform is automatically better for every store. The decision should consider total cost, internal skills, catalogue complexity, integrations, markets, content needs and how much technical responsibility you want to keep.',
+    ],
+    decisionPoints: [
+      'Shopify: managed platform and streamlined administration',
+      'WooCommerce: WordPress flexibility and hosting control',
+      'Both: require careful app, payment and fulfilment planning',
+      'Migration value must justify cost, disruption and retraining',
+    ],
+    relatedTitle: 'Need Help Choosing the Migration Direction?',
+    relatedIntro:
+      'I can review the current store and compare the real operating implications before you commit to Shopify or WooCommerce.',
+    faqs: [
+      {
+        question: 'What can be migrated from WooCommerce to Shopify?',
+        answer:
+          'Products and customers can be moved with Shopify-supported methods such as its Store Migration app or CSV workflows. Historical orders and other data may require third-party tools, APIs or a tailored method.',
+      },
+      {
+        question: 'What can be migrated from Shopify to WooCommerce?',
+        answer:
+          'Depending on the selected tool and store setup, products, variations, images, customers, orders, coupons, pages, posts and some store settings can be imported. Every data type still needs validation.',
+      },
+      {
+        question: 'Will customer passwords move to the new platform?',
+        answer:
+          'Usually not in a directly reusable form because platforms store credentials securely and differently. A customer account activation or password-reset plan is commonly required.',
+      },
+      {
+        question: 'Can subscriptions and saved payment methods be migrated?',
+        answer:
+          'These are specialist areas with gateway, platform and compliance constraints. They need separate investigation before scope is confirmed, and some migrations require platform or payment-provider support.',
+      },
+      {
+        question: 'How do you protect SEO during the migration?',
+        answer:
+          'I inventory important URLs, map old pages to the closest new destination, prepare 301 redirects, preserve useful content and metadata, update internal links and verify priority URLs after launch.',
+      },
+      {
+        question: 'Will the store need a new design?',
+        answer:
+          'The existing theme cannot simply move between platforms. The storefront must be rebuilt using the destination theme system, which creates an opportunity to preserve the brand while improving the shopping journey.',
+      },
+      {
+        question: 'How long does an e-commerce migration take?',
+        answer:
+          'Timing depends on catalogue and order volume, data quality, subscriptions, integrations, design scope and stakeholder testing. A discovery audit is required before a reliable schedule can be provided.',
+      },
+    ],
+    ctaTitle: 'Considering a WooCommerce or Shopify Migration?',
+    ctaCopy:
+      'Share your current store, approximate product and order counts, essential integrations and the reason for switching. I will help you identify the migration risks, likely scope and next steps.',
+  },
+};
+
+export const servicePageLinks = [
+  {
+    href: '/wordpress-development/',
+    label: 'WordPress design & development',
+    description: 'New builds, redesigns and WooCommerce-ready websites.',
+  },
+  {
+    href: '/shopify-development/',
+    label: 'Shopify design & development',
+    description: 'Store builds, theme improvements and conversion-led UX.',
+  },
+  {
+    href: '/wix-website-development/',
+    label: 'Wix & Wix Studio development',
+    description: 'Wix, Studio, Studio Two and Headless solutions.',
+  },
+  {
+    href: '/wix-to-wordpress-migration/',
+    label: 'Wix to WordPress migration',
+    description: 'Content, design, SEO and domain transition planning.',
+  },
+  {
+    href: '/woocommerce-shopify-migration/',
+    label: 'WooCommerce ↔ Shopify migration',
+    description: 'Store data, design, integrations and controlled cutover.',
+  },
+];
