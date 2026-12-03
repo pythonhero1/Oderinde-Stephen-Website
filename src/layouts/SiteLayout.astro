@@ -11,14 +11,14 @@ const { page, stylesheet, bodyClass } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#07090d" />
+    <meta name="theme-color" content="#f5f7fc" />
     <script is:inline>
       (() => {
-        let theme = 'dark';
+        let theme = 'light';
         try {
           const saved = localStorage.getItem('site-theme');
           if (saved === 'light' || saved === 'dark') theme = saved;

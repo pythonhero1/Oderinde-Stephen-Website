@@ -1,0 +1,237 @@
+// Interactive sections. Without JavaScript, all of their content is shown in order.
+const still = () =>
+  document.documentElement.classList.contains('motion-off') ||
+  matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Repeats while on screen, and stops while a visitor is using the section.
+function whileSeen(box: HTMLElement, every: number, run: () => void) {
+  let seen = false;
+  let busy = false;
+  new IntersectionObserver(([entry]) => (seen = entry.isIntersecting), { threshold: 0.3 }).observe(
+    box,
+  );
+  box.addEventListener('pointerenter', () => (busy = true));
+  box.addEventListener('pointerleave', () => (busy = false));
+  box.addEventListener('focusin', () => (busy = true));
+  box.addEventListener('focusout', () => (busy = false));
+  setInterval(() => {
+    if (seen && !busy && !still() && !document.hidden) run();
+  }, every);
+}
+
+// Tabs
+document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((box, number) => {
+  const list = box.querySelector<HTMLElement>('[data-tab-list]')!;
+  const tabs = [...list.querySelectorAll<HTMLButtonElement>('button')];
+  const panels = [...box.querySelectorAll<HTMLElement>('[data-tab-panel]')];
+  let current = 0;
+  box.classList.add('is-ready');
+  list.setAttribute('role', 'tablist');
+  const show = (index: number, focus = false) => {
+    current = (index + tabs.length) % tabs.length;
+    tabs.forEach((tab, at) => {
+      tab.setAttribute('aria-selected', String(at === current));
+      tab.tabIndex = at === current ? 0 : -1;
+    });
+    panels.forEach((panel, at) => (panel.hidden = at !== current));
+    if (focus) tabs[current].focus();
+  };
+  tabs.forEach((tab, index) => {
+    tab.setAttribute('role', 'tab');
+    tab.id ||= `tab-${number}-${index}`;
+    panels[index].id ||= `panel-${number}-${index}`;
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].setAttribute('aria-labelledby', tab.id);
+    tab.setAttribute('aria-controls', panels[index].id);
+    tab.addEventListener('click', () => show(index));
+    tab.addEventListener('keydown', (event) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      show(current + step, true);
+    });
+  });
+  show(0);
+  if (box.dataset.tabs === 'auto') whileSeen(box, 5200, () => show(current + 1));
+});
+
+// Highlights each step in turn. Visitors can also pick one.
+for (const box of document.querySelectorAll<HTMLElement>('[data-flow]')) {
+  const steps = [...box.querySelectorAll<HTMLElement>('[data-flow-step]')];
+  let current = -1;
+  const show = (index: number) => {
+    current = index % steps.length;
+    steps.forEach((step, at) => {
+      step.classList.toggle('is-on', at === current);
+      step.classList.toggle('is-done', at < current);
+    });
+    box.style.setProperty('--flow', String(current / Math.max(1, steps.length - 1)));
+  };
+  show(0);
+  steps.forEach((step, index) => {
+    step.addEventListener('pointerenter', () => show(index));
+    step.addEventListener('focusin', () => show(index));
+  });
+  whileSeen(box, 2200, () => show(current + 1));
+}
+
+// Homepage system demo
+const demo = document.querySelector<HTMLElement>('[data-demo]');
+if (demo) {
+  const stories = JSON.parse(demo.dataset.demo!) as Record<string, string[]>;
+  const buttons = [...demo.querySelectorAll<HTMLButtonElement>('[data-story]')];
+  const cells = [...demo.querySelectorAll<HTMLElement>('[data-cell]')];
+  const cards = [...demo.querySelectorAll<HTMLElement>('[data-demo-card]')];
+  let timers: number[] = [];
+  const play = (name: string) => {
+    timers.forEach(clearTimeout);
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.story === name)));
+    cells.forEach((cell, index) => (cell.textContent = stories[name][index]));
+    cards.forEach((card) => card.classList.remove('is-live'));
+    timers = cards.map((card, index) =>
+      window.setTimeout(() => card.classList.add('is-live'), still() ? 0 : 250 + index * 900),
+    );
+    demo.dataset.current = name;
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => play(b.dataset.story!)));
+  demo.querySelector('[data-replay]')?.addEventListener('click', () => play(demo.dataset.current!));
+  play(buttons[0].dataset.story!);
+  let at = 0;
+  whileSeen(demo, 6500, () => play(buttons[(at = (at + 1) % buttons.length)].dataset.story!));
+}
+
+// Build your system
+const builder = document.querySelector<HTMLElement>('[data-builder]');
+if (builder) {
+  const parts = [...builder.querySelectorAll<HTMLButtonElement>('[data-part]')];
+  const list = builder.querySelector<HTMLElement>('[data-builder-list]')!;
+  const count = builder.querySelector<HTMLElement>('[data-builder-count]')!;
+  const svg = builder.querySelector('svg')!;
+  const draw = () => {
+    const on = parts.filter((part) => part.getAttribute('aria-pressed') === 'true');
+    count.textContent = String(on.length);
+    list.replaceChildren(
+      ...on.map((part) => {
+        const item = document.createElement('li');
+        const name = document.createElement('a');
+        name.href = part.dataset.href!;
+        name.textContent = part.querySelector('span')!.textContent;
+        const note = document.createElement('small');
+        note.textContent = part.dataset.part!;
+        item.append(name, note);
+        return item;
+      }),
+    );
+    if (!on.length) {
+      const item = document.createElement('li');
+      item.textContent = 'Choose a part to begin.';
+      list.append(item);
+    }
+    const area = svg.getBoundingClientRect();
+    const hub = builder.querySelector('[data-hub]')!.getBoundingClientRect();
+    const middle = (box: DOMRect) => [
+      box.left + box.width / 2 - area.left,
+      box.top + box.height / 2 - area.top,
+    ];
+    const [x, y] = middle(hub);
+    svg.replaceChildren(
+      ...parts.map((part) => {
+        const [px, py] = middle(part.getBoundingClientRect());
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        line.setAttribute('d', `M${px} ${py} Q${(px + x) / 2} ${py} ${x} ${y}`);
+        if (on.includes(part)) line.setAttribute('class', 'is-on');
+        return line;
+      }),
+    );
+  };
+  for (const part of parts)
+    part.addEventListener('click', () => {
+      part.setAttribute('aria-pressed', String(part.getAttribute('aria-pressed') !== 'true'));
+      draw();
+    });
+  new ResizeObserver(draw).observe(builder);
+}
+
+// Carousels
+for (const box of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+  const track = box.querySelector<HTMLElement>('[data-track]')!;
+  const controls = document.createElement('div');
+  controls.className = 'lx-arrows';
+  const bar = document.createElement('i');
+  const make = (sign: number, label: string) => {
+    const arrow = document.createElement('button');
+    arrow.type = 'button';
+    arrow.setAttribute('aria-label', label);
+    arrow.textContent = sign < 0 ? '←' : '→';
+    arrow.addEventListener('click', () =>
+      track.scrollBy({
+        left: sign * track.clientWidth * 0.8,
+        behavior: still() ? 'auto' : 'smooth',
+      }),
+    );
+    return arrow;
+  };
+  controls.append(make(-1, 'Previous items'), make(1, 'Next items'), bar);
+  box.append(controls);
+  const update = () => {
+    const range = track.scrollWidth - track.clientWidth;
+    controls.hidden = range < 4;
+    bar.style.setProperty('--at', String(range > 0 ? track.scrollLeft / range : 0));
+  };
+  track.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(track);
+}
+
+// Project fit check
+for (const box of document.querySelectorAll<HTMLElement>('[data-fit]')) {
+  const inputs = [...box.querySelectorAll<HTMLInputElement>('input')];
+  const note = box.querySelector<HTMLElement>('[data-fit-note]')!;
+  box.addEventListener('change', () => {
+    const score = inputs.filter((input) => input.checked).length;
+    box.style.setProperty('--fit', String(score / inputs.length));
+    note.textContent = !score
+      ? 'Tick the points that match you.'
+      : score < 2
+        ? 'A possible match. Ask me and I will check.'
+        : score < inputs.length
+          ? 'A good match for this service.'
+          : 'A strong match for this service.';
+  });
+}
+
+// Starting price picker
+for (const box of document.querySelectorAll<HTMLElement>('[data-prices]')) {
+  const buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-price]')];
+  const value = box.querySelector<HTMLElement>('[data-price-value]')!;
+  const link = box.querySelector<HTMLAnchorElement>('[data-price-link]')!;
+  let frame = 0;
+  const choose = (button: HTMLButtonElement) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    link.href = button.dataset.href!;
+    const from = Number(value.textContent);
+    const to = Number(button.dataset.price);
+    const start = performance.now();
+    cancelAnimationFrame(frame);
+    const tick = (now: number) => {
+      const part = still() ? 1 : Math.min(1, (now - start) / 500);
+      value.textContent = String(Math.round(from + (to - from) * part));
+      if (part < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  };
+  buttons.forEach((button) => button.addEventListener('click', () => choose(button)));
+}
+
+// Rotating word
+for (const word of document.querySelectorAll<HTMLElement>('[data-words]')) {
+  const words = word.dataset.words!.split('|');
+  let at = 0;
+  whileSeen(word, 2400, () => {
+    at = (at + 1) % words.length;
+    word.textContent = words[at];
+    word.classList.remove('is-new');
+    void word.offsetWidth;
+    word.classList.add('is-new');
+  });
+}
+export {};

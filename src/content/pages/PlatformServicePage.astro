@@ -1,4 +1,5 @@
 ---
+import LottieArt from '../../components/site/LottieArt.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import { servicePages, servicePageLinks } from '../../data/service-pages';
 
@@ -15,12 +16,39 @@ const related = [
   ...others.filter((item) => item.group === ownGroup),
   ...others.filter((item) => item.group !== ownGroup),
 ].slice(0, 6);
-const nodes = data.nodes || data.process.map((step) => step.title.split(/\s+/)[0]);
+const nodes = data.nodes || data.process.map((step) => step.title.split(/[\s,]+/)[0]);
+const scenes: Record<string, string> = {
+  'wordpress-development': 'website',
+  'shopify-development': 'store',
+  'wix-website-development': 'builder',
+  'wix-to-wordpress-migration': 'migration',
+  'woocommerce-shopify-migration': 'migration',
+  'website-redesign': 'redesign',
+  'ecommerce-development': 'store',
+  'landing-page-design': 'landing',
+  'website-maintenance': 'maintenance',
+  'website-performance': 'speed',
+  'website-migration': 'migration',
+  'lead-generation-systems': 'leads',
+  'booking-systems': 'booking',
+  'membership-platforms': 'membership',
+  'learning-platforms': 'learning',
+  'client-portals': 'portal',
+  'crm-email-integrations': 'crm',
+  'workflow-automation': 'automation',
+  'analytics-dashboards': 'analytics',
+  'woocommerce-development': 'store',
+  'squarespace-development': 'design',
+  'framer-development': 'design',
+  'elementor-divi-development': 'builder',
+};
+const scene = scenes[data.path] || 'website';
+const scopeScenes = [scene, 'plan', 'design', 'builder', 'automation', 'launch'];
 const isInternal = (url: string) => url.startsWith('/');
 ---
 
-<article id="page-entry" class="platform-service-page" data-reference-theme>
-  <section class="service-hero page-section section-1">
+<article id="page-entry" class="platform-service-page">
+  <section class="service-hero">
     <div class="service-container service-hero-grid">
       <div class="service-hero-copy">
         <p class="service-eyebrow">{data.eyebrow}</p>
@@ -37,34 +65,28 @@ const isInternal = (url: string) => url.startsWith('/');
           </a>
         </div>
       </div>
-      <div class="service-hero-visual" aria-label={`${data.serviceType} visual`}>
+      <div class="service-hero-visual" data-no-tilt>
         <div class="service-browser-bar" aria-hidden="true">
           <span></span>
           <span></span>
           <span></span>
           <small>oderindestephen.com</small>
         </div>
-        <div class="service-platform-art">
-          <span class="service-orbit service-orbit-one" aria-hidden="true"></span>
-          <span class="service-orbit service-orbit-two" aria-hidden="true"></span>
-          <div class="st-core">
-            {data.heroImage ? (
-              <ResponsiveImage
-                source={data.heroImage}
-                alt={data.heroImageAlt}
-                priority
-                sizes="(max-width: 850px) 55vw, 360px"
-              />
-            ) : (
-              <span class="st-core-mark" aria-hidden="true"></span>
-            )}
-          </div>
-          <ol class="st-nodes" aria-label="How it fits together">
+        <div class="lx-scene">
+          <LottieArt name={scene} />
+          {data.heroImage && (
+            <ResponsiveImage
+              source={data.heroImage}
+              alt={data.heroImageAlt}
+              priority
+              sizes="96px"
+            />
+          )}
+          <ol class="lx-nodes" data-flow aria-label="How it fits together">
             {nodes.slice(0, 4).map((node) => (
-              <li>{node}</li>
+              <li data-flow-step>{node}</li>
             ))}
           </ol>
-          <p>{data.serviceType}</p>
         </div>
       </div>
     </div>
@@ -90,7 +112,7 @@ const isInternal = (url: string) => url.startsWith('/');
       <div class="service-challenge-grid">
         {data.challenges.map((challenge, index) => (
           <article class="service-challenge-card">
-            <span>{String(index + 1).padStart(2, '0')}</span>
+            <LottieArt name={['discover', 'chat', 'speed'][index % 3]} />
             <h3>{challenge.title}</h3>
             <p>{challenge.description}</p>
           </article>
@@ -108,21 +130,25 @@ const isInternal = (url: string) => url.startsWith('/');
           <p>{data.scopeIntro}</p>
         </div>
       </header>
-      <div class="service-scope-grid">
-        {data.services.map((service, index) => (
-          <article class="service-scope-card">
-            <div class="service-card-top">
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <i aria-hidden="true"></i>
-            </div>
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
-            <strong>
-              <i aria-hidden="true"></i>
-              {service.outcome}
-            </strong>
-          </article>
-        ))}
+      <div class="lx-scope st-reveal" data-tabs="auto">
+        <div class="lx-tab-list" data-tab-list aria-label="What is included">
+          {data.services.map((service) => (
+            <button type="button">{service.title}</button>
+          ))}
+        </div>
+        <div>
+          {data.services.map((service, index) => (
+            <section class="lx-scope-panel" data-tab-panel>
+              <div>
+                <span class="lx-num">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <span class="lx-pill">{service.outcome}</span>
+              </div>
+              <LottieArt name={scopeScenes[index % scopeScenes.length]} />
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -140,66 +166,68 @@ const isInternal = (url: string) => url.startsWith('/');
           <p>{data.portfolioIntro}</p>
         </div>
       </header>
-      <div class="service-project-grid">
-        {data.projects.map((project, index) => (
-          <article class="service-project-card">
-            <a
-              class="service-project-image"
-              href={project.url}
-              target={isInternal(project.url) ? undefined : '_blank'}
-              rel={isInternal(project.url) ? undefined : 'noopener noreferrer'}
-              aria-label={`View ${project.title}`}
-            >
-              <div class="service-browser-bar" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-                <small>
-                  {isInternal(project.url)
-                    ? 'oderindestephen.com'
-                    : new URL(project.url).hostname.replace(/^www\./, '')}
-                </small>
+      <div class="lx-carousel" data-carousel>
+        <div class="lx-track" data-track tabindex="0" aria-label="Projects">
+          {data.projects.map((project, index) => (
+            <article class="service-project-card">
+              <a
+                class="service-project-image"
+                href={project.url}
+                target={isInternal(project.url) ? undefined : '_blank'}
+                rel={isInternal(project.url) ? undefined : 'noopener noreferrer'}
+                aria-label={`View ${project.title}`}
+              >
+                <div class="service-browser-bar" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <small>
+                    {isInternal(project.url)
+                      ? 'oderindestephen.com'
+                      : new URL(project.url).hostname.replace(/^www\./, '')}
+                  </small>
+                </div>
+                {project.image ? (
+                  <ResponsiveImage
+                    source={project.image}
+                    alt={`${project.title} website preview`}
+                    sizes="(max-width: 767px) 90vw, (max-width: 1100px) 45vw, 390px"
+                  />
+                ) : (
+                  <img
+                    src={screenshotUrl(project.url)}
+                    alt={`${project.title} website homepage preview`}
+                    width="1200"
+                    height="675"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                  />
+                )}
+              </a>
+              <div class="service-project-copy">
+                <p>{project.tag}</p>
+                <h3>{project.title}</h3>
+                <div class="service-project-description">
+                  <p>{project.description}</p>
+                </div>
+                <div class="service-project-links">
+                  <a
+                    href={project.url}
+                    target={isInternal(project.url) ? undefined : '_blank'}
+                    rel={isInternal(project.url) ? undefined : 'noopener noreferrer'}
+                  >
+                    {isInternal(project.url) ? 'Explore portfolio' : 'Visit live website'}
+                  </a>
+                  {project.caseStudy && <a href={project.caseStudy}>Read case study</a>}
+                </div>
               </div>
-              {project.image ? (
-                <ResponsiveImage
-                  source={project.image}
-                  alt={`${project.title} website preview`}
-                  sizes="(max-width: 767px) 90vw, (max-width: 1100px) 45vw, 390px"
-                />
-              ) : (
-                <img
-                  src={screenshotUrl(project.url)}
-                  alt={`${project.title} website homepage preview`}
-                  width="1200"
-                  height="675"
-                  loading="lazy"
-                  decoding="async"
-                  referrerpolicy="no-referrer"
-                />
-              )}
-            </a>
-            <div class="service-project-copy">
-              <p>{project.tag}</p>
-              <h3>{project.title}</h3>
-              <div class="service-project-description">
-                <p>{project.description}</p>
-              </div>
-              <div class="service-project-links">
-                <a
-                  href={project.url}
-                  target={isInternal(project.url) ? undefined : '_blank'}
-                  rel={isInternal(project.url) ? undefined : 'noopener noreferrer'}
-                >
-                  {isInternal(project.url) ? 'Explore portfolio' : 'Visit live website'}
-                </a>
-                {project.caseStudy && <a href={project.caseStudy}>Read case study</a>}
-              </div>
-            </div>
-            <span class="service-project-number" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-          </article>
-        ))}
+              <span class="service-project-number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </article>
+          ))}
+        </div>
       </div>
       <div class="service-inline-cta">
         <p>Want to see more work across business and e-commerce websites?</p>
@@ -208,7 +236,11 @@ const isInternal = (url: string) => url.startsWith('/');
     </div>
   </section>
 
-  <section class="service-section" aria-labelledby="service-process-title">
+  <section
+    class="service-section lx-navy"
+    data-theme-artwork
+    aria-labelledby="service-process-title"
+  >
     <div class="service-container">
       <header class="service-section-heading">
         <p>HOW THE PROJECT MOVES FORWARD</p>
@@ -217,23 +249,17 @@ const isInternal = (url: string) => url.startsWith('/');
           <p>{data.processIntro}</p>
         </div>
       </header>
-      <div class="service-process-grid">
+      <div class="lx-process-row" data-flow>
         {data.process.map((step, index) => (
-          <article class="service-process-card">
-            <div class="service-process-top">
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <b aria-hidden="true">{index < data.process.length - 1 ? '···' : '✓'}</b>
-            </div>
-            <p>STEP {String(index + 1).padStart(2, '0')}</p>
-            <h3>{step.title}</h3>
-            <div class="service-process-description">
+          <div data-flow-step tabindex="0">
+            <b>{index + 1}</b>
+            <div>
+              <LottieArt name={['discover', 'plan', 'builder', 'launch'][index % 4]} />
+              <h3>{step.title}</h3>
               <p>{step.description}</p>
+              <strong>✓ {step.outcome}</strong>
             </div>
-            <strong>
-              <i aria-hidden="true"></i>
-              {step.outcome}
-            </strong>
-          </article>
+          </div>
         ))}
       </div>
     </div>
@@ -254,13 +280,18 @@ const isInternal = (url: string) => url.startsWith('/');
           Read the WordPress vs Shopify vs Wix guide
         </a>
       </div>
-      <div class="service-decision-points">
-        {data.decisionPoints.map((point, index) => (
-          <div>
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            <p>{point}</p>
-          </div>
+      <div class="lx-fit" data-fit data-no-tilt>
+        <h3>Is this right for you?</h3>
+        {data.decisionPoints.map((point) => (
+          <label>
+            <input type="checkbox" autocomplete="off" />
+            <span>{point}</span>
+          </label>
         ))}
+        <div class="lx-fit-bar" aria-hidden="true"></div>
+        <p data-fit-note role="status">
+          Tick the points that match you.
+        </p>
       </div>
     </div>
   </section>
@@ -299,7 +330,7 @@ const isInternal = (url: string) => url.startsWith('/');
         <h2 id="service-faq-title">Questions About {data.serviceType}.</h2>
       </header>
       <div class="service-faq-layout">
-        <aside class="service-guidance-card">
+        <aside class="service-guidance-card" data-theme-artwork>
           <span>NEED PROJECT GUIDANCE?</span>
           <h3>Not sure what your project needs yet?</h3>
           <p>
@@ -322,7 +353,6 @@ const isInternal = (url: string) => url.startsWith('/');
                 <span>
                   {index + 1}. {faq.question}
                 </span>
-                <i aria-hidden="true"></i>
               </summary>
               <p>{faq.answer}</p>
             </details>
@@ -333,7 +363,7 @@ const isInternal = (url: string) => url.startsWith('/');
   </section>
 
   <section class="service-section service-final-section">
-    <div class="service-container service-final-cta">
+    <div class="service-container service-final-cta" data-theme-artwork>
       <p>READY TO DISCUSS YOUR PROJECT?</p>
       <h2>{data.ctaTitle}</h2>
       <div>

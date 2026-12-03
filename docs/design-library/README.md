@@ -53,3 +53,17 @@ Reuse the original assets under `src/assets/images` and `public/images`, includi
 ## Reusable style patterns
 
 `src/styles/reference-theme.css` provides opt-in styles for the approved hero, benefit strip, card grids, connected flow, reviews, pricing, guidance/FAQ and project CTA patterns. The Business Website Development page uses these named `ref-*` classes under `#page-entry[data-reference-theme]`. Import the stylesheet through a page stylesheet and add the matching hooks to existing markup to reuse a pattern without altering its content.
+
+## Bright direction (3 December 2026)
+
+The owner asked for a brighter, more interactive site and named webfx.com,
+northstar-data-analytics.pages.dev and endevsols.com as references. For the homepage, service pages
+and company pages this replaces the dark style above:
+
+- Light is the default theme. Dark stays available from the header.
+- Shared styles are in `src/styles/lx.css`. Colour tokens (`--lx-*`) are in `src/styles/enhance.css`.
+- Use white and soft blue sections, some navy bands, heavy headings with one blue phrase, and
+  interactive parts in place of plain card grids (`src/scripts/demos.ts`).
+- Motion art is original Lottie JSON in `public/lottie/`. Edit `scripts/build-lottie.mjs`, then run
+  `npm run build:lottie`. Place it with `LottieArt.astro`.
+- Motion must stop with the reader's reduced-motion setting and with the pause button.
