@@ -47,7 +47,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-t
 }
 window.addEventListener('storage', (event) => {
   if (event.key !== 'site-theme') return;
-  document.documentElement.dataset.theme = event.newValue === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = event.newValue === 'dark' ? 'dark' : 'light';
   updateThemeControls();
 });
 

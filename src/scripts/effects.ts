@@ -1,3 +1,5 @@
+import './demos';
+import './lottie';
 // Optional visual layer. Every page is complete and usable without it.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -107,10 +109,10 @@ if (!reduced) {
     { passive: true },
   );
 
-  // Reveal content that is still below the screen. The homepage has its own reveal.
-  if (!document.querySelector('.home-page')) {
+  // Reveal content that is still below the screen.
+  {
     const blocks = main.querySelectorAll<HTMLElement>(
-      '.page-section > .container > .column, .service-section-heading, .service-container > div > article, .service-related-grid > a, .service-decision-grid > div, .service-final-cta, .insight-card, .portfolio-card, .insight-related__card, .st-reveal',
+      '.page-section > .container > .column, .service-section-heading, .service-container > div > article, .service-related-grid > a, .service-decision-grid > div, .service-final-cta, .insight-card, .portfolio-card, .insight-related__card, .st-reveal, .lx-reveal',
     );
     const observer = new IntersectionObserver(
       (entries) => {
@@ -154,7 +156,7 @@ if (!reduced) {
 
   // A light network that reacts to the pointer behind each page's first section.
   const hero = main.querySelector<HTMLElement>(
-    '.page-section, .service-hero, .portfolio-hero, .insights-hero, .insight-article-hero, .site-article',
+    '.lx-hero, .page-section, .service-hero, .portfolio-hero, .insights-hero, .insight-article-hero, .site-article',
   );
   if (hero) {
     const canvas = document.createElement('canvas');
@@ -241,7 +243,7 @@ if (!reduced) {
         parseFloat(style.borderTopLeftRadius) >= 12 &&
         parseFloat(style.borderTopWidth) > 0 &&
         style.position !== 'absolute' &&
-        !item.closest('form, dialog, .os-workspace, [data-no-tilt]')
+        !item.closest('form, dialog, .os-workspace, [data-no-tilt], [data-tabs], [data-flow]')
       );
     });
     const cardSet = new Set(cards);

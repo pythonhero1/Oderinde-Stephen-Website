@@ -1,4 +1,5 @@
 ---
+import LottieArt from '../../components/site/LottieArt.astro';
 import PageCta from '../../components/site/PageCta.astro';
 
 const groups = [
@@ -71,6 +72,7 @@ const groups = [
   <section class="service-hero st-hero st-hero-center">
     <div class="service-container">
       <div class="service-hero-copy">
+        <LottieArt name="discover" />
         <p class="service-eyebrow">FREQUENTLY ASKED QUESTIONS</p>
         <h1>
           Clear Answers Before <span>You Begin.</span>
@@ -90,7 +92,6 @@ const groups = [
             <details>
               <summary>
                 <span>{question}</span>
-                <i aria-hidden="true"></i>
               </summary>
               <p>{answer}</p>
             </details>

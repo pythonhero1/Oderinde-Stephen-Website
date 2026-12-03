@@ -8,6 +8,17 @@
   initial-value: 0deg;
 }
 :root {
+  --lx-bg: #fff;
+  --lx-soft: #eff4fd;
+  --lx-sky: #e3eefe;
+  --lx-glow: rgb(96 165 250 / 38%);
+  --lx-grid: rgb(29 95 209 / 13%);
+  --lx-card: #fff;
+  --lx-tint: #e3eefe;
+  --lx-ink: #10192d;
+  --lx-mute: #46536b;
+  --lx-line: #d7e2f3;
+  --lx-blue: #1d5fd1;
   --nx-bg: #07090d;
   --nx-panel: #0b1020;
   --nx-line: rgb(96 165 250 / 20%);
@@ -17,8 +28,21 @@
   --nx-sky: #60a5fa;
   --nx-header: 76px;
 }
+html[data-theme='dark'] {
+  --lx-bg: #07090d;
+  --lx-soft: #0b1226;
+  --lx-sky: #0c1a3d;
+  --lx-glow: rgb(37 99 235 / 35%);
+  --lx-grid: rgb(96 165 250 / 14%);
+  --lx-card: #0e1628;
+  --lx-tint: #14254a;
+  --lx-ink: #f5f7fc;
+  --lx-mute: #a9b6cc;
+  --lx-line: #23365c;
+  --lx-blue: #7db4ff;
+}
 html[data-theme='light'] {
-  --nx-bg: #f5f7fc;
+  --nx-bg: #fff;
   --nx-panel: #fff;
   --nx-line: rgb(37 99 235 / 20%);
   --nx-text: #17243d;
@@ -917,4 +941,271 @@ html[data-theme='light'] .nx-footer {
   #site-root #main-content .home-page .section-7 :is(.group-40, .heading-72, .copy-60) {
     width: 100% !important;
   }
+}
+
+/* Motion control and older pages in the bright style */
+.lx-motion {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 900;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--lx-line);
+  border-radius: 50%;
+  background: var(--lx-card);
+  box-shadow: 0 8px 24px rgb(15 42 95 / 18%);
+  color: var(--lx-blue);
+  font-size: 13px;
+  cursor: pointer;
+}
+.motion-off *,
+.motion-off *::before,
+.motion-off *::after {
+  animation-play-state: paused !important;
+}
+.lx-lottie {
+  display: block;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.lx-lottie-card {
+  width: 104px;
+}
+html[data-theme='light'] #site-root .site-header,
+html[data-theme='light'] .nx-footer {
+  background: linear-gradient(120deg, #e8f0fe, #fff 45%, #e8f0fe);
+}
+html[data-theme='light']
+  #main-content
+  .page-section[data-theme-surface='section']:not([data-theme-artwork]) {
+  background: #fff !important;
+  border: 0 !important;
+}
+html[data-theme='light']
+  #main-content
+  .page-section[data-theme-surface='section']:nth-child(even):not([data-theme-artwork]) {
+  background: #eff4fd !important;
+}
+html[data-theme='light']
+  #main-content
+  .page-section.section-1[data-theme-surface='section']:not([data-theme-artwork]) {
+  background:
+    radial-gradient(60rem 34rem at 82% 8%, rgb(96 165 250 / 32%), transparent 70%),
+    linear-gradient(180deg, #e3eefe, #fff) !important;
+}
+html[data-theme='light']
+  #main-content
+  .page-section
+  [data-theme-surface='panel']:not([data-theme-artwork], [data-theme-artwork] *) {
+  border-color: #d7e2f3 !important;
+  background: #fff !important;
+  box-shadow: 0 14px 36px rgb(15 42 95 / 8%) !important;
+}
+html[data-theme='light'] #main-content .page-section :is(h1, h2) {
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+}
+
+html[data-theme='light'] #main-content .layout-icon-list-text,
+html[data-theme='light']
+  #main-content
+  .page-section
+  :is(strong, b):not([data-theme-artwork] *, a *) {
+  color: #33425c !important;
+}
+html[data-theme='light'] #site-root #main-content .page-section a.button.tone-light {
+  border-color: #1d5fd1 !important;
+  border-radius: 99px !important;
+  background: #1d5fd1 !important;
+}
+html[data-theme='light'] #site-root #main-content .page-section a.button.tone-light:hover {
+  background: #0f4bb5 !important;
+}
+html[data-theme='light'] #main-content .page-section .case-study-facts-toggle,
+html[data-theme='light'] #main-content .case-study-facts summary,
+html[data-theme='light'] #main-content details.case-study-details summary {
+  background: #e3eefe !important;
+  color: #1d5fd1 !important;
+}
+html[data-theme='light'] #main-content .case-study-fact {
+  background: #eff4fd !important;
+}
+html[data-theme='light'] #main-content .page-section > .lx-lottie-card,
+#main-content .lx-lottie-card {
+  margin-bottom: 0.5rem;
+}
+
+/* Portfolio and insights in the bright style */
+html[data-theme='light'] #main-content :is(.portfolio-hero, .insights-hero) {
+  background:
+    radial-gradient(60rem 34rem at 82% 8%, rgb(96 165 250 / 35%), transparent 70%),
+    linear-gradient(180deg, #e3eefe, #fff) !important;
+}
+html[data-theme='light']
+  #site-root
+  #page-entry:is(.portfolio-page, .insights-page, *)
+  :is(
+    .portfolio-library,
+    .insights-library,
+    .insights-grid-section,
+    .portfolio-section,
+    .portfolio-cta,
+    .insights-cta-section,
+    .insights-latest
+  ) {
+  background: #eff4fd !important;
+}
+html[data-theme='light'] #site-root #main-content :is(.portfolio-card, .insight-card) {
+  border-color: #d7e2f3;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(15 42 95 / 10%);
+}
+html[data-theme='light'] #site-root #main-content :is(.portfolio-card, .insight-card):hover {
+  border-color: #3b82f6;
+  box-shadow: 0 26px 60px rgb(29 95 209 / 22%);
+}
+html[data-theme='light']
+  #site-root
+  #main-content
+  :is(.portfolio-hero, .insights-hero)
+  :is(p, span, li, strong):not(:is(h1, h2) span, a span) {
+  color: #44536c !important;
+}
+html[data-theme='light']
+  #site-root
+  #main-content
+  :is(.portfolio-cta-panel, .insights-cta)
+  :is(h2, strong) {
+  color: #fff !important;
+}
+html[data-theme='light'] #site-root #main-content :is(.portfolio-cta-panel, .insights-cta) p {
+  color: #d6e4fb !important;
+}
+
+html[data-theme='light'] #site-root #main-content :is(.portfolio-benefits, .insights-benefits) {
+  border-color: #d7e2f3;
+  background: #fff;
+}
+html[data-theme='light'] #site-root #main-content .insight-card :is(h3 a, h2 a) {
+  color: #17243d;
+}
+html[data-theme='light']
+  #site-root
+  #main-content
+  .insight-card
+  :is(.insight-card__link, .insight-card__meta span) {
+  color: #1d5fd1;
+}
+html[data-theme='light'] #site-root #main-content .portfolio-preview-trigger {
+  border-color: #1d5fd1;
+  background: #1d5fd1;
+}
+html[data-theme='light'] #site-root #main-content .portfolio-preview-trigger > span:last-child {
+  color: #fff;
+}
+html[data-theme='light']
+  #site-root
+  #main-content
+  .page-section[data-theme-artwork]
+  [data-theme-surface='panel']
+  :is(h1, h2, h3, h4),
+html[data-theme='light'] #site-root #main-content [data-theme-dark-chip] {
+  color: #f5f7fc !important;
+}
+/* Articles */
+html[data-theme='light'] #main-content :is(.insight-article-hero) {
+  background:
+    radial-gradient(60rem 34rem at 82% 8%, rgb(96 165 250 / 35%), transparent 70%),
+    linear-gradient(180deg, #e3eefe, #fff) !important;
+}
+html[data-theme='light']
+  #main-content
+  :is(.insight-article, .insight-article-body, .insight-article-section, .insight-article-layout) {
+  background: #fff !important;
+}
+html[data-theme='light'] #main-content .insight-related {
+  background: #eff4fd !important;
+}
+html[data-theme='light'] #main-content :is(.insight-article-aside, .insight-related__card) {
+  border-color: #d7e2f3 !important;
+  background: #fff !important;
+  box-shadow: 0 16px 40px rgb(15 42 95 / 10%);
+}
+html[data-theme='light'] #site-root #main-content .insight-article-content :is(a, strong) {
+  color: #1d4ed8;
+}
+html[data-theme='light'] #site-root #main-content #page-entry .portfolio-card-title .heading-text,
+html[data-theme='light']
+  #site-root
+  #main-content
+  #page-entry
+  .page-section[data-theme-surface]:not([data-theme-artwork])
+  :is(h1, h3, h4).heading-text:not([data-theme-artwork] *) {
+  color: #17243d !important;
+}
+html[data-theme='light'] #main-content .case-study-details .case-study-tags .flex-block {
+  border-color: #c5d8f7 !important;
+  background: #e3eefe !important;
+}
+html[data-theme='light'] #site-root #main-content #page-entry .portfolio-card :is(p, h3) {
+  color: #17243d !important;
+}
+@media (max-width: 767px) {
+  #site-root #main-content .section-2 > .row-3,
+  #site-root #main-content .section-2 > .row-4,
+  #site-root #main-content .section-3 > .row-7,
+  #site-root #main-content .section-4 > .row-9,
+  #site-root #main-content .section-5 > .row-11,
+  #site-root #main-content .section-5 > .row-12 {
+    max-width: 90% !important;
+    margin-inline: auto !important;
+  }
+}
+html[data-theme='light']
+  #site-root
+  #main-content
+  #page-entry
+  .section-1-project:not(#a, #b)
+  :is(h1, h4).heading-text {
+  color: #17243d !important;
+}
+html[data-theme='light'] #site-root #main-content .case-study-details,
+html[data-theme='light'] #site-root #main-content .case-study-outcome {
+  background: #e3eefe !important;
+}
+html[data-theme='light']
+  #site-root
+  #main-content
+  .section-3
+  :is(.heading-18, .heading-20, .heading-22) {
+  background: #e3eefe;
+}
+html[data-theme='light']
+  #site-root
+  #main-content
+  .section-3
+  .flex-group
+  .heading-inner
+  > h1.heading-text {
+  color: #17243d !important;
+}
+html[data-theme='light']
+  #main-content
+  :is(.insight-article-back, .insight-article-meta *, .insight-related__card span) {
+  color: #1d4ed8 !important;
+}
+@media (max-width: 767px) {
+  #main-content .section-1 .width-6-24 > .flex-group {
+    flex-wrap: nowrap !important;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+html[data-theme='light'] #main-content .section-1-project .heading-text {
+  -webkit-text-fill-color: #17243d;
+}
+html[data-theme='light'] #main-content .section-1-project .heading-text span {
+  -webkit-text-fill-color: #0b7f82;
 }

@@ -1,4 +1,5 @@
 ---
+import LottieArt from '../../components/site/LottieArt.astro';
 import { getCollection } from 'astro:content';
 import pages from '../pages.json';
 import {
@@ -47,6 +48,7 @@ const groups = [
   <section class="service-hero st-hero st-hero-center">
     <div class="service-container">
       <div class="service-hero-copy">
+        <LottieArt name="search" />
         <p class="service-eyebrow">SITEMAP</p>
         <h1>
           Find Any <span>Page.</span>
