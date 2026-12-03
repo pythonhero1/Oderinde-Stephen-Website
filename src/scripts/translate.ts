@@ -101,9 +101,7 @@ export async function changeLanguage(language: string) {
         completed += selection.length;
         apply(translations);
         rememberTranslations(language, translations);
-        showStatus(
-          `Automatically translating… ${Math.round((completed / keys.length) * 100)}%`,
-        );
+        showStatus(`Automatically translating… ${Math.round((completed / keys.length) * 100)}%`);
       }
     }
     await Promise.all(
