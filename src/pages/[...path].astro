@@ -58,19 +58,37 @@ const relatedPosts = Article ? posts.filter((post) => post.path !== page.path).s
     <article class="insight-article">
       <header class="insight-article-hero">
         <div class="insight-article-hero__inner">
-          <a class="insight-article-back" href="/insights/">← All insights</a>
+          <a class="insight-article-back" href="/insights/">
+            ← All insights
+          </a>
           <div class="insight-article-meta">
             <span>{page.category}</span>
             <span aria-hidden="true">•</span>
             <span>{page.readingTime} min read</span>
-            {page.updated && <><span aria-hidden="true">•</span><time datetime={page.updated}>{new Date(`${page.updated}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></>}
+            {page.updated && (
+              <>
+                <span aria-hidden="true">•</span>
+                <time datetime={page.updated}>
+                  {new Date(`${page.updated}T00:00:00`).toLocaleDateString('en-GB', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                  })}
+                </time>
+              </>
+            )}
           </div>
           <h1>{page.title}</h1>
           <p>{page.description}</p>
         </div>
       </header>
       <div class="insight-article-media">
-        <ResponsiveImage source={page.image} alt={page.imageAlt} priority sizes="(max-width: 1024px) 90vw, 1248px" />
+        <ResponsiveImage
+          source={page.image}
+          alt={page.imageAlt}
+          priority
+          sizes="(max-width: 1024px) 90vw, 1248px"
+        />
       </div>
       <div class="insight-article-layout">
         <div class="insight-article-content">
@@ -80,18 +98,24 @@ const relatedPosts = Article ? posts.filter((post) => post.path !== page.path).s
           <p class="insight-article-aside__label">PRACTICAL GUIDANCE</p>
           <h2>Planning your next website move?</h2>
           <p>Turn the ideas in this article into a clear, practical plan for your business.</p>
-          <a href="/contact/">Discuss your project <span aria-hidden="true">→</span></a>
+          <a href="/contact/">
+            Discuss your project <span aria-hidden="true">→</span>
+          </a>
         </aside>
       </div>
       <section class="insight-related" aria-labelledby="related-insights-title">
         <div class="insight-related__heading">
           <p>KEEP EXPLORING</p>
-          <h2 id="related-insights-title">Related <span>insights</span></h2>
+          <h2 id="related-insights-title">
+            Related <span>insights</span>
+          </h2>
         </div>
         <div class="insight-related__grid">
           {relatedPosts.map((post) => (
             <a class="insight-related__card" href={`/${post.path}/`}>
-              <span>{post.category} · {post.readingTime} min read</span>
+              <span>
+                {post.category} · {post.readingTime} min read
+              </span>
               <h3>{post.title}</h3>
               <span class="insight-related__link">Read article →</span>
             </a>

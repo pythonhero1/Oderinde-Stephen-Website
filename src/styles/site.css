@@ -93,7 +93,6 @@ button.menu-toggle::before {
   font-family: Arial, sans-serif !important;
 }
 
-
 /* Shared footer treatment: keep typography compact and match the approved site gradient. */
 .site-footer > .section-stack .page-section.section-1-footer {
   background-color: #07090d !important;
@@ -107,7 +106,8 @@ button.menu-toggle::before {
   line-height: 1.5;
 }
 
-.site-footer :is(
+.site-footer
+  :is(
     .heading-1-footer,
     .heading-4-footer,
     .heading-5-footer,
@@ -123,9 +123,7 @@ button.menu-toggle::before {
   line-height: 1.35;
 }
 
-.site-footer :is(.heading-2-footer, .heading-3-footer)
-  .heading-inner
-  :is(h1, h2, h3, h4, h5, h6),
+.site-footer :is(.heading-2-footer, .heading-3-footer) .heading-inner :is(h1, h2, h3, h4, h5, h6),
 .site-footer .copy-2-footer .copy-inner,
 .site-footer :is(.button-1-footer, .button-2-footer) {
   font-size: 0.875rem !important;
