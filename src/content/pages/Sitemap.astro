@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import pages from '../pages.json';
+import {
+  websiteLinks,
+  systemLinks,
+  platformLinks,
+  workLinks,
+  aboutLinks,
+  policyLinks,
+} from '../../data/navigation';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const groups = [
+  {
+    title: 'Main pages',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'All services', href: '/services/' },
+      { label: 'Business website solutions', href: '/business-website-solutions/' },
+      { label: 'Pricing', href: '/pricing/' },
+      { label: 'Insights', href: '/insights/' },
+      { label: 'Website checklist', href: '/website-checklist/' },
+      { label: 'Contact', href: '/contact/' },
+    ],
+  },
+  { title: 'Website services', links: websiteLinks },
+  { title: 'Business systems', links: systemLinks },
+  { title: 'Platforms', links: platformLinks },
+  { title: 'Work', links: workLinks },
+  {
+    title: 'Case studies',
+    links: pages
+      .filter((page) => page.type === 'project')
+      .map((page) => ({ label: page.title, href: `/${page.path}/` })),
+  },
+  { title: 'About', links: aboutLinks },
+  {
+    title: 'Articles',
+    links: posts.map((post) => ({ label: post.data.title, href: `/${post.data.slug}/` })),
+  },
+  { title: 'Policies', links: policyLinks.slice(0, 4) },
+];
+---
+
+<article id="page-entry" class="platform-service-page">
+  <section class="service-hero st-hero st-hero-center">
+    <div class="service-container">
+      <div class="service-hero-copy">
+        <p class="service-eyebrow">SITEMAP</p>
+        <h1>
+          Find Any <span>Page.</span>
+        </h1>
+      </div>
+    </div>
+  </section>
+  <section class="service-section service-section-reverse">
+    <nav class="service-container st-map" aria-label="All pages">
+      {groups.map((group) => (
+        <section>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </nav>
+  </section>
+</article>

@@ -1,83 +1,169 @@
 ---
 import site from '../../config/site.json';
-import MenuLinks from './MenuLinks.astro';
-import PageSection from '../content/PageSection.astro';
-import Container from '../content/Container.astro';
-import Column from '../content/Column.astro';
-import ImageBlock from '../content/ImageBlock.astro';
 import ResponsiveImage from '../content/ResponsiveImage.astro';
-import ButtonLink from '../content/ButtonLink.astro';
 import SitePreferences from './SitePreferences.astro';
+import { mainMenu } from '../../data/navigation';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href;
+const isActive = (item: (typeof mainMenu)[number]) =>
+  isCurrent(item.href) ||
+  item.columns?.some((column) => column.links.some((link) => isCurrent(link.href)));
 ---
 
-<header class="page-layout site-header">
-  <div class="section-stack">
-    <PageSection class="header-section page-section flex-section">
-      <Container class="header-container container flex-row">
-        <Column class="header-brand column flex-column blend-normal width-24-24 width-8-24-tablet width-24-24-phone width-8-24-wide-tablet">
-          <ImageBlock class="image-1-header image-block block flex-block">
-            <a href="/" aria-label="Oderinde Stephen — home">
-              <span class="image-frame">
-                <ResponsiveImage
-                  source="oderinde-stephen-logo-navy-background.avif"
-                  title="oderinde stephen logo navy background"
-                  width="1254"
-                  height="1254"
-                  sizes="96px"
-                  priority
-                />
-              </span>
+<a class="nx-skip" href="#main-content">
+  Skip to main content
+</a>
+<header class="nx-header" data-site-header>
+  <div class="nx-header-inner">
+    <a class="nx-brand" href="/" aria-label="Oderinde Stephen — home">
+      <ResponsiveImage
+        source="oderinde-stephen-logo-navy-background.avif"
+        width="1254"
+        height="1254"
+        sizes="96px"
+        priority
+      />
+      <span class="nx-brand-text" data-no-translate>
+        Oderinde <b>Stephen</b>
+      </span>
+    </a>
+
+    <nav class="nx-nav" aria-label="Main menu">
+      <ul>
+        {mainMenu.map((item) => (
+          <li
+            class:list={{ 'has-panel': item.columns, 'is-wide': (item.columns?.length || 0) > 1 }}
+          >
+            <a
+              href={item.href}
+              class:list={{ 'is-active': isActive(item) }}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
             </a>
-          </ImageBlock>
-        </Column>
-        <Column class="header-navigation column flex-column blend-normal width-24-24 width-8-24-tablet width-24-24-phone width-8-24-wide-tablet">
-          <div class="header-menu menu-block layout-menu--without-logo layout-menu--style-left-aligned layout-dropdown-animation-fade tone-light layout-text-align-right-tablet layout-text-align-right-phone block flex-block">
-            <div class="menu-inner flex-block">
-              <div class="menu-wrap">
-                <div class="desktop-menu">
-                  <nav class="nav-container">
-                    <MenuLinks id="main-menu" />
-                  </nav>
-                </div>
-                <div class="mobile-menu-container">
-                  <div class="mobile-navigation is-closed">
-                    <button
-                      class="menu-toggle"
-                      type="button"
-                      data-menu-toggle
-                      aria-label="Open menu"
-                      aria-expanded="false"
-                      aria-controls="mobile-menu"
-                    ></button>
-                    <MenuLinks id="mobile-menu" mobile />
+            {item.columns && (
+              <>
+                <button
+                  type="button"
+                  data-panel-toggle
+                  aria-expanded="false"
+                  aria-label={`Show ${item.label} menu`}
+                >
+                  <svg viewBox="0 0 12 8" aria-hidden="true">
+                    <path d="M1 1.5 6 6.5 11 1.5" />
+                  </svg>
+                </button>
+                <div class="nx-panel">
+                  <div class="nx-panel-columns">
+                    {item.columns.map((column) => (
+                      <div>
+                        <p class="nx-panel-title">{column.title}</p>
+                        <ul>
+                          {column.links.map((link) => (
+                            <li>
+                              <a
+                                href={link.href}
+                                aria-current={isCurrent(link.href) ? 'page' : undefined}
+                              >
+                                <span>{link.label}</span>
+                                {item.columns?.length === 1 && link.note && (
+                                  <small>{link.note}</small>
+                                )}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
+                  {item.columns.length > 1 && (
+                    <div class="nx-panel-foot">
+                      <span>Not sure what you need?</span>
+                      <a href="/services/#finder">Use the service finder →</a>
+                      <a href="/business-website-solutions/">Business website solutions →</a>
+                    </div>
+                  )}
                 </div>
-              </div>
-            </div>
-          </div>
-        </Column>
-        <Column class="header-actions column last-column flex-column blend-normal width-24-24 width-8-24-tablet width-24-24-phone width-8-24-wide-tablet">
-          <ButtonLink
-            wrapperClass="block button-wrap button-1-header-wrapper"
-            class="button-1-header button tone-light block flex-block"
-            target="_blank"
-            href="https://portal.oderindestephen.com/"
-            rel="noopener noreferrer"
-          >
-            Client Portal
-          </ButtonLink>
-          <ButtonLink
-            wrapperClass="block button-wrap button-2-header-wrapper"
-            class="button-2-header button tone-light block flex-block"
-            target="_blank"
-            href={site.booking}
-            rel="noopener noreferrer"
-          >
-            Book a Call
-          </ButtonLink>
-        </Column>
-        <SitePreferences />
-      </Container>
-    </PageSection>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="nx-tools">
+      <button class="nx-search" type="button" data-search-open aria-label="Search pages" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="9" cy="9" r="6"></circle>
+          <path d="m14 14 4 4"></path>
+        </svg>
+      </button>
+      <SitePreferences />
+      <a
+        class="nx-button nx-button-ghost"
+        href="https://portal.oderindestephen.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Client Portal
+      </a>
+      <a class="nx-button" href={site.booking} target="_blank" rel="noopener noreferrer">
+        Book a Call
+      </a>
+      <button
+        class="nx-burger"
+        type="button"
+        data-menu-toggle
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
+
+  <nav class="nx-drawer" id="mobile-menu" aria-label="Mobile menu">
+    {mainMenu.map((item) =>
+      item.columns ? (
+        <details>
+          <summary>{item.label}</summary>
+          <div>
+            <a class="nx-drawer-all" href={item.href}>
+              View all →
+            </a>
+            {item.columns.map((column) => (
+              <>
+                <p>{column.title}</p>
+                {column.links.map((link) => (
+                  <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                    {link.label}
+                  </a>
+                ))}
+              </>
+            ))}
+          </div>
+        </details>
+      ) : (
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ),
+    )}
+    <div class="nx-drawer-actions">
+      <a
+        class="nx-button nx-button-ghost"
+        href="https://portal.oderindestephen.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Client Portal
+      </a>
+      <a class="nx-button" href={site.booking} target="_blank" rel="noopener noreferrer">
+        Book a Call
+      </a>
+    </div>
+  </nav>
 </header>

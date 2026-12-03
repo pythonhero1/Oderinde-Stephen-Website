@@ -8,7 +8,14 @@ if (!data) throw new Error(`Missing service-page data for ${slug}`);
 
 const screenshotUrl = (url: string) =>
   `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200&h=675`;
-const related = servicePageLinks.filter((item) => item.href !== `/${data.path}/`);
+const ownGroup = servicePageLinks.find((item) => item.href === `/${data.path}/`)?.group;
+const others = servicePageLinks.filter((item) => item.href !== `/${data.path}/`);
+// Services from the same group come first.
+const related = [
+  ...others.filter((item) => item.group === ownGroup),
+  ...others.filter((item) => item.group !== ownGroup),
+].slice(0, 6);
+const nodes = data.nodes || data.process.map((step) => step.title.split(/\s+/)[0]);
 const isInternal = (url: string) => url.startsWith('/');
 ---
 
@@ -40,12 +47,23 @@ const isInternal = (url: string) => url.startsWith('/');
         <div class="service-platform-art">
           <span class="service-orbit service-orbit-one" aria-hidden="true"></span>
           <span class="service-orbit service-orbit-two" aria-hidden="true"></span>
-          <ResponsiveImage
-            source={data.heroImage}
-            alt={data.heroImageAlt}
-            priority
-            sizes="(max-width: 850px) 55vw, 360px"
-          />
+          <div class="st-core">
+            {data.heroImage ? (
+              <ResponsiveImage
+                source={data.heroImage}
+                alt={data.heroImageAlt}
+                priority
+                sizes="(max-width: 850px) 55vw, 360px"
+              />
+            ) : (
+              <span class="st-core-mark" aria-hidden="true"></span>
+            )}
+          </div>
+          <ol class="st-nodes" aria-label="How it fits together">
+            {nodes.slice(0, 4).map((node) => (
+              <li>{node}</li>
+            ))}
+          </ol>
           <p>{data.serviceType}</p>
         </div>
       </div>

@@ -1,23 +1,36 @@
 ---
-import '../styles/article.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import pages from '../content/pages.json';
+import stylesheet from '../styles/pages/studio.css?url';
+
+const page = {
+  path: '404',
+  type: 'page',
+  title: 'Page not found',
+  description: 'This page could not be found.',
+};
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="robots" content="noindex, follow" />
-    <title>Page not found | Oderinde Stephen</title>
-  </head>
-  <body style="margin:0;background:#fff">
-    <main class="site-article">
-      <a href="/">ODERINDE STEPHEN</a>
-      <h1>Page not found</h1>
-      <p>Explore my work or tell me about your project.</p>
-      <p>
-        <a href="/case-studies/">View case studies</a> · <a href="/contact/">Contact Stephen</a>
-      </p>
-    </main>
-  </body>
-</html>
+<SiteLayout page={page} stylesheet={stylesheet} bodyClass={pages[0].bodyClass}>
+  <article id="page-entry" class="platform-service-page">
+    <section class="service-hero st-hero st-hero-center">
+      <div class="service-container">
+        <div class="service-hero-copy">
+          <p class="service-eyebrow">ERROR 404</p>
+          <h1>
+            Page <span>not found.</span>
+          </h1>
+          <p class="service-lead">Explore my work or tell me about your project.</p>
+          <div class="service-actions">
+            <a class="service-button service-button-primary" href="/case-studies/">
+              View case studies
+            </a>
+            <a class="service-button service-button-secondary" href="/contact/">
+              Contact Stephen
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</SiteLayout>

@@ -1,0 +1,63 @@
+---
+import PageCta from '../../components/site/PageCta.astro';
+import { workLibrary } from '../../data/more-services';
+
+// Only feedback already documented in the published case studies belongs here.
+const quotes = [
+  [
+    'The project was complex: a multi-page, bilingual website with many moving parts and tight timelines around ISPO. Despite challenges, the work continued until we reached a stable and solid end result.',
+    'Reiner Gerstner',
+    workLibrary.born,
+  ],
+  ['Perfekte Lieferung! Vielen Dank!', 'Mark Tittmann', workLibrary.agentur],
+  [
+    'I accepted your price after seeing that the work on Bau-Helden matched what I needed. I hired you for another website.',
+    'Repeat client',
+    workLibrary.baumgaertner,
+  ],
+  [
+    'I’d like a similar style to Bau-Helden — you built that as well.',
+    'Repeat client',
+    workLibrary.bauhelden,
+  ],
+  [
+    'I want a price to add the trilogy page and a couple more pages for the two new books into the website you made.',
+    'Doug Steinman',
+    workLibrary.samuel,
+  ],
+] as const;
+---
+
+<article id="page-entry" class="platform-service-page">
+  <section class="service-hero st-hero st-hero-center">
+    <div class="service-container">
+      <div class="service-hero-copy">
+        <p class="service-eyebrow">TESTIMONIALS</p>
+        <h1>
+          What Clients <span>Said.</span>
+        </h1>
+        <p class="service-lead">
+          Each quote comes from a project on this website. Open the case study to see the work
+          behind it.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="service-section service-section-reverse">
+    <div class="service-container st-grid-2">
+      {quotes.map(([quote, name, project], index) => (
+        <div class:list={['st-card st-quote st-reveal', { 'st-quote-wide': index === 0 }]}>
+          <span class="st-tag">{project.tag}</span>
+          <blockquote>“{quote}”</blockquote>
+          <p>
+            {name} · {project.title}
+          </p>
+          <a class="st-link" href={project.caseStudy}>
+            Read the case study →
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+  <PageCta />
+</article>

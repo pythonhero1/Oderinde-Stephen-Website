@@ -1,0 +1,93 @@
+---
+import PageCta from '../../components/site/PageCta.astro';
+
+const steps = [
+  [
+    'Discover',
+    'Understand your business goals',
+    'We talk about your customers, goals, priorities and the problems your website needs to solve.',
+    ['Your goals', 'Your audience', 'Your must-haves'],
+  ],
+  [
+    'Plan',
+    'Plan the website',
+    'I define the pages, platform, content and customer path. You approve the direction before the main build.',
+    ['Page map', 'Platform choice', 'Content plan'],
+  ],
+  [
+    'Build',
+    'Design and develop',
+    'I create the website and connect the tools it needs. You review progress, and I refine it for every screen.',
+    ['Design', 'Development', 'Testing'],
+  ],
+  [
+    'Launch & improve',
+    'Launch, review and improve',
+    'I test the website, help put it live and show you how to use it. Then we look for the next useful improvement.',
+    ['Launch', 'Training', 'Next steps'],
+  ],
+] as const;
+const needs = [
+  ['Your goal', 'Tell me what the website should help you achieve.'],
+  [
+    'Your content',
+    'Share the text, logo and images you have. We agree who prepares what is missing.',
+  ],
+  ['Your feedback', 'Clear and timely feedback helps the project stay on schedule.'],
+];
+---
+
+<article id="page-entry" class="platform-service-page">
+  <section class="service-hero st-hero st-hero-center">
+    <div class="service-container">
+      <div class="service-hero-copy">
+        <p class="service-eyebrow">HOW I WORK</p>
+        <h1>
+          A Clear Path From <span>Idea to Launch.</span>
+        </h1>
+        <p class="service-lead">
+          Four steps keep your project easy to follow. You always know what is happening and what
+          comes next.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="service-section service-section-reverse">
+    <div class="service-container st-steps" data-no-tilt>
+      {steps.map(([tag, title, text, outputs], index) => (
+        <div class="st-step">
+          <span class="st-number">{String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <span class="st-tag">{tag}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+          <ul>
+            {outputs.map((output) => (
+              <li>{output}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="service-section">
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>WHAT I NEED FROM YOU</p>
+        <h2>
+          Good Projects Are <span>Teamwork</span>
+        </h2>
+      </header>
+      <div class="st-grid-3">
+        {needs.map(([title, text]) => (
+          <div class="st-card st-reveal">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <PageCta title="Ready for step one? Tell me about your goal." />
+</article>

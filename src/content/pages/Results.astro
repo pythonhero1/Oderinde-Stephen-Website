@@ -1,0 +1,84 @@
+---
+import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
+import PageCta from '../../components/site/PageCta.astro';
+import pages from '../pages.json';
+import { workLibrary } from '../../data/more-services';
+
+const projectCount = pages.filter((page) => page.type === 'project').length;
+const results = [
+  [workLibrary.baumgaertner, 'A repeat client chose an 11-page redesign after an earlier project.'],
+  [workLibrary.bauhelden, 'The client returned for another website.'],
+  [workLibrary.agentur, 'The client gave the project a 5.0 out of 5 review.'],
+  [workLibrary.samuel, 'The client gave 5 out of 5 for communication, quality and value.'],
+  [workLibrary.born, 'The client gave 5 out of 5 for quality and value.'],
+  [
+    workLibrary.pipePatch,
+    'The website launched with three product journeys and Amazon purchase links.',
+  ],
+] as const;
+---
+
+<article id="page-entry" class="platform-service-page">
+  <section class="service-hero st-hero st-hero-center">
+    <div class="service-container">
+      <div class="service-hero-copy">
+        <p class="service-eyebrow">WEBSITE RESULTS</p>
+        <h1>
+          Real Projects. <span>Documented Results.</span>
+        </h1>
+        <p class="service-lead">
+          These outcomes come from published case studies. No traffic or sales figures are shown
+          unless they can be supported.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="service-section service-section-reverse">
+    <div class="service-container st-grid-3">
+      <div class="st-card st-reveal">
+        <span class="st-number" data-count>
+          {projectCount}
+        </span>
+        <p>detailed case studies you can read</p>
+      </div>
+      <div class="st-card st-reveal">
+        <span class="st-number" data-count>
+          11
+        </span>
+        <p>pages rebuilt for one repeat client</p>
+      </div>
+      <div class="st-card st-reveal">
+        <span class="st-number" data-count>
+          3
+        </span>
+        <p>product journeys in one product website</p>
+      </div>
+    </div>
+  </section>
+  <section class="service-section">
+    <div class="service-container service-project-grid">
+      {results.map(([project, result]) => (
+        <article class="service-project-card">
+          <a class="service-project-image" href={project.caseStudy}>
+            <ResponsiveImage
+              source={project.image}
+              alt={`${project.title} website preview`}
+              sizes="(max-width: 767px) 90vw, 600px"
+            />
+          </a>
+          <div class="service-project-copy">
+            <p>{project.tag}</p>
+            <h3>{project.title}</h3>
+            <div class="service-project-description">
+              <p>{result}</p>
+            </div>
+            <div class="service-project-links">
+              <a href={project.caseStudy}>Read case study</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <PageCta />
+</article>
