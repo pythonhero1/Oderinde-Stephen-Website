@@ -1,0 +1,21 @@
+---
+import site from '../../config/site.json';
+const { title = 'Tell me what you want to build. I will help you find the next step.' } =
+  Astro.props;
+---
+
+<section class="service-section service-section-reverse">
+  <div class="service-container">
+    <div class="st-cta st-reveal">
+      <h2>{title}</h2>
+      <div class="service-actions">
+        <a class="service-button service-button-primary" href="/contact/">
+          Start a Project
+        </a>
+        <a class="service-button service-button-secondary" href={site.booking}>
+          Book a Strategy Call
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

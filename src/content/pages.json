@@ -66,7 +66,7 @@
     "type": "service",
     "updated": "2026-11-26",
     "component": "PlatformServicePage",
-    "style": "platform-service",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -76,7 +76,7 @@
     "type": "service",
     "updated": "2026-11-26",
     "component": "PlatformServicePage",
-    "style": "platform-service",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -86,7 +86,7 @@
     "type": "service",
     "updated": "2026-11-26",
     "component": "PlatformServicePage",
-    "style": "platform-service",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -96,7 +96,7 @@
     "type": "service",
     "updated": "2026-11-26",
     "component": "PlatformServicePage",
-    "style": "platform-service",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -106,7 +106,7 @@
     "type": "service",
     "updated": "2026-11-26",
     "component": "PlatformServicePage",
-    "style": "platform-service",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -186,6 +186,296 @@
     "type": "page",
     "component": "Privacy",
     "style": "privacy",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "website-redesign",
+    "title": "Website redesign",
+    "description": "Rebuild an outdated site without losing what already works. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "ecommerce-development",
+    "title": "E-commerce development",
+    "description": "Online stores that are easy to browse, trust and buy from. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "landing-page-design",
+    "title": "Landing pages",
+    "description": "One focused page for one campaign, offer or launch. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "website-maintenance",
+    "title": "Website maintenance",
+    "description": "Updates, backups, fixes and small improvements after launch. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "website-performance",
+    "title": "Website performance",
+    "description": "Find what slows your site down and fix it in the right order. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "website-migration",
+    "title": "Website migration",
+    "description": "Move your site, content or host with a checked plan. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "lead-generation-systems",
+    "title": "Lead-generation systems",
+    "description": "Pages, forms and follow-up that bring in better enquiries. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "booking-systems",
+    "title": "Booking systems",
+    "description": "Let customers choose a time without back-and-forth messages. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "membership-platforms",
+    "title": "Membership platforms",
+    "description": "Private content, member accounts and recurring payments. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "learning-platforms",
+    "title": "Learning platforms",
+    "description": "Online courses, lessons, progress and student accounts. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "client-portals",
+    "title": "Client portals",
+    "description": "One private place for files, updates, tasks and support. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "crm-email-integrations",
+    "title": "CRM & email integrations",
+    "description": "Connect forms, customer records and useful follow-up. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "workflow-automation",
+    "title": "Workflow automation",
+    "description": "Remove repeated tasks between the tools you already use. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "analytics-dashboards",
+    "title": "Analytics dashboards",
+    "description": "See the website numbers that help you make decisions. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "woocommerce-development",
+    "title": "WooCommerce development",
+    "description": "WordPress stores with flexible products and content. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "squarespace-development",
+    "title": "Squarespace development",
+    "description": "Elegant, managed websites that are simple to edit. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "framer-development",
+    "title": "Framer development",
+    "description": "Modern motion-led websites for brands and launches. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "elementor-divi-development",
+    "title": "Elementor & Divi development",
+    "description": "Cleaner WordPress page-builder sites and repairs. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-03",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "services",
+    "title": "All Website Services",
+    "description": "Compare every website, business system and platform service by Oderinde Stephen and find the right place to start.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "Services",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "about",
+    "title": "About Stephen",
+    "description": "Meet Stephen Oderinde, a London-based website developer building business websites, online stores and connected digital systems.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "About",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "how-i-work",
+    "title": "How I Work",
+    "description": "See the four-step website process used by Oderinde Stephen, from understanding your goal to launch and improvement.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "HowIWork",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "testimonials",
+    "title": "Client Testimonials",
+    "description": "Read documented client feedback from real website projects by Oderinde Stephen.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "Testimonials",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "website-results",
+    "title": "Website Results",
+    "description": "See documented outcomes from real website projects, with links to every full case study.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "Results",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "faq",
+    "title": "Frequently Asked Questions",
+    "description": "Clear answers about website cost, timing, platforms, content, SEO and support.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "Faq",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "website-checklist",
+    "title": "Free Website Growth Checklist",
+    "description": "Score your website with a free 12-point checklist covering message, mobile use, speed, trust, SEO and enquiries.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "Checklist",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "terms",
+    "title": "Website Terms",
+    "description": "Simple terms for using the Oderinde Stephen website and its free information.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "Terms",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "cookies",
+    "title": "Cookie Policy",
+    "description": "Learn what this website stores on your device and how to control it.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "Cookies",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "accessibility",
+    "title": "Accessibility",
+    "description": "Learn how this website supports accessible use and how to report a problem.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "Accessibility",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "sitemap",
+    "title": "HTML Sitemap",
+    "description": "Find every public page, service, project and article on the Oderinde Stephen website.",
+    "type": "page",
+    "updated": "2026-12-03",
+    "component": "Sitemap",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {

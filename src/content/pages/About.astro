@@ -1,0 +1,136 @@
+---
+import site from '../../config/site.json';
+import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
+import PageCta from '../../components/site/PageCta.astro';
+
+const values = [
+  [
+    'Clarity',
+    'Communicate your value',
+    'Visitors should understand your services and why your business matters to them.',
+  ],
+  [
+    'Conversion',
+    'Guide visitors to act',
+    'Each page should lead naturally to an enquiry, booking, sign-up or purchase.',
+  ],
+  [
+    'Growth',
+    'Build for the long term',
+    'Your website should be easy to change as your business changes.',
+  ],
+];
+---
+
+<article id="page-entry" class="platform-service-page">
+  <section class="service-hero">
+    <div class="service-container service-hero-grid">
+      <div class="service-hero-copy">
+        <p class="service-eyebrow">ABOUT STEPHEN</p>
+        <h1>
+          I'm Stephen, a Website Developer <span>Focused on Business Growth.</span>
+        </h1>
+        <p class="service-lead">
+          I build business websites, online stores and connected digital tools. I help businesses
+          turn ideas into websites that explain their value and help customers take action.
+        </p>
+        <div class="service-actions">
+          <a class="service-button service-button-primary" href="/contact/">
+            Start a Project
+          </a>
+          <a class="service-button service-button-secondary" href="/portfolio/">
+            View My Work
+          </a>
+        </div>
+      </div>
+      <div class="st-portrait" data-no-tilt>
+        <ResponsiveImage
+          source="oderinde-stephen-cms-developer-portrait-picture.avif"
+          alt="Portrait of Stephen Oderinde"
+          priority
+          sizes="(max-width: 850px) 90vw, 560px"
+        />
+        <span>Based in London</span>
+        <span>Working with clients worldwide</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section service-section-reverse">
+    <div class="service-container service-decision-grid">
+      <div class="service-decision-copy st-copy">
+        <p class="service-eyebrow">MY APPROACH</p>
+        <h2>The Goal Comes Before the Platform.</h2>
+        <p>
+          I start by learning about your business, your audience and what you want the website to
+          do. Then I plan the structure, design and tools that fit.
+        </p>
+        <p>
+          I do not force every project into the same template. WordPress may be right for one
+          business, while Shopify, Wix Studio or Framer may suit another.
+        </p>
+        <a class="service-text-link" href="/how-i-work/">
+          See how I work
+        </a>
+      </div>
+      <div class="service-decision-points">
+        {[
+          'You speak directly with the person doing the work',
+          'You know what is included before work begins',
+          'You can review progress and give feedback',
+          'You learn how to manage the finished website',
+        ].map((point, index) => (
+          <div>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <p>{point}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section">
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>WHAT GUIDES MY WORK</p>
+        <h2>
+          Three Simple <span>Ideas</span>
+        </h2>
+      </header>
+      <div class="st-grid-3">
+        {values.map(([tag, title, text]) => (
+          <div class="st-card st-reveal">
+            <span class="st-tag">{tag}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section service-section-reverse">
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>FIND ME ONLINE</p>
+        <h2>
+          Check My <span>Profiles</span>
+        </h2>
+      </header>
+      <div class="st-grid-3">
+        {[
+          ['LinkedIn', site.linkedin, 'See my professional profile.'],
+          ['Upwork', site.upwork, 'See my freelance profile and work history.'],
+          ['Fiverr', site.fiverr, 'See my services and client feedback.'],
+        ].map(([name, href, text]) => (
+          <a class="st-card st-reveal" href={href} target="_blank" rel="noopener noreferrer">
+            <h3>{name}</h3>
+            <p>{text}</p>
+            <span class="st-link">Open profile ↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <PageCta />
+</article>

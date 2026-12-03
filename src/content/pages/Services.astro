@@ -1,0 +1,143 @@
+---
+import PageCta from '../../components/site/PageCta.astro';
+import { servicePageLinks } from '../../data/service-pages';
+
+const groups = { websites: 'Websites', systems: 'Business systems', platforms: 'Platforms' };
+const all = [
+  {
+    href: '/business-website-development/',
+    label: 'Business website development',
+    description: 'A complete website that explains your services and brings enquiries.',
+    group: 'websites' as const,
+  },
+  ...servicePageLinks,
+];
+const finder = [
+  { goal: 'Get a new website', href: '/business-website-development/' },
+  { goal: 'Fix an old website', href: '/website-redesign/' },
+  { goal: 'Sell online', href: '/ecommerce-development/' },
+  { goal: 'Get more enquiries', href: '/lead-generation-systems/' },
+  { goal: 'Take bookings', href: '/booking-systems/' },
+  { goal: 'Teach or run a membership', href: '/learning-platforms/' },
+  { goal: 'Save time on repeated work', href: '/workflow-automation/' },
+  { goal: 'Make my site faster', href: '/website-performance/' },
+  { goal: 'Move my website', href: '/website-migration/' },
+  { goal: 'Keep my site working well', href: '/website-maintenance/' },
+].map((item) => ({ ...item, service: all.find((service) => service.href === item.href)! }));
+---
+
+<article id="page-entry" class="platform-service-page">
+  <section class="service-hero st-hero st-hero-center">
+    <div class="service-container">
+      <div class="service-hero-copy">
+        <p class="service-eyebrow">ALL SERVICES</p>
+        <h1>
+          Everything Your Business Needs to <span>Work Better Online.</span>
+        </h1>
+        <p class="service-lead">
+          Choose one service or combine a few. Start with the finder if you know your goal but not
+          the solution.
+        </p>
+        <div class="service-actions">
+          <a class="service-button service-button-primary" href="#finder">
+            Find My Service
+          </a>
+          <a class="service-button service-button-secondary" href="#all-services">
+            View All Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section service-section-reverse" id="finder">
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>SERVICE FINDER</p>
+        <h2>
+          What Do You <span>Want to Do?</span>
+        </h2>
+      </header>
+      <div class="st-finder st-reveal" data-no-tilt>
+        <fieldset>
+          <legend>Pick your main goal</legend>
+          <div class="st-finder-options">
+            {finder.map((item, index) => (
+              <button
+                type="button"
+                data-finder={item.href}
+                data-label={item.service.label}
+                data-note={item.service.description}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                {item.goal}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <div class="st-finder-result" aria-live="polite">
+          <span class="st-tag">Good place to start</span>
+          <h3 data-finder-title>{finder[0].service.label}</h3>
+          <p data-finder-note>{finder[0].service.description}</p>
+          <a class="service-button service-button-primary" href={finder[0].href} data-finder-link>
+            See This Service
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-section" id="all-services">
+    <div class="service-container">
+      <header class="service-section-heading">
+        <p>EXPLORE</p>
+        <h2>
+          All <span>Services</span>
+        </h2>
+      </header>
+      <div class="st-filters" role="group" aria-label="Filter services">
+        <button type="button" data-filter="all" aria-pressed="true">
+          All
+        </button>
+        {Object.entries(groups).map(([key, label]) => (
+          <button type="button" data-filter={key} aria-pressed="false">
+            {label}
+          </button>
+        ))}
+      </div>
+      <div class="st-grid-3">
+        {all.map((service) => (
+          <a class="st-card st-reveal" href={service.href} data-group={service.group}>
+            <span class="st-tag">{groups[service.group]}</span>
+            <h3>{service.label}</h3>
+            <p>{service.description}</p>
+            <span class="st-link">Explore service →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <PageCta />
+</article>
+
+<script>
+  const choices = document.querySelectorAll<HTMLButtonElement>('[data-finder]');
+  for (const choice of choices)
+    choice.addEventListener('click', () => {
+      for (const other of choices) other.setAttribute('aria-pressed', String(other === choice));
+      document.querySelector('[data-finder-title]')!.textContent = choice.dataset.label!;
+      document.querySelector('[data-finder-note]')!.textContent = choice.dataset.note!;
+      document.querySelector<HTMLAnchorElement>('[data-finder-link]')!.href =
+        choice.dataset.finder!;
+    });
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  for (const filter of filters)
+    filter.addEventListener('click', () => {
+      for (const other of filters) other.setAttribute('aria-pressed', String(other === filter));
+      for (const card of document.querySelectorAll<HTMLElement>('[data-group]')) {
+        card.hidden =
+          filter.dataset.filter !== 'all' && card.dataset.group !== filter.dataset.filter;
+        card.classList.remove('fx-hidden');
+      }
+    });
+</script>

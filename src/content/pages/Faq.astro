@@ -1,0 +1,103 @@
+---
+import PageCta from '../../components/site/PageCta.astro';
+
+const groups = [
+  [
+    'Getting started',
+    [
+      [
+        'What do you need from me first?',
+        'A short note about your business, your goal and your current website is enough to begin.',
+      ],
+      [
+        'Can I contact you before my plan is ready?',
+        'Yes. I can help you turn a rough idea into a clear list of needs.',
+      ],
+      [
+        'Do you work with clients outside the UK?',
+        'Yes. I am based in London and work online with clients in many countries.',
+      ],
+    ],
+  ],
+  [
+    'Cost and time',
+    [
+      [
+        'How much does a website cost?',
+        'Business websites start from £450, online stores from £250, redesigns from £400 and custom digital systems from £700. Your quote depends on the work needed.',
+      ],
+      [
+        'Are there extra costs?',
+        'There may be fees for a domain, hosting, apps or paid plugins. I list known costs in your quote.',
+      ],
+      [
+        'How long will my project take?',
+        'It depends on size, content and feedback. I give you a schedule after I understand the work.',
+      ],
+    ],
+  ],
+  [
+    'Design and platforms',
+    [
+      [
+        'Which platform should I use?',
+        'The right choice depends on what you sell, how you edit the site and what it must connect to. I explain the best options.',
+      ],
+      [
+        'Will my website work on phones?',
+        'Yes. Phone, tablet and desktop layouts are part of the build.',
+      ],
+      ['Can I edit the website myself?', 'Yes. I show you how to update the parts you need.'],
+    ],
+  ],
+  [
+    'After launch',
+    [
+      ['Do you offer support?', 'Yes. You can ask for a single fix or regular website care.'],
+      [
+        'Will my site appear on Google?',
+        'I prepare the pages so search engines can read them. No one can promise a fixed position.',
+      ],
+      [
+        'Who owns the website?',
+        'The ownership details are set out in your written quote. Your domain and main accounts should be in your name.',
+      ],
+    ],
+  ],
+] as const;
+---
+
+<article id="page-entry" class="platform-service-page">
+  <section class="service-hero st-hero st-hero-center">
+    <div class="service-container">
+      <div class="service-hero-copy">
+        <p class="service-eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+        <h1>
+          Clear Answers Before <span>You Begin.</span>
+        </h1>
+        <p class="service-lead">Open a question to see a short answer.</p>
+      </div>
+    </div>
+  </section>
+  {groups.map(([title, items], index) => (
+    <section class:list={['service-section', { 'service-section-reverse': index % 2 === 0 }]}>
+      <div class="service-container service-faq-layout">
+        <div class="service-decision-copy">
+          <h2>{title}</h2>
+        </div>
+        <div class="service-faq-list">
+          {items.map(([question, answer]) => (
+            <details>
+              <summary>
+                <span>{question}</span>
+                <i aria-hidden="true"></i>
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <PageCta title="Still have a question? Ask me directly." />
+</article>

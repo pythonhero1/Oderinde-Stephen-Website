@@ -1,0 +1,1769 @@
+// Compact source for the additional service pages. `buildService` expands each
+// record into the same shape used by the original platform service pages.
+import type { ServicePageData, ServiceProject } from './service-pages';
+
+type Pair = [string, string];
+type Triple = [string, string, string];
+type ServiceGroup = 'websites' | 'systems' | 'platforms';
+
+export type CompactService = {
+  path: string;
+  label: string;
+  short: string;
+  group: ServiceGroup;
+  title: string;
+  accent: string;
+  intro: string;
+  image?: string;
+  imageAlt?: string;
+  nodes: string[];
+  benefits: string[];
+  problem: string;
+  pains: Pair[];
+  scope: Triple[];
+  fitTitle: string;
+  fitCopy: string[];
+  fit: string[];
+  faqs: Pair[];
+  cta: string;
+  projects: (keyof typeof workLibrary)[];
+};
+
+export const workLibrary = {
+  pipePatch: {
+    title: 'PipePatchPro',
+    description:
+      'A product-led WordPress website with three repair-kit journeys, Amazon purchase paths and WooCommerce infrastructure.',
+    url: 'https://pipepatchpro.net/',
+    image: 'pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif',
+    caseStudy: '/case-study/pipe-patch-pro-amazon-listing-website/',
+    tag: 'WordPress product website',
+  },
+  born: {
+    title: 'BORN Accelerators',
+    description:
+      'A bilingual launch platform designed around startup and investor journeys while campaign priorities were changing.',
+    url: 'https://bornaccelerators.com/',
+    image: 'born-accelerators-bilingual-website-homepage-de-en-1024x512.gif',
+    caseStudy: '/case-study/born-accelerators-case-study-website/',
+    tag: 'Bilingual WordPress website',
+  },
+  baumgaertner: {
+    title: 'Einbruchschutz Baumgaertner',
+    description:
+      'An 11-page WordPress redesign with responsive rebuilding, on-page SEO, manufacturer proof and production migration.',
+    url: 'https://einbruchschutz-baumgaertner.de/',
+    image: 'einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif',
+    caseStudy: '/case-study/einbruchschutz-baumgaertner-modernizing-website-redesign-case-study/',
+    tag: 'WordPress redesign',
+  },
+  bauhelden: {
+    title: 'Bauhelden',
+    description:
+      'A structured three-page German website redesign refined across desktop, tablet and mobile.',
+    url: 'https://bau-helden.de/',
+    image: 'bau-helden-website-construction-homepage-1024x512.avif',
+    caseStudy: '/case-study/bau-helden-website-redesign-case-study/',
+    tag: 'Responsive WordPress redesign',
+  },
+  agentur: {
+    title: 'Agentur Ostwest',
+    description:
+      'A cleaner bilingual portfolio with simpler navigation and a manageable content workflow for the client.',
+    url: 'https://agenturostwest.de/',
+    image: 'agentur-ostwest-bilingual-website-homepage-1024x512.gif',
+    caseStudy:
+      '/case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio/',
+    tag: 'Bilingual WordPress redesign',
+  },
+  samuel: {
+    title: 'Samuel Edmond Stone',
+    description:
+      'A focused WordPress author landing page with book presentation sections and clear calls to action.',
+    url: '/case-study/samuel-edmond-stone-landing-page/',
+    image: 'samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif',
+    caseStudy: '/case-study/samuel-edmond-stone-landing-page/',
+    tag: 'Author landing page',
+  },
+} satisfies Record<string, ServiceProject>;
+
+export const compactServices: CompactService[] = [
+  {
+    path: 'website-redesign',
+    label: 'Website redesign',
+    short: 'Rebuild an outdated site without losing what already works.',
+    group: 'websites',
+    title: 'Website Redesigns That Keep What Works and',
+    accent: 'Fix What Does Not.',
+    intro:
+      'I rebuild outdated websites around clear messages, modern layouts and simple paths to contact you. Useful content, search-friendly pages and working features are checked first, so a fresh design does not cost you the progress you already made.',
+    nodes: ['Audit', 'Content', 'Design', 'Launch'],
+    benefits: [
+      'Content-safe process',
+      'Modern responsive design',
+      'Redirect planning',
+      'Clear calls to action',
+    ],
+    problem: 'An Old Website Can Make a Good Business Look Behind.',
+    pains: [
+      [
+        'The design no longer matches your business',
+        'Your services have grown, but the website still describes an earlier version of the company.',
+      ],
+      [
+        'Visitors struggle on their phones',
+        'Small text, broken sections and hidden menus send mobile visitors away before they reach you.',
+      ],
+      [
+        'You are afraid to change anything',
+        'Old plugins and fragile layouts make every small edit feel like a risk.',
+      ],
+    ],
+    scope: [
+      [
+        'Website audit',
+        'Review pages, content, forms, speed and the search value of your current site.',
+        'A clear list of priorities',
+      ],
+      [
+        'Page structure',
+        'Reorganise pages and menus so visitors find the right answer sooner.',
+        'Simpler navigation',
+      ],
+      [
+        'New visual design',
+        'Create a consistent look for type, colour, spacing, images and buttons.',
+        'A stronger first impression',
+      ],
+      [
+        'Responsive rebuild',
+        'Build each layout for desktop, tablet and phone instead of shrinking one version.',
+        'A site that fits every screen',
+      ],
+      [
+        'SEO protection',
+        'Keep valuable addresses and plan redirects for any page that has to move.',
+        'A safer transition',
+      ],
+      [
+        'Launch support',
+        'Test on a private copy first, then move the new site live in a controlled way.',
+        'A calm launch day',
+      ],
+    ],
+    fitTitle: 'A Redesign Makes Sense When the Problem Is Bigger Than Colour.',
+    fitCopy: [
+      'If one page is weak, a focused fix may be enough. If the message, structure and mobile layout all hold you back, a planned redesign usually costs less than years of patches.',
+      'I start with the current site, not a blank page. That shows what should stay, what should change and what can be removed.',
+    ],
+    fit: [
+      'Your site looks older than your business',
+      'Mobile visitors have a poor experience',
+      'Pages get visits but few enquiries',
+      'Editing the site is slow or risky',
+    ],
+    faqs: [
+      [
+        'Will I lose my Google rankings?',
+        'No one can promise fixed rankings. I lower the risk by keeping valuable pages, mapping redirects and checking titles, links and indexing before and after launch.',
+      ],
+      [
+        'Can you keep my current content?',
+        'Yes. I review what you have, keep what is useful and point out where the text needs to be clearer.',
+      ],
+      [
+        'Will my site be offline during the work?',
+        'The new version is normally built on a private staging copy, so your current site stays available until launch.',
+      ],
+      [
+        'Can I change platform at the same time?',
+        'Yes, if there is a good reason. We look at editing needs, cost and migration work before deciding.',
+      ],
+      [
+        'What does a redesign cost?',
+        'Website redesigns start from £400. The final quote depends on page count, content and features.',
+      ],
+    ],
+    cta: 'Ready to Give Your Website a Proper Upgrade?',
+    projects: ['baumgaertner', 'bauhelden', 'agentur', 'born'],
+  },
+  {
+    path: 'ecommerce-development',
+    label: 'E-commerce development',
+    short: 'Online stores that are easy to browse, trust and buy from.',
+    group: 'websites',
+    title: 'Online Stores Built to Help People',
+    accent: 'Find, Trust and Buy.',
+    intro:
+      'I plan and build Shopify and WooCommerce stores around how customers shop. That covers product pages, categories, checkout, payments, delivery settings and the everyday tools you need to run the store.',
+    image: 'woocommerce-ecommerce-platform-icon.png',
+    imageAlt: 'E-commerce platform icon',
+    nodes: ['Products', 'Cart', 'Payment', 'Delivery'],
+    benefits: [
+      'Shopify or WooCommerce',
+      'Mobile-first shopping',
+      'Payment and delivery setup',
+      'Clear product pages',
+    ],
+    problem: 'A Store Needs More Than Products on a Page.',
+    pains: [
+      [
+        'Shoppers cannot find the right product',
+        'Weak categories, search and filters turn interested visitors into lost visitors.',
+      ],
+      [
+        'Product pages leave questions open',
+        'Size, delivery, returns and proof must be easy to see before someone will pay.',
+      ],
+      [
+        'Running the store takes too long',
+        'Poor setup creates extra work for stock, orders, tax and customer messages.',
+      ],
+    ],
+    scope: [
+      [
+        'Platform choice',
+        'Compare Shopify and WooCommerce against your products, team and running costs.',
+        'A platform that fits',
+      ],
+      [
+        'Store structure',
+        'Plan categories, filters, menus and search around real buying decisions.',
+        'Faster product discovery',
+      ],
+      [
+        'Product pages',
+        'Design clear layouts for images, options, benefits, delivery and reviews.',
+        'Fewer buying doubts',
+      ],
+      [
+        'Cart and checkout',
+        'Set up payment methods, delivery rules, tax options and customer emails.',
+        'A smoother purchase',
+      ],
+      [
+        'Connected tools',
+        'Link email, reviews, stock or accounting tools where they save real work.',
+        'A joined-up operation',
+      ],
+      [
+        'Testing and handover',
+        'Place test orders, check every device and show you how to manage the store.',
+        'Confidence at launch',
+      ],
+    ],
+    fitTitle: 'Choose the Store Platform by How You Work.',
+    fitCopy: [
+      'Shopify handles hosting and checkout for you and suits teams that want a managed system. WooCommerce gives more control and works well beside rich WordPress content.',
+      'I will explain the trade-offs in plain terms, including monthly costs and who looks after updates.',
+    ],
+    fit: [
+      'You are launching your first store',
+      'Your current store is hard to use',
+      'You need better product pages',
+      'You want to connect sales tools',
+    ],
+    faqs: [
+      [
+        'Should I use Shopify or WooCommerce?',
+        'It depends on your products, budget, content and how much control you want. I compare both before you commit.',
+      ],
+      [
+        'Can you move my existing store?',
+        'Yes. Products, customers, orders and page addresses are reviewed first because each platform handles them differently.',
+      ],
+      [
+        'Can you add my products?',
+        'Yes. The amount of product entry is agreed in the quote so the scope stays clear.',
+      ],
+      [
+        'Which payment methods can I offer?',
+        'That depends on your country and platform. Cards, PayPal and popular wallets are common choices.',
+      ],
+      [
+        'What does a store cost?',
+        'E-commerce projects start from £250. Catalogue size, design and integrations shape the final quote.',
+      ],
+    ],
+    cta: 'Planning a New Store or Improving an Existing One?',
+    projects: ['pipePatch', 'born', 'baumgaertner'],
+  },
+  {
+    path: 'landing-page-design',
+    label: 'Landing pages',
+    short: 'One focused page for one campaign, offer or launch.',
+    group: 'websites',
+    title: 'Landing Pages Focused on',
+    accent: 'One Clear Action.',
+    intro:
+      'I design landing pages for campaigns, product launches and single services. Every section supports one goal, so visitors understand the offer, see the proof and know exactly what to do next.',
+    nodes: ['Visitor', 'Offer', 'Proof', 'Action'],
+    benefits: [
+      'One focused goal',
+      'Fast mobile pages',
+      'Clear offer structure',
+      'Form and tracking setup',
+    ],
+    problem: 'Sending Paid Visitors to a Busy Homepage Wastes Attention.',
+    pains: [
+      [
+        'The message does not match the advert',
+        'Visitors leave when the page talks about something different from the link they clicked.',
+      ],
+      [
+        'There are too many choices',
+        'Long menus and competing buttons pull people away from the action that matters.',
+      ],
+      [
+        'Results are hard to measure',
+        'Without clear form and button tracking, you cannot tell which campaign works.',
+      ],
+    ],
+    scope: [
+      [
+        'Offer planning',
+        'Define the audience, promise, questions and action before any design begins.',
+        'A sharper message',
+      ],
+      [
+        'Page layout',
+        'Order the headline, benefits, proof, answers and form in a logical flow.',
+        'An easy story to follow',
+      ],
+      [
+        'Custom design',
+        'Match the page to your brand or campaign with strong visual focus.',
+        'A memorable page',
+      ],
+      [
+        'Forms and booking',
+        'Connect enquiry forms, calendars or sign-ups to the tools you use.',
+        'Leads in the right place',
+      ],
+      [
+        'Event tracking',
+        'Set up agreed actions such as form sends and button clicks in your analytics.',
+        'Results you can read',
+      ],
+      [
+        'Version updates',
+        'Create extra versions for new audiences, offers or seasons.',
+        'Room to test ideas',
+      ],
+    ],
+    fitTitle: 'Use a Landing Page When You Need One Result.',
+    fitCopy: [
+      'A landing page is ideal for a campaign, event, download or single service. It does not replace a full website when people need to compare many services.',
+      'The page can live inside your current website or stand alone on its own address.',
+    ],
+    fit: [
+      'You are running paid adverts',
+      'You are launching a product or book',
+      'You need event or waiting-list sign-ups',
+      'You want to test an offer quickly',
+    ],
+    faqs: [
+      [
+        'Can you add the page to my current website?',
+        'Usually, yes. I check your platform first so the page stays easy to edit.',
+      ],
+      [
+        'Do you write the text?',
+        'I can structure and improve the text. You provide the facts, offer details and final approval.',
+      ],
+      [
+        'Can it connect to my email tool?',
+        'Yes, where your email tool offers a suitable form or integration.',
+      ],
+      [
+        'Do you guarantee a conversion rate?',
+        'No. Results depend on the offer, audience and traffic. I build a clear page that can be measured and improved.',
+      ],
+      [
+        'Can I reuse the design?',
+        'Yes. Sections can be built so you can copy and adapt them for later campaigns.',
+      ],
+    ],
+    cta: 'Have a Campaign or Launch Coming Up?',
+    projects: ['samuel', 'born', 'pipePatch'],
+  },
+  {
+    path: 'website-maintenance',
+    label: 'Website maintenance',
+    short: 'Updates, backups, fixes and small improvements after launch.',
+    group: 'websites',
+    title: 'Website Care That Keeps Your Site',
+    accent: 'Safe, Current and Working.',
+    intro:
+      'A website needs attention after launch. I help with updates, backups, checks, repairs and small improvements, so your site stays healthy and you know who to ask when something breaks.',
+    nodes: ['Update', 'Backup', 'Check', 'Improve'],
+    benefits: ['Planned updates', 'Backup checks', 'Form and link testing', 'Small improvements'],
+    problem: 'Small Website Problems Grow When Nobody Is Watching.',
+    pains: [
+      [
+        'Updates keep piling up',
+        'Old plugins and themes can cause security gaps, errors and difficult upgrades later.',
+      ],
+      [
+        'Forms stop without warning',
+        'A broken form can cost you enquiries for weeks before anyone notices.',
+      ],
+      [
+        'Simple edits take too long',
+        'You need a small change, but there is no one who knows how the site was built.',
+      ],
+    ],
+    scope: [
+      [
+        'Software updates',
+        'Update the platform, theme and plugins in a careful order.',
+        'A current website',
+      ],
+      ['Backups', 'Confirm backups exist and can be used if something goes wrong.', 'A way back'],
+      [
+        'Health checks',
+        'Test key pages, forms, links and checkout steps.',
+        'Problems found sooner',
+      ],
+      [
+        'Security basics',
+        'Review user accounts, old plugins and simple protection settings.',
+        'Lower risk',
+      ],
+      [
+        'Content edits',
+        'Add or change text, images, pages and products as agreed.',
+        'A site that stays fresh',
+      ],
+      [
+        'Monthly notes',
+        'Share what was changed, what was checked and what needs a decision.',
+        'Clear records',
+      ],
+    ],
+    fitTitle: 'Care Is Useful When Your Website Matters Every Week.',
+    fitCopy: [
+      'If your site brings in enquiries, bookings or orders, regular checks are safer than waiting for a problem.',
+      'The level of care should match your site. A small brochure site needs less than an active store.',
+    ],
+    fit: [
+      'You use WordPress or WooCommerce',
+      'You depend on forms or orders',
+      'You have no technical person',
+      'You need regular content edits',
+    ],
+    faqs: [
+      [
+        'Can you look after a site you did not build?',
+        'Usually, yes. I start with a review so we both understand its condition.',
+      ],
+      [
+        'Do you offer one-time fixes?',
+        'Yes. You can ask for a single repair or a regular arrangement.',
+      ],
+      [
+        'Is hosting included?',
+        'Hosting is normally a separate account that you own. I can help you choose and set it up.',
+      ],
+      [
+        'How fast do you respond?',
+        'Response times are agreed in writing for each care arrangement.',
+      ],
+      [
+        'Can you help after a hack?',
+        'I can review the site and recommend the next step. Some cases need your host or a security specialist.',
+      ],
+    ],
+    cta: 'Want Someone to Keep an Eye on Your Website?',
+    projects: ['agentur', 'baumgaertner', 'bauhelden'],
+  },
+  {
+    path: 'website-performance',
+    label: 'Website performance',
+    short: 'Find what slows your site down and fix it in the right order.',
+    group: 'websites',
+    title: 'Faster Websites That Feel',
+    accent: 'Smooth to Use.',
+    intro:
+      'Slow pages test people’s patience. I look for the real cause, such as large images, heavy scripts, weak hosting or complex layouts, then fix the issues that make the biggest difference first.',
+    nodes: ['Measure', 'Find', 'Fix', 'Compare'],
+    benefits: [
+      'Before and after checks',
+      'Image optimisation',
+      'Script clean-up',
+      'Core Web Vitals review',
+    ],
+    problem: 'Slow Pages Lose People Before They Read a Word.',
+    pains: [
+      [
+        'Pages load slowly on phones',
+        'Large files and heavy scripts feel worse on mobile connections.',
+      ],
+      [
+        'The layout jumps while loading',
+        'Moving buttons and text make a site feel broken and hard to trust.',
+      ],
+      [
+        'Speed plugins made it worse',
+        'Stacking tools without finding the cause can create new errors.',
+      ],
+    ],
+    scope: [
+      [
+        'Speed review',
+        'Measure key pages on phone and desktop and record the starting point.',
+        'A fair baseline',
+      ],
+      ['Image work', 'Resize, compress and load images at the right time.', 'Lighter pages'],
+      [
+        'Script clean-up',
+        'Remove or delay tools that are not needed straight away.',
+        'Less waiting',
+      ],
+      [
+        'Hosting and cache',
+        'Check server response, caching and delivery settings.',
+        'Faster responses',
+      ],
+      [
+        'Layout stability',
+        'Reserve space for images, fonts and embeds so pages do not jump.',
+        'A steadier experience',
+      ],
+      ['Result report', 'Compare the same pages again and explain what changed.', 'Clear evidence'],
+    ],
+    fitTitle: 'Start With the Cause, Not Another Plugin.',
+    fitCopy: [
+      'Some sites need image work. Others need better hosting or a simpler page design. Testing first stops you paying for the wrong fix.',
+      'A perfect score is not the goal. A fast, stable visit for real customers is.',
+    ],
+    fit: [
+      'Your site feels slow on mobile',
+      'Google reports poor page experience',
+      'Your page builder has become heavy',
+      'You plan to spend more on adverts',
+    ],
+    faqs: [
+      [
+        'Can you promise a score of 100?',
+        'No. Scores change between tests and some tools you need add weight. I focus on measured improvements.',
+      ],
+      [
+        'Will speed improve my SEO?',
+        'Page experience can help, but content and relevance still matter most.',
+      ],
+      [
+        'Will anything break?',
+        'Changes are made in small steps and tested. A backup is checked first.',
+      ],
+      ['Do I need new hosting?', 'Only if testing shows your hosting is a real limit.'],
+      [
+        'Do you work on Shopify and Wix?',
+        'Yes, though those platforms control some parts that cannot be changed.',
+      ],
+    ],
+    cta: 'Is Your Website Slower Than It Should Be?',
+    projects: ['baumgaertner', 'bauhelden', 'pipePatch'],
+  },
+  {
+    path: 'website-migration',
+    label: 'Website migration',
+    short: 'Move your site, content or host with a checked plan.',
+    group: 'websites',
+    title: 'Website Moves Planned Around',
+    accent: 'Content, Links and Safety.',
+    intro:
+      'I help move websites between hosts, domains and platforms. Each move begins with a list of pages, files, forms and settings, then follows tested steps so nothing important is left behind.',
+    nodes: ['List', 'Copy', 'Test', 'Switch'],
+    benefits: ['Full content list', 'Private test copy', 'Redirect map', 'After-launch checks'],
+    problem: 'Moving a Website Is Easy to Start and Easy to Get Wrong.',
+    pains: [
+      [
+        'Pages or files go missing',
+        'A site is more than its visible pages. Forms, media, emails and settings matter too.',
+      ],
+      [
+        'Old links stop working',
+        'Missing redirects confuse visitors and waste the links you have earned.',
+      ],
+      [
+        'Email breaks with the domain',
+        'A wrong domain setting can interrupt business email as well as the website.',
+      ],
+    ],
+    scope: [
+      [
+        'Migration list',
+        'Record pages, media, users, forms, integrations and domain settings.',
+        'Nothing overlooked',
+      ],
+      [
+        'Backup and test copy',
+        'Create a safe copy and rebuild on a private address first.',
+        'Room to check',
+      ],
+      [
+        'Content move',
+        'Transfer text, images, posts, products or downloads as agreed.',
+        'Useful content kept',
+      ],
+      [
+        'Redirect plan',
+        'Match old addresses to the most relevant new pages.',
+        'Fewer broken links',
+      ],
+      [
+        'Domain switch',
+        'Plan the domain change and protect the records used for email.',
+        'A controlled switch',
+      ],
+      [
+        'Final checks',
+        'Test forms, pages, search settings and errors after launch.',
+        'Issues caught early',
+      ],
+    ],
+    fitTitle: 'A Good Migration Is Mostly Good Preparation.',
+    fitCopy: [
+      'A simple host move may be quick. A platform change often means rebuilding designs and features, because each system works in its own way.',
+      'For Wix to WordPress or WooCommerce and Shopify moves, I have separate detailed service pages.',
+    ],
+    fit: [
+      'Your host is slow or costly',
+      'You are changing platform',
+      'You are combining websites',
+      'You are moving to a new domain',
+    ],
+    faqs: [
+      [
+        'Will my website go down?',
+        'The aim is little or no downtime. Domain changes can still take time to reach every visitor.',
+      ],
+      [
+        'Will my email be affected?',
+        'Email records are reviewed before the switch so they can be kept.',
+      ],
+      [
+        'Can everything be copied automatically?',
+        'Not always. Some designs and features must be rebuilt on the new platform.',
+      ],
+      [
+        'Who owns the new accounts?',
+        'You should. I help set up accounts in your name where possible.',
+      ],
+      [
+        'Can you cancel my old service?',
+        'Keep it active until the new site has been checked. You then decide when to cancel.',
+      ],
+    ],
+    cta: 'Need to Move a Website Without the Guesswork?',
+    projects: ['baumgaertner', 'agentur', 'bauhelden'],
+  },
+  {
+    path: 'lead-generation-systems',
+    label: 'Lead-generation systems',
+    short: 'Pages, forms and follow-up that bring in better enquiries.',
+    group: 'systems',
+    title: 'Websites That Turn Interest Into',
+    accent: 'Useful Enquiries.',
+    intro:
+      'A lead system joins your pages, forms, email and customer records. I help you attract the right people, ask useful questions and make sure each enquiry reaches someone who can reply.',
+    nodes: ['Page', 'Form', 'CRM', 'Reply'],
+    benefits: ['Clear visitor paths', 'Smarter forms', 'CRM connection', 'Follow-up emails'],
+    problem: 'More Traffic Does Not Help When the Next Step Is Weak.',
+    pains: [
+      [
+        'Visitors look but do not contact you',
+        'The offer, proof or next step is not clear enough to act on.',
+      ],
+      [
+        'Too many enquiries are a poor fit',
+        'Basic forms do not collect the details you need to judge a request.',
+      ],
+      [
+        'Follow-up depends on memory',
+        'Leads sit in an inbox and lose interest before someone replies.',
+      ],
+    ],
+    scope: [
+      ['Customer journey', 'Map how someone moves from a question to an enquiry.', 'A clear path'],
+      [
+        'Service pages',
+        'Improve pages around one audience, problem and next step.',
+        'Stronger interest',
+      ],
+      [
+        'Enquiry forms',
+        'Ask the right questions without making the form tiring.',
+        'Better details',
+      ],
+      ['Lead routing', 'Send requests to the right person, list or CRM stage.', 'Faster replies'],
+      [
+        'Follow-up messages',
+        'Set up helpful confirmation and reminder emails.',
+        'Less manual work',
+      ],
+      ['Lead reporting', 'Track agreed actions and where enquiries come from.', 'Better decisions'],
+    ],
+    fitTitle: 'A Lead System Works Best With a Clear Offer.',
+    fitCopy: [
+      'Automation cannot fix an unclear service. We first define who you help, what you offer and what makes a good enquiry.',
+      'Then the pages and tools are built around that answer.',
+    ],
+    fit: [
+      'You sell services or projects',
+      'You receive poor-fit enquiries',
+      'Leads are followed up by hand',
+      'You cannot see which pages help',
+    ],
+    faqs: [
+      [
+        'Can you use my current CRM?',
+        'Often, yes. I check its form, plugin or API options before quoting.',
+      ],
+      [
+        'Do you guarantee leads?',
+        'No. Demand, offer and traffic all matter. I build a clearer system you can measure.',
+      ],
+      [
+        'Can forms ask different questions?',
+        'Yes. Questions can change based on earlier answers where the form tool allows it.',
+      ],
+      ['Can it send automatic replies?', 'Yes, with agreed wording and suitable consent.'],
+      ['Can you improve my current site?', 'Yes. A full rebuild is not always needed.'],
+    ],
+    cta: 'Want Better Enquiries From Your Website?',
+    projects: ['born', 'baumgaertner', 'bauhelden'],
+  },
+  {
+    path: 'booking-systems',
+    label: 'Booking systems',
+    short: 'Let customers choose a time without back-and-forth messages.',
+    group: 'systems',
+    title: 'Online Booking That Saves Time for',
+    accent: 'You and Your Customers.',
+    intro:
+      'I connect booking tools to your website so people can choose a service, see available times and receive clear reminders. The setup matches how your calendar, team and payments really work.',
+    nodes: ['Service', 'Time', 'Payment', 'Reminder'],
+    benefits: [
+      'Live availability',
+      'Calendar connection',
+      'Automatic reminders',
+      'Payment options',
+    ],
+    problem: 'Booking by Message Creates Work Nobody Needs.',
+    pains: [
+      [
+        'Too many messages to agree a time',
+        'Simple bookings become long conversations across email and chat.',
+      ],
+      ['Double bookings happen', 'Separate calendars do not show the same availability.'],
+      ['People forget appointments', 'Without reminders, missed sessions waste time and income.'],
+    ],
+    scope: [
+      [
+        'Booking plan',
+        'Define services, length, staff, breaks, locations and rules.',
+        'A workable schedule',
+      ],
+      [
+        'Booking page',
+        'Create a clear page that explains each option before booking.',
+        'Confident choices',
+      ],
+      ['Calendar sync', 'Connect supported calendars to reduce double booking.', 'Accurate times'],
+      [
+        'Payments and deposits',
+        'Set up supported payment choices where you need them.',
+        'Simpler payment',
+      ],
+      ['Messages', 'Prepare confirmations, reminders and change notices.', 'Fewer missed bookings'],
+      [
+        'Team handover',
+        'Show your team how to change hours, services and bookings.',
+        'Easy daily use',
+      ],
+    ],
+    fitTitle: 'Use the Simplest Booking Tool That Covers Your Rules.',
+    fitCopy: [
+      'A single consultant may only need a calendar link. A team with rooms, staff and deposits needs a fuller system.',
+      'I compare tools by features, fees and how easy they are to manage.',
+    ],
+    fit: [
+      'You offer calls or appointments',
+      'You run classes or events',
+      'You have several staff calendars',
+      'You need deposits or reminders',
+    ],
+    faqs: [
+      [
+        'Which booking tools do you use?',
+        'The choice depends on your rules. Cal.com, Calendly and WordPress booking plugins are common options.',
+      ],
+      [
+        'Can it connect to Google Calendar?',
+        'Many booking tools support it. I confirm this before choosing one.',
+      ],
+      [
+        'Can customers cancel online?',
+        'Yes, if you want to allow it and the tool supports your policy.',
+      ],
+      [
+        'Are there monthly fees?',
+        'Some tools charge fees. I list likely running costs before you decide.',
+      ],
+      ['Can it match my website?', 'Usually. The design options depend on the booking tool.'],
+    ],
+    cta: 'Ready to Make Booking Simple?',
+    projects: ['baumgaertner', 'agentur', 'bauhelden'],
+  },
+  {
+    path: 'membership-platforms',
+    label: 'Membership platforms',
+    short: 'Private content, member accounts and recurring payments.',
+    group: 'systems',
+    title: 'Membership Websites That Make',
+    accent: 'Access Feel Simple.',
+    intro:
+      'I plan and build member areas for communities, paid content and professional groups. Members get a clear way to join, sign in and find what they paid for, while you get practical tools to manage access.',
+    nodes: ['Join', 'Pay', 'Access', 'Renew'],
+    benefits: [
+      'Member accounts',
+      'Access levels',
+      'Recurring payment options',
+      'Clear member areas',
+    ],
+    problem: 'Members Leave When Access Is Confusing.',
+    pains: [
+      [
+        'Joining takes too many steps',
+        'Unclear plans and forms make people stop before they finish.',
+      ],
+      [
+        'Content is hard to find',
+        'A growing library needs structure, search and a useful starting point.',
+      ],
+      [
+        'Access is managed by hand',
+        'Manual lists lead to mistakes when people join, change plan or leave.',
+      ],
+    ],
+    scope: [
+      [
+        'Membership plan',
+        'Define levels, benefits, access rules and the member journey.',
+        'A clear offer',
+      ],
+      [
+        'Join and sign-in pages',
+        'Design simple account, payment and password steps.',
+        'Less friction',
+      ],
+      [
+        'Protected content',
+        'Set rules for pages, downloads, video and discussions.',
+        'The right access',
+      ],
+      [
+        'Payment setup',
+        'Connect suitable one-time or recurring payment tools.',
+        'Organised billing',
+      ],
+      [
+        'Member dashboard',
+        'Create a helpful home for content, account and support links.',
+        'Easy return visits',
+      ],
+      ['Admin handover', 'Explain how to manage members, plans and content.', 'Daily control'],
+    ],
+    fitTitle: 'Start Small and Add Features Members Need.',
+    fitCopy: [
+      'A membership does not need every feature on day one. A clear offer and useful content matter more than a crowded dashboard.',
+      'I help plan a first version with room to grow.',
+    ],
+    fit: [
+      'You offer paid content',
+      'You run a community',
+      'You support a professional group',
+      'You manage member access by hand',
+    ],
+    faqs: [
+      [
+        'Can I offer several plans?',
+        'Yes. Plans can control different content or benefits, depending on the tool.',
+      ],
+      ['Can members pay every month?', 'Yes, with a payment provider available in your country.'],
+      [
+        'Can I protect videos?',
+        'Access can be limited. No website method can fully stop screen recording or copying.',
+      ],
+      [
+        'Can I import current members?',
+        'Often, yes. The import depends on your existing data and passwords.',
+      ],
+      [
+        'Which platform is best?',
+        'WordPress works for many memberships, but hosted platforms can suit simple programmes.',
+      ],
+    ],
+    cta: 'Planning a Membership or Private Community?',
+    projects: ['born', 'agentur', 'samuel'],
+  },
+  {
+    path: 'learning-platforms',
+    label: 'Learning platforms',
+    short: 'Online courses, lessons, progress and student accounts.',
+    group: 'systems',
+    title: 'Online Learning Platforms Made for',
+    accent: 'Clear Progress.',
+    intro:
+      'I build course websites that help students start quickly, follow each lesson and see their progress. Your course structure, payments, resources and student support are planned together.',
+    nodes: ['Enrol', 'Learn', 'Test', 'Finish'],
+    benefits: [
+      'Course structure',
+      'Student accounts',
+      'Progress tracking',
+      'Quizzes and resources',
+    ],
+    problem: 'Good Teaching Can Be Lost in a Confusing Course Website.',
+    pains: [
+      [
+        'Students do not know where to begin',
+        'A long list of videos is not the same as a clear learning path.',
+      ],
+      [
+        'Progress is hard to follow',
+        'Students need to see what they finished and what comes next.',
+      ],
+      [
+        'Course tasks take too much time',
+        'Manual enrolment, payment checks and messages limit growth.',
+      ],
+    ],
+    scope: [
+      [
+        'Course map',
+        'Organise modules, lessons, resources and required steps.',
+        'A clear learning path',
+      ],
+      [
+        'Course pages',
+        'Explain the outcome, audience, content, price and questions.',
+        'Better sign-up decisions',
+      ],
+      [
+        'Lesson experience',
+        'Design easy pages for video, reading, files and activities.',
+        'Focused learning',
+      ],
+      [
+        'Quizzes and progress',
+        'Add supported checks, completion rules and progress views.',
+        'Visible progress',
+      ],
+      [
+        'Enrolment and payment',
+        'Connect accounts, course access and payment options.',
+        'Less admin work',
+      ],
+      [
+        'Teacher handover',
+        'Show you how to update lessons and manage students.',
+        'Easy course updates',
+      ],
+    ],
+    fitTitle: 'Choose a Learning System Around Your Teaching Style.',
+    fitCopy: [
+      'Short self-paced courses, live classes and certified training need different tools.',
+      'We list the must-have features first, so you do not pay for a system that is too large.',
+    ],
+    fit: [
+      'You sell online courses',
+      'You train staff or clients',
+      'You run live and recorded lessons',
+      'You need student progress',
+    ],
+    faqs: [
+      [
+        'Can I upload my own videos?',
+        'Yes. A dedicated video host is often better than storing large videos on the website.',
+      ],
+      [
+        'Can students get certificates?',
+        'Many learning tools support certificates after agreed steps are complete.',
+      ],
+      ['Can I run live classes?', 'Yes. Live tools can be linked to the course and schedule.'],
+      [
+        'Can companies buy places for staff?',
+        'Some systems support group access. I check this during planning.',
+      ],
+      ['Can I add lessons later?', 'Yes. The course area is set up for ongoing updates.'],
+    ],
+    cta: 'Ready to Turn Your Knowledge Into a Clear Course?',
+    projects: ['born', 'samuel', 'agentur'],
+  },
+  {
+    path: 'client-portals',
+    label: 'Client portals',
+    short: 'One private place for files, updates, tasks and support.',
+    group: 'systems',
+    title: 'Client Portals That Keep Every Project',
+    accent: 'Clear and Organised.',
+    intro:
+      'I help businesses give clients one private place for updates, files, approvals, invoices and support. A good portal answers common questions before they become another email.',
+    nodes: ['Sign in', 'Review', 'Approve', 'Track'],
+    benefits: ['Private accounts', 'Shared files', 'Project updates', 'Approval steps'],
+    problem: 'Important Work Gets Lost Across Emails and Chat.',
+    pains: [
+      [
+        'Clients keep asking for updates',
+        'They cannot see what is done, what is next or what you need from them.',
+      ],
+      ['Files have many versions', 'Old attachments cause mistakes and slow down approvals.'],
+      [
+        'Access is not well controlled',
+        'Open folder links can be shared further than you planned.',
+      ],
+    ],
+    scope: [
+      ['Portal plan', 'Define user roles, tasks, content and privacy needs.', 'The right scope'],
+      [
+        'Client dashboard',
+        'Show status, next steps and important links at a glance.',
+        'Fewer questions',
+      ],
+      [
+        'Files and feedback',
+        'Organise shared documents, comments and approvals.',
+        'One clear record',
+      ],
+      [
+        'Roles and access',
+        'Set which users can view, upload, edit or approve.',
+        'Controlled access',
+      ],
+      [
+        'Connected tools',
+        'Link invoices, forms, support or project software where suitable.',
+        'Less repeated work',
+      ],
+      ['Training', 'Prepare simple guidance for your team and clients.', 'Confident use'],
+    ],
+    fitTitle: 'A Portal Should Remove Steps, Not Add Them.',
+    fitCopy: [
+      'Some teams need a custom portal. Others can use an existing tool with a clear setup and branded entry page.',
+      'I compare both routes so the cost matches the value.',
+    ],
+    fit: [
+      'You manage ongoing client projects',
+      'You share private files often',
+      'You need approvals in writing',
+      'Your team repeats the same updates',
+    ],
+    faqs: [
+      [
+        'Can each client see only their own project?',
+        'Yes. Private roles and tested access rules are central to the plan.',
+      ],
+      [
+        'Can I use my current project tool?',
+        'Often, yes. It depends on its guest access and integration options.',
+      ],
+      ['Can clients pay invoices?', 'A portal can link to supported payment or invoice tools.'],
+      [
+        'Is client data safe?',
+        'No system is risk free. Roles, hosting, updates and data needs are reviewed for each project.',
+      ],
+      ['Can it use my branding?', 'Usually. The amount of control depends on the chosen system.'],
+    ],
+    cta: 'Want One Clear Place for Every Client Project?',
+    projects: ['born', 'baumgaertner', 'agentur'],
+  },
+  {
+    path: 'crm-email-integrations',
+    label: 'CRM & email integrations',
+    short: 'Connect forms, customer records and useful follow-up.',
+    group: 'systems',
+    title: 'Connect Your Website to the Tools That',
+    accent: 'Manage Your Customers.',
+    intro:
+      'I connect website forms, stores and bookings to customer records and email tools. Information reaches the right place with fewer copy-and-paste tasks and a clear plan for errors.',
+    nodes: ['Form', 'CRM', 'Email', 'Report'],
+    benefits: ['Form connections', 'Organised contacts', 'Automatic messages', 'Error checks'],
+    problem: 'Disconnected Tools Make Simple Work Slow.',
+    pains: [
+      ['Details are copied by hand', 'Repeated typing takes time and creates mistakes.'],
+      [
+        'Contacts are in several places',
+        'Nobody knows which record is current or who should follow up.',
+      ],
+      [
+        'Messages reach the wrong people',
+        'Weak lists and tags make email less useful and less welcome.',
+      ],
+    ],
+    scope: [
+      [
+        'Data plan',
+        'Decide what to collect, where it goes and who can see it.',
+        'Clean information',
+      ],
+      ['Form connection', 'Link website forms to supported CRM fields and stages.', 'Faster entry'],
+      [
+        'Lists and tags',
+        'Organise contacts by source, interest or customer stage.',
+        'Relevant messages',
+      ],
+      ['Email journeys', 'Set up welcome, reminder or follow-up messages.', 'Steady contact'],
+      [
+        'Store or booking events',
+        'Send useful order or appointment details to your tools.',
+        'One joined story',
+      ],
+      [
+        'Testing and notes',
+        'Check normal cases, missing data and failed connections.',
+        'A setup you understand',
+      ],
+    ],
+    fitTitle: 'Connect Only the Data You Will Use.',
+    fitCopy: [
+      'More data is not always better. Collecting less makes forms shorter, records cleaner and privacy easier to manage.',
+      'Some links are built in. Others need an automation tool or custom work.',
+    ],
+    fit: [
+      'You copy leads into a CRM',
+      'You use several sales tools',
+      'You want planned follow-up',
+      'Your contact lists are messy',
+    ],
+    faqs: [
+      [
+        'Which CRMs can you connect?',
+        'It depends on the available plugin, automation or API. Send me the tool name and I will check it.',
+      ],
+      [
+        'Can you move my old contacts?',
+        'Often, yes. Data should be cleaned and checked before import.',
+      ],
+      ['Do you write email messages?', 'I can help structure and draft them for your approval.'],
+      [
+        'Does this handle privacy rules?',
+        'I can set up consent fields and data paths. You should get legal advice for your own duties.',
+      ],
+      [
+        'What happens if a connection fails?',
+        'The plan can include alerts or a safe backup path where the tools allow it.',
+      ],
+    ],
+    cta: 'Ready to Connect Your Website and Customer Tools?',
+    projects: ['born', 'pipePatch', 'baumgaertner'],
+  },
+  {
+    path: 'workflow-automation',
+    label: 'Workflow automation',
+    short: 'Remove repeated tasks between the tools you already use.',
+    group: 'systems',
+    title: 'Automate Repeated Work and',
+    accent: 'Keep Control.',
+    intro:
+      'I map everyday tasks and automate the parts that follow clear rules. Forms, emails, files, orders and reports can move between tools while people keep control of important decisions.',
+    image: 'n8n-automation-platform-icon.png',
+    imageAlt: 'n8n workflow automation platform icon',
+    nodes: ['Trigger', 'Check', 'Action', 'Alert'],
+    benefits: ['Task mapping', 'Connected apps', 'Human approval steps', 'Failure alerts'],
+    problem: 'Repeated Tasks Take Time Away From Useful Work.',
+    pains: [
+      [
+        'Staff copy the same details each day',
+        'Manual transfer is slow and one small mistake can affect later work.',
+      ],
+      [
+        'Tasks wait for someone to remember',
+        'Follow-up, files and approvals stop when the next step is not clear.',
+      ],
+      [
+        'Old automations fail quietly',
+        'Without alerts and notes, nobody knows when a connection has stopped.',
+      ],
+    ],
+    scope: [
+      [
+        'Task review',
+        'List the steps, rules, time spent and common problems.',
+        'Good first targets',
+      ],
+      ['Workflow map', 'Show triggers, checks, actions and human decisions.', 'A shared plan'],
+      [
+        'Tool connection',
+        'Use n8n, Make, Zapier or built-in options where they fit.',
+        'Less manual transfer',
+      ],
+      ['Approval steps', 'Pause for a person before sensitive or costly actions.', 'Safe control'],
+      [
+        'Alerts and records',
+        'Show when a workflow fails and what needs attention.',
+        'Problems become visible',
+      ],
+      ['Handover notes', 'Document accounts, steps, limits and basic recovery.', 'Less dependence'],
+    ],
+    fitTitle: 'Automate a Clear Process First.',
+    fitCopy: [
+      'If every case is different, automation may add confusion. Start with a frequent task that has clear rules and a result you can check.',
+      'A small reliable workflow is better than a large one nobody understands.',
+    ],
+    fit: [
+      'You repeat a task every day',
+      'Your tools do not share data',
+      'Follow-up is often missed',
+      'You need clear alerts',
+    ],
+    faqs: [
+      [
+        'Which automation tool should I use?',
+        'It depends on your apps, volume, budget and hosting needs. I compare suitable options first.',
+      ],
+      [
+        'Can you use AI in a workflow?',
+        'Yes, where it helps. Important results should have checks or human approval.',
+      ],
+      [
+        'Will automation replace my staff?',
+        'The aim is to remove repeated steps so people can spend time on better work.',
+      ],
+      [
+        'Are there running costs?',
+        'There can be subscription, usage or hosting fees. These are listed before the build.',
+      ],
+      [
+        'Can you repair my current workflow?',
+        'Often, yes. I need access to the steps and error history to review it.',
+      ],
+    ],
+    cta: 'Which Repeated Task Would You Like to Remove?',
+    projects: ['born', 'pipePatch', 'baumgaertner'],
+  },
+  {
+    path: 'analytics-dashboards',
+    label: 'Analytics dashboards',
+    short: 'See the website numbers that help you make decisions.',
+    group: 'systems',
+    title: 'Clear Dashboards for',
+    accent: 'Better Decisions.',
+    intro:
+      'I set up website tracking and simple reports around the questions you need answered. You see useful actions, traffic sources and page results without digging through confusing menus.',
+    image: 'google-analytics-platform-icon.png',
+    imageAlt: 'Google Analytics platform icon',
+    nodes: ['Action', 'Track', 'Report', 'Decide'],
+    benefits: ['Useful goals', 'Clean event tracking', 'Simple reports', 'Plain explanations'],
+    problem: 'More Numbers Do Not Always Mean More Understanding.',
+    pains: [
+      [
+        'Reports show visits but not results',
+        'You cannot see which pages lead to enquiries, bookings or sales.',
+      ],
+      [
+        'Tracking is missing or repeated',
+        'Bad setup makes the numbers look right while the story is wrong.',
+      ],
+      ['Nobody reads the dashboard', 'Too many charts hide the few numbers that matter.'],
+    ],
+    scope: [
+      [
+        'Question list',
+        'Choose the business decisions the report should support.',
+        'Focused numbers',
+      ],
+      [
+        'Tracking plan',
+        'Name actions, pages and sources in a consistent way.',
+        'Clear definitions',
+      ],
+      [
+        'Analytics setup',
+        'Set up agreed actions and check that they are recorded once.',
+        'Better data',
+      ],
+      ['Dashboard design', 'Place key results and trends in a simple view.', 'Fast understanding'],
+      [
+        'Consent review',
+        'Plan tracking around your consent tool and privacy needs.',
+        'Respectful setup',
+      ],
+      [
+        'Reading guide',
+        'Explain what each number means and what it does not prove.',
+        'Better choices',
+      ],
+    ],
+    fitTitle: 'Measure What You Are Ready to Act On.',
+    fitCopy: [
+      'A good dashboard may have only a few numbers. Each one should help you decide whether to keep, change or investigate something.',
+      'Data will never be perfect, so the limits are explained clearly.',
+    ],
+    fit: [
+      'You run adverts or campaigns',
+      'You need to track enquiries or sales',
+      'Your reports do not agree',
+      'You want one simple view',
+    ],
+    faqs: [
+      [
+        'Do you use Google Analytics?',
+        'Yes, when it fits your needs. Other tools may be better for simple or privacy-focused reports.',
+      ],
+      [
+        'Can you track form enquiries?',
+        'Usually. The form must provide a clear signal when it has been sent.',
+      ],
+      [
+        'Why do tools show different numbers?',
+        'They count visits, people and sales in different ways. Consent and blockers also affect results.',
+      ],
+      ['Can you combine several sources?', 'Yes, when the tools provide suitable data access.'],
+      [
+        'Can you recover past data?',
+        'Not if it was never collected. Good tracking starts building history from setup.',
+      ],
+    ],
+    cta: 'Want Website Numbers You Can Understand?',
+    projects: ['born', 'baumgaertner', 'pipePatch'],
+  },
+  {
+    path: 'woocommerce-development',
+    label: 'WooCommerce development',
+    short: 'WordPress stores with flexible products and content.',
+    group: 'platforms',
+    title: 'WooCommerce Stores Built for',
+    accent: 'Control and Growth.',
+    intro:
+      'I build and improve WooCommerce stores for businesses that want strong product pages and full control of their WordPress website. Products, checkout, content and daily store work are planned as one system.',
+    image: 'woocommerce-ecommerce-platform-icon.png',
+    imageAlt: 'WooCommerce platform icon',
+    nodes: ['Catalogue', 'Content', 'Checkout', 'Orders'],
+    benefits: ['Flexible products', 'WordPress content', 'Payment setup', 'Store handover'],
+    problem: 'WooCommerce Is Powerful When Every Plugin Has a Job.',
+    pains: [
+      [
+        'Too many plugins slow the store',
+        'Overlapping tools create conflicts, extra cost and difficult updates.',
+      ],
+      [
+        'The checkout causes problems',
+        'Delivery, tax, payment and email rules must work together.',
+      ],
+      ['Products are hard to manage', 'Poor fields and categories make every update slower.'],
+    ],
+    scope: [
+      [
+        'Store build',
+        'Create shop, category, product, cart and account pages.',
+        'A complete store',
+      ],
+      [
+        'Product setup',
+        'Plan simple, variable, digital or grouped products.',
+        'An organised catalogue',
+      ],
+      ['Checkout setup', 'Connect payment, delivery, tax and order emails.', 'Working orders'],
+      ['Custom design', 'Shape the store to your brand and content.', 'A distinct experience'],
+      ['Plugin review', 'Remove overlap and check important add-ons.', 'A cleaner setup'],
+      ['Order testing', 'Test real buying steps across devices before launch.', 'Fewer surprises'],
+    ],
+    fitTitle: 'WooCommerce Suits Stores That Value Control.',
+    fitCopy: [
+      'It works well when content, custom products and ownership matter. You or your provider must look after hosting and updates.',
+      'If you want a fully managed store, Shopify may be simpler.',
+    ],
+    fit: [
+      'You already use WordPress',
+      'You have detailed product content',
+      'You need flexible features',
+      'You want control of hosting',
+    ],
+    faqs: [
+      [
+        'Can you add a shop to my WordPress site?',
+        'Usually. I first check the theme, hosting and current plugins.',
+      ],
+      [
+        'Can you fix my current store?',
+        'Yes. I review the error and make changes on a safe copy where possible.',
+      ],
+      [
+        'Can I sell digital products?',
+        'Yes. WooCommerce supports downloads and other product types.',
+      ],
+      [
+        'Are extensions included?',
+        'Paid extension fees are listed separately and bought with your approval.',
+      ],
+      ['Can you move me to Shopify?', 'Yes. See my WooCommerce and Shopify migration service.'],
+    ],
+    cta: 'Planning or Improving a WooCommerce Store?',
+    projects: ['pipePatch', 'baumgaertner', 'born'],
+  },
+  {
+    path: 'squarespace-development',
+    label: 'Squarespace development',
+    short: 'Elegant, managed websites that are simple to edit.',
+    group: 'platforms',
+    title: 'Squarespace Websites With',
+    accent: 'More Character and Clarity.',
+    intro:
+      'I plan, design and improve Squarespace websites for small businesses, creators and service brands. The result stays easy to edit while feeling more personal than a standard template.',
+    image: 'squarespace-website-platform-icon.png',
+    imageAlt: 'Squarespace website platform icon',
+    nodes: ['Template', 'Brand', 'Content', 'Launch'],
+    benefits: ['Managed hosting', 'Custom styling', 'Easy editing', 'Built-in tools'],
+    problem: 'A Good Template Still Needs a Clear Story.',
+    pains: [
+      [
+        'The site looks like many others',
+        'Default sections and images do not show what makes your business different.',
+      ],
+      ['Pages feel empty or long', 'Content needs a clear order before it can look good.'],
+      [
+        'Mobile layouts need work',
+        'Blocks that look right on desktop can feel awkward on a phone.',
+      ],
+    ],
+    scope: [
+      [
+        'Site planning',
+        'Organise pages, menus, messages and calls to action.',
+        'A clear structure',
+      ],
+      [
+        'Custom look',
+        'Set type, colour, images and section styles for your brand.',
+        'A distinct site',
+      ],
+      ['Page building', 'Create responsive pages with the built-in editor.', 'Easy updates'],
+      [
+        'Custom code',
+        'Add careful CSS where the standard controls are not enough.',
+        'Better details',
+      ],
+      ['Built-in features', 'Set up forms, scheduling, blog or store tools.', 'Useful functions'],
+      ['Launch and lesson', 'Connect the domain and show you how to edit.', 'Independent control'],
+    ],
+    fitTitle: 'Squarespace Fits Teams That Want Less Upkeep.',
+    fitCopy: [
+      'Hosting and core updates are managed for you. It is a strong choice for focused websites with standard features.',
+      'A complex store or custom system may need a more open platform.',
+    ],
+    fit: [
+      'You want simple editing',
+      'You need a portfolio or service site',
+      'You prefer managed hosting',
+      'Your features are standard',
+    ],
+    faqs: [
+      [
+        'Can you improve my current Squarespace site?',
+        'Yes. I can work on selected pages or the full design.',
+      ],
+      [
+        'Can you add custom code?',
+        'Yes, if your plan supports it and the code remains practical to maintain.',
+      ],
+      [
+        'Can I sell products?',
+        'Yes. I check your product and delivery needs against the available plan.',
+      ],
+      ['Who pays for Squarespace?', 'You keep the account and pay Squarespace directly.'],
+      [
+        'Can you move me to WordPress?',
+        'Yes. The design is rebuilt and suitable content is transferred.',
+      ],
+    ],
+    cta: 'Want a Squarespace Site That Feels Like Yours?',
+    projects: ['agentur', 'samuel', 'bauhelden'],
+  },
+  {
+    path: 'framer-development',
+    label: 'Framer development',
+    short: 'Modern motion-led websites for brands and launches.',
+    group: 'platforms',
+    title: 'Framer Websites With Motion That',
+    accent: 'Supports the Message.',
+    intro:
+      'I design and build Framer websites for startups, portfolios and launches. Motion guides attention, layouts adapt to each screen and your team can still edit the content.',
+    image: 'framer-website-platform-icon.png',
+    imageAlt: 'Framer website platform icon',
+    nodes: ['Concept', 'Layout', 'Motion', 'Publish'],
+    benefits: ['Modern interaction', 'Responsive layouts', 'Content editing', 'Fast publishing'],
+    problem: 'Motion Should Make a Page Clearer, Not Just Busier.',
+    pains: [
+      [
+        'The site looks good but says little',
+        'Strong effects cannot replace a clear offer and useful proof.',
+      ],
+      [
+        'Animation feels slow or distracting',
+        'Too much movement makes pages harder to read and use.',
+      ],
+      [
+        'The template breaks with real content',
+        'Layouts need to handle real titles, images and translations.',
+      ],
+    ],
+    scope: [
+      [
+        'Visual concept',
+        'Create a direction for type, colour, layout and movement.',
+        'A clear style',
+      ],
+      ['Responsive build', 'Set up layouts for desktop, tablet and phone.', 'Reliable screens'],
+      [
+        'Motion design',
+        'Add scroll, hover and page effects with a clear purpose.',
+        'Useful movement',
+      ],
+      [
+        'Content setup',
+        'Create editable collections for projects, posts or teams.',
+        'Easy updates',
+      ],
+      [
+        'Figma handover',
+        'Turn approved Figma designs into working Framer pages.',
+        'Design kept intact',
+      ],
+      [
+        'Launch checks',
+        'Review forms, links, search details and reduced motion.',
+        'A polished launch',
+      ],
+    ],
+    fitTitle: 'Framer Is Strong for Visual Marketing Sites.',
+    fitCopy: [
+      'It suits focused pages, portfolios and launch sites. It is less suited to large stores or complex account systems.',
+      'I will recommend another platform when your features need it.',
+    ],
+    fit: [
+      'You are launching a brand or product',
+      'You want purposeful motion',
+      'You need a modern portfolio',
+      'You want quick publishing',
+    ],
+    faqs: [
+      [
+        'Can you build from my Figma file?',
+        'Yes. I review the responsive behaviour and missing states before building.',
+      ],
+      ['Can I edit the site myself?', 'Yes. Content areas can be set up for simple editing.'],
+      [
+        'Is Framer good for SEO?',
+        'It supports important page settings. Content, structure and links still matter.',
+      ],
+      [
+        'Can people turn animation off?',
+        'The build can respect a visitor’s reduced-motion setting.',
+      ],
+      [
+        'Can Framer run an online store?',
+        'It can link to selling tools, but a store platform may be a better choice.',
+      ],
+    ],
+    cta: 'Have a Framer Idea or Figma Design Ready?',
+    projects: ['born', 'samuel', 'pipePatch'],
+  },
+  {
+    path: 'elementor-divi-development',
+    label: 'Elementor & Divi development',
+    short: 'Cleaner WordPress page-builder sites and repairs.',
+    group: 'platforms',
+    title: 'Elementor and Divi Websites That Stay',
+    accent: 'Clean and Editable.',
+    intro:
+      'I build, repair and redesign WordPress websites with Elementor and Divi. Shared styles, reusable sections and careful responsive settings make the site easier for you to manage.',
+    image: 'elementor-website-builder-icon.png',
+    imageAlt: 'Elementor website builder icon',
+    nodes: ['Styles', 'Templates', 'Pages', 'Editing'],
+    benefits: [
+      'Global styles',
+      'Reusable sections',
+      'Responsive repair',
+      'Client-friendly editing',
+    ],
+    problem: 'Page Builders Become Difficult When Every Page Is Different.',
+    pains: [
+      [
+        'Simple edits break the layout',
+        'Deep sections and one-off styles make changes hard to predict.',
+      ],
+      ['Pages look different from each other', 'Type, spacing and buttons need shared rules.'],
+      [
+        'The mobile view has gaps or overlap',
+        'Tablet and phone settings need their own careful review.',
+      ],
+    ],
+    scope: [
+      [
+        'New website build',
+        'Create a complete WordPress site with a suitable builder.',
+        'An editable site',
+      ],
+      [
+        'Builder redesign',
+        'Refresh current pages without replacing useful features.',
+        'A modern look',
+      ],
+      ['Global styles', 'Set shared type, colour, spacing and buttons.', 'Consistent pages'],
+      [
+        'Reusable templates',
+        'Build headers, footers, cards and page layouts once.',
+        'Faster updates',
+      ],
+      [
+        'Responsive repair',
+        'Fix overflow, spacing and order on smaller screens.',
+        'A better mobile visit',
+      ],
+      ['Speed clean-up', 'Reduce extra sections, widgets and heavy files.', 'Lighter pages'],
+    ],
+    fitTitle: 'A Builder Works Best With Clear Design Rules.',
+    fitCopy: [
+      'Elementor and Divi both make visual editing possible. The better choice often depends on what your site already uses.',
+      'I avoid changing builder unless there is a clear benefit.',
+    ],
+    fit: [
+      'You want visual editing',
+      'You already use Elementor or Divi',
+      'Your mobile layout needs repair',
+      'You need reusable pages',
+    ],
+    faqs: [
+      [
+        'Should I choose Elementor or Divi?',
+        'Both can work well. Your current site, licence and editing style help decide.',
+      ],
+      ['Can you fix only one section?', 'Yes. Focused repairs are welcome.'],
+      [
+        'Can you convert Elementor to Divi?',
+        'The design normally needs to be rebuilt because the builders store content differently.',
+      ],
+      [
+        'Do you work with Divi 5?',
+        'Yes. I check module and plugin support before changing an existing site.',
+      ],
+      [
+        'Are builder licences included?',
+        'Licence costs are agreed separately and should remain under your control.',
+      ],
+    ],
+    cta: 'Need a Better Elementor or Divi Website?',
+    projects: ['baumgaertner', 'bauhelden', 'agentur', 'born'],
+  },
+];
+
+const processes: Record<ServiceGroup, Triple[]> = {
+  websites: [
+    [
+      'Understand and review',
+      'Discuss goals, visitors, content and the current website.',
+      'Clear priorities',
+    ],
+    [
+      'Plan and design',
+      'Agree the structure, key messages and visual direction.',
+      'An approved plan',
+    ],
+    [
+      'Build and refine',
+      'Create the work, review it together and adjust every screen size.',
+      'A working result',
+    ],
+    [
+      'Test and hand over',
+      'Check links, forms, speed and editing before release.',
+      'A confident launch',
+    ],
+  ],
+  systems: [
+    ['Map the process', 'List people, tools, rules, data and the result you need.', 'A shared map'],
+    [
+      'Choose the tools',
+      'Compare features, running costs, access and future needs.',
+      'A sensible setup',
+    ],
+    [
+      'Build in small steps',
+      'Connect one part at a time and review real examples.',
+      'A tested workflow',
+    ],
+    [
+      'Train and monitor',
+      'Explain daily use, errors and the first checks after launch.',
+      'A system you can run',
+    ],
+  ],
+  platforms: [
+    [
+      'Check the fit',
+      'Compare your goals and features with what the platform does well.',
+      'A safe choice',
+    ],
+    ['Design the system', 'Set the pages, shared styles and editing needs.', 'A clear direction'],
+    [
+      'Build and adapt',
+      'Create pages and tools, then refine desktop, tablet and phone.',
+      'A complete website',
+    ],
+    [
+      'Launch and learn',
+      'Test the site, connect the domain and show you how to edit.',
+      'Independent control',
+    ],
+  ],
+};
+const groupNames: Record<ServiceGroup, string> = {
+  websites: 'WEBSITE SERVICES',
+  systems: 'BUSINESS SYSTEMS',
+  platforms: 'WEBSITE PLATFORMS',
+};
+
+export function buildService(s: CompactService): ServicePageData {
+  const name = s.label;
+  return {
+    path: s.path,
+    serviceType: name,
+    eyebrow: `${groupNames[s.group]} · ${name.toUpperCase()}`,
+    heroTitle: s.title,
+    heroAccent: s.accent,
+    intro: s.intro,
+    heroImage: s.image || '',
+    heroImageAlt: s.imageAlt || '',
+    nodes: s.nodes,
+    benefits: s.benefits,
+    challengeEyebrow: 'THE PROBLEM TO SOLVE',
+    challengeTitle: s.problem,
+    challengeIntro: 'These are common signs that it is time for a clearer approach.',
+    challenges: s.pains.map(([title, description]) => ({ title, description })),
+    scopeTitle: 'What Your Project Can Include.',
+    scopeIntro: 'Choose the parts you need. Your quote will list exactly what is included.',
+    services: s.scope.map(([title, description, outcome]) => ({ title, description, outcome })),
+    portfolioTitle: 'Website Work You Can Explore.',
+    portfolioIntro:
+      'These are real website projects. They show related design and development skills; read each case study for the exact platform and work delivered.',
+    projects: s.projects.map((key) => workLibrary[key]),
+    processTitle: 'Four Clear Steps From Idea to Result.',
+    processIntro: 'You know what is happening, what comes next and what needs your approval.',
+    process: processes[s.group].map(([title, description, outcome]) => ({
+      title,
+      description,
+      outcome,
+    })),
+    decisionTitle: s.fitTitle,
+    decisionCopy: s.fitCopy,
+    decisionPoints: s.fit,
+    relatedTitle: 'Explore Services That Work Well Together.',
+    relatedIntro: 'Your project may need one service or a small combination.',
+    faqs: s.faqs.map(([question, answer]) => ({ question, answer })),
+    ctaTitle: s.cta,
+    ctaCopy:
+      'Share your goal, current website and any dates that matter. I will suggest a practical next step.',
+  };
+}

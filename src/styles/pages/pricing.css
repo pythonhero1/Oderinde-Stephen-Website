@@ -5393,3 +5393,19 @@ body {
   --gradient-primary: linear-gradient(120deg, #0c1239 0%, #000 35%, #0c1239 100%);
   --gradient-reverse: linear-gradient(-120deg, #0c1239 0%, #000 65%, #0c1239 100%);
 }
+
+/* Keep every three-card row aligned to the full content width. */
+@media (min-width: 981px) {
+  #main-content .section-2 :is(.row-4, .row-5),
+  #main-content :is(.section-5, .section-6, .section-8) .container:has(> .width-8-24) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+  }
+  #main-content .section-2 :is(.row-4, .row-5) > .column,
+  #main-content :is(.section-5, .section-6, .section-8) .container > .width-8-24 {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+}

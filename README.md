@@ -27,6 +27,7 @@ npm run dev
 | `public/images/`               | Static backgrounds, SVGs and animated images              |
 | `public/fonts/`                | Locally hosted fonts and small icon subsets               |
 | `src/scripts/ui.ts`            | Dependency-free menu, FAQ and workspace-demo interactions |
+| `src/scripts/effects.ts`       | Search and visual effects, loaded after the page          |
 
 The page structures, typography and colors retain the saved design. The previous exported HTML document assembly, generated configuration, vendor scripts, plugin folders and builder metadata have been removed. Some original content sections are still unfinished and marked for review.
 
@@ -34,7 +35,7 @@ The page structures, typography and colors retain the saved design. The previous
 
 Edit the corresponding `.astro` file in `src/content/pages/`. Components describe the layout directly: `PageSection`, `Container`, `Column`, `Heading`, `TextBlock`, `ButtonLink` and `ResponsiveImage`. Update the page's title and search description in `src/content/pages.json`.
 
-Navigation links live in `src/components/site/MenuLinks.astro`. The footer and contact form are their own components. Public profile links and the production origin are in `src/config/site.json`; existing page links use those configured destinations.
+Header, footer, search and sitemap links live in `src/data/navigation.ts`. Service page text lives in `src/data/service-pages.ts` and `src/data/more-services.ts`. The footer and contact form are their own components. Public profile links and the production origin are in `src/config/site.json`; existing page links use those configured destinations.
 
 ## Add a page
 

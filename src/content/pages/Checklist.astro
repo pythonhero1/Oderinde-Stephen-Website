@@ -1,0 +1,89 @@
+---
+import PageCta from '../../components/site/PageCta.astro';
+
+const checks = [
+  ['Your message is clear', 'A new visitor can tell what you do within a few seconds.'],
+  ['Each service has its own page', 'People can read the details of the exact service they need.'],
+  ['The next step is easy to see', 'Important pages have one clear main button.'],
+  ['The site works well on phones', 'Text is easy to read and nothing runs off the screen.'],
+  ['Pages load quickly', 'Main pages feel fast on a normal phone connection.'],
+  ['You show proof', 'Visitors can see real work, reviews or results.'],
+  ['Contact details are easy to find', 'People can contact you from any page.'],
+  ['Forms work', 'You have tested every form and know where messages go.'],
+  ['Search details are complete', 'Every page has a useful title, description and main heading.'],
+  ['Links work', 'There are no dead buttons or missing pages.'],
+  ['The site is kept up to date', 'Software, content and backups are checked often.'],
+  ['You track useful actions', 'You know how many people enquire, book or buy.'],
+];
+---
+
+<article id="page-entry" class="platform-service-page">
+  <section class="service-hero st-hero st-hero-center">
+    <div class="service-container">
+      <div class="service-hero-copy">
+        <p class="service-eyebrow">FREE 12-POINT CHECKLIST</p>
+        <h1>
+          How Ready Is <span>Your Website?</span>
+        </h1>
+        <p class="service-lead">
+          Tick what your website already does well. Your score updates as you go. Your answers stay
+          on this page and are not sent to anyone.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="service-section service-section-reverse">
+    <form class="service-container st-check-layout" data-checklist>
+      <ol class="st-check-list">
+        {checks.map(([title, text]) => (
+          <li>
+            <label>
+              <input type="checkbox" autocomplete="off" />
+              <span>
+                <strong>{title}</strong>
+                <small>{text}</small>
+              </span>
+            </label>
+          </li>
+        ))}
+      </ol>
+      <aside class="st-score">
+        <div class="st-ring" data-ring data-no-translate>
+          0/12
+        </div>
+        <p role="status" data-advice>
+          Tick a box to begin.
+        </p>
+        <a class="service-button service-button-primary" href="/contact/">
+          Ask for a Review
+        </a>
+        <button class="service-button service-button-secondary" type="reset">
+          Start Again
+        </button>
+      </aside>
+    </form>
+  </section>
+  <PageCta title="Want help with the boxes you could not tick?" />
+</article>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-checklist]')!;
+  const ring = form.querySelector<HTMLElement>('[data-ring]')!;
+  const update = () => {
+    const score = form.querySelectorAll('input:checked').length;
+    ring.textContent = `${score}/12`;
+    ring.style.setProperty('--score', String((score / 12) * 100));
+    form.querySelector('[data-advice]')!.textContent =
+      score === 0
+        ? 'Tick a box to begin.'
+        : score < 5
+          ? 'Start with your message, phone layout and contact path.'
+          : score < 9
+            ? 'You have a good base. Fix the missing points one by one.'
+            : score < 12
+              ? 'Strong work. A few small fixes remain.'
+              : 'Excellent. Keep checking your site as it grows.';
+  };
+  form.addEventListener('change', update);
+  form.addEventListener('reset', () => setTimeout(update));
+</script>

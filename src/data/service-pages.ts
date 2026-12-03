@@ -1,3 +1,5 @@
+import { buildService, compactServices } from './more-services';
+
 export type ServiceProject = {
   title: string;
   description: string;
@@ -16,6 +18,7 @@ export type ServicePageData = {
   intro: string;
   heroImage: string;
   heroImageAlt: string;
+  nodes?: string[];
   benefits: string[];
   challengeEyebrow: string;
   challengeTitle: string;
@@ -1078,30 +1081,50 @@ export const servicePages: Record<string, ServicePageData> = {
   },
 };
 
-export const servicePageLinks = [
+for (const service of compactServices) servicePages[service.path] = buildService(service);
+
+export type ServiceLink = {
+  href: string;
+  label: string;
+  description: string;
+  group: 'websites' | 'systems' | 'platforms';
+};
+
+export const servicePageLinks: ServiceLink[] = [
   {
     href: '/wordpress-development/',
     label: 'WordPress design & development',
     description: 'New builds, redesigns and WooCommerce-ready websites.',
+    group: 'platforms',
   },
   {
     href: '/shopify-development/',
     label: 'Shopify design & development',
     description: 'Store builds, theme improvements and conversion-led UX.',
+    group: 'platforms',
   },
   {
     href: '/wix-website-development/',
     label: 'Wix & Wix Studio development',
     description: 'Wix, Studio, Studio Two and Headless solutions.',
+    group: 'platforms',
   },
   {
     href: '/wix-to-wordpress-migration/',
     label: 'Wix to WordPress migration',
     description: 'Content, design, SEO and domain transition planning.',
+    group: 'websites',
   },
   {
     href: '/woocommerce-shopify-migration/',
     label: 'WooCommerce ↔ Shopify migration',
     description: 'Store data, design, integrations and controlled cutover.',
+    group: 'websites',
   },
+  ...compactServices.map((service) => ({
+    href: `/${service.path}/`,
+    label: service.label,
+    description: service.short,
+    group: service.group,
+  })),
 ];
