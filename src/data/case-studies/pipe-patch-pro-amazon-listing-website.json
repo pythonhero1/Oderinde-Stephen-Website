@@ -1,0 +1,973 @@
+[
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 12,
+            "b": [
+              {
+                "p": "CASE STUDY • WORDPRESS • PRODUCT COMMERCE"
+              },
+              {
+                "h": 1,
+                "html": "Pipe Patch Pro WordPress <span>Product Website</span> Development"
+              },
+              {
+                "p": "I developed a standalone WordPress product website for Pipe Patch Pro to showcase three emergency pipe-repair kits, explain their features and provide clear Amazon purchasing options, supported by WooCommerce infrastructure."
+              },
+              {
+                "a": "Visit Live Website",
+                "href": "https://www.pipepatchpro.net/"
+              },
+              {
+                "a": "All Case Studies",
+                "href": "/case-studies/"
+              }
+            ]
+          },
+          {
+            "w": 12,
+            "b": [
+              {
+                "p": ""
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": ""
+              },
+              {
+                "h": 4,
+                "html": "pipepatchpro.net"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cols": [
+          {
+            "w": 6,
+            "b": [
+              {
+                "h": 1,
+                "html": "Product Website"
+              },
+              {
+                "p": ""
+              }
+            ]
+          },
+          {
+            "w": 6,
+            "b": [
+              {
+                "h": 1,
+                "html": "WooCommerce"
+              },
+              {
+                "p": ""
+              }
+            ]
+          },
+          {
+            "w": 6,
+            "b": [
+              {
+                "h": 1,
+                "html": "Amazon Integration"
+              },
+              {
+                "p": ""
+              }
+            ]
+          },
+          {
+            "w": 6,
+            "b": [
+              {
+                "h": 1,
+                "html": "Hostinger Setup"
+              },
+              {
+                "p": ""
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 6,
+            "b": [
+              {
+                "p": ""
+              },
+              {
+                "h": 4,
+                "html": "BUSINESS"
+              },
+              {
+                "h": 3,
+                "html": "Emergency Pipe Repair Kits"
+              }
+            ]
+          },
+          {
+            "w": 6,
+            "b": [
+              {
+                "p": ""
+              },
+              {
+                "h": 4,
+                "html": "PLATFORM"
+              },
+              {
+                "h": 3,
+                "html": "WordPress Product Website"
+              }
+            ]
+          },
+          {
+            "w": 6,
+            "b": [
+              {
+                "p": ""
+              },
+              {
+                "h": 4,
+                "html": "COMMERCE"
+              },
+              {
+                "h": 3,
+                "html": "WooCommerce"
+              }
+            ]
+          },
+          {
+            "w": 6,
+            "b": [
+              {
+                "p": ""
+              },
+              {
+                "h": 4,
+                "html": "INFRASTRUCTURE"
+              },
+              {
+                "h": 3,
+                "html": "Hostinger + Business Email"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 24,
+            "b": [
+              {
+                "h": 2,
+                "html": "FROM THE PROJECT BRIEF"
+              },
+              {
+                "h": 2,
+                "html": "An independent product website that complements Amazon — instead of depending on it."
+              },
+              {
+                "p": "Pipe Patch Pro needed its own web presence for product education, support and multiple purchase pathways."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cols": [
+          {
+            "w": 12,
+            "b": [
+              {
+                "h": 4,
+                "html": "BUSINESS GOAL"
+              },
+              {
+                "h": 3,
+                "html": "Build a standalone sales and support hub around three Pipe Patch Pro repair kits."
+              },
+              {
+                "p": "The client wanted Pipe Patch Pro separated from Amazon while still giving shoppers a direct route to the FMP 888 storefront and a WooCommerce option for direct orders."
+              }
+            ]
+          },
+          {
+            "w": 12,
+            "b": [
+              {
+                "h": 4,
+                "html": "SYSTEM DELIVERED"
+              },
+              {
+                "h": 3,
+                "html": "A WordPress Product Website with a focused landing page, product presentation sections and clear calls to action."
+              },
+              {
+                "p": "The build included Hostinger and WordPress setup, Homeowners, Contractors and Facilities Maintenance kit presentation, How It Works and Build Standards content, FAQ, Amazon review content, business email and WooCommerce onboarding support."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cols": [
+          {
+            "w": 10,
+            "b": [
+              {
+                "h": 4,
+                "html": "PLATFORM &amp; COMMERCE"
+              },
+              {
+                "p": ""
+              },
+              {
+                "h": 4,
+                "html": "WordPress"
+              },
+              {
+                "p": ""
+              },
+              {
+                "h": 4,
+                "html": "WooCommerce"
+              },
+              {
+                "p": ""
+              },
+              {
+                "h": 4,
+                "html": "Hostinger"
+              },
+              {
+                "p": "Amazon storefront links and info@pipepatchpro.net completed the product purchase and support flow."
+              }
+            ]
+          },
+          {
+            "w": 14,
+            "b": [
+              {
+                "h": 4,
+                "html": "DELIVERED OUTCOME"
+              },
+              {
+                "h": 3,
+                "html": "Standalone product platform launched"
+              },
+              {
+                "p": "pipepatchpro.net went live with dedicated product content, Amazon purchase links and a WooCommerce foundation. Direct WooCommerce payment activation remained dependent on the client completing banking and WooPayments onboarding."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 24,
+            "b": [
+              {
+                "h": 2,
+                "html": "DOMAIN MIGRATION &amp; MIGRATE + BUILD"
+              },
+              {
+                "h": 2,
+                "html": "The domain move from Wix delayed the build — but not the product plan."
+              },
+              {
+                "p": "pipepatchpro.net was held at Wix until transfer eligibility, then moved to Hostinger. Development also required access troubleshooting and two-factor authentication coordination before WordPress installation could move forward."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cols": [
+          {
+            "w": 9,
+            "b": [
+              {
+                "h": 4,
+                "html": "BEFORE"
+              },
+              {
+                "h": 3,
+                "html": "Amazon sales without an independent product hub"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Domain locked at Wix during transfer window"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "No standalone WordPress product site"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "No central customer-support inbox"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Product content split across Amazon assets"
+              }
+            ]
+          },
+          {
+            "w": 6,
+            "b": [
+              {
+                "p": ""
+              },
+              {
+                "h": 4,
+                "html": "MIGRATE + BUILD"
+              },
+              {
+                "p": "Transfer<br>Build<br>Connect"
+              }
+            ]
+          },
+          {
+            "w": 9,
+            "b": [
+              {
+                "h": 4,
+                "html": "AFTER"
+              },
+              {
+                "h": 3,
+                "html": "Launch-ready WordPress Product Website"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Domain transferred to Hostinger"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Three kit paths structured"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Amazon + WooCommerce purchase routes"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Business support email created"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 24,
+            "b": [
+              {
+                "h": 2,
+                "html": "WEBSITE ARCHITECTURE"
+              },
+              {
+                "h": 2,
+                "html": "One product story, six conversion-focused sections."
+              },
+              {
+                "p": "The site was organized around the questions buyers need answered before purchase: what it is, how it works, which kit fits, why it is credible, where to buy and how to get support."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cols": [
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 4,
+                "html": "PRODUCT"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Domain transferred to Hostinger"
+              }
+            ]
+          },
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 4,
+                "html": "HOW IT WORKS"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Product overview"
+              }
+            ]
+          },
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 4,
+                "html": "KITS"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "6 / 12 / 20 pack options"
+              }
+            ]
+          },
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 4,
+                "html": "BUILD STANDARDS"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "150 PSI + 304 stainless steel"
+              }
+            ]
+          },
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 4,
+                "html": "REVIEWS"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Amazon customer proof"
+              }
+            ]
+          },
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 4,
+                "html": "SUPPORT"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "FAQ + business email"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 24,
+            "b": [
+              {
+                "h": 2,
+                "html": "PRODUCT RANGE"
+              },
+              {
+                "h": 2,
+                "html": "Three kits for three different maintenance needs."
+              },
+              {
+                "p": "The final website distinguishes the product by user type and repair quantity, using the client-approved kit names, pricing and use cases."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cols": [
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 3,
+                "html": "HOW IT WORKS"
+              },
+              {
+                "h": 4,
+                "html": "HOMEOWNERS"
+              },
+              {
+                "p": "6 PACK · $16.99 · Common household pipes from 1/4\" to 3/4\", hot or cold water, indoors or outside."
+              }
+            ]
+          },
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 3,
+                "html": "↔"
+              },
+              {
+                "h": 4,
+                "html": "CONTRACTORS"
+              },
+              {
+                "p": "12 PACK · $21.99 · Plumbers, handyman services and property managers · 12 repairs."
+              }
+            ]
+          },
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 3,
+                "html": "20 PACK"
+              },
+              {
+                "h": 4,
+                "html": "FACILITIES"
+              },
+              {
+                "p": "20 PACK · $24.95 · Healthcare facilities, schools, office buildings and apartment complexes · 20 repairs."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 24,
+            "b": [
+              {
+                "h": 2,
+                "html": "VISUAL EVIDENCE"
+              },
+              {
+                "h": 2,
+                "html": "Product presentation designed to build confidence before purchase."
+              },
+              {
+                "p": "Use these placeholders for the live homepage, responsive mobile view, kit selector and technical How It Works presentation."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cols": [
+          {
+            "w": 15,
+            "b": [
+              {
+                "p": ""
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": ""
+              },
+              {
+                "h": 4,
+                "html": "pipepatchpro.net"
+              },
+              {
+                "h": 2,
+                "html": "LIVE HOMEPAGE"
+              },
+              {
+                "h": 3,
+                "html": "PRODUCT LIVE HOMEPAGE"
+              },
+              {
+                "p": "ALT: Pipe Patch Pro homepage showing the main product proposition, kit selection and purchase pathways."
+              }
+            ]
+          },
+          {
+            "w": 9,
+            "b": [
+              {
+                "h": 4,
+                "html": "MOBILE VIEW"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "ALT: Pipe Patch Pro mobile layout showing responsive spacing and stacked landing page sections."
+              },
+              {
+                "h": 4,
+                "html": "HOW IT WORKS SECTION"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "ALT: Product overview highlighting the title, cover and reader-facing product presentation block."
+              },
+              {
+                "h": 4,
+                "html": "AUTHOR KITS"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "ALT: 6 / 12 / 20 pack options section presenting Pipe Patch Pro and supporting the overall product website narrative."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 15,
+            "b": [
+              {
+                "h": 2,
+                "html": "PROJECT COMMERCE"
+              },
+              {
+                "p": "<span></span><strong>Hostinger + Business Email</strong>"
+              },
+              {
+                "h": 3,
+                "html": "“Saved me from a major leak!”"
+              },
+              {
+                "p": "<strong>Emily Lindbo</strong><br>Amazon product review"
+              }
+            ]
+          },
+          {
+            "w": 9,
+            "b": [
+              {
+                "h": 4,
+                "html": "MWRITES"
+              },
+              {
+                "h": 3,
+                "html": "5.0 / 5"
+              },
+              {
+                "h": 4,
+                "html": "JOHN S."
+              },
+              {
+                "h": 3,
+                "html": "5.0 / 5"
+              },
+              {
+                "h": 4,
+                "html": "EMILY LINDBO"
+              },
+              {
+                "h": 3,
+                "html": "5.0 / 5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 24,
+            "b": [
+              {
+                "h": 2,
+                "html": "THE OUTCOME"
+              },
+              {
+                "h": 2,
+                "html": "A standalone Pipe Patch Pro site that complements Amazon and supports direct sales."
+              },
+              {
+                "p": "The final website gave Pipe Patch Pro its own brand home, clearer product education and multiple buying paths while keeping the owner able to update images and content."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cols": [
+          {
+            "w": 10,
+            "b": [
+              {
+                "h": 3,
+                "html": "Hostinger + Business Email"
+              },
+              {
+                "h": 4,
+                "html": "DELIVERED SOLUTION"
+              },
+              {
+                "p": "pipepatchpro.net launched on WordPress and Hostinger with three product tiers, Amazon storefront routes, WooCommerce infrastructure and a dedicated support mailbox."
+              }
+            ]
+          },
+          {
+            "w": 14,
+            "b": [
+              {
+                "h": 4,
+                "html": "DOMAIN"
+              },
+              {
+                "p": "Transferred to Hostinger"
+              },
+              {
+                "h": 4,
+                "html": "COMMERCE"
+              },
+              {
+                "p": "Amazon + WooCommerce"
+              },
+              {
+                "h": 4,
+                "html": "SUPPORT"
+              },
+              {
+                "p": "info@pipepatchpro.net"
+              },
+              {
+                "h": 4,
+                "html": "EDITABLE"
+              },
+              {
+                "p": "Client can update images"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 24,
+            "b": [
+              {
+                "h": 2,
+                "html": "KEEP EXPLORING"
+              },
+              {
+                "h": 2,
+                "html": "From project delivery to the next useful step."
+              },
+              {
+                "p": "The case study connects directly to the website service, a related insight and the live project."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cols": [
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 4,
+                "html": "SERVICE"
+              },
+              {
+                "h": 3,
+                "html": "Product Website Development"
+              },
+              {
+                "p": "WordPress product websites with clear offer architecture, trust content, commerce setup and conversion paths."
+              },
+              {
+                "a": "Open",
+                "href": "/business-website-solutions/"
+              }
+            ]
+          },
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 4,
+                "html": "INSIGHT"
+              },
+              {
+                "h": 3,
+                "html": "How to Structure a Product Website Beyond a Marketplace"
+              },
+              {
+                "p": "A practical framework for combining product education, direct commerce and marketplace purchase options."
+              },
+              {
+                "a": "Open",
+                "href": "/insights/"
+              }
+            ]
+          },
+          {
+            "w": 8,
+            "b": [
+              {
+                "h": 4,
+                "html": "LIVE PROJECT"
+              },
+              {
+                "h": 3,
+                "html": "Pipe Patch Pro"
+              },
+              {
+                "p": "Open the live Pipe Patch Pro website and review the final product presentation and purchase paths."
+              },
+              {
+                "a": "Open",
+                "href": "https://www.pipepatchpro.net/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rows": [
+      {
+        "cols": [
+          {
+            "w": 14,
+            "b": [
+              {
+                "h": 2,
+                "html": "NEED A PRODUCT WEBSITE THAT SELLS BEYOND A MARKETPLACE?"
+              },
+              {
+                "h": 2,
+                "html": "Build a product site that explains the offer clearly — and gives buyers more than one path to purchase."
+              },
+              {
+                "p": "I create WordPress product websites that combine clear offer architecture, commerce setup, marketplace links and an editable content system."
+              },
+              {
+                "a": "Start a Product Website",
+                "href": "/contact/"
+              }
+            ]
+          },
+          {
+            "w": 10,
+            "b": [
+              {
+                "h": 4,
+                "html": "GOOD FIT FOR PRODUCT BRANDS"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "A standalone product website"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Multiple kits or product variants"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "WooCommerce + marketplace links"
+              },
+              {
+                "p": ""
+              },
+              {
+                "p": "Hosting, business email and support setup"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
