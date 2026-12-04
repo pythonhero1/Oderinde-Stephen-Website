@@ -75,12 +75,25 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-flow]')) {
   whileSeen(box, 2200, () => show(current + 1));
 }
 
-// Four-part wheel: reveal the details for the selected stage.
+// The hand reaches each stage every 4.5 seconds while the wheel is in view.
 for (const box of document.querySelectorAll<HTMLElement>('[data-wheel]')) {
   const parts = [...box.querySelectorAll<SVGGElement>('[data-wheel-seg]')];
   const items = [...box.querySelectorAll<HTMLElement>('[data-wheel-item]')];
   const count = box.querySelector('[data-wheel-count]');
-  const show = (index: number) => {
+  const hand = box.querySelector<HTMLElement>('[data-wheel-hand]');
+  const stageDuration = 4500;
+  let elapsed = 0;
+  let current = -1;
+  let frame = 0;
+  let lastTime: number | undefined;
+
+  const render = () => {
+    const step = elapsed / stageDuration;
+    const index = Math.floor(step);
+    const angle = Number(parts[index].dataset.wheelSeg) + (step - index) * 90;
+    hand?.style.setProperty('--angle', `${angle}deg`);
+    if (index === current) return;
+    current = index;
     parts.forEach((part, at) => {
       part.classList.toggle('is-on', at === index);
       part.setAttribute('aria-pressed', String(at === index));
@@ -89,19 +102,42 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-wheel]')) {
     if (count) count.textContent = String(index + 1).padStart(2, '0');
   };
   parts.forEach((part, index) => {
-    part.addEventListener('click', () => show(index));
-    part.addEventListener('focus', () => show(index));
+    const select = () => {
+      elapsed = index * stageDuration;
+      lastTime = undefined;
+      render();
+    };
+    part.addEventListener('click', select);
+    part.addEventListener('focus', select);
     part.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse' || event.pointerType === 'pen') show(index);
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') select();
     });
     part.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
-      show(index);
+      select();
     });
   });
-  show(0);
+  render();
   box.dataset.ready = '';
+  const tick = (now: number) => {
+    if (still() || document.hidden || box.matches(':hover, :focus-within')) {
+      lastTime = undefined;
+    } else {
+      elapsed = (elapsed + Math.min(now - (lastTime ?? now), 100)) % (parts.length * stageDuration);
+      lastTime = now;
+      render();
+    }
+    frame = requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(
+    ([entry]) => {
+      cancelAnimationFrame(frame);
+      lastTime = undefined;
+      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+    },
+    { threshold: 0.2 },
+  ).observe(box);
 }
 
 // Homepage system demo

@@ -1499,16 +1499,25 @@ a.rx-rating:hover {
   font-size: 1.7rem;
 }
 
-/* Flywheel (interactive four-part wheel) */
+/* Homepage flywheel */
+.rx-wheel-section .rx-head {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.rx-wheel-section .rx-portal-features {
+  margin-top: clamp(24px, 4vw, 40px);
+}
 .rx-wheel {
+  --wheel-gap: clamp(24px, 4vw, 56px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(28px, 5vw, 64px);
+  gap: var(--wheel-gap);
+  max-width: 1040px;
+  margin-inline: auto;
 }
 .rx-wheel-art {
   position: relative;
-  width: min(100%, 500px);
+  width: 100%;
   margin-inline: auto;
 }
 .rx-wheel-art svg {
@@ -1527,15 +1536,32 @@ a.rx-rating:hover {
   outline: none;
 }
 .rx-wheel-band {
-  d: var(--resting);
-  transition: d 0.35s ease;
+  transition: filter 0.25s ease;
 }
 .rx-wheel-seg.is-on .rx-wheel-band {
-  d: var(--expanded);
+  filter: drop-shadow(0 4px 6px color-mix(in srgb, var(--c) 28%, transparent));
 }
 .rx-wheel-seg:focus-visible .rx-wheel-band {
   stroke: var(--rx-ink);
-  stroke-width: 4;
+  stroke-width: 3;
+}
+.rx-wheel-connection {
+  visibility: hidden;
+  fill: var(--c);
+  pointer-events: none;
+}
+.rx-wheel-seg.is-on .rx-wheel-connection {
+  visibility: visible;
+}
+.rx-wheel-connection path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.rx-wheel-connection-bottom {
+  display: none;
 }
 .rx-wheel-direction {
   fill: none;
@@ -1545,45 +1571,52 @@ a.rx-rating:hover {
   stroke-linejoin: round;
   pointer-events: none;
 }
-.rx-wheel-seg.is-on .rx-wheel-direction {
-  stroke: var(--rx-blue);
-}
 .rx-wheel-seg text {
   fill: #fff;
-  font: 750 21px var(--rx-font);
+  font: 750 22px var(--rx-font);
   letter-spacing: 0.06em;
   pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .rx-wheel-band {
-    transition: none;
-  }
-}
-.motion-off .rx-wheel-band {
-  transition: none;
-}
 .rx-wheel-hub {
   position: absolute;
-  inset: 31%;
-  pointer-events: none;
+  inset: 26%;
   display: grid;
-  place-content: center;
-  gap: 4px;
-  border: 2px solid var(--rx-blue-100);
+  place-items: center;
+  isolation: isolate;
+  pointer-events: none;
+  border: 1px solid var(--rx-blue-100);
   border-radius: 50%;
-  background: var(--rx-pale);
-  text-align: center;
+  background: radial-gradient(circle, #fff 36%, var(--rx-pale));
+  box-shadow:
+    inset 0 0 0 6px #ffffffa8,
+    0 8px 24px #162a5510;
 }
-.rx-wheel-hub .lx-lottie {
-  width: 64px;
-  margin: 0 auto;
+.rx-wheel-hand {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform: rotate(var(--angle, -135deg));
+}
+.rx-wheel-hand .rx-wheel-arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48%;
+  transform: translateY(-50%);
 }
 .rx-wheel-hub b {
+  padding: 0.12em 0.19em;
+  border-radius: 50%;
+  background: #fff;
   color: var(--rx-ink);
-  font-size: 15px;
-  line-height: 1.2;
+  font-size: clamp(1.65rem, 4vw, 2.8rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 .rx-wheel-hub small {
+  position: absolute;
+  top: 72%;
   color: var(--rx-mute);
   font-size: 12px;
 }
@@ -1592,15 +1625,17 @@ a.rx-rating:hover {
   gap: 12px;
 }
 .rx-wheel-item {
-  --c: var(--rx-blue);
+  position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 4px 16px;
-  padding: 20px 22px;
-  border: 1px solid var(--rx-line);
-  border-left: 4px solid var(--c);
-  border-radius: 14px;
-  background: #fff;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'label icon' 'title title' 'description description' 'result art';
+  align-items: center;
+  gap: 12px 16px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 2px solid var(--c);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fff 45%, color-mix(in srgb, var(--c) 8%, #fff));
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--c) 12%, transparent);
 }
 /* Share one grid cell so switching stages keeps the layout stable. */
 .rx-wheel[data-ready] .rx-wheel-item {
@@ -1609,22 +1644,70 @@ a.rx-rating:hover {
 .rx-wheel[data-ready] .rx-wheel-item:not(.is-on) {
   visibility: hidden;
 }
-.rx-wheel-item > .rx-icon {
-  grid-row: span 4;
+.rx-wheel-item.is-on::before {
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 100%;
+  width: calc(var(--wheel-gap) + 2px);
+  height: 2px;
+  background: var(--c);
+  content: '';
+  pointer-events: none;
 }
-.rx-wheel-item.is-on {
-  box-shadow: var(--rx-shadow-lg);
-  border-color: var(--c);
+.rx-wheel-item > .rx-icon {
+  grid-area: icon;
+  justify-self: end;
+  background: color-mix(in srgb, var(--c) 12%, #fff);
+}
+.rx-wheel-item .rx-icon img {
+  width: 28px;
+  height: 28px;
 }
 .rx-wheel-tag {
-  color: var(--c) !important;
-  font-size: 12px;
+  grid-area: label;
+  color: color-mix(in srgb, var(--c) 74%, var(--rx-ink)) !important;
+  font-size: 0.82rem;
   font-weight: 750;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.13em;
 }
-.rx-wheel-item p:not(.rx-wheel-tag) {
-  margin: 4px 0 8px;
+.rx-wheel-item h3 {
+  grid-area: title;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.rx-wheel-description {
+  grid-area: description;
   color: var(--rx-mute);
+  line-height: 1.6;
+}
+.rx-wheel-item .rx-pill {
+  grid-area: result;
+  justify-self: start;
+  white-space: normal;
+}
+.rx-wheel-lottie {
+  grid-area: art;
+  width: clamp(58px, 7vw, 92px);
+  justify-self: end;
+}
+@media (max-width: 1080px) {
+  .rx-wheel {
+    max-width: 560px;
+  }
+  .rx-wheel-connection-side {
+    display: none;
+  }
+  .rx-wheel-connection-bottom {
+    display: block;
+  }
+  .rx-wheel-item.is-on::before {
+    top: auto;
+    right: calc(50% - 1px);
+    bottom: 100%;
+    width: 2px;
+    height: calc(var(--wheel-gap) + 2px);
+  }
 }
 
 /* Interactive demo */
@@ -3325,33 +3408,6 @@ a.rx-rating:hover {
 }
 .rx-logos-copy {
   display: contents;
-}
-.rx-wheel-arrow {
-  width: 30px;
-  margin: 0 auto 2px;
-  opacity: 0.8;
-  animation: rx-spin 6s linear infinite;
-}
-@keyframes rx-spin {
-  to {
-    rotate: 360deg;
-  }
-}
-.rx-wheel-hub b {
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  letter-spacing: -0.04em;
-}
-.rx-wheel-lottie {
-  grid-column: 2;
-  width: 88px;
-  margin-top: 6px;
-}
-.rx-wheel-item h3 {
-  font-size: 1.08rem;
-}
-.rx-wheel-item .rx-icon img {
-  width: 28px;
-  height: 28px;
 }
 .rx-hub b {
   font-size: 15px;
