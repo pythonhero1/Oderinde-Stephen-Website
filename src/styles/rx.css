@@ -4473,6 +4473,9 @@ body.portfolio-preview-open {
 .rx-selected-tabs [data-tab-list] {
   border-radius: 18px;
 }
+.rx-selected-tabs + .rx-center {
+  margin-block-start: clamp(24px, 3vw, 40px);
+}
 .rx-selected-tabs [data-tab-list] button {
   min-height: 44px;
   border-radius: 12px;
