@@ -55,6 +55,15 @@ This creates a Markdown draft in `src/content/blog/`. Edit the title, descriptio
 
 Use `## Heading`, `**bold**`, `[link text](https://example.com)` and ordinary Markdown lists. Save a blog image in `public/images/` and reference it as `![Description](/images/my-image.avif)`. For existing page images, add the source to `src/assets/images/` and use `ResponsiveImage`; Astro generates appropriately sized WebP/AVIF versions and reserves their dimensions.
 
+## SEO, reviews and AI search
+
+- **Search titles and descriptions**: in `src/content/pages.json`, `seoTitle` and `seoDescription` change only what search results show; `title` and `description` stay as the visible text. Keep titles under about 60 characters and descriptions between 110 and 160.
+- **Structured data**: `src/components/site/SEO.astro` publishes one connected schema.org graph (person, business, website, page, breadcrumb, plus service, guide, article and FAQ details where they exist). Profile links come from `sameAs` in `src/data/reviews.ts`.
+- **Client reviews**: `src/data/reviews.ts` holds the client quotes and review profiles used on the testimonials, service, guide and location pages. Add only real, documented feedback; never invent quotes, ratings or review counts.
+- **Trust sections**: `src/components/trust/` contains the shared “At a glance” summary, client feedback, relevant work, “Who you will work with” and booking steps used on service and platform pages.
+- **AI assistants**: `/llms.txt` is generated from the page data. `/robots.txt` welcomes search and AI crawlers once `indexable` is `true` in `src/config/site.json` (the preview stays `noindex`).
+- **Location pages**: add a city in `src/data/locations.ts`. Each published entry becomes `/website-developer-<city>/` with its own sitemap, `llms.txt` and schema entries. Write genuinely local copy for every city and keep `draft: true` until it is reviewed.
+
 ## Contact delivery
 
 `src/config/contact.json` contains the verified Formspree endpoint. It delivers enquiries to `Contact@oderindestephen.com`. The form uses native HTML validation, accessible field labels and direct submission to Formspree. No website server or database processes the message.
@@ -66,6 +75,8 @@ Use `## Heading`, `**bold**`, `[link text](https://example.com)` and ordinary Ma
 - A small browser script handles the menu, FAQs and the optional workspace illustration.
 - Images use responsive sizes; below-the-fold images load lazily.
 - Fonts are hosted locally; icon fonts contain only the characters the site uses.
+- The main Inter font file is preloaded so text renders in its final font sooner.
+- `public/_headers` sets Cloudflare caching: hashed build files and fonts for a year, images and animations for 30 days.
 - Build output is checked for unused assets, missing links, legacy dependencies and payload budgets.
 
 `reports/performance.json` records the current homepage payload. `reports/performance-before.json` records the starting export for comparison. These measure file sizes; they are not Lighthouse scores or guarantees of network load time.

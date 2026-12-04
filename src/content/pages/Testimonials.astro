@@ -2,31 +2,12 @@
 import LottieArt from '../../components/site/LottieArt.astro';
 import PageCta from '../../components/site/PageCta.astro';
 import { workLibrary } from '../../data/more-services';
+import { clientQuotes } from '../../data/reviews';
 
 // Only feedback already documented in the published case studies belongs here.
-const quotes = [
-  [
-    'The project was complex: a multi-page, bilingual website with many moving parts and tight timelines around ISPO. Despite challenges, the work continued until we reached a stable and solid end result.',
-    'Reiner Gerstner',
-    workLibrary.born,
-  ],
-  ['Perfekte Lieferung! Vielen Dank!', 'Mark Tittmann', workLibrary.agentur],
-  [
-    'I accepted your price after seeing that the work on Bau-Helden matched what I needed. I hired you for another website.',
-    'Repeat client',
-    workLibrary.baumgaertner,
-  ],
-  [
-    'I’d like a similar style to Bau-Helden — you built that as well.',
-    'Repeat client',
-    workLibrary.bauhelden,
-  ],
-  [
-    'I want a price to add the trilogy page and a couple more pages for the two new books into the website you made.',
-    'Doug Steinman',
-    workLibrary.samuel,
-  ],
-] as const;
+const quotes = clientQuotes.map(
+  (item) => [item.quote, item.name, workLibrary[item.project]] as const,
+);
 ---
 
 <article id="page-entry" class="rx platform-service-page">

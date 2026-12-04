@@ -7,7 +7,8 @@
     "updated": "2026-10-20",
     "component": "Pricing",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Design & Development Pricing | Oderinde Stephen"
   },
   {
     "path": "case-studies",
@@ -17,7 +18,8 @@
     "updated": "2026-10-20",
     "component": "CaseStudies",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Case Studies & Client Projects | Oderinde Stephen"
   },
   {
     "path": "portfolio",
@@ -37,7 +39,8 @@
     "updated": "2026-10-19",
     "component": "Contact",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Contact Oderinde Stephen | Book a Free Website Consultation"
   },
   {
     "path": "business-website-development",
@@ -47,7 +50,8 @@
     "updated": "2026-10-21",
     "component": "BusinessWebsiteDevelopment",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoDescription": "Business website development focused on clear services, responsive design and more enquiries. See real projects and discuss your website with Oderinde Stephen."
   },
   {
     "path": "business-website-solutions",
@@ -67,7 +71,9 @@
     "updated": "2026-11-26",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Website Design & Development | Oderinde Stephen",
+    "seoDescription": "WordPress website design, development and redesign for service businesses. See relevant work, the process and SEO foundations, then request a project review."
   },
   {
     "path": "shopify-development",
@@ -77,7 +83,8 @@
     "updated": "2026-11-26",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoDescription": "Shopify store design, theme customisation and conversion-focused redesign. Improve product discovery, mobile shopping and the route to checkout."
   },
   {
     "path": "wix-website-development",
@@ -87,7 +94,8 @@
     "updated": "2026-11-26",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix & Wix Studio Website Development | Oderinde Stephen"
   },
   {
     "path": "wix-to-wordpress-migration",
@@ -97,7 +105,8 @@
     "updated": "2026-11-26",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoDescription": "Move from Wix to WordPress with planned content, design, SEO, redirects and domain transition, protecting valuable pages while improving the site."
   },
   {
     "path": "woocommerce-shopify-migration",
@@ -107,7 +116,9 @@
     "updated": "2026-11-26",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WooCommerce & Shopify Store Migration | Oderinde Stephen",
+    "seoDescription": "Move your store between WooCommerce and Shopify with data mapping, storefront rebuilding, integrations, SEO redirects, testing and launch support."
   },
   {
     "path": "",
@@ -127,7 +138,8 @@
     "updated": "2026-10-21",
     "component": "CaseStudyPipePatchProAmazonListingWebsite",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Pipe Patch Pro WordPress Product Website Case Study"
   },
   {
     "path": "case-study/samuel-edmond-stone-landing-page",
@@ -137,7 +149,9 @@
     "updated": "2026-09-09",
     "component": "CaseStudySamuelEdmondStoneLandingPage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Samuel Edmond Stone Author Website Case Study",
+    "seoDescription": "How Doug Steinman got a launch-ready author website for the Samuel Edmond Stone / Homeless Trilogy project, and why he came back for more pages."
   },
   {
     "path": "case-study/einbruchschutz-baumgaertner-modernizing-website-redesign-case-study",
@@ -147,7 +161,9 @@
     "updated": "2026-09-03",
     "component": "CaseStudyEinbruchschutzBaumgaertnerModernizingWebsiteRedesignCaseStudy",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Einbruchschutz Baumgaertner WordPress Redesign Case Study",
+    "seoDescription": "A repeat-client WordPress redesign for a German security business: responsive rebuild, on-page SEO, video, Google reviews, staging and migration."
   },
   {
     "path": "case-study/bau-helden-website-redesign-case-study",
@@ -157,7 +173,9 @@
     "updated": "2026-09-03",
     "component": "CaseStudyBauHeldenWebsiteRedesignCaseStudy",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Bau Helden Website Redesign Case Study | Oderinde Stephen",
+    "seoDescription": "A three-page German WordPress redesign, from visual planning to mobile refinement, that became the design reference for the client’s next project."
   },
   {
     "path": "case-study/born-accelerators-case-study-website",
@@ -167,7 +185,9 @@
     "updated": "2026-09-03",
     "component": "CaseStudyBornAcceleratorsCaseStudyWebsite",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "BORN Accelerators Bilingual Website Case Study",
+    "seoDescription": "A bilingual German and English website for a Sport, Health & Tech accelerator, routing startups and investors to the right action while launching on time."
   },
   {
     "path": "case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio",
@@ -177,7 +197,9 @@
     "updated": "2026-09-03",
     "component": "CaseStudyAgenturOstwestTurningAnOutdatedAgencySiteIntoACleanBilingualPortfolio",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Agentur Ostwest Bilingual Portfolio Redesign Case Study",
+    "seoDescription": "A DE/EN WordPress redesign for a German voice-over agency: simpler structure, a stronger portfolio, clearer navigation and easy content updates."
   },
   {
     "path": "privacy",
@@ -196,7 +218,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Redesign Services | Oderinde Stephen"
   },
   {
     "path": "ecommerce-development",
@@ -206,7 +229,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "E-commerce Website Development | Oderinde Stephen"
   },
   {
     "path": "landing-page-design",
@@ -216,7 +240,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Landing Page Design & Development | Oderinde Stephen"
   },
   {
     "path": "website-maintenance",
@@ -226,7 +251,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Maintenance & Support | Oderinde Stephen"
   },
   {
     "path": "website-performance",
@@ -236,7 +262,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Speed & Performance Optimisation | Oderinde Stephen"
   },
   {
     "path": "website-migration",
@@ -246,7 +273,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Migration Services | Oderinde Stephen"
   },
   {
     "path": "lead-generation-systems",
@@ -256,7 +284,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Lead Generation Websites & Systems | Oderinde Stephen"
   },
   {
     "path": "booking-systems",
@@ -266,7 +295,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Online Booking System Setup | Oderinde Stephen"
   },
   {
     "path": "membership-platforms",
@@ -276,7 +306,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Membership Website Development | Oderinde Stephen"
   },
   {
     "path": "learning-platforms",
@@ -286,7 +317,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Online Course & Learning Platforms | Oderinde Stephen"
   },
   {
     "path": "client-portals",
@@ -296,7 +328,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Client Portal Development | Oderinde Stephen"
   },
   {
     "path": "crm-email-integrations",
@@ -306,7 +339,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "CRM & Email Marketing Integrations | Oderinde Stephen"
   },
   {
     "path": "workflow-automation",
@@ -316,7 +350,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Business Workflow Automation | Oderinde Stephen"
   },
   {
     "path": "analytics-dashboards",
@@ -326,7 +361,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Analytics Dashboards | Oderinde Stephen"
   },
   {
     "path": "woocommerce-development",
@@ -336,7 +372,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WooCommerce Store Development | Oderinde Stephen"
   },
   {
     "path": "squarespace-development",
@@ -346,7 +383,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Website Design & Development | Oderinde Stephen"
   },
   {
     "path": "framer-development",
@@ -356,7 +394,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer Website Design & Development | Oderinde Stephen"
   },
   {
     "path": "figma-website-design",
@@ -366,7 +405,8 @@
     "updated": "2026-12-04",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Figma Website Design Services | Oderinde Stephen"
   },
   {
     "path": "elementor-divi-development",
@@ -376,7 +416,8 @@
     "updated": "2026-12-03",
     "component": "PlatformServicePage",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Elementor & Divi Website Development | Oderinde Stephen"
   },
   {
     "path": "services",
@@ -396,7 +437,8 @@
     "updated": "2026-12-03",
     "component": "About",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "About Oderinde Stephen, London Website Developer"
   },
   {
     "path": "how-i-work",
@@ -406,7 +448,8 @@
     "updated": "2026-12-03",
     "component": "HowIWork",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "How I Work: A 4-Step Website Process | Oderinde Stephen"
   },
   {
     "path": "testimonials",
@@ -416,7 +459,9 @@
     "updated": "2026-12-03",
     "component": "Testimonials",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Client Testimonials & Reviews | Oderinde Stephen",
+    "seoDescription": "Read real feedback from clients of London website developer Oderinde Stephen, with a link to the case study behind every quote."
   },
   {
     "path": "website-results",
@@ -426,7 +471,9 @@
     "updated": "2026-12-03",
     "component": "Results",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Results From Real Client Projects | Oderinde Stephen",
+    "seoDescription": "See the outcomes of real website projects by Oderinde Stephen, with the case study behind each result and what changed after launch."
   },
   {
     "path": "faq",
@@ -436,7 +483,9 @@
     "updated": "2026-12-03",
     "component": "Faq",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Design & Development FAQ | Oderinde Stephen",
+    "seoDescription": "Clear answers about website cost, timelines, platforms, content, SEO and support from London website developer Oderinde Stephen."
   },
   {
     "path": "website-checklist",
@@ -495,7 +544,8 @@
     "type": "collection",
     "component": "Insights",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoDescription": "Practical guides on business websites, e-commerce, SEO, website speed and choosing a platform, written by website developer Oderinde Stephen."
   },
   {
     "path": "platforms",
@@ -505,7 +555,9 @@
     "updated": "2026-12-04",
     "component": "Platforms",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Platform Guides: WordPress, Shopify, Wix & More",
+    "seoDescription": "Plain-language guides to WordPress, WooCommerce, Shopify, Wix, Squarespace, Framer, Elementor, Divi, Figma and n8n, and how Stephen can help on each."
   },
   {
     "path": "platforms/wordpress",
@@ -515,7 +567,8 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is WordPress? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/woocommerce",
@@ -525,7 +578,8 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is WooCommerce? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/shopify",
@@ -535,7 +589,8 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is Shopify? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/wix",
@@ -545,7 +600,8 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is Wix? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/wix-studio",
@@ -555,7 +611,8 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is Wix Studio? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/squarespace",
@@ -565,7 +622,8 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is Squarespace? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/framer",
@@ -575,7 +633,8 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is Framer? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/elementor",
@@ -585,7 +644,8 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is Elementor? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/divi",
@@ -595,7 +655,8 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is Divi? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/figma",
@@ -605,7 +666,8 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is Figma? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/n8n",
@@ -615,6 +677,7 @@
     "updated": "2026-12-04",
     "component": "PlatformGuide",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "What Is n8n? A Guide for Businesses | Oderinde Stephen"
   }
 ]

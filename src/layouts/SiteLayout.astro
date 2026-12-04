@@ -18,6 +18,13 @@ const { page, stylesheet, bodyClass } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
     <SEO page={page} />
+    <link
+      rel="preload"
+      href="/fonts/font-UcCo3FwrK3iLTcviYwYZ8UA3.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" type="image/avif" href="/favicon.avif" />
     <link rel="stylesheet" href={foundation} />
     {stylesheet && <link rel="stylesheet" href={stylesheet} />}

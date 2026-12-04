@@ -1,11 +1,13 @@
 ---
 import { getCollection, render } from 'astro:content';
-import pageManifest from '../content/pages.json';
+import basePages from '../content/pages.json';
+import { locationManifest } from '../data/locations';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Insights from '../components/site/Insights.astro';
 import ResponsiveImage from '../components/content/ResponsiveImage.astro';
 
 export async function getStaticPaths() {
+  const pageManifest = [...basePages, ...locationManifest];
   const components = import.meta.glob('../content/pages/*.astro', {
     eager: true,
     import: 'default',

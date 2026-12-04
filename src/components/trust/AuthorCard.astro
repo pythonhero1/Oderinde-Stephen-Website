@@ -1,0 +1,91 @@
+---
+// "Who you will work with": the experience, identity and accountability behind a page (E-E-A-T).
+// Every fact here is taken from the About page, the site settings and the case studies.
+import site from '../../config/site.json';
+import pages from '../../content/pages.json';
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+import { platformGuides } from '../../data/platforms';
+
+interface Props {
+  updated?: string;
+  cloud?: boolean;
+}
+const { updated, cloud = true } = Astro.props;
+const caseStudies = pages.filter((page) => page.type === 'project').length;
+const date = updated
+  ? new Date(`${updated}T00:00:00`).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    })
+  : undefined;
+const profiles = [
+  ['LinkedIn', site.linkedin],
+  ['Upwork', site.upwork],
+  ['Fiverr', site.fiverr],
+];
+---
+
+<section class:list={['rx-section', { 'rx-cloud': cloud }]} aria-labelledby="author-card-title">
+  <div class="rx-wrap">
+    <div class="tg-author rx-reveal">
+      <div class="tg-author-photo">
+        <ResponsiveImage
+          source="oderinde-stephen-cms-developer-portrait-picture.avif"
+          alt="Portrait of Stephen Oderinde"
+          sizes="(max-width: 760px) 60vw, 280px"
+        />
+      </div>
+      <div class="tg-author-copy">
+        <p class="rx-eyebrow">WHO YOU WILL WORK WITH</p>
+        <h2 id="author-card-title">
+          Hi, I’m Stephen. <span>Here’s who you’ll work with.</span>
+        </h2>
+        <p>
+          I’m a website developer based in London, working with clients worldwide. I build business
+          websites, online stores and connected digital tools, and I help businesses turn ideas into
+          websites that explain their value and help customers take action.
+        </p>
+        <ul class="tg-author-facts">
+          <li>
+            <b>{caseStudies}</b>
+            <span>
+              documented <a href="/case-studies/">case studies</a> with full project context
+            </span>
+          </li>
+          <li>
+            <b>{platformGuides.length}</b>
+            <span>
+              website platforms and tools explained in my <a href="/platforms/">platform guides</a>
+            </span>
+          </li>
+          <li>
+            <b>4</b>
+            <span>
+              clear project steps, explained in <a href="/how-i-work/">how I work</a>
+            </span>
+          </li>
+        </ul>
+        <p class="tg-author-links">
+          <a class="rx-link" href="/about/">
+            More about me
+          </a>
+          {profiles.map(([name, href]) => (
+            <a href={href} target="_blank" rel="noopener noreferrer me">
+              {name}
+            </a>
+          ))}
+        </p>
+        <p class="tg-byline">
+          Written and reviewed by <a href="/about/">Oderinde Stephen</a>, website developer.
+          {date && (
+            <>
+              {' '}
+              Last updated <time datetime={updated}>{date}</time>.
+            </>
+          )}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

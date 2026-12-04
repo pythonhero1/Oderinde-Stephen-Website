@@ -1,0 +1,153 @@
+---
+// "Website developer in <city>" pages, built from src/data/locations.ts.
+import site from '../../config/site.json';
+import LottieArt from '../../components/site/LottieArt.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import AtAGlance from '../../components/trust/AtAGlance.astro';
+import ClientProof from '../../components/trust/ClientProof.astro';
+import AuthorCard from '../../components/trust/AuthorCard.astro';
+import ConsultSteps from '../../components/trust/ConsultSteps.astro';
+import ProjectCards from '../../components/trust/ProjectCards.astro';
+import { locations, locationPath } from '../../data/locations';
+import { servicePageLinks } from '../../data/service-pages';
+import { workLibrary } from '../../data/more-services';
+
+const slug = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
+const location = locations.find((item) => locationPath(item) === slug);
+if (!location) throw new Error(`Missing location data for ${slug}`);
+const allServices = [
+  {
+    href: '/business-website-development/',
+    label: 'Business website development',
+    description: 'Clear, fast websites that turn visitors into enquiries.',
+  },
+  ...servicePageLinks,
+];
+const services = location.services
+  .map((href) => allServices.find((item) => item.href === href))
+  .filter((item) => item !== undefined);
+const projects = Object.values(workLibrary);
+---
+
+<article id="page-entry" class="rx location-page">
+  <section class="rx-hero rx-hero-center">
+    <i class="rx-ribbon" aria-hidden="true"></i>
+    <div class="rx-wrap">
+      <div class="rx-hero-copy">
+        <LottieArt name="website" />
+        <p class="rx-eyebrow">
+          {location.city.toUpperCase()} · {location.country.toUpperCase()}
+        </p>
+        <h1>
+          Website Developer in <span>{location.city}.</span>
+        </h1>
+        <p class="rx-lead">{location.intro}</p>
+        <div class="rx-actions">
+          <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
+            Book a Free Consultation
+          </a>
+          <a class="rx-btn rx-btn-line" href="#services">
+            See How I Can Help
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <AtAGlance
+    question={`Looking for a website developer in ${location.city}?`}
+    answer={`${site.name} is a website developer based in London who builds business websites, online stores and automation for ${location.city} businesses and clients worldwide. Every project starts with a free consultation, so you know the scope, timeline and price first.`}
+    items={[
+      ['Based in', 'London, United Kingdom'],
+      ['Serving', `${location.city}, ${location.region} and clients worldwide`],
+      ['Services', services.slice(0, 4).map((item) => item.label)],
+      ['How to start', 'A free consultation call, then a clear scope, timeline and price'],
+    ]}
+  />
+
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow={`WEBSITES FOR ${location.city.toUpperCase()} BUSINESSES`}
+        lead={`What matters when you build or improve a website for customers in ${location.city}.`}
+      >
+        Built for how {location.city} <span>customers choose.</span>
+      </SectionHead>
+      <div class="rx-grid rx-cols-3">
+        {location.localNotes.map(([title, text]) => (
+          <div class="rx-card rx-reveal">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" id="services">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="HOW I CAN HELP"
+        lead="Each service page explains what is included, how the project runs and what it costs to start."
+      >
+        Website services for <span>{location.city} businesses.</span>
+      </SectionHead>
+      <div class="rx-grid rx-cols-3">
+        {services.map((item) => (
+          <a class="rx-card rx-reveal" href={item.href}>
+            <span class="rx-num">SERVICE</span>
+            <h3>{item.label}</h3>
+            <p>{item.description}</p>
+            <span class="rx-link">Explore the service</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProjectCards projects={projects} topic="website" />
+  <ClientProof caseStudies={projects.map((project) => project.caseStudy)} cloud />
+
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <SectionHead eyebrow="FREQUENTLY ASKED QUESTIONS">
+        Questions from <span>{location.city} businesses.</span>
+      </SectionHead>
+      <div class="rx-faq-list pg-faq">
+        {location.faqs.map(([question, answer]) => (
+          <details class="rx-details">
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <AuthorCard updated={location.updated} />
+
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <div class="rx-cta rx-reveal">
+        <LottieArt name="rocket" />
+        <p class="rx-eyebrow">READY TO START?</p>
+        <h2>
+          Let’s plan your <span>{location.city}</span> website.
+        </h2>
+        <p class="rx-lead">
+          Tell me about your business and what the website needs to do. You will get a clear
+          recommendation and next step.
+        </p>
+        <ConsultSteps />
+        <div class="rx-actions">
+          <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
+            Book a Free Consultation
+          </a>
+          <a class="rx-btn rx-btn-line" href="/contact/">
+            Send a Project Brief
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>

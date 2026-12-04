@@ -1,11 +1,12 @@
 import { getCollection } from 'astro:content';
 import pages from '../content/pages.json';
 import site from '../config/site.json';
+import { locationManifest } from '../data/locations';
 
 export async function GET() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   const entries = [
-    ...pages.map((page) => ({ path: page.path, updated: page.updated })),
+    ...[...pages, ...locationManifest].map((page) => ({ path: page.path, updated: page.updated })),
     ...posts.map((post) => ({
       path: post.data.slug,
       updated: post.data.updated?.toISOString().slice(0, 10),

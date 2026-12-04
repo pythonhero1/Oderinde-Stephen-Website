@@ -1,0 +1,39 @@
+---
+// What happens after a visitor books, shown inside a closing call to action.
+import site from '../../config/site.json';
+
+interface Props {
+  button?: boolean;
+}
+const { button = false } = Astro.props;
+const steps = [
+  ['Book a free call', 'Pick a time that suits you. No preparation is needed.'],
+  [
+    'Talk through your goals',
+    'We discuss your business, your current website and what must change.',
+  ],
+  [
+    'Get a clear next step',
+    'You receive a recommended scope, timeline and price before any work starts.',
+  ],
+];
+---
+
+<ol class="tg-steps" aria-label="What happens when you book a call">
+  {steps.map(([title, text], index) => (
+    <li>
+      <b>{index + 1}</b>
+      <span>
+        <strong>{title}</strong>
+        {text}
+      </span>
+    </li>
+  ))}
+</ol>
+{button && (
+  <p class="tg-book">
+    <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
+      Book a Free Consultation
+    </a>
+  </p>
+)}

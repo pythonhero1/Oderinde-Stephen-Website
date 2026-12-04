@@ -1,0 +1,40 @@
+---
+// Answer-first summary placed under a page hero. It gives readers, search engines and AI
+// assistants a short, quotable answer and the key facts of the page in one place.
+interface Props {
+  question: string;
+  answer: string;
+  items: [label: string, value: string | string[]][];
+}
+const { question, answer, items } = Astro.props;
+---
+
+<section class="rx-section is-tight tg-glance-section" aria-labelledby="at-a-glance-title">
+  <div class="rx-wrap">
+    <div class="tg-glance rx-reveal">
+      <div class="tg-glance-answer">
+        <p class="rx-eyebrow">AT A GLANCE</p>
+        <h2 id="at-a-glance-title">{question}</h2>
+        <p>{answer}</p>
+      </div>
+      <dl class="tg-glance-facts">
+        {items.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>
+              {Array.isArray(value) ? (
+                <ul>
+                  {value.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                value
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
