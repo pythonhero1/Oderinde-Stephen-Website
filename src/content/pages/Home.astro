@@ -552,7 +552,14 @@ const prices = [
       </SectionHead>
       <div class="rx-builder rx-reveal" data-builder data-no-tilt>
         <div class="rx-builder-map">
-          <svg aria-hidden="true"></svg>
+          <svg aria-hidden="true">
+            <defs>
+              <linearGradient id="rx-builder-signal" gradientUnits="userSpaceOnUse" x2="100%">
+                <stop stop-color="#2563eb" />
+                <stop offset="1" stop-color="#0891b2" />
+              </linearGradient>
+            </defs>
+          </svg>
           <div class="rx-hub" data-hub>
             <LottieArt name="platform" />
             <b>Your business</b>
