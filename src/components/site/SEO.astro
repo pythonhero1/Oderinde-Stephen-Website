@@ -1,76 +1,234 @@
 ---
+// Page metadata and structured data (schema.org JSON-LD) for search engines and AI assistants.
+// Every page shares one connected graph: the person (Stephen), the business and the website,
+// plus a node for the page itself, its breadcrumb and, where the page has them, its service
+// details and FAQs. Facts come from site.json and the page data; nothing here is invented.
 import site from '../../config/site.json';
 import { servicePages } from '../../data/service-pages';
+import { platformGuides } from '../../data/platforms';
+import { sameAs } from '../../data/reviews';
+import { locations, locationPath } from '../../data/locations';
+
 const { page } = Astro.props;
-const title = page.title.includes(site.name) ? page.title : `${page.title} | ${site.name}`;
+// seoTitle / seoDescription (pages.json) are search-only overrides: they change what search
+// results show without changing the visible page text.
+const title =
+  page.seoTitle ?? (page.title.includes(site.name) ? page.title : `${page.title} | ${site.name}`);
+const description = page.seoDescription ?? page.description;
 const canonical = `${site.origin}/${page.path ? `${page.path}/` : ''}`;
-const baseSchema = {
-  '@context': 'https://schema.org',
-  '@type':
-    page.type === 'post'
-      ? 'BlogPosting'
-      : page.type === 'project'
-        ? 'Article'
-        : page.type === 'service'
-          ? 'Service'
-          : 'WebPage',
-  name: page.title,
-  headline: page.title,
-  description: page.description,
-  url: canonical,
-  author: { '@type': 'Person', name: site.name, url: site.origin },
+const image = `${site.origin}/social-preview.jpg`;
+const id = {
+  person: `${site.origin}/#stephen`,
+  business: `${site.origin}/#business`,
+  website: `${site.origin}/#website`,
+  page: `${canonical}#webpage`,
+  breadcrumb: `${canonical}#breadcrumb`,
 };
+const address = { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' };
+const areaServed = ['United Kingdom', 'Europe', 'United States', 'Canada', 'Australia'];
+
+const person = {
+  '@type': 'Person',
+  '@id': id.person,
+  name: site.name,
+  alternateName: 'Stephen Oderinde',
+  jobTitle: 'Website Developer',
+  description:
+    'London-based website developer building business websites, online stores and connected digital tools for clients worldwide.',
+  url: `${site.origin}/about/`,
+  image,
+  email: site.email,
+  telephone: site.phone,
+  address,
+  worksFor: { '@id': id.business },
+  knowsAbout: [
+    'Website development',
+    'Website design',
+    'E-commerce development',
+    'Search engine optimisation',
+    'Workflow automation',
+    ...platformGuides.map((guide) => guide.name),
+  ],
+  sameAs,
+};
+const business = {
+  '@type': 'ProfessionalService',
+  '@id': id.business,
+  name: site.name,
+  alternateName: 'Oderinde Stephen Web & Digital Solutions',
+  description:
+    'Website design and development, e-commerce, platform migration and business automation for small and growing businesses.',
+  url: site.origin,
+  image,
+  logo: `${site.origin}/favicon.avif`,
+  email: site.email,
+  telephone: site.phone,
+  address,
+  areaServed,
+  founder: { '@id': id.person },
+  sameAs,
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': id.website,
+  name: site.name,
+  url: site.origin,
+  inLanguage: 'en',
+  publisher: { '@id': id.business },
+};
+
+// Breadcrumb trail from the page's section.
+const guide = page.path?.startsWith('platforms/')
+  ? platformGuides.find((item) => `platforms/${item.slug}` === page.path)
+  : undefined;
+const parent =
+  page.type === 'service'
+    ? ['Services', '/services/']
+    : page.type === 'project'
+      ? ['Case Studies', '/case-studies/']
+      : page.type === 'post'
+        ? ['Insights', '/insights/']
+        : guide
+          ? ['Platform Guides', '/platforms/']
+          : undefined;
+const crumbs = [
+  ['Home', '/'],
+  ...(parent ? [parent] : []),
+  ...(page.path ? [[guide?.name || page.title, `/${page.path}/`]] : []),
+];
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  '@id': id.breadcrumb,
+  itemListElement: crumbs.map(([name, path], index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    item: `${site.origin}${path}`,
+  })),
+};
+
+const webPage = {
+  '@type':
+    page.path === 'about' ? 'AboutPage' : page.path === 'contact' ? 'ContactPage' : 'WebPage',
+  '@id': id.page,
+  url: canonical,
+  name: title,
+  description: description,
+  inLanguage: 'en',
+  isPartOf: { '@id': id.website },
+  breadcrumb: { '@id': id.breadcrumb },
+  primaryImageOfPage: { '@type': 'ImageObject', url: image },
+  ...(page.updated && { dateModified: page.updated }),
+  ...(page.path === '' || page.path === 'about'
+    ? { about: { '@id': id.person }, mainEntity: { '@id': id.person } }
+    : { author: { '@id': id.person }, reviewedBy: { '@id': id.person } }),
+};
+
+const faqPage = (faqs: [string, string][]) => ({
+  '@type': 'FAQPage',
+  '@id': `${canonical}#faq`,
+  mainEntity: faqs.map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+});
+
+const extra: Record<string, unknown>[] = [];
 const serviceData = page.type === 'service' ? servicePages[page.path] : undefined;
-const schema = serviceData
-  ? [
+if (serviceData) {
+  extra.push({
+    '@type': 'Service',
+    '@id': `${canonical}#service`,
+    name: page.title,
+    serviceType: serviceData.serviceType,
+    description: description,
+    url: canonical,
+    provider: { '@id': id.business },
+    areaServed,
+    mainEntityOfPage: { '@id': id.page },
+  });
+  extra.push(faqPage(serviceData.faqs.map((faq) => [faq.question, faq.answer])));
+} else if (page.type === 'location') {
+  const location = locations.find((item) => locationPath(item) === page.path);
+  if (location)
+    extra.push(
       {
-        ...baseSchema,
-        serviceType: serviceData.serviceType,
-        provider: {
-          '@type': 'Person',
-          name: site.name,
-          url: site.origin,
-          email: site.email,
+        '@type': 'Service',
+        '@id': `${canonical}#service`,
+        name: page.title,
+        serviceType: 'Website design and development',
+        description,
+        url: canonical,
+        provider: { '@id': id.business },
+        areaServed: {
+          '@type': 'City',
+          name: location.city,
+          containedInPlace: { '@type': 'Country', name: location.country },
         },
-        areaServed: ['Europe', 'United Kingdom', 'United States', 'Canada', 'Australia'],
+        mainEntityOfPage: { '@id': id.page },
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: serviceData.faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-        })),
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: site.origin },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Website Solutions',
-            item: `${site.origin}/business-website-solutions/`,
-          },
-          { '@type': 'ListItem', position: 3, name: page.title, item: canonical },
-        ],
-      },
-    ]
-  : baseSchema;
+      faqPage(location.faqs),
+    );
+} else if (guide) {
+  extra.push({
+    '@type': 'Article',
+    '@id': `${canonical}#article`,
+    headline: page.title,
+    description: description,
+    about: { '@type': 'Thing', name: guide.name },
+    author: { '@id': id.person },
+    publisher: { '@id': id.business },
+    image,
+    ...(page.updated && { dateModified: page.updated }),
+    mainEntityOfPage: { '@id': id.page },
+  });
+  extra.push(faqPage(guide.faqs));
+} else if (page.type === 'post' || page.type === 'project') {
+  extra.push({
+    '@type': page.type === 'post' ? 'BlogPosting' : 'Article',
+    '@id': `${canonical}#article`,
+    headline: page.title,
+    description: description,
+    author: { '@id': id.person },
+    publisher: { '@id': id.business },
+    image,
+    ...(page.updated && { dateModified: page.updated }),
+    mainEntityOfPage: { '@id': id.page },
+  });
+}
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [person, business, website, webPage, breadcrumb, ...extra],
+};
+const robots = site.indexable
+  ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  : 'noindex, follow';
 ---
 
 <title>{title}</title>
-<meta name="description" content={page.description} />
-<meta name="robots" content={site.indexable ? 'index, follow' : 'noindex, follow'} />
+<meta name="description" content={description} />
+<meta name="author" content={site.name} />
+<meta name="robots" content={robots} />
 <link rel="canonical" href={canonical} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="en_GB" />
 <meta property="og:type" content={page.type === 'post' ? 'article' : 'website'} />
 <meta property="og:title" content={title} />
-<meta property="og:description" content={page.description} />
+<meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta property="og:image" content={`${site.origin}/social-preview.avif`} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1024" />
+<meta property="og:image:height" content="768" />
+<meta
+  property="og:image:alt"
+  content="Oderinde Stephen, website developer, with the platforms he builds on"
+/>
+{page.updated && <meta property="article:modified_time" content={page.updated} />}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={page.description} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for AI assistants" />
 <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />

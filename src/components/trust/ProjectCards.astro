@@ -1,0 +1,78 @@
+---
+// Case-study cards for pages that are not service pages (for example the platform guides).
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+import SectionHead from '../ui/SectionHead.astro';
+import type { ServiceProject } from '../../data/service-pages';
+
+interface Props {
+  projects: ServiceProject[];
+  topic: string;
+  cloud?: boolean;
+}
+const { projects, topic, cloud = false } = Astro.props;
+const isInternal = (url: string) => url.startsWith('/');
+// Same live-site preview the service pages use when a project has no stored image.
+const screenshotUrl = (url: string) =>
+  `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200&h=675`;
+---
+
+<section class:list={['rx-section', { 'rx-cloud': cloud }]} aria-labelledby="project-cards-title">
+  <div class="rx-wrap">
+    <SectionHead
+      eyebrow="RELEVANT WORK"
+      id="project-cards-title"
+      lead={`Real projects that show the kind of ${topic} work I deliver. Open a case study for the full story, or visit the live website.`}
+    >
+      See the work <span>before you decide.</span>
+    </SectionHead>
+    <div class="rx-grid rx-cols-3">
+      {projects.slice(0, 3).map((project) => (
+        <article class="rx-card tg-project rx-reveal">
+          {project.image ? (
+            <ResponsiveImage
+              source={project.image}
+              alt={`${project.title} website preview`}
+              sizes="(max-width: 760px) 90vw, 380px"
+            />
+          ) : (
+            !isInternal(project.url) && (
+              <img
+                src={screenshotUrl(project.url)}
+                alt={`${project.title} website homepage preview`}
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            )
+          )}
+          <p class="rx-eyebrow">{project.tag}</p>
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
+          <div class="rx-story-links">
+            {project.caseStudy && (
+              <a class="rx-link" href={project.caseStudy}>
+                Read case study
+              </a>
+            )}
+            {isInternal(project.url) ? (
+              <a class="rx-link" href={project.url}>
+                Explore portfolio
+              </a>
+            ) : (
+              <a class="rx-link" href={project.url} target="_blank" rel="noopener noreferrer">
+                Visit live website
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="rx-center">
+      <a class="rx-btn rx-btn-line" href="/case-studies/">
+        View All Case Studies
+      </a>
+    </p>
+  </div>
+</section>

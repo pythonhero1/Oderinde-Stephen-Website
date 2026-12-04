@@ -1,0 +1,66 @@
+---
+// Real client feedback from the published case studies, plus the public review profiles.
+// Never add invented quotes, ratings or review counts here: see src/data/reviews.ts.
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+import SectionHead from '../ui/SectionHead.astro';
+import { quotesFor, reviewProfiles } from '../../data/reviews';
+
+interface Props {
+  caseStudies?: (string | undefined)[];
+  cloud?: boolean;
+}
+const { caseStudies = [], cloud = false } = Astro.props;
+const quotes = quotesFor(caseStudies);
+---
+
+<section class:list={['rx-section', { 'rx-cloud': cloud }]} aria-labelledby="client-proof-title">
+  <div class="rx-wrap">
+    <SectionHead
+      eyebrow="CLIENT FEEDBACK"
+      id="client-proof-title"
+      lead="Feedback from real clients, taken from the projects documented on this website. Open each case study to see the work behind it."
+    >
+      What clients say <span>after working with me.</span>
+    </SectionHead>
+    <div class="rx-grid rx-cols-3 tg-quotes">
+      {quotes.map((item) => (
+        <figure class="rx-card tg-quote rx-reveal">
+          <span class="tg-quote-mark" aria-hidden="true">
+            “
+          </span>
+          <blockquote>{item.quote}</blockquote>
+          <figcaption>
+            <b>{item.name}</b>
+            <span>
+              {item.work.title} · {item.work.tag}
+            </span>
+          </figcaption>
+          {item.work.caseStudy && (
+            <a class="rx-link" href={item.work.caseStudy}>
+              Read the case study
+            </a>
+          )}
+        </figure>
+      ))}
+    </div>
+    <div class="tg-profiles rx-reveal">
+      <p>
+        Read more feedback on the{' '}
+        <a class="rx-inline-link" href="/testimonials/">
+          testimonials page
+        </a>{' '}
+        or on my public profiles:
+      </p>
+      <ul>
+        {reviewProfiles.map(([name, href, icon]) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              <ResponsiveImage source={icon} alt="" width="24" height="24" sizes="96px" />
+              {name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
