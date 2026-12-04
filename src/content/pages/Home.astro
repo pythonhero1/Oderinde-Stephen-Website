@@ -3,6 +3,7 @@ import site from '../../config/site.json';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import Accordion from '../../components/content/Accordion.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
 
 const half = '(max-width: 900px) 90vw, 600px';
 const googleProfile =
@@ -268,73 +269,100 @@ const stories = {
     'Lead added',
   ],
 };
+// The four stages as ring segments for the interactive wheel.
+const colors = ['#2563eb', '#0d9488', '#a23ba0', '#16a34a'];
+const point = (r: number, angle: number) => {
+  const a = (angle * Math.PI) / 180;
+  return [250 + r * Math.cos(a), 250 + r * Math.sin(a)].map((n) => n.toFixed(1)).join(' ');
+};
+const wheel = colors.map((color, index) => {
+  const start = -135 + index * 90 + 2;
+  const end = start + 86;
+  const mid = (start + end) / 2;
+  const [x, y] = point(196, mid).split(' ');
+  return {
+    color,
+    x,
+    y,
+    path: `M${point(250, start)} A250 250 0 0 1 ${point(250, end)} L${point(142, end)} A142 142 0 0 0 ${point(142, start)}Z`,
+  };
+});
+const prices = [
+  ['Business Websites', 450, '/business-website-development/'],
+  ['E-commerce', 250, '/ecommerce-development/'],
+  ['Redesigns', 400, '/website-redesign/'],
+  ['Digital Solutions', 700, '/services/'],
+];
 ---
 
-<article id="page-entry" class="lx-home">
-  <section class="lx-hero">
-    <div class="lx-wrap lx-hero-grid">
-      <div class="lx-hero-copy">
-        <p class="lx-eyebrow">WEBSITES • E-COMMERCE • AUTOMATION</p>
+<article id="page-entry" class="rx rx-home">
+  <section class="rx-hero">
+    <i class="rx-ribbon" aria-hidden="true"></i>
+    <div class="rx-wrap rx-hero-grid">
+      <div class="rx-hero-copy">
+        <p class="rx-eyebrow">WEBSITES • E-COMMERCE • AUTOMATION</p>
         <h1>
           I build digital systems that help businesses <span>attract customers</span>,{' '}
           <span>sell</span> and <span>grow.</span>
         </h1>
-        <p class="lx-rotate" aria-hidden="true">
+        <p class="rx-rotate" aria-hidden="true">
           I build{' '}
           <b data-words="websites|online stores|booking systems|client portals|automations">
             websites
           </b>
         </p>
-        <p class="lx-lead">
+        <p class="rx-lead">
           From high performing websites and e-commerce platforms to automation and business
           integrations, I build connected systems that solve operational problems and turn your
           digital presence into a working business asset.
         </p>
-        <div class="lx-actions">
-          <a class="lx-btn" href={site.booking}>
+        <div class="rx-actions">
+          <a class="rx-btn" href={site.booking}>
             Book a Strategy Call
           </a>
-          <a class="lx-btn lx-btn-line" href="/case-studies/">
+          <a class="rx-btn rx-btn-line" href="/case-studies/">
             Explore My Work
           </a>
         </div>
       </div>
-      <div class="lx-stage" data-no-tilt>
-        <div class="lx-stage-photo">
-          <ResponsiveImage
-            source="Oderinde-Stephen-human-picture-with-google-wix-shopify-website-logo.avif"
-            alt="Oderinde Stephen presenting WordPress, Shopify and Website Development & Digital Solutions"
-            priority
-            sizes={half}
-          />
-        </div>
-        <div class="lx-float lx-float-a" aria-hidden="true">
-          <LottieArt name="chat" />
-          <span>
-            <b>New enquiry</b>
-            <small>Example</small>
-          </span>
-        </div>
-        <div class="lx-float lx-float-b" aria-hidden="true">
-          <LottieArt name="store" />
-          <span>
-            <b>Order paid</b>
-            <small>Example</small>
-          </span>
-        </div>
-        <div class="lx-float lx-float-c" aria-hidden="true">
-          <LottieArt name="analytics" />
+      <div class="rx-hero-visual">
+        <div class="rx-stage" data-no-tilt>
+          <div class="rx-stage-photo">
+            <ResponsiveImage
+              source="Oderinde-Stephen-human-picture-with-google-wix-shopify-website-logo.avif"
+              alt="Oderinde Stephen presenting WordPress, Shopify and Website Development & Digital Solutions"
+              priority
+              sizes={half}
+            />
+          </div>
+          <div class="rx-float rx-float-a" aria-hidden="true">
+            <LottieArt name="chat" />
+            <span>
+              <b>New enquiry</b>
+              <small>Example</small>
+            </span>
+          </div>
+          <div class="rx-float rx-float-b" aria-hidden="true">
+            <LottieArt name="store" />
+            <span>
+              <b>Order paid</b>
+              <small>Example</small>
+            </span>
+          </div>
+          <div class="rx-float rx-float-c" aria-hidden="true">
+            <LottieArt name="analytics" />
+          </div>
         </div>
       </div>
     </div>
-    <div class="lx-wrap lx-rated">
-      <p class="lx-eyebrow">RATED ON</p>
-      <div class="lx-rated-grid">
+    <div class="rx-wrap rx-rated">
+      <p class="rx-eyebrow">RATED ON</p>
+      <div class="rx-rated-grid">
         {reviews.map(([name, href, icon]) => {
           const Tag = href ? 'a' : 'div';
           return (
             <Tag
-              class="lx-rating"
+              class="rx-rating"
               href={href || undefined}
               target={href ? '_blank' : undefined}
               rel={href ? 'noopener noreferrer' : undefined}
@@ -354,71 +382,73 @@ const stories = {
     </div>
   </section>
 
-  <div class="lx-ticker" data-theme-artwork>
-    <div>
-      {platforms.map((name) => (
-        <span>{name}</span>
+  <div class="rx-logos">
+    <div class="rx-logos-track">
+      {platforms.map((name, index) => (
+        <span>
+          <ResponsiveImage source={tools[index][1]} sizes="96px" />
+          {name}
+        </span>
       ))}
-      <span class="lx-ticker-copy" aria-hidden="true" data-no-translate>
-        {[...platforms, ...platforms, ...platforms].map((name) => (
-          <span>{name}</span>
+      <span class="rx-logos-copy" aria-hidden="true" data-no-translate>
+        {[...platforms, ...platforms, ...platforms].map((name, index) => (
+          <span>
+            <ResponsiveImage source={tools[index % platforms.length][1]} sizes="96px" />
+            {name}
+          </span>
         ))}
       </span>
     </div>
   </div>
 
-  <section class="lx-section">
-    <div class="lx-wrap">
-      <header class="lx-head lx-reveal">
-        <p class="lx-eyebrow">SEE IT WORK</p>
-        <h2>
-          One Click on Your Website. <span>Every Tool Responds.</span>
-        </h2>
-        <p>Pick an example and watch the next steps happen.</p>
-      </header>
-      <div class="lx-demo lx-reveal" data-demo={JSON.stringify(stories)} data-no-tilt>
-        <div class="lx-demo-bar">
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <SectionHead eyebrow="SEE IT WORK" lead="Pick an example and watch the next steps happen.">
+        One Click on Your Website. <span>Every Tool Responds.</span>
+      </SectionHead>
+      <div class="rx-demo rx-reveal" data-demo={JSON.stringify(stories)} data-no-tilt>
+        <div class="rx-demo-bar">
           <div role="group" aria-label="Choose an example">
-            <button type="button" data-story="store" aria-pressed="true">
+            <button type="button" class="rx-seg" data-story="store" aria-pressed="true">
               Online store
             </button>
-            <button type="button" data-story="booking" aria-pressed="false">
+            <button type="button" class="rx-seg" data-story="booking" aria-pressed="false">
               Booking
             </button>
-            <button type="button" data-story="lead" aria-pressed="false">
+            <button type="button" class="rx-seg" data-story="lead" aria-pressed="false">
               Enquiry
             </button>
           </div>
-          <span class="lx-sample">Sample data</span>
-          <button type="button" class="lx-replay" data-replay>
+          <span class="rx-sample">Sample data</span>
+          <button type="button" class="rx-replay" data-replay>
             ↻ Replay
           </button>
         </div>
-        <div class="lx-demo-flow">
-          <div class="lx-demo-card is-live" data-demo-card>
+        <div class="rx-demo-flow">
+          <div class="rx-demo-card is-live" data-demo-card>
             <LottieArt name="website" />
-            <p class="lx-eyebrow">1 · Website</p>
+            <p class="rx-eyebrow">1 · Website</p>
             <h3 data-cell>New order</h3>
             <p data-cell>Running shoes</p>
-            <p class="lx-tick" data-cell>
+            <p class="rx-tick" data-cell>
               Card paid
             </p>
           </div>
-          <LottieArt name="connector" class="lx-link" />
-          <div class="lx-demo-card is-live" data-demo-card>
+          <LottieArt name="connector" class="rx-link-art" />
+          <div class="rx-demo-card is-live" data-demo-card>
             <LottieArt name="automation" />
-            <p class="lx-eyebrow">2 · Automation</p>
+            <p class="rx-eyebrow">2 · Automation</p>
             <h3 data-cell>Send to packing team</h3>
-            <p class="lx-tick" data-cell>
+            <p class="rx-tick" data-cell>
               Order email sent
             </p>
           </div>
-          <LottieArt name="connector" class="lx-link" />
-          <div class="lx-demo-card is-live" data-demo-card>
+          <LottieArt name="connector" class="rx-link-art" />
+          <div class="rx-demo-card is-live" data-demo-card>
             <LottieArt name="analytics" />
-            <p class="lx-eyebrow">3 · Dashboard</p>
+            <p class="rx-eyebrow">3 · Dashboard</p>
             <h3 data-cell>Sale added</h3>
-            <div class="lx-bars" aria-hidden="true">
+            <div class="rx-bars" aria-hidden="true">
               {[38, 55, 46, 70, 60, 82, 96].map((height) => (
                 <i style={`--h:${height}%`}></i>
               ))}
@@ -429,41 +459,60 @@ const stories = {
     </div>
   </section>
 
-  <section class="lx-section lx-soft">
-    <div class="lx-wrap">
-      <header class="lx-head lx-reveal">
-        <p class="lx-eyebrow">YOUR BUSINESS NEEDS MORE THAN A WEBSITE</p>
-        <h2>
-          One Connected System to <span>Attract, Convert, Automate &amp; Scale.</span>
-        </h2>
-        <p>
-          From customer discovery to sales and automation, every solution is designed to help your
-          business operate more efficiently and grow.
-        </p>
-      </header>
-      <div class="lx-flow" data-flow>
-        {stages.map(([tag, title, text, result, icon, art], index) => (
-          <>
-            {index > 0 && (
-              <span class="lx-flow-arrow" aria-hidden="true">
-                <ResponsiveImage source="Flow-Arrow.svg" width="32" height="18" />
-              </span>
-            )}
-            <div class="lx-flow-card" data-flow-step tabindex="0">
-              <div class="lx-flow-top">
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="YOUR BUSINESS NEEDS MORE THAN A WEBSITE"
+        lead="From customer discovery to sales and automation, every solution is designed to help your business operate more efficiently and grow."
+      >
+        One Connected System to <span>Attract, Convert, Automate &amp; Scale.</span>
+      </SectionHead>
+      <div class="rx-wheel rx-reveal" data-wheel data-no-tilt>
+        <div class="rx-wheel-art">
+          <svg viewBox="-20 -20 540 540" aria-hidden="true">
+            {wheel.map((segment, index) => (
+              <g class="rx-wheel-seg" data-wheel-seg={index}>
+                <path d={segment.path} fill={segment.color} />
+                <text x={segment.x} y={segment.y} text-anchor="middle" dominant-baseline="middle">
+                  {stages[index][0]}
+                </text>
+              </g>
+            ))}
+          </svg>
+          <div class="rx-wheel-hub">
+            <ResponsiveImage
+              source="Flow-Arrow.svg"
+              width="32"
+              height="18"
+              class="rx-wheel-arrow"
+            />
+            <b data-wheel-count>01</b>
+            <small>of 04</small>
+          </div>
+        </div>
+        <ol class="rx-wheel-list">
+          {stages.map(([tag, title, text, result, icon, art], index) => (
+            <li
+              class="rx-wheel-item"
+              data-wheel-item={index}
+              tabindex="0"
+              style={`--c:${wheel[index].color}`}
+            >
+              <span class="rx-icon">
                 <ResponsiveImage source={icon} width="40" height="40" />
-                <b>{String(index + 1).padStart(2, '0')}</b>
-              </div>
-              <LottieArt name={art} />
-              <p class="lx-eyebrow">{tag}</p>
+              </span>
+              <p class="rx-wheel-tag">
+                {String(index + 1).padStart(2, '0')} · {tag}
+              </p>
               <h3>{title}</h3>
               <p>{text}</p>
-              <span class="lx-pill">{result}</span>
-            </div>
-          </>
-        ))}
+              <span class="rx-pill">{result}</span>
+              <LottieArt name={art} class="rx-wheel-lottie" />
+            </li>
+          ))}
+        </ol>
       </div>
-      <ul class="lx-strengths lx-reveal">
+      <ul class="rx-portal-features rx-reveal">
         {strengths.map((name) => (
           <li>{name}</li>
         ))}
@@ -471,30 +520,25 @@ const stories = {
     </div>
   </section>
 
-  <section class="lx-section">
-    <div class="lx-wrap">
-      <header class="lx-head lx-reveal">
-        <p class="lx-eyebrow">CONNECTED SOLUTIONS</p>
-        <h2>
-          Connected Digital Solutions <span>Built Around Your Business.</span>
-        </h2>
-        <p>
-          From business websites and e-commerce stores to booking systems, CRM integrations and
-          automation, we build the digital tools your business needs today and connect more as you
-          grow.
-        </p>
-      </header>
-      <div class="lx-builder lx-reveal" data-builder data-no-tilt>
-        <div class="lx-builder-map">
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="CONNECTED SOLUTIONS"
+        lead="From business websites and e-commerce stores to booking systems, CRM integrations and automation, we build the digital tools your business needs today and connect more as you grow."
+      >
+        Connected Digital Solutions <span>Built Around Your Business.</span>
+      </SectionHead>
+      <div class="rx-builder rx-reveal" data-builder data-no-tilt>
+        <div class="rx-builder-map">
           <svg aria-hidden="true"></svg>
-          <div class="lx-hub" data-hub>
+          <div class="rx-hub" data-hub>
             <LottieArt name="platform" />
             <b>Your business</b>
           </div>
           {solutions.map(([name, href, note], index) => (
             <button
               type="button"
-              class="lx-part"
+              class="rx-part"
               data-part={note}
               data-href={href}
               aria-pressed={[0, 3, 7].includes(index) ? 'true' : 'false'}
@@ -503,16 +547,16 @@ const stories = {
             </button>
           ))}
         </div>
-        <aside class="lx-builder-side">
-          <p class="lx-eyebrow">Build your system</p>
+        <aside class="rx-builder-side">
+          <p class="rx-eyebrow">Build your system</p>
           <h3>
             <b data-builder-count>3</b> parts connected
           </h3>
-          <p>Click the parts to switch them on or off.</p>
+          <p class="rx-muted">Click the parts to switch them on or off.</p>
           <ul data-builder-list aria-live="polite">
             <li>Lead-generation websites, Booking systems, CRM integrations</li>
           </ul>
-          <a class="lx-btn" href="/services/">
+          <a class="rx-btn" href="/services/">
             Explore All Solutions
           </a>
         </aside>
@@ -520,20 +564,15 @@ const stories = {
     </div>
   </section>
 
-  <section class="lx-section lx-soft lx-tools">
-    <div class="lx-wrap">
-      <header class="lx-head lx-reveal">
-        <p class="lx-eyebrow">FLEXIBLE TECHNOLOGY</p>
-        <h2>
-          The Right Technology for <span>Your Business Goals.</span>
-        </h2>
-        <p>
-          From WordPress, WooCommerce and Shopify to custom CMS solutions, design platforms and
-          automation tools, I select technologies based on your business needs, project requirements
-          and long term growth.
-        </p>
-      </header>
-      <ul class="lx-dock">
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="FLEXIBLE TECHNOLOGY"
+        lead="From WordPress, WooCommerce and Shopify to custom CMS solutions, design platforms and automation tools, I select technologies based on your business needs, project requirements and long term growth."
+      >
+        The Right Technology for <span>Your Business Goals.</span>
+      </SectionHead>
+      <ul class="rx-dock rx-reveal">
         {tools.map(([name, icon]) => (
           <li data-name={name}>
             <ResponsiveImage source={icon} alt={name} sizes="96px" />
@@ -543,34 +582,25 @@ const stories = {
     </div>
   </section>
 
-  <section class="lx-section">
-    <div class="lx-wrap">
-      <header class="lx-head lx-reveal">
-        <p class="lx-eyebrow">SELECTED WORK</p>
-        <h2>
-          Real Client Projects. <span>Practical Business Outcomes.</span>
-        </h2>
-        <p>
-          Explore my selected website development and redesign projects, including the business
-          challenges, solutions delivered, and documented results.
-        </p>
-      </header>
-      <div class="lx-tabs lx-reveal" data-tabs="auto">
-        <div class="lx-tab-list" data-tab-list aria-label="Projects">
-          {work.map((item) => (
-            <button type="button">{item.short}</button>
-          ))}
-        </div>
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="SELECTED WORK"
+        lead="Explore my selected website development and redesign projects, including the business challenges, solutions delivered, and documented results."
+      >
+        Real Client Projects. <span>Practical Business Outcomes.</span>
+      </SectionHead>
+      <div class="rx-cases">
         {work.map((item) => (
-          <section class="lx-work" data-tab-panel>
-            <a class="lx-frame" href={item.href}>
-              <span class="lx-frame-bar" aria-hidden="true"></span>
+          <article class="rx-case rx-reveal">
+            <a class="rx-case-media rx-media rx-browser" href={item.href} tabindex="-1">
               <ResponsiveImage source={item.image} alt={item.alt} sizes={half} />
             </a>
-            <div class="lx-work-copy">
-              <p class="lx-eyebrow">CASE STUDY</p>
+            <div class="rx-case-body">
+              <span class="rx-pill is-plain">{item.short}</span>
+              <p class="rx-eyebrow">CASE STUDY</p>
               <h3>{item.title}</h3>
-              <p>{item.text}</p>
+              <p class="rx-muted">{item.text}</p>
               <dl>
                 <div>
                   <dt>BUSINESS FOCUS</dt>
@@ -581,40 +611,42 @@ const stories = {
                   <dd>{item.system}</dd>
                 </div>
               </dl>
-              <ul class="lx-tags">
+              <ul class="rx-tags">
                 {item.tags.map((tag) => (
                   <li>{tag}</li>
                 ))}
               </ul>
-              <div class="lx-outcome">
+              <div class="rx-outcome">
                 <b>PROJECT OUTCOME</b>
                 <p>{item.outcome}</p>
               </div>
-              <a class="lx-text-link" href={item.href}>
+              <a class="rx-link" href={item.href}>
                 View Case Study
               </a>
             </div>
-          </section>
+          </article>
         ))}
       </div>
-      <p class="lx-center">
-        <a class="lx-btn lx-btn-line" href="/portfolio/">
+      <p class="rx-center">
+        <a class="rx-btn rx-btn-line" href="/portfolio/">
           View Full Portfolio
         </a>
       </p>
     </div>
   </section>
 
-  <section class="lx-section lx-soft" id="about">
-    <div class="lx-wrap lx-about">
-      <div class="lx-about-photo lx-reveal" data-no-tilt>
-        <span class="lx-about-tag">CMS DEVELOPER</span>
-        <ResponsiveImage
-          source="oderinde-stephen-cms-developer-portrait-picture.avif"
-          alt="Portrait of Stephen Oderinde"
-          sizes={half}
-        />
-        <ul>
+  <section class="rx-section rx-cloud" id="about">
+    <div class="rx-wrap rx-split">
+      <div class="rx-about-photo rx-reveal" data-no-tilt>
+        <span class="rx-pill rx-about-tag">CMS DEVELOPER</span>
+        <div class="rx-media">
+          <ResponsiveImage
+            source="oderinde-stephen-cms-developer-portrait-picture.avif"
+            alt="Portrait of Stephen Oderinde"
+            sizes={half}
+          />
+        </div>
+        <ul class="rx-badges">
           {badges.map(([label, icon]) => (
             <li>
               <ResponsiveImage source={icon} sizes="96px" />
@@ -623,48 +655,48 @@ const stories = {
           ))}
         </ul>
       </div>
-      <div class="lx-about-copy">
-        <p class="lx-eyebrow">GET TO KNOW ABOUT ME</p>
+      <div>
+        <p class="rx-eyebrow">GET TO KNOW ABOUT ME</p>
         <h2>
           I'm Stephen, a Website Developer <span>Focused on Business Growth.</span>
         </h2>
-        <p>
+        <p class="rx-lead" style="margin-top:18px">
           I'm Stephen Oderinde, a website developer specializing in business websites, e-commerce
           development and digital integrations. I help businesses turn their ideas into professional
           online experiences that communicate their value, attract potential customers and support
           measurable business goals.
         </p>
-        <p>
+        <p class="rx-muted">
           My approach starts with understanding your business, audience and objectives. From there,
           I plan and develop the right website structure, user experience and supporting
           integrations, choosing technologies that suit your requirements rather than forcing every
           project into the same template.
         </p>
-        <div class="lx-values" data-flow>
+        <div class="rx-values" data-flow>
           {values.map(([tag, title, text, icon]) => (
-            <div data-flow-step tabindex="0">
+            <div class="rx-value" data-flow-step tabindex="0">
               <ResponsiveImage source={icon} sizes="96px" />
               <div>
-                <p class="lx-eyebrow">{tag}</p>
+                <p class="rx-eyebrow">{tag}</p>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </div>
             </div>
           ))}
         </div>
-        <p class="lx-eyebrow">CORE PLATFORMS</p>
-        <ul class="lx-dock lx-dock-small">
+        <p class="rx-eyebrow">CORE PLATFORMS</p>
+        <ul class="rx-dock rx-dock-small">
           {core.map(([name, icon]) => (
             <li data-name={name}>
               <ResponsiveImage source={icon} alt={name} sizes="96px" />
             </li>
           ))}
         </ul>
-        <div class="lx-actions">
-          <a class="lx-btn" href="/about/">
+        <div class="rx-actions">
+          <a class="rx-btn" href="/about/">
             More About Stephen
           </a>
-          <a class="lx-btn lx-btn-line" href="/case-studies/">
+          <a class="rx-btn rx-btn-line" href="/case-studies/">
             View Selected Work
           </a>
         </div>
@@ -672,73 +704,64 @@ const stories = {
     </div>
   </section>
 
-  <section class="lx-section lx-navy" data-theme-artwork>
-    <div class="lx-wrap">
-      <header class="lx-head lx-reveal">
-        <p class="lx-eyebrow">HOW I WORK</p>
-        <h2>
-          A Clear Website Development Process, <span>From Strategy to Launch.</span>
-        </h2>
-        <p>
-          Every project follows a structured process, from understanding your business goals and
-          planning the right solution to development, testing, launch and ongoing improvements.
-        </p>
-      </header>
-      <div class="lx-process">
-        <ol class="lx-steps" data-flow>
-          {steps.map(([tag, title, text, output, art], index) => (
-            <li data-flow-step tabindex="0">
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="HOW I WORK"
+        lead="Every project follows a structured process, from understanding your business goals and planning the right solution to development, testing, launch and ongoing improvements."
+      >
+        A Clear Website Development Process, <span>From Strategy to Launch.</span>
+      </SectionHead>
+      <ol class="rx-steps" data-flow>
+        {steps.map(([tag, title, text, output, art], index) => (
+          <li class="rx-card rx-step" data-flow-step tabindex="0">
+            <div class="rx-card-top">
+              <span class="rx-num">STEP {String(index + 1).padStart(2, '0')}</span>
               <ResponsiveImage
                 source={`website-process-step-0${index + 1}-badge.avif`}
                 sizes="96px"
               />
-              <div>
-                <p class="lx-eyebrow">{tag}</p>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <span class="lx-output">
-                  <b>KEY OUTPUT</b> {output}
-                </span>
-              </div>
-              <LottieArt name={art} />
-            </li>
-          ))}
-        </ol>
-        <div class="lx-process-photo">
-          <p>WEBSITE STRATEGY IN ACTION</p>
-          <ul>
-            <li>BUSINESS GOALS</li>
-            <li>CONTENT STRUCTURE</li>
-            <li>CONVERSION PATH</li>
-          </ul>
-          <div>
-            <b>Building with purpose, not just pages.</b>
-            <small>Business goal → customer journey → website system</small>
-          </div>
+            </div>
+            <LottieArt name={art} class="rx-art" />
+            <p class="rx-eyebrow">{tag}</p>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <span class="rx-step-meta">
+              <b>KEY OUTPUT</b> {output}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div class="rx-strategy rx-reveal">
+        <p>WEBSITE STRATEGY IN ACTION</p>
+        <ul>
+          <li>BUSINESS GOALS</li>
+          <li>CONTENT STRUCTURE</li>
+          <li>CONVERSION PATH</li>
+        </ul>
+        <div>
+          <b>Building with purpose, not just pages.</b>
+          <small>Business goal → customer journey → website system</small>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="lx-section">
-    <div class="lx-wrap">
-      <header class="lx-head lx-reveal">
-        <p class="lx-eyebrow">CLIENT PORTAL · PRIVATE PROJECT WORKSPACE</p>
-        <h2>
-          Your Website Project, <span>Organized in One Private Workspace.</span>
-        </h2>
-        <p>
-          Track project progress, review milestones, share files, provide feedback and manage
-          important updates through a dedicated client workspace.
-        </p>
-      </header>
-      <div class="lx-portal">
-        <div class="lx-portal-copy">
-          <span class="lx-pill">INCLUDED WITH EVERY PROJECT</span>
+  <section class="rx-section rx-sky">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="CLIENT PORTAL · PRIVATE PROJECT WORKSPACE"
+        lead="Track project progress, review milestones, share files, provide feedback and manage important updates through a dedicated client workspace."
+      >
+        Your Website Project, <span>Organized in One Private Workspace.</span>
+      </SectionHead>
+      <div class="rx-portal">
+        <div class="rx-portal-copy rx-reveal">
+          <span class="rx-pill">INCLUDED WITH EVERY PROJECT</span>
           <h3>
             Your Project, <span>Clear from Start to Finish.</span>
           </h3>
-          <p>
+          <p class="rx-muted">
             Stay informed throughout your project with access to important updates, shared files,
             feedback requests and the next steps that need your attention.
           </p>
@@ -756,23 +779,23 @@ const stories = {
               </li>
             ))}
           </ol>
-          <div class="lx-actions">
-            <a class="lx-btn" href="/contact/">
+          <div class="rx-actions">
+            <a class="rx-btn" href="/contact/">
               Create Client Account
             </a>
-            <a class="lx-btn lx-btn-line" href="https://portal.oderindestephen.com/">
+            <a class="rx-btn rx-btn-line" href="https://portal.oderindestephen.com/">
               Client Sign In
             </a>
           </div>
           <small>Private access · Project-specific permissions</small>
         </div>
-        <div class="lx-workspace os-workspace" data-no-tilt>
-          <div class="lx-workspace-bar">
+        <div class="rx-workspace os-workspace" data-no-tilt>
+          <div class="rx-workspace-bar">
             <span>oderindestephen.com / client-workspace</span>
             <b>LIVE PROJECT</b>
           </div>
-          <div class="lx-workspace-body">
-            <div class="lx-workspace-nav">
+          <div class="rx-workspace-body">
+            <div class="rx-workspace-nav">
               <b>OS</b>
               {workspace.map(([id, code]) => (
                 <button
@@ -786,10 +809,10 @@ const stories = {
               ))}
               <i>?</i>
             </div>
-            <div class="lx-workspace-main">
+            <div class="rx-workspace-main">
               <h4>Project workspace</h4>
               <p>Live progress, feedback and project activity</p>
-              <div class="lx-workspace-tool">
+              <div class="rx-workspace-tool">
                 <span>CLIENT WORKSPACE</span>
                 <button type="button" id="osAutoScroll">
                   AUTO SCROLL ↑
@@ -812,10 +835,10 @@ const stories = {
                 ))}
               </div>
             </div>
-            <div class="lx-workspace-side">
-              <p class="lx-eyebrow">PROJECT PULSE</p>
+            <div class="rx-workspace-side">
+              <p class="rx-eyebrow">PROJECT PULSE</p>
               <h4>Website rebuild</h4>
-              <div class="lx-meter" aria-hidden="true"></div>
+              <div class="rx-meter" aria-hidden="true"></div>
               <p>72% complete</p>
               <p>
                 <b>03</b> Milestones complete
@@ -833,7 +856,7 @@ const stories = {
           </div>
         </div>
       </div>
-      <ul class="lx-strengths">
+      <ul class="rx-portal-features">
         {[
           'Onboarding',
           'Milestones',
@@ -848,10 +871,10 @@ const stories = {
     </div>
   </section>
 
-  <section class="lx-section lx-soft">
-    <div class="lx-wrap lx-guide">
-      <div class="lx-guide-art" data-theme-artwork>
-        <span class="lx-pill">FREE GUIDE</span>
+  <section class="rx-section">
+    <div class="rx-wrap rx-promo">
+      <div class="rx-promo-art rx-reveal">
+        <span class="rx-pill">FREE GUIDE</span>
         <h3>The Business Website Growth Checklist</h3>
         <p>
           12 essential areas to review before building, redesigning or improving your business
@@ -862,18 +885,18 @@ const stories = {
           sizes="(max-width: 900px) 60vw, 300px"
         />
       </div>
-      <div class="lx-guide-copy lx-reveal">
+      <div class="rx-promo-copy rx-reveal">
         <LottieArt name="portal" />
-        <p class="lx-eyebrow">FREE WEBSITE GROWTH CHECKLIST</p>
+        <p class="rx-eyebrow">FREE WEBSITE GROWTH CHECKLIST</p>
         <h2>
           Discover What's Holding Your Website <span>Back from Generating Leads and Sales.</span>
         </h2>
-        <p>
+        <p class="rx-lead" style="margin-top:18px">
           Get a free 12-point website checklist to evaluate your content, user experience, calls to
           action, SEO, performance and opportunities for business growth.
         </p>
-        <div class="lx-actions">
-          <a class="lx-btn" href="/website-checklist/">
+        <div class="rx-actions">
+          <a class="rx-btn" href="/website-checklist/">
             Open the free checklist
           </a>
         </div>
@@ -882,33 +905,29 @@ const stories = {
     </div>
   </section>
 
-  <section class="lx-section">
-    <div class="lx-wrap">
-      <header class="lx-head lx-reveal">
-        <p class="lx-eyebrow">WEBSITE &amp; E-COMMERCE HELPFULL INSIGHTS</p>
-        <h2>
-          Practical Website Insights to <span>Help Your Business Grow.</span>
-        </h2>
-        <p>
-          Explore practical advice on business website development, e-commerce, SEO, user experience
-          and digital tools to make smarter decisions for your business.
-        </p>
-      </header>
-      <div class="lx-carousel" data-carousel>
-        <div class="lx-track" data-track tabindex="0" aria-label="Case studies">
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="WEBSITE & E-COMMERCE HELPFULL INSIGHTS"
+        lead="Explore practical advice on business website development, e-commerce, SEO, user experience and digital tools to make smarter decisions for your business."
+      >
+        Practical Website Insights to <span>Help Your Business Grow.</span>
+      </SectionHead>
+      <div class="rx-carousel" data-carousel>
+        <div class="rx-track" data-track tabindex="0" aria-label="Case studies">
           {work.map((item) => (
-            <article class="lx-story">
+            <article class="rx-card rx-story">
               <ResponsiveImage source={item.image} alt={item.alt} sizes={half} />
               <div>
-                <p class="lx-eyebrow">CASE STUDY</p>
+                <p class="rx-eyebrow">CASE STUDY</p>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-                <ul class="lx-tags">
+                <ul class="rx-tags">
                   {item.tags.map((tag) => (
                     <li>{tag}</li>
                   ))}
                 </ul>
-                <a class="lx-text-link" href={item.href}>
+                <a class="rx-link" href={item.href}>
                   View Case Study
                 </a>
               </div>
@@ -916,111 +935,124 @@ const stories = {
           ))}
         </div>
       </div>
-      <p class="lx-center">
-        <a class="lx-btn lx-btn-line" href="/insights/">
+      <p class="rx-center">
+        <a class="rx-btn rx-btn-line" href="/insights/">
           Browse All Insights
         </a>
       </p>
     </div>
   </section>
 
-  <section class="lx-section lx-soft">
-    <div class="lx-wrap lx-pricing">
-      <div class="lx-price-card" data-prices data-no-tilt>
-        <p class="lx-eyebrow">TRANSPARENT STARTING PRICES</p>
-        <h2>
-          Planning a Project? <span>Explore My Pricing.</span>
-        </h2>
-        <p>
-          Explore my starting prices for business websites, Shopify and WooCommerce stores, website
-          redesigns and custom digital solutions. Compare the options, then contact me for a
-          quotation based on your project requirements.
-        </p>
-        <div class="lx-price-pick" role="group" aria-label="Choose a project type">
-          <button
-            type="button"
-            data-price="450"
-            data-href="/business-website-development/"
-            aria-pressed="true"
-          >
-            Website
-          </button>
-          <button
-            type="button"
-            data-price="250"
-            data-href="/ecommerce-development/"
-            aria-pressed="false"
-          >
-            Store
-          </button>
-          <button
-            type="button"
-            data-price="400"
-            data-href="/website-redesign/"
-            aria-pressed="false"
-          >
-            Redesign
-          </button>
-          <button type="button" data-price="700" data-href="/services/" aria-pressed="false">
-            Digital system
-          </button>
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <div class="rx-split is-wide-left">
+        <div class="rx-price-card rx-reveal" data-prices data-no-tilt>
+          <p class="rx-eyebrow">TRANSPARENT STARTING PRICES</p>
+          <h2>
+            Planning a Project? <span>Explore My Pricing.</span>
+          </h2>
+          <p class="rx-lead">
+            Explore my starting prices for business websites, Shopify and WooCommerce stores,
+            website redesigns and custom digital solutions. Compare the options, then contact me for
+            a quotation based on your project requirements.
+          </p>
+          <div class="rx-price-pick" role="group" aria-label="Choose a project type">
+            <button
+              type="button"
+              class="rx-seg"
+              data-price="450"
+              data-href="/business-website-development/"
+              aria-pressed="true"
+            >
+              Website
+            </button>
+            <button
+              type="button"
+              class="rx-seg"
+              data-price="250"
+              data-href="/ecommerce-development/"
+              aria-pressed="false"
+            >
+              Store
+            </button>
+            <button
+              type="button"
+              class="rx-seg"
+              data-price="400"
+              data-href="/website-redesign/"
+              aria-pressed="false"
+            >
+              Redesign
+            </button>
+            <button
+              type="button"
+              class="rx-seg"
+              data-price="700"
+              data-href="/services/"
+              aria-pressed="false"
+            >
+              Digital system
+            </button>
+          </div>
+          <p class="rx-price" aria-live="polite">
+            <small>from</small> £<b data-price-value>450</b>
+            <a class="rx-link" href="/business-website-development/" data-price-link>
+              See what is included
+            </a>
+          </p>
+          <div class="rx-ledger is-compact">
+            {prices.map(([label, value, href]) => (
+              <a href={href}>
+                <span>{label}</span>
+                <b>
+                  <small>from</small> £{value}
+                </b>
+              </a>
+            ))}
+          </div>
+          <div class="rx-actions">
+            <a class="rx-btn" href="/contact/">
+              Discuss My Project
+            </a>
+            <a class="rx-btn rx-btn-line" href="/pricing/">
+              View Starting Prices
+            </a>
+          </div>
         </div>
-        <p class="lx-price" aria-live="polite">
-          <small>from</small> £<b data-price-value>450</b>
-          <a class="lx-text-link" href="/business-website-development/" data-price-link>
-            See what is included
-          </a>
-        </p>
-        <p class="lx-price-line">
-          Business Websites from £450 · E-commerce from £250 · Redesigns from £400 · Digital
-          Solutions from £700
-        </p>
-        <div class="lx-actions">
-          <a class="lx-btn" href="/contact/">
-            Discuss My Project
-          </a>
-          <a class="lx-btn lx-btn-line" href="/pricing/">
-            View Starting Prices
-          </a>
+        <div class="rx-price-art rx-reveal">
+          <ResponsiveImage source="Split-Tone-3D-Pricing-Badge.avif" sizes={half} />
         </div>
-      </div>
-      <div class="lx-price-art">
-        <ResponsiveImage source="Split-Tone-3D-Pricing-Badge.avif" sizes={half} />
       </div>
     </div>
   </section>
 
-  <section class="lx-section">
-    <div class="lx-wrap">
-      <header class="lx-head lx-reveal">
-        <p class="lx-eyebrow">FREQUENTLY ASKED QUESTIONS</p>
-        <h2>
-          Business Website Development <span>Frequently Asked Questions.</span>
-        </h2>
-        <p>
-          Find answers about website development costs, project timelines, platform selection,
-          redesigns and how a professional website can support your business.
-        </p>
-      </header>
-      <div class="lx-faq">
-        <aside class="lx-guidance" data-theme-artwork>
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="FREQUENTLY ASKED QUESTIONS"
+        lead="Find answers about website development costs, project timelines, platform selection, redesigns and how a professional website can support your business."
+      >
+        Business Website Development <span>Frequently Asked Questions.</span>
+      </SectionHead>
+      <div class="rx-faq">
+        <aside class="rx-aside">
           <ResponsiveImage source="neon-growth-chart-icon.avif" sizes="96px" />
-          <span class="lx-pill">NEED PROJECT GUIDANCE?</span>
+          <span class="rx-pill">NEED PROJECT GUIDANCE?</span>
           <h3>Not sure what your project needs yet?</h3>
           <p>
             That is normal. Tell me about your business goals, current challenges and what you'd
             like to achieve. I'll help you identify a suitable website solution and the next steps.
           </p>
-          <ul class="lx-tags">
+          <ul class="rx-tags">
             <li>PLATFORMS</li>
             <li>TIMELINES</li>
             <li>SUPPORT</li>
           </ul>
-          <a class="lx-btn" href="/contact/">
+          <a class="rx-btn" href="/contact/">
             Ask a Project Question
           </a>
         </aside>
-        <div class="lx-faq-list">
+        <div class="rx-faq-list">
           {faqs.map(([question, answer]) => (
             <Accordion>
               <Fragment slot="title">{question}</Fragment>
@@ -1032,25 +1064,25 @@ const stories = {
     </div>
   </section>
 
-  <section class="lx-section lx-soft">
-    <div class="lx-wrap">
-      <div class="lx-cta" data-theme-artwork>
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <div class="rx-cta rx-reveal">
         <LottieArt name="rocket" />
-        <p class="lx-eyebrow">READY TO BUILD SOMETHING THAT WORKS?</p>
+        <p class="rx-eyebrow">READY TO BUILD SOMETHING THAT WORKS?</p>
         <h2>Let’s turn your business problem into a connected digital system.</h2>
-        <p>
+        <p class="rx-lead">
           Let's discuss your business goals, explore the right website or e-commerce solution, and
           create a clear plan for your next project.
         </p>
-        <div class="lx-actions">
-          <a class="lx-btn lx-btn-white" href={site.booking}>
+        <div class="rx-actions">
+          <a class="rx-btn" href={site.booking}>
             Book a Strategy Call
           </a>
-          <a class="lx-btn lx-btn-glass" href="/contact/">
+          <a class="rx-btn rx-btn-line" href="/contact/">
             Start a Project
           </a>
         </div>
-        <ul class="lx-tags">
+        <ul class="rx-tags">
           <li>CLEAR SCOPE</li>
           <li>DIRECT COMMUNICATION</li>
           <li>ORGANISED PROJECT WORKSPACE</li>

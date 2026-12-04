@@ -19,37 +19,37 @@ const results = [
 ] as const;
 ---
 
-<article id="page-entry" class="platform-service-page">
-  <section class="service-hero st-hero st-hero-center">
-    <div class="service-container">
-      <div class="service-hero-copy">
+<article id="page-entry" class="rx platform-service-page">
+  <section class="rx-hero rx-hero-center">
+    <div class="rx-wrap">
+      <div class="rx-hero-copy">
         <LottieArt name="analytics" />
-        <p class="service-eyebrow">WEBSITE RESULTS</p>
+        <p class="rx-eyebrow">WEBSITE RESULTS</p>
         <h1>
           Real Projects. <span>Documented Results.</span>
         </h1>
-        <p class="service-lead">
+        <p class="rx-lead">
           These outcomes come from published case studies. No traffic or sales figures are shown
           unless they can be supported.
         </p>
       </div>
     </div>
   </section>
-  <section class="service-section service-section-reverse">
-    <div class="service-container st-grid-3">
-      <div class="st-card st-reveal">
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap rx-grid rx-cols-3">
+      <div class="rx-card rx-reveal">
         <span class="st-number" data-count>
           {projectCount}
         </span>
         <p>detailed case studies you can read</p>
       </div>
-      <div class="st-card st-reveal">
+      <div class="rx-card rx-reveal">
         <span class="st-number" data-count>
           11
         </span>
         <p>pages rebuilt for one repeat client</p>
       </div>
-      <div class="st-card st-reveal">
+      <div class="rx-card rx-reveal">
         <span class="st-number" data-count>
           3
         </span>
@@ -57,25 +57,27 @@ const results = [
       </div>
     </div>
   </section>
-  <section class="service-section">
-    <div class="service-container service-project-grid">
+  <section class="rx-section">
+    <div class="rx-wrap rx-grid rx-cols-2">
       {results.map(([project, result]) => (
-        <article class="service-project-card">
-          <a class="service-project-image" href={project.caseStudy}>
+        <article class="rx-card rx-story">
+          <a class="rx-story-media" href={project.caseStudy}>
             <ResponsiveImage
               source={project.image}
               alt={`${project.title} website preview`}
               sizes="(max-width: 767px) 90vw, 600px"
             />
           </a>
-          <div class="service-project-copy">
+          <div>
             <p>{project.tag}</p>
             <h3>{project.title}</h3>
-            <div class="service-project-description">
+            <div>
               <p>{result}</p>
             </div>
-            <div class="service-project-links">
-              <a href={project.caseStudy}>Read case study</a>
+            <div class="rx-story-links">
+              <a class="rx-link" href={project.caseStudy}>
+                Read case study
+              </a>
             </div>
           </div>
         </article>

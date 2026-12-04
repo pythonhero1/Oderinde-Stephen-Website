@@ -23,23 +23,23 @@ const values = [
 ];
 ---
 
-<article id="page-entry" class="platform-service-page">
-  <section class="service-hero">
-    <div class="service-container service-hero-grid">
-      <div class="service-hero-copy">
-        <p class="service-eyebrow">ABOUT STEPHEN</p>
+<article id="page-entry" class="rx platform-service-page">
+  <section class="rx-hero">
+    <div class="rx-wrap rx-hero-grid">
+      <div class="rx-hero-copy">
+        <p class="rx-eyebrow">ABOUT STEPHEN</p>
         <h1>
           I'm Stephen, a Website Developer <span>Focused on Business Growth.</span>
         </h1>
-        <p class="service-lead">
+        <p class="rx-lead">
           I build business websites, online stores and connected digital tools. I help businesses
           turn ideas into websites that explain their value and help customers take action.
         </p>
-        <div class="service-actions">
-          <a class="service-button service-button-primary" href="/contact/">
+        <div class="rx-actions">
+          <a class="rx-btn" href="/contact/">
             Start a Project
           </a>
-          <a class="service-button service-button-secondary" href="/portfolio/">
+          <a class="rx-btn rx-btn-line" href="/portfolio/">
             View My Work
           </a>
         </div>
@@ -57,10 +57,10 @@ const values = [
     </div>
   </section>
 
-  <section class="service-section service-section-reverse">
-    <div class="service-container service-decision-grid">
-      <div class="service-decision-copy st-copy">
-        <p class="service-eyebrow">MY APPROACH</p>
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap rx-split is-top">
+      <div class="st-copy">
+        <p class="rx-eyebrow">MY APPROACH</p>
         <h2>The Goal Comes Before the Platform.</h2>
         <p>
           I start by learning about your business, your audience and what you want the website to
@@ -70,11 +70,11 @@ const values = [
           I do not force every project into the same template. WordPress may be right for one
           business, while Shopify, Wix Studio or Framer may suit another.
         </p>
-        <a class="service-text-link" href="/how-i-work/">
+        <a class="rx-link" href="/how-i-work/">
           See how I work
         </a>
       </div>
-      <div class="service-decision-points">
+      <div class="st-points">
         {[
           'You speak directly with the person doing the work',
           'You know what is included before work begins',
@@ -90,21 +90,21 @@ const values = [
     </div>
   </section>
 
-  <section class="service-section">
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>WHAT GUIDES MY WORK</p>
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <header class="rx-head rx-reveal">
+        <p class="rx-eyebrow">WHAT GUIDES MY WORK</p>
         <h2>
           Three Simple <span>Ideas</span>
         </h2>
       </header>
-      <div class="st-grid-3">
+      <div class="rx-grid rx-cols-3">
         {values.map(([tag, title, text]) => (
-          <div class="st-card st-reveal">
+          <div class="rx-card rx-reveal">
             <LottieArt
               name={tag === 'Clarity' ? 'chat' : tag === 'Conversion' ? 'convert' : 'analytics'}
             />
-            <span class="st-tag">{tag}</span>
+            <span class="rx-pill is-plain">{tag}</span>
             <h3>{title}</h3>
             <p>{text}</p>
           </div>
@@ -113,24 +113,24 @@ const values = [
     </div>
   </section>
 
-  <section class="service-section service-section-reverse">
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>FIND ME ONLINE</p>
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap">
+      <header class="rx-head rx-reveal">
+        <p class="rx-eyebrow">FIND ME ONLINE</p>
         <h2>
           Check My <span>Profiles</span>
         </h2>
       </header>
-      <div class="st-grid-3">
+      <div class="rx-grid rx-cols-3">
         {[
           ['LinkedIn', site.linkedin, 'See my professional profile.'],
           ['Upwork', site.upwork, 'See my freelance profile and work history.'],
           ['Fiverr', site.fiverr, 'See my services and client feedback.'],
         ].map(([name, href, text]) => (
-          <a class="st-card st-reveal" href={href} target="_blank" rel="noopener noreferrer">
+          <a class="rx-card rx-reveal" href={href} target="_blank" rel="noopener noreferrer">
             <h3>{name}</h3>
             <p>{text}</p>
-            <span class="st-link">Open profile ↗</span>
+            <span class="rx-link">Open profile</span>
           </a>
         ))}
       </div>

@@ -68,28 +68,28 @@ const groups = [
 ] as const;
 ---
 
-<article id="page-entry" class="platform-service-page">
-  <section class="service-hero st-hero st-hero-center">
-    <div class="service-container">
-      <div class="service-hero-copy">
+<article id="page-entry" class="rx platform-service-page">
+  <section class="rx-hero rx-hero-center">
+    <div class="rx-wrap">
+      <div class="rx-hero-copy">
         <LottieArt name="discover" />
-        <p class="service-eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+        <p class="rx-eyebrow">FREQUENTLY ASKED QUESTIONS</p>
         <h1>
           Clear Answers Before <span>You Begin.</span>
         </h1>
-        <p class="service-lead">Open a question to see a short answer.</p>
+        <p class="rx-lead">Open a question to see a short answer.</p>
       </div>
     </div>
   </section>
   {groups.map(([title, items], index) => (
-    <section class:list={['service-section', { 'service-section-reverse': index % 2 === 0 }]}>
-      <div class="service-container service-faq-layout">
-        <div class="service-decision-copy">
+    <section class:list={['rx-section', { 'rx-cloud': index % 2 === 0 }]}>
+      <div class="rx-wrap rx-faq">
+        <div class="st-faq-title">
           <h2>{title}</h2>
         </div>
-        <div class="service-faq-list">
+        <div class="rx-faq-list">
           {items.map(([question, answer]) => (
-            <details>
+            <details class="rx-details">
               <summary>
                 <span>{question}</span>
               </summary>

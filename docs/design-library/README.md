@@ -13,18 +13,18 @@ Saved from the owner's ten original screenshots on 10 November 2026. These are t
 
 ## Template catalogue
 
-| ID / reusable name | Reference | Elements to preserve |
-| --- | --- | --- |
-| 01 · SplitHero | [Original screenshot](references/01-split-hero.png) | Left eyebrow, bold white/blue headline, paragraph and two buttons; full original image on the right; separate full-width benefit strip below. Pricing screenshot uses the original purple/yellow artwork. |
-| 02 · ReviewStrip | [Original screenshot](references/02-review-strip.png) | Small tracked “Rated on” label; four horizontal dark cards with original platform icons, platform names and review area; subtle grey borders and rounded corners. Review figures must come from supplied real profile data, not the template's illustrative stars. |
-| 03 · ConnectedFlowCards | [Original screenshot](references/03-connected-flow-cards.png) | Four gradient cards; icon and circular number at the top; spaced uppercase label, title and description; green-dot outcome pill at the bottom; connector arrows between cards. |
-| 04 · SectionHeading | [Original screenshot](references/04-section-heading.png) | Centred, tracked blue monospace eyebrow; white headline with selected blue words; centred muted description with a controlled line length. |
-| 05 · PlatformStrip | [Original screenshot](references/05-platform-strip.png) | Centred heading and introduction above a balanced row of the original twelve neon platform graphics. Keep every supplied platform graphic; wrap on mobile. |
-| 06 · PricingPromo | [Original screenshot](references/06-pricing-promo.png) | Two separate side-by-side panels: gradient bordered text card on the left, large original purple/yellow pricing image on the right. Eyebrow, white/blue title, description, starting-price line and two buttons. Do not merge into one generic panel. |
-| 07 · GuidanceFAQ | [Original screenshot](references/07-guidance-faq.png) | Narrow illustrated guidance card on the left with blue glow, growth icon, question-mark background, pill label, heading, description, three chips and full-width CTA. Wider FAQ column on the right; rounded charcoal rows, light text and right-aligned plus/minus controls. |
-| 08 · CaseStudyHero | [Original screenshot](references/08-case-study-hero.png) | Large split hero with bold white/blue title, original red/blue case-study image, two buttons, project-count block, and full-width benefit strip. Use the actual project count. |
-| 09 · ProjectCTA | [Original screenshot](references/09-project-cta.png) | Large rounded outlined panel; original vivid blue background artwork and illustrated person at the lower right; centred eyebrow pill, white/blue heading, description, two buttons and related links. Position mobile artwork so text remains readable without dropping it. |
-| 10 · PricingCards | [Original screenshot](references/10-pricing-cards.png) | Three tall gradient cards with blue outlines; purple monospace category, bold white title, description, starting-price label and large price, full-width blue CTA, scope label, blue outlined check icons and fine-print note. Keep the original prices and wording unless asked to edit them. |
+| ID / reusable name      | Reference                                                     | Elements to preserve                                                                                                                                                                                                                                                                           |
+| ----------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01 · SplitHero          | [Original screenshot](references/01-split-hero.png)           | Left eyebrow, bold white/blue headline, paragraph and two buttons; full original image on the right; separate full-width benefit strip below. Pricing screenshot uses the original purple/yellow artwork.                                                                                      |
+| 02 · ReviewStrip        | [Original screenshot](references/02-review-strip.png)         | Small tracked “Rated on” label; four horizontal dark cards with original platform icons, platform names and review area; subtle grey borders and rounded corners. Review figures must come from supplied real profile data, not the template's illustrative stars.                             |
+| 03 · ConnectedFlowCards | [Original screenshot](references/03-connected-flow-cards.png) | Four gradient cards; icon and circular number at the top; spaced uppercase label, title and description; green-dot outcome pill at the bottom; connector arrows between cards.                                                                                                                 |
+| 04 · SectionHeading     | [Original screenshot](references/04-section-heading.png)      | Centred, tracked blue monospace eyebrow; white headline with selected blue words; centred muted description with a controlled line length.                                                                                                                                                     |
+| 05 · PlatformStrip      | [Original screenshot](references/05-platform-strip.png)       | Centred heading and introduction above a balanced row of the original twelve neon platform graphics. Keep every supplied platform graphic; wrap on mobile.                                                                                                                                     |
+| 06 · PricingPromo       | [Original screenshot](references/06-pricing-promo.png)        | Two separate side-by-side panels: gradient bordered text card on the left, large original purple/yellow pricing image on the right. Eyebrow, white/blue title, description, starting-price line and two buttons. Do not merge into one generic panel.                                          |
+| 07 · GuidanceFAQ        | [Original screenshot](references/07-guidance-faq.png)         | Narrow illustrated guidance card on the left with blue glow, growth icon, question-mark background, pill label, heading, description, three chips and full-width CTA. Wider FAQ column on the right; rounded charcoal rows, light text and right-aligned plus/minus controls.                  |
+| 08 · CaseStudyHero      | [Original screenshot](references/08-case-study-hero.png)      | Large split hero with bold white/blue title, original red/blue case-study image, two buttons, project-count block, and full-width benefit strip. Use the actual project count.                                                                                                                 |
+| 09 · ProjectCTA         | [Original screenshot](references/09-project-cta.png)          | Large rounded outlined panel; original vivid blue background artwork and illustrated person at the lower right; centred eyebrow pill, white/blue heading, description, two buttons and related links. Position mobile artwork so text remains readable without dropping it.                    |
+| 10 · PricingCards       | [Original screenshot](references/10-pricing-cards.png)        | Three tall gradient cards with blue outlines; purple monospace category, bold white title, description, starting-price label and large price, full-width blue CTA, scope label, blue outlined check icons and fine-print note. Keep the original prices and wording unless asked to edit them. |
 
 ## Verified live homepage background
 
@@ -54,16 +54,18 @@ Reuse the original assets under `src/assets/images` and `public/images`, includi
 
 `src/styles/reference-theme.css` provides opt-in styles for the approved hero, benefit strip, card grids, connected flow, reviews, pricing, guidance/FAQ and project CTA patterns. The Business Website Development page uses these named `ref-*` classes under `#page-entry[data-reference-theme]`. Import the stylesheet through a page stylesheet and add the matching hooks to existing markup to reuse a pattern without altering its content.
 
-## Bright direction (3 December 2026)
+## Light redesign (4 December 2026)
 
-The owner asked for a brighter, more interactive site and named webfx.com,
-northstar-data-analytics.pages.dev and endevsols.com as references. For the homepage, service pages
-and company pages this replaces the dark style above:
+The owner asked to move away from dark backgrounds and rebuild every component, following
+endevsols.com and webfx.com. This replaces the dark style above and the earlier bright direction.
 
-- Light is the default theme. Dark stays available from the header.
-- Shared styles are in `src/styles/lx.css`. Colour tokens (`--lx-*`) are in `src/styles/enhance.css`.
-- Use white and soft blue sections, some navy bands, heavy headings with one blue phrase, and
-  interactive parts in place of plain card grids (`src/scripts/demos.ts`).
-- Motion art is original Lottie JSON in `public/lottie/`. Edit `scripts/build-lottie.mjs`, then run
-  `npm run build:lottie`. Place it with `LottieArt.astro`.
-- Motion must stop with the reader's reduced-motion setting and with the pause button.
+- The site is light only. The dark mode switch was removed.
+- All shared styles are in `src/styles/rx.css` (classes start with `rx-`). Page stylesheets are
+  empty except for the six case-study pages, which keep their original layouts for now.
+- Reusable parts: `SectionHead.astro` (eyebrow line, title with a blue `<span>`, intro),
+  `PageCta.astro`, hero (`rx-hero`, grid and soft colour ribbon), cards (`rx-card`), number band
+  (`rx-ledger`), steps (`rx-steps`, `rx-chain`), tabs, FAQ, light footer and header.
+- Interactive parts live in `src/scripts/demos.ts`: wheel (`data-wheel`), tabs, steps, demo,
+  system builder, carousel, fit check and price picker.
+- Motion art is original Lottie JSON in `public/lottie/`. It stops with reduced motion and the
+  pause button.

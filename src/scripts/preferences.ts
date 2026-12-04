@@ -19,37 +19,10 @@ for (const element of surfaces) {
     element.dataset.themeOriginallyLight = '';
 }
 
-function updateThemeControls(announce = false) {
-  const light = document.documentElement.dataset.theme === 'light';
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
-    const label = `Switch to ${light ? 'dark' : 'light'} mode`;
-    button.hidden = false;
-    button.setAttribute('aria-label', label);
-    button.title = label;
-  }
-  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (meta) meta.content = light ? '#f5f7fc' : '#07090d';
-  if (announce) {
-    const status = document.querySelector('[data-theme-announcement]');
-    if (status) status.textContent = `${light ? 'Light' : 'Dark'} mode enabled`;
-  }
-}
-updateThemeControls();
-for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
-  button.addEventListener('click', () => {
-    const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem('site-theme', theme);
-    } catch {}
-    updateThemeControls(true);
-  });
-}
-window.addEventListener('storage', (event) => {
-  if (event.key !== 'site-theme') return;
-  document.documentElement.dataset.theme = event.newValue === 'dark' ? 'dark' : 'light';
-  updateThemeControls();
-});
+// The site is always light. Clear any dark choice saved by an older version.
+try {
+  localStorage.removeItem('site-theme');
+} catch {}
 
 const languageSelector = document.querySelector<HTMLSelectElement>('[data-language-select]');
 let translator: Promise<typeof import('./translate')> | undefined;

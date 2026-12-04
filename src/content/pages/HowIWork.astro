@@ -38,29 +38,29 @@ const needs = [
 ];
 ---
 
-<article id="page-entry" class="platform-service-page">
-  <section class="service-hero st-hero st-hero-center">
-    <div class="service-container">
-      <div class="service-hero-copy">
+<article id="page-entry" class="rx platform-service-page">
+  <section class="rx-hero rx-hero-center">
+    <div class="rx-wrap">
+      <div class="rx-hero-copy">
         <LottieArt name="plan" />
-        <p class="service-eyebrow">HOW I WORK</p>
+        <p class="rx-eyebrow">HOW I WORK</p>
         <h1>
           A Clear Path From <span>Idea to Launch.</span>
         </h1>
-        <p class="service-lead">
+        <p class="rx-lead">
           Four steps keep your project easy to follow. You always know what is happening and what
           comes next.
         </p>
       </div>
     </div>
   </section>
-  <section class="service-section service-section-reverse">
-    <div class="service-container st-steps" data-no-tilt>
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap st-steps" data-no-tilt>
       {steps.map(([tag, title, text, outputs], index) => (
         <div class="st-step">
           <LottieArt name={['discover', 'plan', 'builder', 'launch'][index]} />
           <div>
-            <span class="st-tag">
+            <span class="rx-pill is-plain">
               {String(index + 1).padStart(2, '0')} · {tag}
             </span>
             <h3>{title}</h3>
@@ -75,17 +75,17 @@ const needs = [
       ))}
     </div>
   </section>
-  <section class="service-section">
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>WHAT I NEED FROM YOU</p>
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <header class="rx-head rx-reveal">
+        <p class="rx-eyebrow">WHAT I NEED FROM YOU</p>
         <h2>
           Good Projects Are <span>Teamwork</span>
         </h2>
       </header>
-      <div class="st-grid-3">
+      <div class="rx-grid rx-cols-3">
         {needs.map(([title, text]) => (
-          <div class="st-card st-reveal">
+          <div class="rx-card rx-reveal">
             <LottieArt
               name={
                 title === 'Your goal' ? 'convert' : title === 'Your content' ? 'portal' : 'chat'
