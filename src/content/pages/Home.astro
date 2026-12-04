@@ -280,13 +280,18 @@ const wheel = colors.map((color, index) => {
   const mid = -135 + index * 90;
   const start = mid - 41;
   const end = mid + 41;
-  const ring = (inner: number) =>
-    `M${point(238, start)} A238 238 0 0 1 ${point(238, end)} L${point(inner, end)} A${inner} ${inner} 0 0 0 ${point(inner, start)} Z`;
+  const connector = (exit: number, endpoint: string) => {
+    const sweep = ((exit - mid + 540) % 360) - 180;
+    return `M${point(234, mid)} L${point(261, mid)} A261 261 0 0 ${sweep > 0 ? 1 : 0} ${point(261, exit)} L${endpoint}`;
+  };
   const lower = mid > 0;
   return {
     color,
-    path: ring(166),
-    expanded: ring(111),
+    angle: mid,
+    path: `M${point(238, start)} A238 238 0 0 1 ${point(238, end)} L${point(158, end)} A158 158 0 0 0 ${point(158, start)} Z`,
+    side: connector(0, '520,250'),
+    bottom: connector(90, '250,520'),
+    anchor: point(234, mid).split(' '),
     label: `M${point(198, lower ? end : start)} A198 198 0 0 ${lower ? 0 : 1} ${point(198, lower ? start : end)}`,
     arrowAngle: mid + 45,
   };
@@ -446,7 +451,7 @@ const prices = [
     </div>
   </section>
 
-  <section class="rx-section rx-cloud">
+  <section class="rx-section rx-cloud rx-wheel-section">
     <div class="rx-wrap">
       <SectionHead
         eyebrow="YOUR BUSINESS NEEDS MORE THAN A WEBSITE"
@@ -466,19 +471,20 @@ const prices = [
             {wheel.map((segment, index) => (
               <g
                 class:list={['rx-wheel-seg', { 'is-on': index === 0 }]}
-                data-wheel-seg={index}
+                data-wheel-seg={segment.angle}
+                style={`--c:${segment.color}`}
                 role="button"
                 tabindex="0"
                 aria-label={stages[index][0]}
                 aria-controls={`rx-wheel-card-${index}`}
                 aria-pressed={index === 0 ? 'true' : 'false'}
               >
-                <path
-                  class="rx-wheel-band"
-                  d={segment.path}
-                  fill={segment.color}
-                  style={`--expanded:path('${segment.expanded}');--resting:path('${segment.path}')`}
-                />
+                <path class="rx-wheel-band" d={segment.path} fill={segment.color} />
+                <g class="rx-wheel-connection" aria-hidden="true">
+                  <path class="rx-wheel-connection-side" d={segment.side} />
+                  <path class="rx-wheel-connection-bottom" d={segment.bottom} />
+                  <circle cx={segment.anchor[0]} cy={segment.anchor[1]} r="4" />
+                </g>
                 <path
                   class="rx-wheel-direction"
                   d="M 496 251 L 502 257 L 508 251 M 502 257 V 243"
@@ -494,12 +500,14 @@ const prices = [
             ))}
           </svg>
           <div class="rx-wheel-hub">
-            <ResponsiveImage
-              source="Flow-Arrow.svg"
-              width="32"
-              height="18"
-              class="rx-wheel-arrow"
-            />
+            <div class="rx-wheel-hand" data-wheel-hand aria-hidden="true">
+              <ResponsiveImage
+                source="Flow-Arrow.svg"
+                width="32"
+                height="18"
+                class="rx-wheel-arrow"
+              />
+            </div>
             <b data-wheel-count>01</b>
             <small>of 04</small>
           </div>
@@ -519,7 +527,7 @@ const prices = [
                 {String(index + 1).padStart(2, '0')} · {tag}
               </p>
               <h3>{title}</h3>
-              <p>{text}</p>
+              <p class="rx-wheel-description">{text}</p>
               <span class="rx-pill">{result}</span>
               <LottieArt name={art} class="rx-wheel-lottie" />
             </li>
