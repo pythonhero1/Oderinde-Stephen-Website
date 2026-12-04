@@ -62,7 +62,11 @@ body {
   min-width: 0;
 }
 .rx,
-.rx * {
+.rx *,
+.nx-header,
+.nx-header *,
+.nx-footer,
+.nx-footer * {
   box-sizing: border-box;
 }
 .rx {
