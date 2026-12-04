@@ -18,24 +18,24 @@ const checks = [
 ];
 ---
 
-<article id="page-entry" class="platform-service-page">
-  <section class="service-hero st-hero st-hero-center">
-    <div class="service-container">
-      <div class="service-hero-copy">
+<article id="page-entry" class="rx platform-service-page">
+  <section class="rx-hero rx-hero-center">
+    <div class="rx-wrap">
+      <div class="rx-hero-copy">
         <LottieArt name="portal" />
-        <p class="service-eyebrow">FREE 12-POINT CHECKLIST</p>
+        <p class="rx-eyebrow">FREE 12-POINT CHECKLIST</p>
         <h1>
           How Ready Is <span>Your Website?</span>
         </h1>
-        <p class="service-lead">
+        <p class="rx-lead">
           Tick what your website already does well. Your score updates as you go. Your answers stay
           on this page and are not sent to anyone.
         </p>
       </div>
     </div>
   </section>
-  <section class="service-section service-section-reverse">
-    <form class="service-container st-check-layout" data-checklist>
+  <section class="rx-section rx-cloud">
+    <form class="rx-wrap st-check-layout" data-checklist>
       <ol class="st-check-list">
         {checks.map(([title, text]) => (
           <li>
@@ -56,10 +56,10 @@ const checks = [
         <p role="status" data-advice>
           Tick a box to begin.
         </p>
-        <a class="service-button service-button-primary" href="/contact/">
+        <a class="rx-btn" href="/contact/">
           Ask for a Review
         </a>
-        <button class="service-button service-button-secondary" type="reset">
+        <button class="rx-btn rx-btn-line" type="reset">
           Start Again
         </button>
       </aside>

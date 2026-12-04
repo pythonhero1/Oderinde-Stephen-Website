@@ -6,7 +6,7 @@
     "type": "page",
     "updated": "2026-10-20",
     "component": "Pricing",
-    "style": "pricing",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -16,7 +16,7 @@
     "type": "page",
     "updated": "2026-10-20",
     "component": "CaseStudies",
-    "style": "case-studies",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -26,7 +26,7 @@
     "type": "page",
     "updated": "2026-11-17",
     "component": "Portfolio",
-    "style": "portfolio",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -36,7 +36,7 @@
     "type": "page",
     "updated": "2026-10-19",
     "component": "Contact",
-    "style": "contact",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -46,7 +46,7 @@
     "type": "page",
     "updated": "2026-10-21",
     "component": "BusinessWebsiteDevelopment",
-    "style": "business-website-development",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -56,7 +56,7 @@
     "type": "page",
     "updated": "2026-10-21",
     "component": "BusinessWebsiteSolutions",
-    "style": "business-website-solutions",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -185,7 +185,7 @@
     "description": "How project enquiry information is handled and how to contact Oderinde Stephen.",
     "type": "page",
     "component": "Privacy",
-    "style": "privacy",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -484,7 +484,7 @@
     "description": "Practical website, e-commerce and business technology articles from Oderinde Stephen.",
     "type": "collection",
     "component": "Insights",
-    "style": "insights",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   }
 ]

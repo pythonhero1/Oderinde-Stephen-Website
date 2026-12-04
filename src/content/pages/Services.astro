@@ -53,24 +53,24 @@ const finder = [
 ].map((item) => ({ ...item, service: all.find((service) => service.href === item.href)! }));
 ---
 
-<article id="page-entry" class="platform-service-page">
-  <section class="service-hero st-hero st-hero-center">
-    <div class="service-container">
-      <div class="service-hero-copy">
+<article id="page-entry" class="rx platform-service-page">
+  <section class="rx-hero rx-hero-center">
+    <div class="rx-wrap">
+      <div class="rx-hero-copy">
         <LottieArt name="platform" />
-        <p class="service-eyebrow">ALL SERVICES</p>
+        <p class="rx-eyebrow">ALL SERVICES</p>
         <h1>
           Everything Your Business Needs to <span>Work Better Online.</span>
         </h1>
-        <p class="service-lead">
+        <p class="rx-lead">
           Choose one service or combine a few. Start with the finder if you know your goal but not
           the solution.
         </p>
-        <div class="service-actions">
-          <a class="service-button service-button-primary" href="#finder">
+        <div class="rx-actions">
+          <a class="rx-btn" href="#finder">
             Find My Service
           </a>
-          <a class="service-button service-button-secondary" href="#all-services">
+          <a class="rx-btn rx-btn-line" href="#all-services">
             View All Services
           </a>
         </div>
@@ -78,15 +78,15 @@ const finder = [
     </div>
   </section>
 
-  <section class="service-section service-section-reverse" id="finder">
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>SERVICE FINDER</p>
+  <section class="rx-section rx-cloud" id="finder">
+    <div class="rx-wrap">
+      <header class="rx-head rx-reveal">
+        <p class="rx-eyebrow">SERVICE FINDER</p>
         <h2>
           What Do You <span>Want to Do?</span>
         </h2>
       </header>
-      <div class="st-finder st-reveal" data-no-tilt>
+      <div class="st-finder rx-reveal" data-no-tilt>
         <fieldset>
           <legend>Pick your main goal</legend>
           <div class="st-finder-options">
@@ -105,10 +105,10 @@ const finder = [
         </fieldset>
         <div class="st-finder-result" aria-live="polite">
           <LottieArt name="rocket" />
-          <span class="st-tag">Good place to start</span>
+          <span class="rx-pill is-plain">Good place to start</span>
           <h3 data-finder-title>{finder[0].service.label}</h3>
           <p data-finder-note>{finder[0].service.description}</p>
-          <a class="service-button service-button-primary" href={finder[0].href} data-finder-link>
+          <a class="rx-btn" href={finder[0].href} data-finder-link>
             See This Service
           </a>
         </div>
@@ -116,10 +116,10 @@ const finder = [
     </div>
   </section>
 
-  <section class="service-section" id="all-services">
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>EXPLORE</p>
+  <section class="rx-section" id="all-services">
+    <div class="rx-wrap">
+      <header class="rx-head rx-reveal">
+        <p class="rx-eyebrow">EXPLORE</p>
         <h2>
           All <span>Services</span>
         </h2>
@@ -134,14 +134,14 @@ const finder = [
           </button>
         ))}
       </div>
-      <div class="st-grid-3">
+      <div class="rx-grid rx-cols-3">
         {all.map((service) => (
-          <a class="st-card st-reveal" href={service.href} data-group={service.group}>
+          <a class="rx-card rx-reveal" href={service.href} data-group={service.group}>
             <LottieArt name={art[service.href]} />
-            <span class="st-tag">{groups[service.group]}</span>
+            <span class="rx-pill is-plain">{groups[service.group]}</span>
             <h3>{service.label}</h3>
             <p>{service.description}</p>
-            <span class="st-link">Explore service →</span>
+            <span class="rx-link">Explore service</span>
           </a>
         ))}
       </div>

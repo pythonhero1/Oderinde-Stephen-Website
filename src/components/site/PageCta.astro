@@ -4,15 +4,15 @@ const { title = 'Tell me what you want to build. I will help you find the next s
   Astro.props;
 ---
 
-<section class="service-section service-section-reverse">
-  <div class="service-container">
-    <div class="st-cta st-reveal" data-theme-artwork>
+<section class="rx-section">
+  <div class="rx-wrap">
+    <div class="rx-cta rx-reveal">
       <h2>{title}</h2>
-      <div class="service-actions">
-        <a class="service-button service-button-primary" href="/contact/">
+      <div class="rx-actions">
+        <a class="rx-btn" href="/contact/">
           Start a Project
         </a>
-        <a class="service-button service-button-secondary" href={site.booking}>
+        <a class="rx-btn rx-btn-line" href={site.booking}>
           Book a Strategy Call
         </a>
       </div>

@@ -29,33 +29,33 @@ const quotes = [
 ] as const;
 ---
 
-<article id="page-entry" class="platform-service-page">
-  <section class="service-hero st-hero st-hero-center">
-    <div class="service-container">
-      <div class="service-hero-copy">
+<article id="page-entry" class="rx platform-service-page">
+  <section class="rx-hero rx-hero-center">
+    <div class="rx-wrap">
+      <div class="rx-hero-copy">
         <LottieArt name="chat" />
-        <p class="service-eyebrow">TESTIMONIALS</p>
+        <p class="rx-eyebrow">TESTIMONIALS</p>
         <h1>
           What Clients <span>Said.</span>
         </h1>
-        <p class="service-lead">
+        <p class="rx-lead">
           Each quote comes from a project on this website. Open the case study to see the work
           behind it.
         </p>
       </div>
     </div>
   </section>
-  <section class="service-section service-section-reverse">
-    <div class="service-container st-grid-2">
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap rx-grid rx-cols-2">
       {quotes.map(([quote, name, project], index) => (
-        <div class:list={['st-card st-quote st-reveal', { 'st-quote-wide': index === 0 }]}>
-          <span class="st-tag">{project.tag}</span>
+        <div class:list={['rx-card st-quote rx-reveal', { 'st-quote-wide': index === 0 }]}>
+          <span class="rx-pill is-plain">{project.tag}</span>
           <blockquote>“{quote}”</blockquote>
           <p>
             {name} · {project.title}
           </p>
-          <a class="st-link" href={project.caseStudy}>
-            Read the case study →
+          <a class="rx-link" href={project.caseStudy}>
+            Read the case study
           </a>
         </div>
       ))}

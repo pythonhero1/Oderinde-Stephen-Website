@@ -1,0 +1,22 @@
+---
+// Centred (or left) section heading: eyebrow line, title with a blue phrase in <span>, intro.
+interface Props {
+  eyebrow?: string;
+  lead?: string;
+  align?: 'center' | 'left';
+  level?: 1 | 2;
+  id?: string;
+  class?: string;
+}
+const { eyebrow, lead, align = 'center', level = 2, id, class: className } = Astro.props;
+const Tag = `h${level}`;
+---
+
+<header class:list={['rx-head rx-reveal', { 'is-left': align === 'left' }, className]}>
+  {eyebrow && <p class="rx-eyebrow">{eyebrow}</p>}
+  <Tag id={id}>
+    <slot />
+  </Tag>
+  {lead && <p class="rx-lead">{lead}</p>}
+  <slot name="after" />
+</header>

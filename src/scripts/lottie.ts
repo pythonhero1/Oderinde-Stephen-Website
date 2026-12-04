@@ -10,35 +10,6 @@ try {
 const players = new Map<Element, AnimationItem>();
 const visible = new Set<Element>();
 
-// Adds matching art to older sections that have plain cards.
-const path = location.pathname;
-const decorate: Record<string, [string, string[]][]> = {
-  '/pricing/': [
-    ['.section-2 .width-8-24', ['website', 'store', 'redesign', 'automation', 'chat', 'plan']],
-    ['.section-5 .width-8-24', ['chat', 'search', 'launch']],
-    [
-      '.section-6 .width-8-24',
-      ['platform', 'crm', 'design', 'maintenance', 'automation', 'booking'],
-    ],
-    ['.section-8 .width-8-24', ['website', 'analytics', 'builder']],
-  ],
-  '/contact/': [
-    ['.section-4 .width-8-24', ['chat', 'plan', 'launch']],
-    [
-      '.section-7 .width-8-24',
-      ['landing', 'platform', 'website', 'analytics', 'builder', 'search'],
-    ],
-  ],
-};
-for (const [selector, names] of decorate[path] || [])
-  document.querySelectorAll(`#main-content ${selector}`).forEach((card, index) => {
-    const art = document.createElement('span');
-    art.className = 'lx-lottie lx-lottie-card';
-    art.dataset.lottie = names[index % names.length];
-    art.setAttribute('aria-hidden', 'true');
-    card.prepend(art);
-  });
-
 const boxes = document.querySelectorAll<HTMLElement>('[data-lottie]');
 const observer = new IntersectionObserver(
   (entries) => {

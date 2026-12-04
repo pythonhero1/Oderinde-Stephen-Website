@@ -112,7 +112,7 @@ if (!reduced) {
   // Reveal content that is still below the screen.
   {
     const blocks = main.querySelectorAll<HTMLElement>(
-      '.page-section > .container > .column, .service-section-heading, .service-container > div > article, .service-related-grid > a, .service-decision-grid > div, .service-final-cta, .insight-card, .portfolio-card, .insight-related__card, .st-reveal, .lx-reveal',
+      '.page-section > .container > .column, .service-section-heading, .service-container > div > article, .service-related-grid > a, .service-decision-grid > div, .service-final-cta, .insight-card, .portfolio-card, .insight-related__card, .st-reveal, .lx-reveal, .rx-reveal',
     );
     const observer = new IntersectionObserver(
       (entries) => {
@@ -156,7 +156,7 @@ if (!reduced) {
 
   // A light network that reacts to the pointer behind each page's first section.
   const hero = main.querySelector<HTMLElement>(
-    '.lx-hero, .page-section, .service-hero, .portfolio-hero, .insights-hero, .insight-article-hero, .site-article',
+    '.rx-hero, .lx-hero, .page-section, .service-hero, .portfolio-hero, .insights-hero, .insight-article-hero, .site-article',
   );
   if (hero) {
     const canvas = document.createElement('canvas');

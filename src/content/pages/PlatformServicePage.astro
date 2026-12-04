@@ -1,6 +1,7 @@
 ---
 import LottieArt from '../../components/site/LottieArt.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
 import { servicePages, servicePageLinks } from '../../data/service-pages';
 
 const slug = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
@@ -47,42 +48,46 @@ const scopeScenes = [scene, 'plan', 'design', 'builder', 'automation', 'launch']
 const isInternal = (url: string) => url.startsWith('/');
 ---
 
-<article id="page-entry" class="platform-service-page">
-  <section class="service-hero">
-    <div class="service-container service-hero-grid">
-      <div class="service-hero-copy">
-        <p class="service-eyebrow">{data.eyebrow}</p>
+<article id="page-entry" class="rx platform-service-page">
+  <section class="rx-hero">
+    <i class="rx-ribbon" aria-hidden="true"></i>
+    <div class="rx-wrap rx-hero-grid">
+      <div class="rx-hero-copy">
+        <p class="rx-eyebrow">{data.eyebrow}</p>
         <h1>
           {data.heroTitle} <span>{data.heroAccent}</span>
         </h1>
-        <p class="service-lead">{data.intro}</p>
-        <div class="service-actions">
-          <a class="service-button service-button-primary" href="/contact/">
+        <p class="rx-lead">{data.intro}</p>
+        <div class="rx-actions">
+          <a class="rx-btn" href="/contact/">
             Discuss Your Project
           </a>
-          <a class="service-button service-button-secondary" href="#selected-work">
+          <a class="rx-btn rx-btn-line" href="#selected-work">
             View Relevant Work
           </a>
         </div>
       </div>
-      <div class="service-hero-visual" data-no-tilt>
-        <div class="service-browser-bar" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-          <small>oderindestephen.com</small>
-        </div>
-        <div class="lx-scene">
-          <LottieArt name={scene} />
-          {data.heroImage && (
-            <ResponsiveImage
-              source={data.heroImage}
-              alt={data.heroImageAlt}
-              priority
-              sizes="96px"
-            />
-          )}
-          <ol class="lx-nodes" data-flow aria-label="How it fits together">
+      <div class="rx-hero-visual" data-no-tilt>
+        <div class="rx-scene">
+          <div class="rx-scene-bar" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <small>oderindestephen.com</small>
+          </div>
+          <div class="rx-scene-body">
+            <LottieArt name={scene} />
+            {data.heroImage && (
+              <ResponsiveImage
+                source={data.heroImage}
+                alt={data.heroImageAlt}
+                priority
+                sizes="96px"
+                class="rx-scene-badge"
+              />
+            )}
+          </div>
+          <ol class="rx-nodes" data-flow aria-label="How it fits together">
             {nodes.slice(0, 4).map((node) => (
               <li data-flow-step>{node}</li>
             ))}
@@ -90,29 +95,28 @@ const isInternal = (url: string) => url.startsWith('/');
         </div>
       </div>
     </div>
-    <div class="service-container service-benefits" aria-label="Service strengths">
+    <div class="rx-wrap rx-benefits" aria-label="Service strengths">
       {data.benefits.map((benefit) => (
         <span>{benefit}</span>
       ))}
     </div>
   </section>
 
-  <section
-    class="service-section service-section-reverse"
-    aria-labelledby="service-challenges-title"
-  >
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>{data.challengeEyebrow}</p>
-        <h2 id="service-challenges-title">{data.challengeTitle}</h2>
-        <div class="service-section-intro">
-          <p>{data.challengeIntro}</p>
-        </div>
-      </header>
-      <div class="service-challenge-grid">
+  <section class="rx-section" aria-labelledby="service-challenges-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow={data.challengeEyebrow}
+        lead={data.challengeIntro}
+        id="service-challenges-title"
+      >
+        {data.challengeTitle}
+      </SectionHead>
+      <div class="rx-grid rx-cols-3">
         {data.challenges.map((challenge, index) => (
-          <article class="service-challenge-card">
-            <LottieArt name={['discover', 'chat', 'speed'][index % 3]} />
+          <article class="rx-card rx-reveal">
+            <span class="rx-icon is-big">
+              <LottieArt name={['discover', 'chat', 'speed'][index % 3]} />
+            </span>
             <h3>{challenge.title}</h3>
             <p>{challenge.description}</p>
           </article>
@@ -121,31 +125,35 @@ const isInternal = (url: string) => url.startsWith('/');
     </div>
   </section>
 
-  <section class="service-section" aria-labelledby="service-scope-title">
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>WHAT I CAN HELP YOU WITH</p>
-        <h2 id="service-scope-title">{data.scopeTitle}</h2>
-        <div class="service-section-intro">
-          <p>{data.scopeIntro}</p>
-        </div>
-      </header>
-      <div class="lx-scope st-reveal" data-tabs="auto">
-        <div class="lx-tab-list" data-tab-list aria-label="What is included">
+  <section class="rx-section rx-cloud" aria-labelledby="service-scope-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="WHAT I CAN HELP YOU WITH"
+        lead={data.scopeIntro}
+        id="service-scope-title"
+      >
+        {data.scopeTitle}
+      </SectionHead>
+      <div class="rx-tabs rx-reveal" data-tabs="auto">
+        <div data-tab-list aria-label="What is included">
           {data.services.map((service) => (
             <button type="button">{service.title}</button>
           ))}
         </div>
         <div>
           {data.services.map((service, index) => (
-            <section class="lx-scope-panel" data-tab-panel>
+            <section class="rx-panel" data-tab-panel>
+              <span class="rx-icon is-big">
+                <LottieArt name={scopeScenes[index % scopeScenes.length]} />
+              </span>
               <div>
-                <span class="lx-num">{String(index + 1).padStart(2, '0')}</span>
+                <span class="rx-num">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
-                <span class="lx-pill">{service.outcome}</span>
+                <span class="rx-pill" style="margin-top:16px">
+                  {service.outcome}
+                </span>
               </div>
-              <LottieArt name={scopeScenes[index % scopeScenes.length]} />
             </section>
           ))}
         </div>
@@ -153,31 +161,27 @@ const isInternal = (url: string) => url.startsWith('/');
     </div>
   </section>
 
-  <section
-    class="service-section service-section-reverse"
-    id="selected-work"
-    aria-labelledby="service-portfolio-title"
-  >
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>SELECTED WORK &amp; RELEVANT EXPERIENCE</p>
-        <h2 id="service-portfolio-title">{data.portfolioTitle}</h2>
-        <div class="service-section-intro">
-          <p>{data.portfolioIntro}</p>
-        </div>
-      </header>
-      <div class="lx-carousel" data-carousel>
-        <div class="lx-track" data-track tabindex="0" aria-label="Projects">
+  <section class="rx-section" id="selected-work" aria-labelledby="service-portfolio-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="SELECTED WORK & RELEVANT EXPERIENCE"
+        lead={data.portfolioIntro}
+        id="service-portfolio-title"
+      >
+        {data.portfolioTitle}
+      </SectionHead>
+      <div class="rx-carousel" data-carousel>
+        <div class="rx-track" data-track tabindex="0" aria-label="Projects">
           {data.projects.map((project, index) => (
-            <article class="service-project-card">
+            <article class="rx-card rx-story">
               <a
-                class="service-project-image"
+                class="rx-story-media"
                 href={project.url}
                 target={isInternal(project.url) ? undefined : '_blank'}
                 rel={isInternal(project.url) ? undefined : 'noopener noreferrer'}
                 aria-label={`View ${project.title}`}
               >
-                <div class="service-browser-bar" aria-hidden="true">
+                <span class="rx-scene-bar" aria-hidden="true">
                   <span></span>
                   <span></span>
                   <span></span>
@@ -186,7 +190,7 @@ const isInternal = (url: string) => url.startsWith('/');
                       ? 'oderindestephen.com'
                       : new URL(project.url).hostname.replace(/^www\./, '')}
                   </small>
-                </div>
+                </span>
                 {project.image ? (
                   <ResponsiveImage
                     source={project.image}
@@ -205,150 +209,161 @@ const isInternal = (url: string) => url.startsWith('/');
                   />
                 )}
               </a>
-              <div class="service-project-copy">
-                <p>{project.tag}</p>
+              <div>
+                <p class="rx-eyebrow">{project.tag}</p>
                 <h3>{project.title}</h3>
-                <div class="service-project-description">
-                  <p>{project.description}</p>
-                </div>
-                <div class="service-project-links">
+                <p>{project.description}</p>
+                <div class="rx-story-links">
                   <a
+                    class="rx-link"
                     href={project.url}
                     target={isInternal(project.url) ? undefined : '_blank'}
                     rel={isInternal(project.url) ? undefined : 'noopener noreferrer'}
                   >
                     {isInternal(project.url) ? 'Explore portfolio' : 'Visit live website'}
                   </a>
-                  {project.caseStudy && <a href={project.caseStudy}>Read case study</a>}
+                  {project.caseStudy && (
+                    <a class="rx-link" href={project.caseStudy}>
+                      Read case study
+                    </a>
+                  )}
                 </div>
               </div>
-              <span class="service-project-number" aria-hidden="true">
+              <span class="rx-story-number" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
             </article>
           ))}
         </div>
       </div>
-      <div class="service-inline-cta">
+      <div class="rx-note rx-inline-cta">
         <p>Want to see more work across business and e-commerce websites?</p>
-        <a href="/portfolio/">Explore the complete website portfolio</a>
-      </div>
-    </div>
-  </section>
-
-  <section
-    class="service-section lx-navy"
-    data-theme-artwork
-    aria-labelledby="service-process-title"
-  >
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>HOW THE PROJECT MOVES FORWARD</p>
-        <h2 id="service-process-title">{data.processTitle}</h2>
-        <div class="service-section-intro">
-          <p>{data.processIntro}</p>
-        </div>
-      </header>
-      <div class="lx-process-row" data-flow>
-        {data.process.map((step, index) => (
-          <div data-flow-step tabindex="0">
-            <b>{index + 1}</b>
-            <div>
-              <LottieArt name={['discover', 'plan', 'builder', 'launch'][index % 4]} />
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-              <strong>✓ {step.outcome}</strong>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="service-section service-section-reverse" aria-labelledby="service-decision-title">
-    <div class="service-container service-decision-grid">
-      <div class="service-decision-copy">
-        <p class="service-eyebrow">PLATFORM &amp; PROJECT FIT</p>
-        <h2 id="service-decision-title">{data.decisionTitle}</h2>
-        {data.decisionCopy.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-        <a
-          class="service-text-link"
-          href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/"
-        >
-          Read the WordPress vs Shopify vs Wix guide
+        <a class="rx-link" href="/portfolio/">
+          Explore the complete website portfolio
         </a>
       </div>
-      <div class="lx-fit" data-fit data-no-tilt>
-        <h3>Is this right for you?</h3>
-        {data.decisionPoints.map((point) => (
-          <label>
-            <input type="checkbox" autocomplete="off" />
-            <span>{point}</span>
-          </label>
+    </div>
+  </section>
+
+  <section class="rx-section rx-sky" aria-labelledby="service-process-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="HOW THE PROJECT MOVES FORWARD"
+        lead={data.processIntro}
+        id="service-process-title"
+      >
+        {data.processTitle}
+      </SectionHead>
+      <ol class="rx-steps" data-flow style={`--n:${data.process.length}`}>
+        {data.process.map((step, index) => (
+          <li class="rx-card rx-step" data-flow-step tabindex="0">
+            <div class="rx-card-top">
+              <b class="rx-step-dot">{index + 1}</b>
+            </div>
+            <LottieArt name={['discover', 'plan', 'builder', 'launch'][index % 4]} class="rx-art" />
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+            <strong class="rx-step-meta">✓ {step.outcome}</strong>
+          </li>
         ))}
-        <div class="lx-fit-bar" aria-hidden="true"></div>
-        <p data-fit-note role="status">
+      </ol>
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="service-decision-title">
+    <div class="rx-wrap rx-split is-top">
+      <div class="rx-reveal">
+        <p class="rx-eyebrow">PLATFORM &amp; PROJECT FIT</p>
+        <h2 id="service-decision-title">{data.decisionTitle}</h2>
+        <div class="rx-prose" style="margin:18px 0 0">
+          {data.decisionCopy.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+        <p style="margin-top:22px">
+          <a class="rx-link" href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/">
+            Read the WordPress vs Shopify vs Wix guide
+          </a>
+        </p>
+      </div>
+      <div class="rx-card rx-fit-card rx-reveal" data-fit data-no-tilt>
+        <h3>Is this right for you?</h3>
+        <div class="rx-fit">
+          {data.decisionPoints.map((point) => (
+            <label>
+              <input type="checkbox" autocomplete="off" />
+              <span>{point}</span>
+            </label>
+          ))}
+        </div>
+        <div class="rx-fit-meter" aria-hidden="true"></div>
+        <p class="rx-fit-note" data-fit-note role="status">
           Tick the points that match you.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="service-section" aria-labelledby="related-services-title">
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>RELATED SERVICES</p>
-        <h2 id="related-services-title">{data.relatedTitle}</h2>
-        <div class="service-section-intro">
-          <p>{data.relatedIntro}</p>
-        </div>
-      </header>
-      <nav class="service-related-grid" aria-label="Related website services">
+  <section class="rx-section rx-cloud" aria-labelledby="related-services-title">
+    <div class="rx-wrap">
+      <SectionHead eyebrow="RELATED SERVICES" lead={data.relatedIntro} id="related-services-title">
+        {data.relatedTitle}
+      </SectionHead>
+      <nav class="rx-grid rx-cols-3" aria-label="Related website services">
         {related.map((item) => (
-          <a href={item.href}>
-            <span>Explore service</span>
+          <a class="rx-card rx-reveal" href={item.href}>
+            <span class="rx-num">Explore service</span>
             <h3>{item.label}</h3>
             <p>{item.description}</p>
+            <span class="rx-link" aria-hidden="true"></span>
           </a>
         ))}
       </nav>
-      <p class="service-supporting-links">
-        You can also review{' '}
-        <a href="/business-website-development/">business website development</a>, browse detailed{' '}
-        <a href="/case-studies/">website case studies</a> or compare{' '}
-        <a href="/pricing/">starting prices</a>.
+      <p class="rx-center rx-muted">
+        <span>
+          You can also review{' '}
+          <a class="rx-inline-link" href="/business-website-development/">
+            business website development
+          </a>
+          , browse detailed{' '}
+          <a class="rx-inline-link" href="/case-studies/">
+            website case studies
+          </a>{' '}
+          or compare{' '}
+          <a class="rx-inline-link" href="/pricing/">
+            starting prices
+          </a>
+          .
+        </span>
       </p>
     </div>
   </section>
 
-  <section class="service-section service-section-reverse" aria-labelledby="service-faq-title">
-    <div class="service-container">
-      <header class="service-section-heading">
-        <p>FREQUENTLY ASKED QUESTIONS</p>
-        <h2 id="service-faq-title">Questions About {data.serviceType}.</h2>
-      </header>
-      <div class="service-faq-layout">
-        <aside class="service-guidance-card" data-theme-artwork>
-          <span>NEED PROJECT GUIDANCE?</span>
+  <section class="rx-section" aria-labelledby="service-faq-title">
+    <div class="rx-wrap">
+      <SectionHead eyebrow="FREQUENTLY ASKED QUESTIONS" id="service-faq-title">
+        Questions About {data.serviceType}.
+      </SectionHead>
+      <div class="rx-faq">
+        <aside class="rx-aside">
+          <span class="rx-pill">NEED PROJECT GUIDANCE?</span>
           <h3>Not sure what your project needs yet?</h3>
           <p>
             Share your current website, goals and main concerns. I will help you identify a suitable
             scope and the most practical next step.
           </p>
-          <div>
-            <span>PLATFORM</span>
-            <span>SCOPE</span>
-            <span>RISKS</span>
-          </div>
-          <a class="service-button service-button-primary" href="/contact/">
+          <ul class="rx-tags">
+            <li>PLATFORM</li>
+            <li>SCOPE</li>
+            <li>RISKS</li>
+          </ul>
+          <a class="rx-btn" href="/contact/">
             Ask a Project Question
           </a>
         </aside>
-        <div class="service-faq-list">
+        <div class="rx-faq-list">
           {data.faqs.map((faq, index) => (
-            <details>
+            <details class="rx-details">
               <summary>
                 <span>
                   {index + 1}. {faq.question}
@@ -362,26 +377,26 @@ const isInternal = (url: string) => url.startsWith('/');
     </div>
   </section>
 
-  <section class="service-section service-final-section">
-    <div class="service-container service-final-cta" data-theme-artwork>
-      <p>READY TO DISCUSS YOUR PROJECT?</p>
-      <h2>{data.ctaTitle}</h2>
-      <div>
-        <p>{data.ctaCopy}</p>
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <div class="rx-cta rx-reveal">
+        <p class="rx-eyebrow">READY TO DISCUSS YOUR PROJECT?</p>
+        <h2>{data.ctaTitle}</h2>
+        <p class="rx-lead">{data.ctaCopy}</p>
+        <div class="rx-actions">
+          <a class="rx-btn" href="/contact/">
+            Request a Project Review
+          </a>
+          <a class="rx-btn rx-btn-line" href="/pricing/">
+            View Starting Prices
+          </a>
+        </div>
+        <nav class="rx-cta-links" aria-label="Project resources">
+          <a href="/portfolio/">Portfolio</a>
+          <a href="/case-studies/">Case studies</a>
+          <a href="/insights/">Insights</a>
+        </nav>
       </div>
-      <div class="service-actions">
-        <a class="service-button service-button-primary" href="/contact/">
-          Request a Project Review
-        </a>
-        <a class="service-button service-button-secondary" href="/pricing/">
-          View Starting Prices
-        </a>
-      </div>
-      <nav aria-label="Project resources">
-        <a href="/portfolio/">Portfolio</a>
-        <a href="/case-studies/">Case studies</a>
-        <a href="/insights/">Insights</a>
-      </nav>
     </div>
   </section>
 </article>
