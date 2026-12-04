@@ -470,6 +470,7 @@ const prices = [
                 role="button"
                 tabindex="0"
                 aria-label={stages[index][0]}
+                aria-controls={`rx-wheel-card-${index}`}
                 aria-pressed={index === 0 ? 'true' : 'false'}
               >
                 <path
@@ -507,8 +508,8 @@ const prices = [
           {stages.map(([tag, title, text, result, icon, art], index) => (
             <li
               class="rx-wheel-item"
-              data-wheel-item={index}
-              tabindex="0"
+              id={`rx-wheel-card-${index}`}
+              data-wheel-item
               style={`--c:${wheel[index].color}`}
             >
               <span class="rx-icon">
