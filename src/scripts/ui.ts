@@ -8,13 +8,28 @@ if (siteHeader) {
   window.addEventListener('scroll', updateHeader, { passive: true });
 }
 
-for (const toggle of document.querySelectorAll<HTMLButtonElement>('[data-menu-toggle]')) {
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-}
+// Mobile off-canvas menu
+const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+const drawer = document.querySelector<HTMLElement>('#mobile-menu');
+const setMenu = (open: boolean) => {
+  if (!menuToggle || !drawer) return;
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  document.documentElement.classList.toggle('menu-open', open);
+  if (open) drawer.querySelector<HTMLElement>('.nx-drawer-close')?.focus();
+  else if (drawer.contains(document.activeElement)) menuToggle.focus();
+};
+menuToggle?.addEventListener('click', () =>
+  setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'),
+);
+for (const close of document.querySelectorAll('[data-menu-close]'))
+  close.addEventListener('click', () => setMenu(false));
+drawer?.addEventListener('click', (event) => {
+  if ((event.target as Element).closest('a')) setMenu(false);
+});
+matchMedia('(min-width: 1241px)').addEventListener('change', (event) => {
+  if (event.matches) setMenu(false);
+});
 const panelToggles = document.querySelectorAll<HTMLButtonElement>('[data-panel-toggle]');
 const closePanels = (except?: HTMLButtonElement) => {
   for (const button of panelToggles) {

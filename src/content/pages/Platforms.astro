@@ -1,0 +1,154 @@
+---
+import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
+import LottieArt from '../../components/site/LottieArt.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import PageCta from '../../components/site/PageCta.astro';
+import { platformGuides, platformGroups } from '../../data/platforms';
+---
+
+<article id="page-entry" class="rx platforms-page">
+  <section class="rx-hero rx-hero-center">
+    <i class="rx-ribbon" aria-hidden="true"></i>
+    <div class="rx-wrap rx-hero-grid">
+      <div class="rx-hero-copy">
+        <LottieArt name="platform" />
+        <p class="rx-eyebrow">PLATFORM GUIDES</p>
+        <h1>
+          Choose the right platform <span>for your business.</span>
+        </h1>
+        <p class="rx-lead">
+          Plain-language guides to the platforms I build with. Learn what each one does, who it
+          suits and how I can help you plan, build or improve a website on it.
+        </p>
+        <div class="rx-actions">
+          <a class="rx-btn" href="#guides">
+            Browse the Guides
+          </a>
+          <a
+            class="rx-btn rx-btn-line"
+            href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/"
+          >
+            Compare the Big Three
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section" id="guides">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="ALL PLATFORMS"
+        lead="Filter by what you need: managing content, selling online, a simple builder, or design and automation tools."
+      >
+        Platform guides, <span>one place.</span>
+      </SectionHead>
+      <div class="st-filters" role="group" aria-label="Filter platforms">
+        <button type="button" data-platform-filter="all" aria-pressed="true">
+          All
+        </button>
+        {Object.entries(platformGroups).map(([key, label]) => (
+          <button type="button" data-platform-filter={key} aria-pressed="false">
+            {label}
+          </button>
+        ))}
+      </div>
+      <div class="rx-grid rx-cols-3">
+        {platformGuides.map((guide) => (
+          <a class="rx-card pg-tile" href={`/platforms/${guide.slug}/`} data-platform={guide.group}>
+            <div class="rx-card-top">
+              <span class="pg-logo">
+                <ResponsiveImage source={guide.icon} alt="" sizes="96px" />
+              </span>
+              <span class="rx-pill is-plain">{platformGroups[guide.group]}</span>
+            </div>
+            <h3>{guide.name}</h3>
+            <p>{guide.kind}</p>
+            <span class="rx-link">Read the guide</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap rx-split">
+      <div class="rx-reveal">
+        <p class="rx-eyebrow">NOT SURE YET?</p>
+        <h2>
+          Start with the goal, <span>then choose the platform.</span>
+        </h2>
+        <p class="rx-lead" style="margin-top:18px">
+          The best platform depends on what the website must do, who will update it and how you plan
+          to grow. Read{' '}
+          <a class="rx-inline-link" href="/business-website-solutions/">
+            business website solutions
+          </a>{' '}
+          or use the{' '}
+          <a class="rx-inline-link" href="/services/#finder">
+            service finder
+          </a>{' '}
+          to find a starting point.
+        </p>
+      </div>
+      <div class="rx-card rx-reveal">
+        <p class="cs-label">QUICK STARTING POINTS</p>
+        <ul class="rx-checks">
+          <li>
+            Content-led service website:{' '}
+            <a class="rx-inline-link" href="/platforms/wordpress/">
+              WordPress
+            </a>
+          </li>
+          <li>
+            Online store, managed for you:{' '}
+            <a class="rx-inline-link" href="/platforms/shopify/">
+              Shopify
+            </a>
+          </li>
+          <li>
+            Store inside WordPress:{' '}
+            <a class="rx-inline-link" href="/platforms/woocommerce/">
+              WooCommerce
+            </a>
+          </li>
+          <li>
+            Simple hosted website:{' '}
+            <a class="rx-inline-link" href="/platforms/wix/">
+              Wix
+            </a>{' '}
+            or{' '}
+            <a class="rx-inline-link" href="/platforms/squarespace/">
+              Squarespace
+            </a>
+          </li>
+          <li>
+            Modern, animated marketing site:{' '}
+            <a class="rx-inline-link" href="/platforms/framer/">
+              Framer
+            </a>
+          </li>
+          <li>
+            Automating repeated tasks:{' '}
+            <a class="rx-inline-link" href="/platforms/n8n/">
+              n8n
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <PageCta title="Tell me what you want to build. I will help you choose the right platform." />
+</article>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-platform-filter]');
+  for (const filter of filters)
+    filter.addEventListener('click', () => {
+      for (const other of filters) other.setAttribute('aria-pressed', String(other === filter));
+      for (const tile of document.querySelectorAll<HTMLElement>('[data-platform]'))
+        tile.hidden =
+          filter.dataset.platformFilter !== 'all' &&
+          tile.dataset.platform !== filter.dataset.platformFilter;
+    });
+</script>

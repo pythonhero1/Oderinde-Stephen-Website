@@ -1,4 +1,5 @@
 import { servicePageLinks, type ServiceLink } from './service-pages';
+import { platformGroups, platformGuideLinks } from './platforms';
 
 export type NavLink = { label: string; href: string; note?: string };
 const inGroup = (group: ServiceLink['group']): NavLink[] =>
@@ -12,6 +13,12 @@ export const websiteLinks: NavLink[] = [
 ];
 export const systemLinks = inGroup('systems');
 export const platformLinks = inGroup('platforms');
+export const platformGuideColumns = Object.entries(platformGroups).map(([group, title]) => ({
+  title,
+  links: platformGuideLinks
+    .filter((item) => item.group === group)
+    .map(({ label, href, note }): NavLink => ({ label, href, note })),
+}));
 
 export const workLinks: NavLink[] = [
   { label: 'Portfolio', href: '/portfolio/', note: 'Browse live website projects' },
@@ -67,6 +74,7 @@ export const mainMenu: MenuItem[] = [
       { title: 'Platforms', links: platformLinks },
     ],
   },
+  { label: 'Platforms', href: '/platforms/', columns: platformGuideColumns },
   {
     label: 'Work',
     href: '/case-studies/',

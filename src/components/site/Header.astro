@@ -5,6 +5,11 @@ import SitePreferences from './SitePreferences.astro';
 import { mainMenu } from '../../data/navigation';
 
 const path = Astro.url.pathname;
+const profiles = [
+  ['LinkedIn', site.linkedin],
+  ['Upwork', site.upwork],
+  ['Fiverr', site.fiverr],
+];
 const isCurrent = (href: string) => path === href;
 const isActive = (item: (typeof mainMenu)[number]) =>
   isCurrent(item.href) ||
@@ -77,12 +82,22 @@ const isActive = (item: (typeof mainMenu)[number]) =>
                       </div>
                     ))}
                   </div>
-                  {item.columns.length > 1 && (
+                  {item.href === '/platforms/' ? (
                     <div class="nx-panel-foot">
-                      <span>Not sure what you need?</span>
-                      <a href="/services/#finder">Use the service finder →</a>
-                      <a href="/business-website-solutions/">Business website solutions →</a>
+                      <span>Choosing a platform?</span>
+                      <a href="/platforms/">See all platform guides →</a>
+                      <a href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/">
+                        WordPress vs Shopify vs Wix →
+                      </a>
                     </div>
+                  ) : (
+                    item.columns.length > 1 && (
+                      <div class="nx-panel-foot">
+                        <span>Not sure what you need?</span>
+                        <a href="/services/#finder">Use the service finder →</a>
+                        <a href="/business-website-solutions/">Business website solutions →</a>
+                      </div>
+                    )
                   )}
                 </div>
               </>
@@ -124,15 +139,36 @@ const isActive = (item: (typeof mainMenu)[number]) =>
       </button>
     </div>
   </div>
+</header>
 
-  <nav class="nx-drawer" id="mobile-menu" aria-label="Mobile menu">
+<div class="nx-scrim" data-menu-close aria-hidden="true"></div>
+<nav class="nx-drawer" id="mobile-menu" aria-label="Mobile menu">
+  <div class="nx-drawer-top">
+    <a class="nx-brand" href="/" aria-label="Oderinde Stephen — home">
+      <ResponsiveImage
+        source="oderinde-stephen-logo-navy-background.avif"
+        width="1254"
+        height="1254"
+        sizes="96px"
+      />
+      <span class="nx-brand-text" data-no-translate>
+        Oderinde <b>Stephen</b>
+      </span>
+    </a>
+    <button class="nx-drawer-close" type="button" data-menu-close aria-label="Close menu">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M5 5l10 10M15 5 5 15" />
+      </svg>
+    </button>
+  </div>
+  <div class="nx-drawer-body">
     {mainMenu.map((item) =>
       item.columns ? (
         <details>
           <summary>{item.label}</summary>
           <div>
             <a class="nx-drawer-all" href={item.href}>
-              View all →
+              View all {item.label.toLowerCase()} →
             </a>
             {item.columns.map((column) => (
               <>
@@ -147,11 +183,17 @@ const isActive = (item: (typeof mainMenu)[number]) =>
           </div>
         </details>
       ) : (
-        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+        <a
+          class="nx-drawer-link"
+          href={item.href}
+          aria-current={isCurrent(item.href) ? 'page' : undefined}
+        >
           {item.label}
         </a>
       ),
     )}
+  </div>
+  <div class="nx-drawer-foot">
     <div class="nx-drawer-actions">
       <a
         class="nx-button nx-button-ghost"
@@ -165,5 +207,18 @@ const isActive = (item: (typeof mainMenu)[number]) =>
         Book a Call
       </a>
     </div>
-  </nav>
-</header>
+    <p class="nx-drawer-label">Find me online</p>
+    <ul class="nx-drawer-social">
+      {profiles.map(([name, href]) => (
+        <li>
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="nx-drawer-mail" href={`mailto:${site.email}`}>
+      {site.email}
+    </a>
+  </div>
+</nav>

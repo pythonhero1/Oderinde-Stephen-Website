@@ -3,10 +3,12 @@ import LottieArt from '../../components/site/LottieArt.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import { servicePages, servicePageLinks } from '../../data/service-pages';
+import { platformGuides } from '../../data/platforms';
 
 const slug = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
 const data = servicePages[slug];
 if (!data) throw new Error(`Missing service-page data for ${slug}`);
+const guides = platformGuides.filter((guide) => guide.service.href === `/${slug}/`);
 
 const screenshotUrl = (url: string) =>
   `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200&h=675`;
@@ -285,6 +287,20 @@ const isInternal = (url: string) => url.startsWith('/');
             Read the WordPress vs Shopify vs Wix guide
           </a>
         </p>
+        {guides.length > 0 && (
+          <p class="pg-guide-note">
+            New to the platform? Read the{' '}
+            {guides.map((guide, index) => (
+              <>
+                {index > 0 && ' and '}
+                <a class="rx-inline-link" href={`/platforms/${guide.slug}/`}>
+                  {guide.name} platform guide
+                </a>
+              </>
+            ))}{' '}
+            to learn what it does, who it suits and what to consider.
+          </p>
+        )}
       </div>
       <div class="rx-card rx-fit-card rx-reveal" data-fit data-no-tilt>
         <h3>Is this right for you?</h3>
