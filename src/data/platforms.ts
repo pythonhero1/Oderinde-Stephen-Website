@@ -661,6 +661,12 @@ export const platformGuides: PlatformGuide[] = [
     ],
     help: [
       {
+        title: 'Figma website design',
+        text: 'Full website designs you can review and approve before building.',
+        href: '/figma-website-design/',
+        link: 'Figma website design',
+      },
+      {
         title: 'Business websites',
         text: 'Key pages designed in Figma, then built on the right platform.',
         href: '/business-website-development/',
@@ -694,7 +700,7 @@ export const platformGuides: PlatformGuide[] = [
         'Yes. A Figma design can be built in WordPress, Shopify, Wix Studio, Framer and others.',
       ],
     ],
-    service: { href: '/business-website-development/', label: 'Explore website development' },
+    service: { href: '/figma-website-design/', label: 'Explore Figma website design' },
   },
   {
     slug: 'n8n',

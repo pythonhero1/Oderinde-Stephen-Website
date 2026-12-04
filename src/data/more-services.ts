@@ -1571,6 +1571,107 @@ export const compactServices: CompactService[] = [
     projects: ['born', 'samuel', 'pipePatch'],
   },
   {
+    path: 'figma-website-design',
+    label: 'Figma website design',
+    short: 'Website and landing page designs planned in Figma.',
+    group: 'platforms',
+    title: 'Figma Website Designs That Are',
+    accent: 'Ready to Build.',
+    intro:
+      'I design websites and landing pages in Figma so you can see and approve every page before development starts. The files are organised, responsive and ready to build in WordPress, Shopify, Framer or another platform.',
+    image: 'figma-design-platform-icon.png',
+    imageAlt: 'Figma design platform icon',
+    nodes: ['Plan', 'Wireframe', 'Design', 'Handover'],
+    benefits: [
+      'See it before it is built',
+      'Easy feedback',
+      'Responsive layouts',
+      'Clean handover',
+    ],
+    problem: 'Building Without a Design Costs More Later.',
+    pains: [
+      [
+        'Changes keep happening during development',
+        'Without an approved design, layout decisions are made and remade in code.',
+      ],
+      [
+        'The finished site does not match what you pictured',
+        'Words and sketches leave too much open to guesswork.',
+      ],
+      [
+        'Your design file is hard to build from',
+        'Missing mobile layouts, states and styles slow developers down.',
+      ],
+    ],
+    scope: [
+      [
+        'Page planning',
+        'Map the pages, sections and calls to action each visitor needs.',
+        'A clear structure',
+      ],
+      [
+        'Wireframes',
+        'Lay out content and hierarchy before visual styling begins.',
+        'Agreed layouts',
+      ],
+      [
+        'Visual design',
+        'Design pages with your brand colours, type and imagery.',
+        'A finished look',
+      ],
+      [
+        'Responsive views',
+        'Show how each page adapts to desktop, tablet and phone.',
+        'No guesswork on mobile',
+      ],
+      [
+        'Styles and components',
+        'Set up reusable colours, text styles and components.',
+        'A consistent system',
+      ],
+      [
+        'Build handover',
+        'Prepare the file for development, or build it myself.',
+        'A smooth start to the build',
+      ],
+    ],
+    fitTitle: 'Figma Is Where the Website Takes Shape First.',
+    fitCopy: [
+      'Figma is a design tool, not a website host. A design made in Figma is then built on a platform such as WordPress, Shopify or Framer.',
+      'I can design only, or design and build, so the finished website matches the approved file.',
+    ],
+    fit: [
+      'You want to approve the design before building',
+      'You are planning a new site or redesign',
+      'Several people need to give feedback',
+      'You need a file another developer can build from',
+    ],
+    faqs: [
+      [
+        'Do I need a Figma account?',
+        'No. You can view and comment on the design through a shared link.',
+      ],
+      [
+        'Can you build the website from the Figma design?',
+        'Yes. I can build it in WordPress, Shopify, Framer or another suitable platform.',
+      ],
+      [
+        'Can you work from a Figma file I already have?',
+        'Yes. I review it first and fill gaps such as mobile layouts and missing states.',
+      ],
+      [
+        'Will I own the design file?',
+        'Yes. The file is shared with you and stays yours after the project.',
+      ],
+      [
+        'How many revisions are included?',
+        'Rounds of feedback are agreed in the proposal before work begins.',
+      ],
+    ],
+    cta: 'Want to See Your Website Before It Is Built?',
+    projects: ['born', 'samuel', 'agentur'],
+  },
+  {
     path: 'elementor-divi-development',
     label: 'Elementor & Divi development',
     short: 'Cleaner WordPress page-builder sites and repairs.',

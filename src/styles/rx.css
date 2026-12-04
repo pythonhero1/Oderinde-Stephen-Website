@@ -1613,7 +1613,8 @@ a.rx-rating:hover {
 .rx-logos:hover .rx-logos-track {
   animation-play-state: paused;
 }
-.rx-logos-track span:not(.rx-logos-copy) {
+.rx-logos-track :is(span, a):not(.rx-logos-copy) {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -1631,7 +1632,7 @@ a.rx-rating:hover {
     filter 0.25s,
     opacity 0.25s;
 }
-.rx-logos-track span:not(.rx-logos-copy):hover {
+.rx-logos-track :is(span, a):not(.rx-logos-copy):is(:hover, :focus-visible) {
   filter: none;
   opacity: 1;
 }

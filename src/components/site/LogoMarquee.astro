@@ -1,6 +1,7 @@
 ---
 // Scrolling strip of platform logos, used below the home hero and at the top of the footer.
 // The first set is readable; the repeated sets only make the loop seamless and are hidden.
+// Each logo links to its service page.
 import ResponsiveImage from '../content/ResponsiveImage.astro';
 
 interface Props {
@@ -8,23 +9,42 @@ interface Props {
   hidden?: boolean;
 }
 const { items, hidden = false } = Astro.props;
+const links: Record<string, string> = {
+  WordPress: '/wordpress-development/',
+  WooCommerce: '/woocommerce-development/',
+  Shopify: '/shopify-development/',
+  Wix: '/wix-website-development/',
+  'Wix Studio': '/wix-website-development/',
+  Squarespace: '/squarespace-development/',
+  Framer: '/framer-development/',
+  Elementor: '/elementor-divi-development/',
+  Divi: '/elementor-divi-development/',
+  Figma: '/figma-website-design/',
+  n8n: '/workflow-automation/',
+};
 ---
 
 <div class="rx-logos" aria-hidden={hidden ? 'true' : undefined} data-no-translate={hidden}>
   <div class="rx-logos-track">
-    {items.map(([name, icon]) => (
-      <span>
-        <ResponsiveImage source={icon} sizes="96px" />
-        {name}
-      </span>
-    ))}
-    <span class="rx-logos-copy" aria-hidden="true" data-no-translate>
-      {[...items, ...items, ...items].map(([name, icon]) => (
-        <span>
+    {items.map(([name, icon]) => {
+      const Tag = links[name] ? 'a' : 'span';
+      return (
+        <Tag href={links[name]} tabindex={hidden && links[name] ? -1 : undefined}>
           <ResponsiveImage source={icon} sizes="96px" />
           {name}
-        </span>
-      ))}
+        </Tag>
+      );
+    })}
+    <span class="rx-logos-copy" aria-hidden="true" data-no-translate>
+      {[...items, ...items, ...items].map(([name, icon]) => {
+        const Tag = links[name] ? 'a' : 'span';
+        return (
+          <Tag href={links[name]} tabindex={links[name] ? -1 : undefined}>
+            <ResponsiveImage source={icon} sizes="96px" />
+            {name}
+          </Tag>
+        );
+      })}
     </span>
   </div>
 </div>

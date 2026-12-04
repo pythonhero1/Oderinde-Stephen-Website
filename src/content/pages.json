@@ -359,6 +359,16 @@
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
+    "path": "figma-website-design",
+    "title": "Figma website design",
+    "description": "Website and landing page designs planned in Figma, ready to build. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-04",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
     "path": "elementor-divi-development",
     "title": "Elementor & Divi development",
     "description": "Cleaner WordPress page-builder sites and repairs. Explore what is included, how it works and how to start.",
