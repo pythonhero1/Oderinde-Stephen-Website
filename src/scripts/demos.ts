@@ -171,8 +171,29 @@ if (builder) {
   const parts = [...builder.querySelectorAll<HTMLButtonElement>('[data-part]')];
   const list = builder.querySelector<HTMLElement>('[data-builder-list]')!;
   const count = builder.querySelector<HTMLElement>('[data-builder-count]')!;
-  const svg = builder.querySelector('svg')!;
-  const draw = () => {
+  const map = builder.querySelector<HTMLElement>('.rx-builder-map')!;
+  const hub = map.querySelector<HTMLElement>('[data-hub]')!;
+  const svg = map.querySelector('svg')!;
+  const namespace = 'http://www.w3.org/2000/svg';
+  const routes = parts.map(() => {
+    const group = document.createElementNS(namespace, 'g');
+    const track = document.createElementNS(namespace, 'path');
+    const signal = document.createElementNS(namespace, 'path');
+    const port = document.createElementNS(namespace, 'circle');
+    group.setAttribute('class', 'rx-builder-route');
+    track.setAttribute('class', 'rx-builder-track');
+    signal.setAttribute('class', 'rx-builder-signal');
+    signal.setAttribute('pathLength', '100');
+    port.setAttribute('r', '4');
+    group.append(track, signal, port);
+    svg.append(group);
+    return { group, track, signal, port };
+  });
+
+  const update = () => {
+    parts.forEach((part, index) => {
+      routes[index].group.classList.toggle('is-on', part.getAttribute('aria-pressed') === 'true');
+    });
     const on = parts.filter((part) => part.getAttribute('aria-pressed') === 'true');
     count.textContent = String(on.length);
     list.replaceChildren(
@@ -192,29 +213,57 @@ if (builder) {
       item.textContent = 'Choose a part to begin.';
       list.append(item);
     }
+  };
+
+  const layout = () => {
     const area = svg.getBoundingClientRect();
-    const hub = builder.querySelector('[data-hub]')!.getBoundingClientRect();
-    const middle = (box: DOMRect) => [
+    const hubRect = hub.getBoundingClientRect();
+    const mobile = matchMedia('(max-width: 640px)').matches;
+    const center = (box: DOMRect) => [
       box.left + box.width / 2 - area.left,
       box.top + box.height / 2 - area.top,
     ];
-    const [x, y] = middle(hub);
-    svg.replaceChildren(
-      ...parts.map((part) => {
-        const [px, py] = middle(part.getBoundingClientRect());
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        line.setAttribute('d', `M${px} ${py} Q${(px + x) / 2} ${py} ${x} ${y}`);
-        if (on.includes(part)) line.setAttribute('class', 'is-on');
-        return line;
-      }),
-    );
+    const [x, y] = center(hubRect);
+    parts.forEach((part, index) => {
+      const rect = part.getBoundingClientRect();
+      const [px, py] = center(rect);
+      const dx = x - px;
+      const dy = y - py;
+      const nodeEdge = Math.min(rect.width / 2 / Math.abs(dx), rect.height / 2 / Math.abs(dy));
+      const hubEdge = Math.min(hubRect.width / 2 / Math.abs(dx), hubRect.height / 2 / Math.abs(dy));
+      const startX = mobile ? px + Math.sign(dx) * (rect.width / 2 + 4) : px + dx * nodeEdge;
+      const startY = mobile ? py : py + dy * nodeEdge;
+      const endX = x - dx * hubEdge;
+      const endY = y - dy * hubEdge;
+      const bend = (endX - startX) * 0.44;
+      const turn = Math.min(9, Math.abs(x - startX));
+      const corner = x - Math.sign(dx) * turn;
+      const path = mobile
+        ? `M${startX} ${startY} H${corner} Q${x} ${startY} ${x} ${startY - turn} V${y + hubRect.height / 2}`
+        : `M${startX} ${startY} C${startX + bend} ${startY} ${endX - bend} ${endY} ${endX} ${endY}`;
+      const { track, signal, port } = routes[index];
+      track.setAttribute('d', path);
+      signal.setAttribute('d', path);
+      // Set the junction just outside the button so it stays visible above the track.
+      port.setAttribute('cx', String(startX + (mobile ? 0 : (5 * dx) / Math.hypot(dx, dy))));
+      port.setAttribute('cy', String(startY + (mobile ? 0 : (5 * dy) / Math.hypot(dx, dy))));
+    });
   };
-  for (const part of parts)
+
+  parts.forEach((part, index) => {
+    const { group } = routes[index];
+    part.addEventListener('pointerenter', () => group.classList.add('is-hovered'));
+    part.addEventListener('pointerleave', () => group.classList.remove('is-hovered'));
+    part.addEventListener('focus', () => group.classList.add('is-focused'));
+    part.addEventListener('blur', () => group.classList.remove('is-focused'));
     part.addEventListener('click', () => {
       part.setAttribute('aria-pressed', String(part.getAttribute('aria-pressed') !== 'true'));
-      draw();
+      update();
     });
-  new ResizeObserver(draw).observe(builder);
+  });
+  update();
+  const resize = new ResizeObserver(layout);
+  [map, hub, ...parts].forEach((part) => resize.observe(part));
 }
 
 // Carousels
