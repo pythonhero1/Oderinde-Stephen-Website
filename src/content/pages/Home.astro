@@ -675,32 +675,32 @@ const prices = [
     </div>
   </section>
 
-  <section class="rx-section rx-cloud" id="about">
-    <div class="rx-wrap rx-split">
+  <section class="rx-section rx-cloud rx-about" id="about" aria-labelledby="about-title">
+    <div class="rx-wrap rx-about-layout">
       <div class="rx-about-photo rx-reveal" data-no-tilt>
         <span class="rx-pill rx-about-tag">CMS DEVELOPER</span>
         <div class="rx-media">
           <ResponsiveImage
             source="oderinde-stephen-cms-developer-portrait-picture.avif"
             alt="Portrait of Stephen Oderinde"
-            sizes={half}
+            sizes="(max-width: 760px) 90vw, 400px"
           />
         </div>
-        <ul class="rx-badges">
-          {badges.map(([label, icon]) => (
-            <li>
-              <ResponsiveImage source={icon} sizes="96px" />
-              {label}
-            </li>
-          ))}
-        </ul>
       </div>
-      <div>
+      <ul class="rx-badges">
+        {badges.map(([label, icon]) => (
+          <li>
+            <ResponsiveImage source={icon} sizes="96px" />
+            {label}
+          </li>
+        ))}
+      </ul>
+      <div class="rx-about-copy">
         <p class="rx-eyebrow">GET TO KNOW ABOUT ME</p>
-        <h2>
+        <h2 id="about-title">
           I'm Stephen, a Website Developer <span>Focused on Business Growth.</span>
         </h2>
-        <p class="rx-lead" style="margin-top:18px">
+        <p class="rx-lead">
           I'm Stephen Oderinde, a website developer specializing in business websites, e-commerce
           development and digital integrations. I help businesses turn their ideas into professional
           online experiences that communicate their value, attract potential customers and support
@@ -712,18 +712,20 @@ const prices = [
           integrations, choosing technologies that suit your requirements rather than forcing every
           project into the same template.
         </p>
-        <div class="rx-values" data-flow>
-          {values.map(([tag, title, text, icon]) => (
-            <div class="rx-value" data-flow-step tabindex="0">
-              <ResponsiveImage source={icon} sizes="96px" />
-              <div>
-                <p class="rx-eyebrow">{tag}</p>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
+      </div>
+      <div class="rx-values" data-flow>
+        {values.map(([tag, title, text, icon]) => (
+          <div class="rx-value" data-flow-step tabindex="0">
+            <ResponsiveImage source={icon} sizes="96px" />
+            <div>
+              <p class="rx-eyebrow">{tag}</p>
+              <h3>{title}</h3>
+              <p>{text}</p>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
+      </div>
+      <div class="rx-about-platforms">
         <p class="rx-eyebrow">CORE PLATFORMS</p>
         <ul class="rx-dock rx-dock-small">
           {core.map(([name, icon]) => (
