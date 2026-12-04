@@ -277,15 +277,18 @@ const point = (r: number, angle: number) => {
   return [250 + r * Math.cos(a), 250 + r * Math.sin(a)].map((n) => n.toFixed(1)).join(' ');
 };
 const wheel = colors.map((color, index) => {
-  const start = -135 + index * 90 + 2;
-  const end = start + 86;
-  const mid = (start + end) / 2;
-  const [x, y] = point(196, mid).split(' ');
+  const mid = -135 + index * 90;
+  const start = mid - 41;
+  const end = mid + 41;
+  const ring = (inner: number) =>
+    `M${point(238, start)} A238 238 0 0 1 ${point(238, end)} L${point(inner, end)} A${inner} ${inner} 0 0 0 ${point(inner, start)} Z`;
+  const lower = mid > 0;
   return {
     color,
-    x,
-    y,
-    path: `M${point(250, start)} A250 250 0 0 1 ${point(250, end)} L${point(142, end)} A142 142 0 0 0 ${point(142, start)}Z`,
+    path: ring(166),
+    expanded: ring(111),
+    label: `M${point(198, lower ? end : start)} A198 198 0 0 ${lower ? 0 : 1} ${point(198, lower ? start : end)}`,
+    arrowAngle: mid + 45,
   };
 });
 const prices = [
@@ -453,12 +456,38 @@ const prices = [
       </SectionHead>
       <div class="rx-wheel rx-reveal" data-wheel data-no-tilt>
         <div class="rx-wheel-art">
-          <svg viewBox="-20 -20 540 540" aria-hidden="true">
+          <svg viewBox="-20 -20 540 540" role="group" aria-label="Explore the four stages">
+            <defs>
+              {wheel.map((segment, index) => (
+                <path id={`rx-wheel-label-${index}`} d={segment.label} />
+              ))}
+            </defs>
+            <circle class="rx-wheel-track" cx="250" cy="250" r="252" aria-hidden="true" />
             {wheel.map((segment, index) => (
-              <g class="rx-wheel-seg" data-wheel-seg={index}>
-                <path d={segment.path} fill={segment.color} />
-                <text x={segment.x} y={segment.y} text-anchor="middle" dominant-baseline="middle">
-                  {stages[index][0]}
+              <g
+                class:list={['rx-wheel-seg', { 'is-on': index === 0 }]}
+                data-wheel-seg={index}
+                role="button"
+                tabindex="0"
+                aria-label={stages[index][0]}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                <path
+                  class="rx-wheel-band"
+                  d={segment.path}
+                  fill={segment.color}
+                  style={`--expanded:path('${segment.expanded}');--resting:path('${segment.path}')`}
+                />
+                <path
+                  class="rx-wheel-direction"
+                  d="M 496 251 L 502 257 L 508 251 M 502 257 V 243"
+                  transform={`rotate(${segment.arrowAngle} 250 250)`}
+                  aria-hidden="true"
+                />
+                <text text-anchor="middle" dominant-baseline="middle" aria-hidden="true">
+                  <textPath href={`#rx-wheel-label-${index}`} startOffset="50%">
+                    {stages[index][0]}
+                  </textPath>
                 </text>
               </g>
             ))}

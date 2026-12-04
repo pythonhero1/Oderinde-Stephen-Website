@@ -77,22 +77,34 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-flow]')) {
 
 // Four-part wheel: one stage at a time, picked by the visitor or in turn.
 for (const box of document.querySelectorAll<HTMLElement>('[data-wheel]')) {
-  const parts = [...box.querySelectorAll<HTMLElement | SVGElement>('[data-wheel-seg]')];
+  const parts = [...box.querySelectorAll<SVGGElement>('[data-wheel-seg]')];
   const items = [...box.querySelectorAll<HTMLElement>('[data-wheel-item]')];
   const count = box.querySelector('[data-wheel-count]');
   let current = 0;
   const show = (index: number) => {
     current = (index + items.length) % items.length;
-    parts.forEach((part, at) => part.classList.toggle('is-on', at === current));
+    parts.forEach((part, at) => {
+      part.classList.toggle('is-on', at === current);
+      part.setAttribute('aria-pressed', String(at === current));
+    });
     items.forEach((item, at) => item.classList.toggle('is-on', at === current));
     if (count) count.textContent = String(current + 1).padStart(2, '0');
   };
-  box.dataset.ready = '';
   for (const element of [...parts, ...items]) {
     const index = Number(element.dataset.wheelSeg ?? element.dataset.wheelItem);
     element.addEventListener('click', () => show(index));
     element.addEventListener('focusin', () => show(index));
+    element.addEventListener('pointerenter', (event) => {
+      if ((event as PointerEvent).pointerType === 'mouse') show(index);
+    });
   }
+  parts.forEach((part, index) => {
+    part.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      show(index);
+    });
+  });
   show(0);
   whileSeen(box, 3600, () => show(current + 1));
 }
