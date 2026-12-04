@@ -130,38 +130,10 @@ const work = [
     alt: 'Einbruchschutz Baumgaertner WordPress homepage showing alarm and video surveillance services, retained red branding, service calls to action and the branded security van.',
   },
 ];
-const badges = [
-  ['Understand the business goal', 'blue-step-01-badge-e1786766819654.avif'],
-  ['Build the right website system', 'blue-step-02-badge-e1786965161431.avif'],
-  ['Improve, connect and grow', 'blue-step-03-badge-e1786965292777.avif'],
-];
-const values = [
-  [
-    '01 · CLARITY',
-    'Communicate Your Value',
-    'Organize content so visitors understand your services and what makes your business relevant.',
-    'neon-blue-chat-bubble-icon.avif',
-  ],
-  [
-    '02 · CONVERSION',
-    'Guide Visitors to Act',
-    'Create intuitive paths to enquiries, bookings, subscriptions or purchases.',
-    'neon-target-arrow-icon.avif',
-  ],
-  [
-    '03 · GROWTH',
-    'Build for Long-Term Growth',
-    'Develop a flexible website foundation that can evolve with your business.',
-    'neon-growth-chart-icon.avif',
-  ],
-];
-const core = [
-  ['WordPress', 'website-neon-badge-e1786764770295.avif'],
-  ['Shopify', 'shopify-neon-badge-e1786951542736.avif'],
-  ['WooCommerce', 'woocommerce-neon-badge-e1786964484271.avif'],
-  ['Wix Studio', 'wix-studio-neon-badge-e1786964662327.avif'],
-  ['Divi', 'site-neon-badge-e1786964781906.avif'],
-  ['Elementor', 'elementor-neon-badge-e1786964834840.avif'],
+const profiles = [
+  ['LinkedIn', site.linkedin, 'Black-and-Blue-linkedin-social-media-icon.avif'],
+  ['Upwork', site.upwork, 'upwork-profile.svg'],
+  ['Fiverr', site.fiverr, 'fiverr-profile.svg'],
 ];
 const steps = [
   [
@@ -687,14 +659,6 @@ const prices = [
           />
         </div>
       </div>
-      <ul class="rx-badges">
-        {badges.map(([label, icon]) => (
-          <li>
-            <ResponsiveImage source={icon} sizes="96px" />
-            {label}
-          </li>
-        ))}
-      </ul>
       <div class="rx-about-copy">
         <p class="rx-eyebrow">GET TO KNOW ABOUT ME</p>
         <h2 id="about-title">
@@ -712,28 +676,6 @@ const prices = [
           integrations, choosing technologies that suit your requirements rather than forcing every
           project into the same template.
         </p>
-      </div>
-      <div class="rx-values" data-flow>
-        {values.map(([tag, title, text, icon]) => (
-          <div class="rx-value" data-flow-step tabindex="0">
-            <ResponsiveImage source={icon} sizes="96px" />
-            <div>
-              <p class="rx-eyebrow">{tag}</p>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div class="rx-about-platforms">
-        <p class="rx-eyebrow">CORE PLATFORMS</p>
-        <ul class="rx-dock rx-dock-small">
-          {core.map(([name, icon]) => (
-            <li data-name={name}>
-              <ResponsiveImage source={icon} alt={name} sizes="96px" />
-            </li>
-          ))}
-        </ul>
         <div class="rx-actions">
           <a class="rx-btn" href="/about/">
             More About Stephen
@@ -742,6 +684,15 @@ const prices = [
             View Selected Work
           </a>
         </div>
+        <ul class="rx-about-profiles" aria-label="Stephen’s professional profiles">
+          {profiles.map(([name, href, icon]) => (
+            <li>
+              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
+                <ResponsiveImage source={icon} width="24" height="24" sizes="96px" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
