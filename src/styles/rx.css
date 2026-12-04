@@ -934,6 +934,9 @@ li.is-wide > .nx-panel {
 }
 
 /* Footer */
+.nx-footer > .rx-logos {
+  border-top: 0;
+}
 .nx-footer {
   border-top: 1px solid var(--rx-line);
   background: var(--rx-cloud);
@@ -941,29 +944,6 @@ li.is-wide > .nx-panel {
   font-family: var(--rx-font);
   font-size: 15px;
   line-height: 1.55;
-}
-.nx-marquee {
-  overflow: hidden;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--rx-line);
-  background: #fff;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.nx-marquee > div {
-  display: flex;
-  gap: 56px;
-  width: max-content;
-  animation: rx-marquee 40s linear infinite;
-}
-.nx-marquee span {
-  color: var(--rx-faint);
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-.nx-marquee:hover > div {
-  animation-play-state: paused;
 }
 .nx-footer-inner {
   width: min(1200px, 90%);
@@ -3292,7 +3272,6 @@ a.rx-rating:hover {
   .rx-ribbon::after,
   .rx-float,
   .rx-logos-track,
-  .nx-marquee > div,
   .rx-hero h1 span {
     animation: none;
   }

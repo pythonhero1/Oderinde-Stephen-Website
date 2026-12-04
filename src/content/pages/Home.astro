@@ -4,6 +4,7 @@ import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import Accordion from '../../components/content/Accordion.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
+import LogoMarquee from '../../components/site/LogoMarquee.astro';
 
 const half = '(max-width: 900px) 90vw, 600px';
 const googleProfile =
@@ -382,24 +383,7 @@ const prices = [
     </div>
   </section>
 
-  <div class="rx-logos">
-    <div class="rx-logos-track">
-      {platforms.map((name, index) => (
-        <span>
-          <ResponsiveImage source={tools[index][1]} sizes="96px" />
-          {name}
-        </span>
-      ))}
-      <span class="rx-logos-copy" aria-hidden="true" data-no-translate>
-        {[...platforms, ...platforms, ...platforms].map((name, index) => (
-          <span>
-            <ResponsiveImage source={tools[index % platforms.length][1]} sizes="96px" />
-            {name}
-          </span>
-        ))}
-      </span>
-    </div>
-  </div>
+  <LogoMarquee items={platforms.map((name, index) => [name, tools[index][1]])} />
 
   <section class="rx-section">
     <div class="rx-wrap">
