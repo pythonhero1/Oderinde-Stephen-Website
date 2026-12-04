@@ -1601,11 +1601,13 @@ a.rx-rating:hover {
   border-left: 4px solid var(--c);
   border-radius: 14px;
   background: #fff;
-  cursor: pointer;
-  transition:
-    box-shadow 0.25s,
-    transform 0.25s,
-    background 0.25s;
+}
+/* Share one grid cell so switching stages keeps the layout stable. */
+.rx-wheel[data-ready] .rx-wheel-item {
+  grid-area: 1 / 1;
+}
+.rx-wheel[data-ready] .rx-wheel-item:not(.is-on) {
+  visibility: hidden;
 }
 .rx-wheel-item > .rx-icon {
   grid-row: span 4;
