@@ -1,0 +1,159 @@
+---
+// Interactive starting-price estimate. Visitors pick a service, the number of pages or products
+// and optional extras; the estimate updates instantly. Prices come from src/data/pricing.ts.
+import site from '../../config/site.json';
+import {
+  addOnPrices,
+  priceFor,
+  priceGroups,
+  visiblePrices,
+  type PriceGroup,
+  type ServicePrice,
+} from '../../data/pricing';
+
+interface Props {
+  /** Service key to start with. */
+  selected?: string;
+  /** Show only these keys as tabs (for example the home page categories), with their labels. */
+  tabs?: [key: string, label: string][];
+  id?: string;
+}
+const { selected = 'business-website-development', tabs, id = 'price-estimator' } = Astro.props;
+const start = priceFor(selected) ?? visiblePrices[0];
+const options = tabs
+  ? tabs.map(([key]) => priceFor(key)).filter((item): item is ServicePrice => !!item)
+  : visiblePrices;
+const data = JSON.stringify({
+  prices: options.map(({ key, label, href, from, monthly, includes, pages, products, addOns }) => ({
+    key,
+    label,
+    href,
+    from,
+    monthly,
+    includes,
+    pages,
+    products,
+    addOns,
+  })),
+  addOnPrices,
+});
+const grouped = Object.entries(priceGroups).map(([group, label]) => ({
+  label,
+  items: visiblePrices.filter((item) => item.group === (group as PriceGroup)),
+}));
+---
+
+<div class="pe" id={id} data-estimator={data}>
+  <div class="pe-controls">
+    {tabs ? (
+      <div class="pe-tabs" role="group" aria-label="Choose a project type">
+        {tabs.map(([key, label]) => (
+          <button type="button" data-pe-tab={key} aria-pressed={String(key === start.key)}>
+            {label}
+          </button>
+        ))}
+      </div>
+    ) : (
+      <label class="pe-field">
+        <span>Service</span>
+        <select data-pe-service>
+          {grouped.map((group) => (
+            <optgroup label={group.label}>
+              {group.items.map((item) => (
+                <option value={item.key} selected={item.key === start.key}>
+                  {item.label}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+    )}
+    <div class="pe-field" data-pe-row="pages" hidden={!start.pages}>
+      <span>Number of pages</span>
+      <div class="pe-stepper">
+        <button type="button" data-pe-step="pages" data-dir="-1" aria-label="Fewer pages">
+          −
+        </button>
+        <input
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max={start.pages?.max ?? 40}
+          value={start.pages?.included ?? 5}
+          data-pe-input="pages"
+          aria-label="Number of pages"
+        />
+        <button type="button" data-pe-step="pages" data-dir="1" aria-label="More pages">
+          +
+        </button>
+      </div>
+    </div>
+    <div class="pe-field" data-pe-row="products" hidden={!start.products}>
+      <span>Number of products</span>
+      <div class="pe-stepper">
+        <button type="button" data-pe-step="products" data-dir="-1" aria-label="Fewer products">
+          −
+        </button>
+        <input
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max={start.products?.max ?? 1000}
+          value={start.products?.included ?? 10}
+          data-pe-input="products"
+          aria-label="Number of products"
+        />
+        <button type="button" data-pe-step="products" data-dir="1" aria-label="More products">
+          +
+        </button>
+      </div>
+    </div>
+    <div class="pe-addons" data-pe-row="addons" hidden={!start.addOns}>
+      <label class="pe-field">
+        <span>Extra languages</span>
+        <select data-pe-input="languages">
+          <option value="0">None (one language)</option>
+          <option value="1">1 extra language</option>
+          <option value="2">2 extra languages</option>
+          <option value="3">3 extra languages</option>
+        </select>
+      </label>
+      <label class="pe-check">
+        <input type="checkbox" data-pe-input="copy" />
+        <span>Write the page content for me (copywriting)</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="pe-result" aria-live="polite">
+    <p class="pe-result-label">Estimated starting price</p>
+    <p class="pe-total">
+      <b data-pe-total>£{start.from.toLocaleString('en-GB')}</b>
+      <small data-pe-monthly hidden={!start.monthly}>
+        / month
+      </small>
+    </p>
+    <p class="pe-includes" data-pe-includes>
+      Starting from £{start.from.toLocaleString('en-GB')}
+      {start.monthly ? ' a month' : ''}: {start.includes}.
+    </p>
+    <ul class="pe-lines" data-pe-lines></ul>
+    <div class="pe-actions">
+      <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
+        Book a Free Call
+      </a>
+      <a class="rx-link" href={start.href} data-pe-link>
+        See what is included
+      </a>
+    </div>
+    <p class="pe-note">
+      An estimate, not a quote. Your final price is confirmed in writing after a free call. All
+      prices in GBP.
+    </p>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/estimator';
+</script>

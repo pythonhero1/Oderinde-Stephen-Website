@@ -4,6 +4,8 @@ import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import Accordion from '../../components/content/Accordion.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
+import PriceEstimator from '../../components/pricing/PriceEstimator.astro';
+import PriceList from '../../components/pricing/PriceList.astro';
 
 const benefits = [
   'Business-first thinking',
@@ -318,6 +320,22 @@ const more = [
         All amounts shown in GBP (£). Starting prices are indicative. Final pricing, deliverables
         and timelines are confirmed in a written project quotation.
       </p>
+    </div>
+  </section>
+
+  <section class="rx-section" id="calculator" aria-labelledby="calculator-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="INSTANT ESTIMATE"
+        id="calculator-title"
+        lead="Choose a service, set the number of pages or products and add any extras. The estimate updates as you go, and the full price list below shows every service."
+      >
+        Estimate your project <span>in seconds.</span>
+      </SectionHead>
+      <div class="sp-grid is-wide">
+        <PriceEstimator id="pricing-estimator" />
+      </div>
+      <PriceList title="Every service and its starting price" detailed />
     </div>
   </section>
 

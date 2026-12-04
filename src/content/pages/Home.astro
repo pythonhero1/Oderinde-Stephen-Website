@@ -6,6 +6,7 @@ import LottieArt from '../../components/site/LottieArt.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import LogoMarquee from '../../components/site/LogoMarquee.astro';
 import { googleProfile } from '../../data/reviews';
+import PricingOverview from '../../components/pricing/PricingOverview.astro';
 
 const half = '(max-width: 900px) 90vw, 600px';
 const reviews = [
@@ -279,12 +280,6 @@ const wheel = colors.map((color, index) => {
     arrowAngle: mid + 45,
   };
 });
-const prices = [
-  ['Business Websites', 450, '/business-website-development/'],
-  ['E-commerce', 250, '/ecommerce-development/'],
-  ['Redesigns', 400, '/website-redesign/'],
-  ['Digital Solutions', 700, '/services/'],
-];
 ---
 
 <article id="page-entry" class="rx rx-home">
@@ -955,88 +950,7 @@ const prices = [
     </div>
   </section>
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-split is-wide-left">
-        <div class="rx-price-card rx-reveal" data-prices data-no-tilt>
-          <p class="rx-eyebrow">TRANSPARENT STARTING PRICES</p>
-          <h2>
-            Planning a Project? <span>Explore My Pricing.</span>
-          </h2>
-          <p class="rx-lead">
-            Explore my starting prices for business websites, Shopify and WooCommerce stores,
-            website redesigns and custom digital solutions. Compare the options, then contact me for
-            a quotation based on your project requirements.
-          </p>
-          <div class="rx-price-pick" role="group" aria-label="Choose a project type">
-            <button
-              type="button"
-              class="rx-seg"
-              data-price="450"
-              data-href="/business-website-development/"
-              aria-pressed="true"
-            >
-              Website
-            </button>
-            <button
-              type="button"
-              class="rx-seg"
-              data-price="250"
-              data-href="/ecommerce-development/"
-              aria-pressed="false"
-            >
-              Store
-            </button>
-            <button
-              type="button"
-              class="rx-seg"
-              data-price="400"
-              data-href="/website-redesign/"
-              aria-pressed="false"
-            >
-              Redesign
-            </button>
-            <button
-              type="button"
-              class="rx-seg"
-              data-price="700"
-              data-href="/services/"
-              aria-pressed="false"
-            >
-              Digital system
-            </button>
-          </div>
-          <p class="rx-price" aria-live="polite">
-            <small>from</small> £<b data-price-value>450</b>
-            <a class="rx-link" href="/business-website-development/" data-price-link>
-              See what is included
-            </a>
-          </p>
-          <div class="rx-ledger is-compact">
-            {prices.map(([label, value, href]) => (
-              <a href={href}>
-                <span>{label}</span>
-                <b>
-                  <small>from</small> £{value}
-                </b>
-              </a>
-            ))}
-          </div>
-          <div class="rx-actions">
-            <a class="rx-btn" href="/contact/">
-              Discuss My Project
-            </a>
-            <a class="rx-btn rx-btn-line" href="/pricing/">
-              View Starting Prices
-            </a>
-          </div>
-        </div>
-        <div class="rx-price-art rx-reveal">
-          <ResponsiveImage source="Split-Tone-3D-Pricing-Badge.avif" sizes={half} />
-        </div>
-      </div>
-    </div>
-  </section>
+  <PricingOverview />
 
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">

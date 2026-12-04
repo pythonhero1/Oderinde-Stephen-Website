@@ -64,6 +64,10 @@ Use `## Heading`, `**bold**`, `[link text](https://example.com)` and ordinary Ma
 - **AI assistants**: `/llms.txt` is generated from the page data. `/robots.txt` welcomes search and AI crawlers once `indexable` is `true` in `src/config/site.json` (the preview stays `noindex`).
 - **Location pages**: add a city in `src/data/locations.ts`. Each published entry becomes `/website-developer-<city>/` with its own sitemap, `llms.txt` and schema entries. Write genuinely local copy for every city and keep `draft: true` until it is reviewed.
 
+## Prices
+
+All starting prices live in `src/data/pricing.ts`: the price, what it includes, the pages or products included and the price of each extra. Change a number there and it updates the pricing page, the home and business-page pricing sections, the estimator and price list on every service and guide page, the structured data and `llms.txt`. Prices are starting estimates; the final price is confirmed in a written quotation.
+
 ## Contact delivery
 
 `src/config/contact.json` contains the verified Formspree endpoint. It delivers enquiries to `Contact@oderindestephen.com`. The form uses native HTML validation, accessible field labels and direct submission to Formspree. No website server or database processes the message.

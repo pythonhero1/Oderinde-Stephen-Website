@@ -1,0 +1,45 @@
+---
+// Every service with its starting price, grouped. Used on the pricing page and service pages.
+import { formatPrice, priceGroups, visiblePrices, type PriceGroup } from '../../data/pricing';
+
+interface Props {
+  exclude?: string;
+  title?: string;
+  detailed?: boolean;
+}
+const { exclude, title = 'Other services and starting prices', detailed = false } = Astro.props;
+const groups = Object.entries(priceGroups)
+  .map(([group, label]) => ({
+    label,
+    items: visiblePrices.filter(
+      (item) => item.group === (group as PriceGroup) && item.key !== exclude,
+    ),
+  }))
+  .filter((group) => group.items.length);
+---
+
+<div class:list={['sp-list rx-reveal', { 'is-detailed': detailed }]}>
+  <h3>{title}</h3>
+  <div class="sp-list-groups">
+    {groups.map((group) => (
+      <div>
+        <p class="sp-list-group">{group.label}</p>
+        <ul>
+          {group.items.map((item) => (
+            <li>
+              <a href={item.href}>
+                <span>
+                  {item.label}
+                  {detailed && <small>{item.includes}</small>}
+                </span>
+                <b>
+                  <small>from</small> {formatPrice(item)}
+                </b>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>
