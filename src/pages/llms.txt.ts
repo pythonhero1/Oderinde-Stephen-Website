@@ -4,6 +4,7 @@ import site from '../config/site.json';
 import { servicePageLinks } from '../data/service-pages';
 import { platformGuides } from '../data/platforms';
 import { locationManifest } from '../data/locations';
+import { formatPrice, priceFor, priceGroups, visiblePrices } from '../data/pricing';
 
 // A plain-text guide to the site for AI assistants (https://llmstxt.org). It is built from the
 // same page data as the website, so it stays in step with what is published.
@@ -38,8 +39,25 @@ export async function GET() {
       .map((page) => line(page.title, page.path, page.description)),
     '',
     '## Services',
-    ...servicePageLinks.map((item) => line(item.label, item.href, item.description)),
+    ...servicePageLinks.map((item) => {
+      const price = priceFor(item.href.replace(/\//g, ''));
+      return line(
+        item.label,
+        item.href,
+        `${item.description}${price ? ` From ${formatPrice(price)}.` : ''}`,
+      );
+    }),
     line('Business website development', '/business-website-development/'),
+    '',
+    '## Starting prices (GBP)',
+    'Indicative starting prices; a fixed written quote is given after a free consultation. Full list and calculator: ' +
+      url('pricing'),
+    ...Object.entries(priceGroups).flatMap(([group, label]) => [
+      `### ${label}`,
+      ...visiblePrices
+        .filter((item) => item.group === group)
+        .map((item) => `- ${item.label}: from ${formatPrice(item)} (${item.includes})`),
+    ]),
     '',
     '## Platform guides',
     line(

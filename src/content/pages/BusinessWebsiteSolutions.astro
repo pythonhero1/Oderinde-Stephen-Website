@@ -4,6 +4,7 @@ import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import Accordion from '../../components/content/Accordion.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
+import PricingOverview from '../../components/pricing/PricingOverview.astro';
 
 const half = '(max-width: 860px) 90vw, 600px';
 const routes = [
@@ -149,12 +150,6 @@ const steps = [
     'LONG-TERM VALUE',
     'launch',
   ],
-];
-const prices = [
-  ['Business Websites', 450, '/business-website-development/'],
-  ['E-commerce', 250, '/ecommerce-development/'],
-  ['Redesigns', 400, '/website-redesign/'],
-  ['Digital Solutions', 700, '/services/'],
 ];
 const faqs = [
   [
@@ -423,42 +418,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap rx-split is-wide-left">
-      <div class="rx-price-card rx-reveal">
-        <p class="rx-eyebrow">TRANSPARENT STARTING PRICES</p>
-        <h2>
-          Planning a Project? <span>Explore My Pricing.</span>
-        </h2>
-        <p class="rx-lead">
-          Explore my starting prices for business websites, Shopify and WooCommerce stores, website
-          redesigns and custom digital solutions. Compare the options, then contact me for a
-          quotation based on your project requirements.
-        </p>
-        <div class="rx-ledger is-compact">
-          {prices.map(([label, value, href]) => (
-            <a href={href}>
-              <span>{label}</span>
-              <b>
-                <small>from</small> £{value}
-              </b>
-            </a>
-          ))}
-        </div>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/contact/">
-            Discuss My Project
-          </a>
-          <a class="rx-btn rx-btn-line" href="/pricing/">
-            View Starting Prices
-          </a>
-        </div>
-      </div>
-      <div class="rx-price-art rx-reveal">
-        <ResponsiveImage source="Split-Tone-3D-Pricing-Badge.avif" sizes={half} />
-      </div>
-    </div>
-  </section>
+  <PricingOverview cloud />
 
   <section class="rx-section">
     <div class="rx-wrap">

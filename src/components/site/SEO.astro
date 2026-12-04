@@ -8,6 +8,7 @@ import { servicePages } from '../../data/service-pages';
 import { platformGuides } from '../../data/platforms';
 import { sameAs } from '../../data/reviews';
 import { locations, locationPath } from '../../data/locations';
+import { priceFor } from '../../data/pricing';
 
 const { page } = Astro.props;
 // seoTitle / seoDescription (pages.json) are search-only overrides: they change what search
@@ -135,6 +136,29 @@ const faqPage = (faqs: [string, string][]) => ({
 });
 
 const extra: Record<string, unknown>[] = [];
+// A starting-price offer, so search engines and AI assistants can quote real prices.
+const offerFor = (key: string) => {
+  const price = priceFor(key);
+  return price
+    ? {
+        offers: {
+          '@type': 'Offer',
+          url: `${site.origin}/pricing/`,
+          priceCurrency: 'GBP',
+          price: price.from,
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: price.from,
+            minPrice: price.from,
+            priceCurrency: 'GBP',
+            ...(price.monthly && { unitText: 'MONTH' }),
+          },
+          description: `Starting price: ${price.includes}`,
+          seller: { '@id': id.business },
+        },
+      }
+    : {};
+};
 const serviceData = page.type === 'service' ? servicePages[page.path] : undefined;
 if (serviceData) {
   extra.push({
@@ -146,6 +170,7 @@ if (serviceData) {
     url: canonical,
     provider: { '@id': id.business },
     areaServed,
+    ...offerFor(page.path),
     mainEntityOfPage: { '@id': id.page },
   });
   extra.push(faqPage(serviceData.faqs.map((faq) => [faq.question, faq.answer])));

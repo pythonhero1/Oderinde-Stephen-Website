@@ -11,6 +11,7 @@ import ClientProof from '../../components/trust/ClientProof.astro';
 import AuthorCard from '../../components/trust/AuthorCard.astro';
 import ConsultSteps from '../../components/trust/ConsultSteps.astro';
 import ProjectCards from '../../components/trust/ProjectCards.astro';
+import ServicePricing from '../../components/pricing/ServicePricing.astro';
 
 const slug = Astro.url.pathname.replace(/^\/platforms\/|\/+$/g, '');
 const guide = platformGuides.find((item) => item.slug === slug);
@@ -193,11 +194,17 @@ const art = ['website', 'plan', 'platform', 'rocket'];
     </div>
   </section>
 
-  {projects.length > 0 && <ProjectCards projects={projects} topic={guide.name} cloud />}
+  <ServicePricing
+    service={guide.service.href.replace(/\//g, '')}
+    subject={`a ${guide.name} project`}
+    cloud
+  />
 
-  <ClientProof caseStudies={projects.map((project) => project.caseStudy)} />
+  {projects.length > 0 && <ProjectCards projects={projects} topic={guide.name} />}
 
-  <section class="rx-section rx-cloud">
+  <ClientProof caseStudies={projects.map((project) => project.caseStudy)} cloud />
+
+  <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
         eyebrow="COMPARE PLATFORMS"
@@ -220,7 +227,7 @@ const art = ['website', 'plan', 'platform', 'rocket'];
     </div>
   </section>
 
-  <section class="rx-section">
+  <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <SectionHead eyebrow="FREQUENTLY ASKED QUESTIONS">
         Questions about <span>{guide.name}.</span>
@@ -236,7 +243,7 @@ const art = ['website', 'plan', 'platform', 'rocket'];
     </div>
   </section>
 
-  <AuthorCard updated={updated} />
+  <AuthorCard updated={updated} cloud={false} />
 
   <section class="rx-section">
     <div class="rx-wrap">

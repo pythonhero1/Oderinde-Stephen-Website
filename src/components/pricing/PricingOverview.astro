@@ -1,0 +1,77 @@
+---
+// Headline pricing section (home, business website pages): the four category prices, a live
+// estimate and links to the full price list. Prices come from src/data/pricing.ts.
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+import PriceEstimator from './PriceEstimator.astro';
+import PriceList from './PriceList.astro';
+import { priceFor } from '../../data/pricing';
+
+interface Props {
+  cloud?: boolean;
+  id?: string;
+  /** Also list every other service with its price, leaving out this service key. */
+  list?: string;
+}
+const { cloud = false, id = 'pricing', list } = Astro.props;
+const prices = (
+  [
+    ['Business Websites', 'business-website-development', 'Up to 5 pages'],
+    ['E-commerce', 'ecommerce-development', 'Up to 10 products'],
+    ['Redesigns', 'website-redesign', 'Up to 5 pages'],
+    ['Digital Solutions', 'digital-solutions', 'Automation & integrations'],
+  ] as const
+).map(([label, key, note]) => [label, priceFor(key)!.from, priceFor(key)!.href, note] as const);
+---
+
+<section class:list={['rx-section hp-pricing', { 'rx-cloud': cloud }]} id={id}>
+  <div class="rx-wrap">
+    <div class="hp-pricing-top">
+      <div class="hp-pricing-copy rx-reveal">
+        <ResponsiveImage
+          source="Split-Tone-3D-Pricing-Badge.avif"
+          sizes="(max-width: 760px) 40vw, 200px"
+          class="hp-pricing-badge"
+        />
+        <p class="rx-eyebrow">TRANSPARENT STARTING PRICES</p>
+        <h2>
+          Planning a Project? <span>Explore My Pricing.</span>
+        </h2>
+        <p class="rx-lead">
+          Explore my starting prices for business websites, Shopify and WooCommerce stores, website
+          redesigns and custom digital solutions. Compare the options, then contact me for a
+          quotation based on your project requirements.
+        </p>
+        <div class="rx-actions">
+          <a class="rx-btn" href="/contact/">
+            Discuss My Project
+          </a>
+          <a class="rx-btn rx-btn-line" href="/pricing/">
+            View Starting Prices
+          </a>
+        </div>
+      </div>
+      <PriceEstimator
+        id={`${id}-estimator`}
+        selected="business-website-development"
+        tabs={[
+          ['business-website-development', 'Website'],
+          ['ecommerce-development', 'Store'],
+          ['website-redesign', 'Redesign'],
+          ['digital-solutions', 'Digital system'],
+        ]}
+      />
+    </div>
+    <div class="hp-plans">
+      {prices.map(([label, value, href, note]) => (
+        <a class="hp-plan rx-reveal" href={href}>
+          <span>{label}</span>
+          <b>
+            <small>from</small> £{value}
+          </b>
+          <em>{note}</em>
+        </a>
+      ))}
+    </div>
+    {list && <PriceList exclude={list} />}
+  </div>
+</section>

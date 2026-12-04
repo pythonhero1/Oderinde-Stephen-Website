@@ -1,0 +1,64 @@
+---
+// "How much does it cost?" section for service, guide and location pages: the service's starting
+// price, a live estimator and the prices of every other service.
+import SectionHead from '../ui/SectionHead.astro';
+import PriceEstimator from './PriceEstimator.astro';
+import PriceList from './PriceList.astro';
+import { formatPrice, priceFor } from '../../data/pricing';
+
+interface Props {
+  service: string;
+  /** Name used in the question heading, for example “a WordPress website”. */
+  subject?: string;
+  cloud?: boolean;
+}
+const { service, subject, cloud = false } = Astro.props;
+const price = priceFor(service);
+if (!price) throw new Error(`Missing price for ${service}`);
+---
+
+<section
+  class:list={['rx-section', { 'rx-cloud': cloud }]}
+  id="pricing"
+  aria-labelledby="service-pricing-title"
+>
+  <div class="rx-wrap">
+    <SectionHead
+      eyebrow="PRICING"
+      id="service-pricing-title"
+      lead="Clear starting prices, with an instant estimate for your project. Your final price is confirmed in writing before any work starts."
+    >
+      How much does {subject ?? price.label.toLowerCase()} <span>cost?</span>
+    </SectionHead>
+    <div class="sp-grid">
+      <div class="sp-summary rx-reveal">
+        <p class="sp-label">{price.label}</p>
+        <p class="sp-price">
+          <small>from</small>
+          <b>{formatPrice(price)}</b>
+        </p>
+        <p class="sp-includes">{price.includes}.</p>
+        <ul class="rx-checks">
+          {price.pages && (
+            <li>
+              Extra pages from £{price.pages.per} each after the first {price.pages.included}
+            </li>
+          )}
+          {price.products && (
+            <li>
+              Extra products from £{price.products.per} each after the first{' '}
+              {price.products.included}
+            </li>
+          )}
+          <li>Fixed written quote before work starts</li>
+          <li>You own your website, accounts and content</li>
+        </ul>
+        <a class="rx-link" href="/pricing/">
+          See all prices and what affects them
+        </a>
+      </div>
+      <PriceEstimator selected={service} id={`estimator-${service}`} />
+    </div>
+    <PriceList exclude={service} />
+  </div>
+</section>
