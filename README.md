@@ -33,7 +33,7 @@ The page structures, typography and colors retain the saved design. The previous
 
 ## Edit a page
 
-Edit the corresponding `.astro` file in `src/content/pages/`. Components describe the layout directly: `PageSection`, `Container`, `Column`, `Heading`, `TextBlock`, `ButtonLink` and `ResponsiveImage`. Update the page's title and search description in `src/content/pages.json`.
+Edit the corresponding `.astro` file in `src/content/pages/`. Pages use the shared design in `src/styles/rx.css` (classes starting with `rx-`), `SectionHead`, `PageCta` and `ResponsiveImage`. Case-study text lives in `src/data/case-studies/` and is laid out by `CaseStudyPage`. Update the page's title and search description in `src/content/pages.json`.
 
 Header, footer, search and sitemap links live in `src/data/navigation.ts`. Service page text lives in `src/data/service-pages.ts` and `src/data/more-services.ts`. The footer and contact form are their own components. Public profile links and the production origin are in `src/config/site.json`; existing page links use those configured destinations.
 

@@ -126,7 +126,7 @@
     "type": "project",
     "updated": "2026-10-21",
     "component": "CaseStudyPipePatchProAmazonListingWebsite",
-    "style": "case-study--pipe-patch-pro-amazon-listing-website",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -136,7 +136,7 @@
     "type": "project",
     "updated": "2026-09-09",
     "component": "CaseStudySamuelEdmondStoneLandingPage",
-    "style": "case-study--samuel-edmond-stone-landing-page",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -146,7 +146,7 @@
     "type": "project",
     "updated": "2026-09-03",
     "component": "CaseStudyEinbruchschutzBaumgaertnerModernizingWebsiteRedesignCaseStudy",
-    "style": "case-study--einbruchschutz-baumgaertner-modernizing-website-redesign-case-study",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -156,7 +156,7 @@
     "type": "project",
     "updated": "2026-09-03",
     "component": "CaseStudyBauHeldenWebsiteRedesignCaseStudy",
-    "style": "case-study--bau-helden-website-redesign-case-study",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -166,7 +166,7 @@
     "type": "project",
     "updated": "2026-09-03",
     "component": "CaseStudyBornAcceleratorsCaseStudyWebsite",
-    "style": "case-study--born-accelerators-case-study-website",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
@@ -176,7 +176,7 @@
     "type": "project",
     "updated": "2026-09-03",
     "component": "CaseStudyAgenturOstwestTurningAnOutdatedAgencySiteIntoACleanBilingualPortfolio",
-    "style": "case-study--agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio",
+    "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {

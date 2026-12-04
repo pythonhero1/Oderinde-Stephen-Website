@@ -1,0 +1,324 @@
+---
+// Shared layout for the six case-study pages. Each page's content lives, in reading order, in
+// src/data/case-studies/<slug>.json as sections > rows > columns > blocks (h1–h4, p, list, link).
+// This component decides how each column looks; it never drops or reorders a block.
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+import LottieArt from './LottieArt.astro';
+
+type Block = { h?: number; html?: string; p?: string; a?: string; href?: string; list?: string[] };
+type Column = { w: number; b: Block[] };
+type Section = { rows: { cols: Column[] }[] };
+interface Props {
+  sections: Section[];
+  image: string;
+  alt: string;
+}
+const { sections, image, alt } = Astro.props;
+
+const plain = (html = '') => html.replace(/<[^>]+>/g, '').trim();
+// Paragraphs with no letters or numbers held icon-font glyphs in the old layout; they are skipped.
+const blocksOf = (col: Column) =>
+  col.b.filter((block) => !(block.p !== undefined && !/[\p{L}\p{N}]/u.test(plain(block.p))));
+const isDomain = (block?: Block) =>
+  block?.h === 4 && /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(plain(block.html));
+const isShortText = (block: Block) =>
+  block.p !== undefined &&
+  !/[<]/.test(block.p) &&
+  plain(block.p).length <= 90 &&
+  !/^ALT:/.test(block.p);
+
+// Turn one column's blocks into display parts, keeping their order.
+type Part =
+  | { kind: 'label' | 'title' | 'kicker' | 'chip-title' | 'text' | 'caption'; html: string }
+  | { kind: 'tags' | 'checks'; items: string[] }
+  | { kind: 'link'; text: string; href: string };
+function parts(blocks: Block[]): Part[] {
+  const out: Part[] = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
+    if (block.h === 4) {
+      let j = i;
+      while (blocks[j + 1]?.h === 4) j++;
+      if (j > i) {
+        const run = blocks.slice(i, j + 1).map((item) => item.html!);
+        if (i === 0 && blocks.length > j + 1) out.push({ kind: 'label', html: run.shift()! });
+        out.push({ kind: 'tags', items: run });
+        i = j;
+      } else out.push({ kind: 'label', html: block.html! });
+    } else if (block.h === 3) out.push({ kind: 'title', html: block.html! });
+    else if (block.h === 2) out.push({ kind: 'kicker', html: block.html! });
+    else if (block.h === 1) out.push({ kind: 'chip-title', html: block.html! });
+    else if (block.list) out.push({ kind: 'checks', items: block.list });
+    else if (block.a !== undefined) out.push({ kind: 'link', text: block.a, href: block.href! });
+    else if (block.p !== undefined) {
+      if (/^ALT:/.test(block.p)) out.push({ kind: 'caption', html: block.p });
+      else if (isShortText(block) && blocks[i + 1] && isShortText(blocks[i + 1])) {
+        let j = i;
+        while (blocks[j + 1] && isShortText(blocks[j + 1])) j++;
+        out.push({ kind: 'checks', items: blocks.slice(i, j + 1).map((item) => item.p!) });
+        i = j;
+      } else out.push({ kind: 'text', html: block.p });
+    }
+  }
+  return out;
+}
+
+// Decide what kind of column this is.
+function columnKind(col: Column) {
+  const blocks = blocksOf(col);
+  if (!blocks.length) return 'space';
+  if (blocks.length === 1 && blocks[0].h === 3 && plain(blocks[0].html).length <= 3) return 'node';
+  if (isDomain(blocks[0])) return 'frame';
+  if (blocks[0].h === 2) return 'copy';
+  return 'card';
+}
+const isFacts = (section: Section) =>
+  section.rows.length === 1 &&
+  section.rows[0].cols.length >= 3 &&
+  section.rows[0].cols.every((col) => {
+    const blocks = blocksOf(col);
+    return blocks.length === 2 && blocks[0].h === 4 && blocks[1].h === 3;
+  });
+const isHead = (row: { cols: Column[] }) => {
+  const blocks = row.cols.length === 1 ? blocksOf(row.cols[0]) : [];
+  return blocks.length >= 2 && (blocks[0].h === 2 || blocks[0].h === 4) && blocks[1].h === 2;
+};
+
+const [hero, ...rest] = sections;
+const heroCopy = hero.rows[0].cols[0] ? blocksOf(hero.rows[0].cols[0]) : [];
+const heroFrame = hero.rows[0].cols[1] ? blocksOf(hero.rows[0].cols[1]) : [];
+const titleAt = heroCopy.findIndex((block) => block.h === 1);
+const heroChips = hero.rows.slice(1).flatMap((row) => row.cols.flatMap(blocksOf));
+let firstFrame = true;
+// Group the hero's tags and buttons so they sit in tidy rows.
+type HeroItem =
+  | { kind: 'eyebrow' | 'title' | 'lead'; html: string }
+  | { kind: 'chips'; items: Block[] }
+  | { kind: 'actions'; items: Block[] };
+const heroItems: HeroItem[] = [];
+heroCopy.forEach((block, index) => {
+  const last = heroItems[heroItems.length - 1];
+  if (index < titleAt) heroItems.push({ kind: 'eyebrow', html: (block.html ?? block.p)! });
+  else if (block.h === 1) heroItems.push({ kind: 'title', html: block.html! });
+  else if (block.h === 4)
+    last?.kind === 'chips'
+      ? last.items.push(block)
+      : heroItems.push({ kind: 'chips', items: [block] });
+  else if (block.a !== undefined)
+    last?.kind === 'actions'
+      ? last.items.push(block)
+      : heroItems.push({ kind: 'actions', items: [block] });
+  else heroItems.push({ kind: 'lead', html: (block.p ?? block.html)! });
+});
+---
+
+<article id="page-entry" class="rx case-study-page">
+  <section class="rx-hero">
+    <i class="rx-ribbon" aria-hidden="true"></i>
+    <div class="rx-wrap rx-hero-grid">
+      <div class="rx-hero-copy">
+        {heroItems.map((item) =>
+          item.kind === 'eyebrow' ? (
+            <p class="rx-eyebrow" set:html={item.html} />
+          ) : item.kind === 'title' ? (
+            <h1 set:html={item.html} />
+          ) : item.kind === 'lead' ? (
+            <p class="rx-lead" set:html={item.html} />
+          ) : item.kind === 'chips' ? (
+            <div class="rx-chips">
+              {item.items.map((block) => (
+                <span set:html={block.html} />
+              ))}
+            </div>
+          ) : (
+            <div class="rx-actions">
+              {item.items.map((block) => (
+                <a
+                  class:list={['rx-btn', { 'rx-btn-line': block.href === '/case-studies/' }]}
+                  href={block.href}
+                  target={block.href!.startsWith('http') ? '_blank' : undefined}
+                  rel={block.href!.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {block.a}
+                </a>
+              ))}
+            </div>
+          ),
+        )}
+      </div>
+      <div class="rx-hero-visual">
+        <figure class="cs-frame">
+          <span class="rx-scene-bar" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <small set:html={heroFrame[0]?.html} />
+          </span>
+          <ResponsiveImage
+            source={image}
+            alt={alt}
+            priority
+            sizes="(max-width: 1080px) 90vw, 560px"
+          />
+          {heroFrame.length > 1 && (
+            <figcaption>
+              {heroFrame
+                .slice(1)
+                .map((block) =>
+                  block.h ? <b set:html={block.html} /> : <small set:html={block.p} />,
+                )}
+            </figcaption>
+          )}
+        </figure>
+      </div>
+    </div>
+    {heroChips.length > 0 && (
+      <div class="rx-wrap rx-benefits">
+        {heroChips.map((block) => (
+          <span set:html={block.html ?? block.p} />
+        ))}
+      </div>
+    )}
+  </section>
+
+  {rest.map((section, index) =>
+    isFacts(section) ? (
+      <section class="rx-section is-tight">
+        <div class="rx-wrap">
+          <div class="rx-ledger cs-facts">
+            {section.rows[0].cols.map((col) => {
+              const [label, value] = blocksOf(col);
+              return (
+                <div>
+                  <span set:html={label.html} />
+                  <b set:html={value.html} />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    ) : (
+      <section
+        class:list={[
+          'rx-section',
+          index === rest.length - 1 ? 'cs-final' : index % 2 === 0 ? 'rx-cloud' : '',
+        ]}
+      >
+        <div class:list={['rx-wrap', { 'rx-cta cs-cta': index === rest.length - 1 }]}>
+          {section.rows.map((row) =>
+            isHead(row) ? (
+              <header class="rx-head rx-reveal">
+                {blocksOf(row.cols[0]).map((block, at) =>
+                  at === 0 ? (
+                    <p class="rx-eyebrow" set:html={block.html} />
+                  ) : block.h ? (
+                    <h2 set:html={block.html} />
+                  ) : (
+                    <p class="rx-lead" set:html={block.p} />
+                  ),
+                )}
+              </header>
+            ) : (
+              <div
+                class="cs-row"
+                style={`--cols:${row.cols.map((col) => `minmax(0,${col.w}fr)`).join(' ')}`}
+              >
+                {row.cols.map((col) => {
+                  const kind = columnKind(col);
+                  const blocks = blocksOf(col);
+                  if (kind === 'space') return <div class="cs-space" aria-hidden="true" />;
+                  if (kind === 'node')
+                    return (
+                      <div class="cs-node">
+                        <h3 set:html={blocks[0].html} />
+                      </div>
+                    );
+                  if (kind === 'frame') {
+                    const showImage = firstFrame;
+                    firstFrame = false;
+                    return (
+                      <figure class="cs-frame rx-reveal">
+                        <span class="rx-scene-bar" aria-hidden="true">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                          <small set:html={blocks[0].html} />
+                        </span>
+                        {showImage ? (
+                          <ResponsiveImage
+                            source={image}
+                            alt={alt}
+                            sizes="(max-width: 1080px) 90vw, 720px"
+                          />
+                        ) : (
+                          <span class="cs-placeholder">
+                            <LottieArt name="website" />
+                          </span>
+                        )}
+                        <figcaption>
+                          {blocks
+                            .slice(1)
+                            .map((block) =>
+                              block.h ? <b set:html={block.html} /> : <small set:html={block.p} />,
+                            )}
+                        </figcaption>
+                      </figure>
+                    );
+                  }
+                  const items = parts(blocks);
+                  return (
+                    <div
+                      class:list={[kind === 'copy' ? 'cs-copy' : 'rx-card cs-card', 'rx-reveal']}
+                    >
+                      {items.map((part, at) =>
+                        part.kind === 'label' ? (
+                          <p class="cs-label" set:html={part.html} />
+                        ) : part.kind === 'kicker' ? (
+                          at === 0 && kind === 'copy' ? (
+                            <p class="rx-eyebrow" set:html={part.html} />
+                          ) : kind === 'copy' ? (
+                            <h2 set:html={part.html} />
+                          ) : (
+                            <h2 class="cs-kicker" set:html={part.html} />
+                          )
+                        ) : part.kind === 'title' || part.kind === 'chip-title' ? (
+                          <h3 set:html={part.html} />
+                        ) : part.kind === 'tags' ? (
+                          <ul class="rx-tags">
+                            {part.items.map((item) => (
+                              <li set:html={item} />
+                            ))}
+                          </ul>
+                        ) : part.kind === 'checks' ? (
+                          <ul class="rx-checks">
+                            {part.items.map((item) => (
+                              <li set:html={item} />
+                            ))}
+                          </ul>
+                        ) : part.kind === 'link' ? (
+                          <a
+                            class={kind === 'copy' ? 'rx-btn' : 'rx-link'}
+                            href={part.href}
+                            target={part.href.startsWith('http') ? '_blank' : undefined}
+                            rel={part.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                          >
+                            {part.text}
+                          </a>
+                        ) : part.kind === 'caption' ? (
+                          <p class="cs-caption" set:html={part.html} />
+                        ) : (
+                          <p set:html={part.html} />
+                        ),
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            ),
+          )}
+        </div>
+      </section>
+    ),
+  )}
+</article>
