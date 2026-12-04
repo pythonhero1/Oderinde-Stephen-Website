@@ -1,0 +1,30 @@
+---
+// Scrolling strip of platform logos, used below the home hero and at the top of the footer.
+// The first set is readable; the repeated sets only make the loop seamless and are hidden.
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+
+interface Props {
+  items: [string, string][];
+  hidden?: boolean;
+}
+const { items, hidden = false } = Astro.props;
+---
+
+<div class="rx-logos" aria-hidden={hidden ? 'true' : undefined} data-no-translate={hidden}>
+  <div class="rx-logos-track">
+    {items.map(([name, icon]) => (
+      <span>
+        <ResponsiveImage source={icon} sizes="96px" />
+        {name}
+      </span>
+    ))}
+    <span class="rx-logos-copy" aria-hidden="true" data-no-translate>
+      {[...items, ...items, ...items].map(([name, icon]) => (
+        <span>
+          <ResponsiveImage source={icon} sizes="96px" />
+          {name}
+        </span>
+      ))}
+    </span>
+  </div>
+</div>

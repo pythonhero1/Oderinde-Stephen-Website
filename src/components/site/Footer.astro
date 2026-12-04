@@ -1,6 +1,7 @@
 ---
 import site from '../../config/site.json';
 import ResponsiveImage from '../content/ResponsiveImage.astro';
+import LogoMarquee from './LogoMarquee.astro';
 import {
   websiteLinks,
   systemLinks,
@@ -24,17 +25,17 @@ const groups = [
     links: [...insightLinks, { label: 'Pricing', href: '/pricing/' }],
   },
 ];
-const technology = [
-  'WordPress',
-  'WooCommerce',
-  'Shopify',
-  'Wix Studio',
-  'Squarespace',
-  'Framer',
-  'Figma',
-  'Elementor',
-  'Divi',
-  'n8n',
+const technology: [string, string][] = [
+  ['WordPress', 'website-cms-platform-icon.png'],
+  ['WooCommerce', 'woocommerce-ecommerce-platform-icon.png'],
+  ['Shopify', 'shopify-ecommerce-platform-icon.png'],
+  ['Wix Studio', 'wix-studio-platform-icon.png'],
+  ['Squarespace', 'squarespace-website-platform-icon.png'],
+  ['Framer', 'framer-website-platform-icon.png'],
+  ['Figma', 'figma-design-platform-icon.png'],
+  ['Elementor', 'elementor-website-builder-icon.png'],
+  ['Divi', 'site-website-builder-icon.png'],
+  ['n8n', 'n8n-automation-platform-icon.png'],
 ];
 const socials = [
   ['LinkedIn', site.linkedin, 'Black-and-Blue-linkedin-social-media-icon.avif'],
@@ -45,13 +46,7 @@ const socials = [
 ---
 
 <footer class="nx-footer">
-  <div class="nx-marquee" aria-hidden="true" data-no-translate>
-    <div>
-      {[...technology, ...technology].map((name) => (
-        <span>{name}</span>
-      ))}
-    </div>
-  </div>
+  <LogoMarquee items={technology} hidden />
   <div class="nx-footer-inner">
     <div class="nx-footer-lead">
       <div class="nx-footer-brand">
