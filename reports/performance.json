@@ -1,10 +1,10 @@
 {
   "page": "/",
-  "htmlBytes": 101723,
-  "htmlGzipBytes": 18511,
+  "htmlBytes": 106872,
+  "htmlGzipBytes": 19316,
   "browserScripts": 1,
-  "browserJavaScriptBytes": 5512,
-  "externalStylesheetBytes": 97823,
-  "externalStylesheetGzipBytes": 20083,
+  "browserJavaScriptBytes": 5948,
+  "externalStylesheetBytes": 101893,
+  "externalStylesheetGzipBytes": 20772,
   "inlineCssBytes": 3142
 }

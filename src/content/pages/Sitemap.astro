@@ -10,6 +10,7 @@ import {
   aboutLinks,
   policyLinks,
 } from '../../data/navigation';
+import { platformGuideLinks } from '../../data/platforms';
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const groups = [
@@ -28,6 +29,10 @@ const groups = [
   { title: 'Website services', links: websiteLinks },
   { title: 'Business systems', links: systemLinks },
   { title: 'Platforms', links: platformLinks },
+  {
+    title: 'Platform guides',
+    links: [{ label: 'All platform guides', href: '/platforms/' }, ...platformGuideLinks],
+  },
   { title: 'Work', links: workLinks },
   {
     title: 'Case studies',

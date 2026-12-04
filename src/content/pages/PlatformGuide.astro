@@ -1,0 +1,238 @@
+---
+import site from '../../config/site.json';
+import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
+import LottieArt from '../../components/site/LottieArt.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import { platformGuides, platformGroups } from '../../data/platforms';
+
+const slug = Astro.url.pathname.replace(/^\/platforms\/|\/+$/g, '');
+const guide = platformGuides.find((item) => item.slug === slug);
+if (!guide) throw new Error(`Missing platform guide for ${slug}`);
+const compare = guide.compare
+  .map((other) => platformGuides.find((item) => item.slug === other))
+  .filter((item) => item !== undefined);
+const art = ['website', 'plan', 'platform', 'rocket'];
+---
+
+<article id="page-entry" class="rx platform-guide">
+  <section class="rx-hero">
+    <i class="rx-ribbon" aria-hidden="true"></i>
+    <div class="rx-wrap rx-hero-grid">
+      <div class="rx-hero-copy">
+        <p class="rx-eyebrow">PLATFORM GUIDE · {platformGroups[guide.group].toUpperCase()}</p>
+        <h1>
+          {guide.heroTitle} <span>{guide.heroAccent}</span>
+        </h1>
+        <p class="rx-lead">{guide.intro}</p>
+        <div class="rx-actions">
+          <a class="rx-btn" href={guide.service.href}>
+            {guide.service.label}
+          </a>
+          <a class="rx-btn rx-btn-line" href="/contact/">
+            Ask About {guide.name}
+          </a>
+        </div>
+      </div>
+      <div class="rx-hero-visual">
+        <div class="pg-card" data-no-tilt>
+          <div class="pg-card-top">
+            <span class="pg-logo">
+              <ResponsiveImage
+                source={guide.icon}
+                alt={`${guide.name} logo`}
+                sizes="96px"
+                priority
+              />
+            </span>
+            <div>
+              <b>{guide.name}</b>
+              <small>{guide.kind}</small>
+            </div>
+          </div>
+          <p class="rx-num">A GOOD FIT FOR</p>
+          <ul class="rx-checks">
+            {guide.bestFor.slice(0, 3).map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <a class="rx-link" href="#how-i-help">
+            How I can help
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section">
+    <div class="rx-wrap rx-split is-top">
+      <div class="rx-reveal">
+        <p class="rx-eyebrow">THE BASICS</p>
+        <h2>
+          What is <span>{guide.name}?</span>
+        </h2>
+        <div class="rx-prose" style="margin:18px 0 0">
+          {guide.what.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+      <div class="rx-grid rx-cols-2">
+        {guide.features.map(([title, text], index) => (
+          <div class="rx-card rx-reveal">
+            <span class="rx-icon is-big">
+              <LottieArt name={art[index % art.length]} />
+            </span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="IS IT RIGHT FOR YOU?"
+        lead="Every platform has strengths and trade-offs. Use these points to judge whether it suits your business today and where you want to be later."
+      >
+        When {guide.name} <span>makes sense.</span>
+      </SectionHead>
+      <div class="rx-grid rx-cols-2">
+        <div class="rx-card rx-reveal">
+          <p class="cs-label">A GOOD FIT IF YOU NEED</p>
+          <ul class="rx-checks">
+            {guide.bestFor.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="rx-card rx-reveal">
+          <p class="cs-label">THINGS TO CONSIDER</p>
+          <ul class="pg-consider">
+            {guide.consider.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p class="rx-center rx-muted">
+        <span>
+          Still comparing options? Read{' '}
+          <a
+            class="rx-inline-link"
+            href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/"
+          >
+            WordPress vs Shopify vs Wix
+          </a>{' '}
+          or see{' '}
+          <a class="rx-inline-link" href="/platforms/">
+            all platform guides
+          </a>
+          .
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <section class="rx-section" id="how-i-help">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="HOW I CAN HELP"
+        lead={`From planning to launch and ongoing care, these services cover the ${guide.name} work businesses ask for most.`}
+      >
+        {guide.name} help, <span>built around your goals.</span>
+      </SectionHead>
+      <div class:list={['rx-grid', guide.help.length === 4 ? 'rx-cols-4' : 'rx-cols-3']}>
+        {guide.help.map((item) => (
+          <a class="rx-card rx-reveal" href={item.href}>
+            <span class="rx-num">SERVICE</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <span class="rx-link">{item.link}</span>
+          </a>
+        ))}
+      </div>
+      <div class="rx-note rx-inline-cta rx-reveal">
+        <p>
+          Not sure which service you need? Start with the{' '}
+          <a class="rx-inline-link" href="/services/#finder">
+            service finder
+          </a>
+          , compare{' '}
+          <a class="rx-inline-link" href="/pricing/">
+            starting prices
+          </a>{' '}
+          or read{' '}
+          <a class="rx-inline-link" href="/case-studies/">
+            real case studies
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="COMPARE PLATFORMS"
+        lead="Weighing up alternatives? These guides explain the platforms most often compared with this one."
+      >
+        Other platforms <span>to consider.</span>
+      </SectionHead>
+      <div class="rx-grid rx-cols-4 pg-compare">
+        {compare.map((item) => (
+          <a class="rx-card rx-reveal" href={`/platforms/${item.slug}/`}>
+            <span class="pg-logo is-small">
+              <ResponsiveImage source={item.icon} alt="" sizes="96px" />
+            </span>
+            <h3>{item.name}</h3>
+            <p>{item.kind}</p>
+            <span class="rx-link">Read the guide</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <SectionHead eyebrow="FREQUENTLY ASKED QUESTIONS">
+        Questions about <span>{guide.name}.</span>
+      </SectionHead>
+      <div class="rx-faq-list pg-faq">
+        {guide.faqs.map(([question, answer]) => (
+          <details class="rx-details">
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <div class="rx-cta rx-reveal">
+        <LottieArt name="rocket" />
+        <p class="rx-eyebrow">PLANNING A {guide.name.toUpperCase()} PROJECT?</p>
+        <h2>
+          Let’s find the right <span>{guide.name}</span> setup for your business.
+        </h2>
+        <p class="rx-lead">
+          Tell me what you want the website to do. I will help you decide whether {guide.name} is
+          the right fit and plan the next step.
+        </p>
+        <div class="rx-actions">
+          <a class="rx-btn" href="/contact/">
+            Start a Project
+          </a>
+          <a class="rx-btn rx-btn-line" href={site.booking}>
+            Book a Strategy Call
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>

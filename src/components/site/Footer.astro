@@ -11,11 +11,16 @@ import {
   insightLinks,
   policyLinks,
 } from '../../data/navigation';
+import { platformGuideLinks } from '../../data/platforms';
 
 const groups = [
   { title: 'Website services', links: websiteLinks },
   { title: 'Business systems', links: systemLinks },
   { title: 'Platforms', links: platformLinks },
+  {
+    title: 'Platform guides',
+    links: [{ label: 'All platform guides', href: '/platforms/' }, ...platformGuideLinks],
+  },
   {
     title: 'Work & proof',
     links: [...workLinks, ...aboutLinks],

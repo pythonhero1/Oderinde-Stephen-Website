@@ -72,6 +72,18 @@ const solutions = [
   ['Workflow automation', '/workflow-automation/', 'Removes repeated tasks'],
   ['Analytics dashboards', '/analytics-dashboards/', 'Shows what is working'],
 ];
+const guideFor: Record<string, string> = {
+  WordPress: 'wordpress',
+  WooCommerce: 'woocommerce',
+  Shopify: 'shopify',
+  'Wix Studio': 'wix-studio',
+  Squarespace: 'squarespace',
+  Framer: 'framer',
+  Figma: 'figma',
+  Elementor: 'elementor',
+  Divi: 'divi',
+  n8n: 'n8n',
+};
 const tools = [
   ['WordPress', 'website-cms-platform-icon.png'],
   ['WooCommerce', 'woocommerce-ecommerce-platform-icon.png'],
@@ -577,9 +589,17 @@ const prices = [
         {tools.map(([name, icon]) => (
           <li data-name={name}>
             <ResponsiveImage source={icon} alt={name} sizes="96px" />
+            {guideFor[name] && (
+              <a href={`/platforms/${guideFor[name]}/`} aria-label={`${name} platform guide`} />
+            )}
           </li>
         ))}
       </ul>
+      <p class="rx-center pg-dock-more">
+        <a class="rx-link" href="/platforms/">
+          Explore the platform guides
+        </a>
+      </p>
     </div>
   </section>
 

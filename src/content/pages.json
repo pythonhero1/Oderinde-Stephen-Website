@@ -486,5 +486,125 @@
     "component": "Insights",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms",
+    "title": "Website Platform Guides: WordPress, Shopify, Wix & More",
+    "description": "Plain-language guides to WordPress, WooCommerce, Shopify, Wix, Wix Studio, Squarespace, Framer, Elementor, Divi, Figma and n8n, and how Stephen can help on each.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "Platforms",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress",
+    "title": "WordPress Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what WordPress is, who it suits, what to consider and how Stephen can help you plan, build or improve a WordPress project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/woocommerce",
+    "title": "WooCommerce Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what WooCommerce is, who it suits, what to consider and how Stephen can help you plan, build or improve a WooCommerce project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify",
+    "title": "Shopify Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what Shopify is, who it suits, what to consider and how Stephen can help you plan, build or improve a Shopify project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wix",
+    "title": "Wix Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what Wix is, who it suits, what to consider and how Stephen can help you plan, build or improve a Wix project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wix-studio",
+    "title": "Wix Studio Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what Wix Studio is, who it suits, what to consider and how Stephen can help you plan, build or improve a Wix Studio project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace",
+    "title": "Squarespace Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what Squarespace is, who it suits, what to consider and how Stephen can help you plan, build or improve a Squarespace project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer",
+    "title": "Framer Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what Framer is, who it suits, what to consider and how Stephen can help you plan, build or improve a Framer project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/elementor",
+    "title": "Elementor Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what Elementor is, who it suits, what to consider and how Stephen can help you plan, build or improve a Elementor project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/divi",
+    "title": "Divi Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what Divi is, who it suits, what to consider and how Stephen can help you plan, build or improve a Divi project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/figma",
+    "title": "Figma Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what Figma is, who it suits, what to consider and how Stephen can help you plan, build or improve a Figma project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/n8n",
+    "title": "n8n Guide: What It Is, Who It Suits & How I Can Help",
+    "description": "Learn what n8n is, who it suits, what to consider and how Stephen can help you plan, build or improve a n8n project.",
+    "type": "page",
+    "updated": "2026-12-04",
+    "component": "PlatformGuide",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   }
 ]
