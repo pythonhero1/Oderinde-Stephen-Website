@@ -621,15 +621,19 @@ const prices = [
       </SectionHead>
       <div class="rx-cases">
         {work.map((item) => (
-          <article class="rx-case rx-reveal">
+          <article class="rx-case is-selected rx-reveal">
             <a class="rx-case-media rx-media rx-browser" href={item.href} tabindex="-1">
               <ResponsiveImage source={item.image} alt={item.alt} sizes={half} />
             </a>
-            <div class="rx-case-body">
-              <span class="rx-pill is-plain">{item.short}</span>
-              <p class="rx-eyebrow">CASE STUDY</p>
+            <div class="rx-selected-intro">
+              <div class="rx-selected-meta">
+                <span class="rx-pill is-plain">{item.short}</span>
+                <p class="rx-eyebrow">CASE STUDY</p>
+              </div>
               <h3>{item.title}</h3>
               <p class="rx-muted">{item.text}</p>
+            </div>
+            <div class="rx-selected-details">
               <dl>
                 <div>
                   <dt>BUSINESS FOCUS</dt>
@@ -645,13 +649,15 @@ const prices = [
                   <li>{tag}</li>
                 ))}
               </ul>
-              <div class="rx-outcome">
-                <b>PROJECT OUTCOME</b>
-                <p>{item.outcome}</p>
+              <div class="rx-selected-outcome">
+                <div class="rx-outcome">
+                  <b>PROJECT OUTCOME</b>
+                  <p>{item.outcome}</p>
+                </div>
+                <a class="rx-link" href={item.href}>
+                  View Case Study
+                </a>
               </div>
-              <a class="rx-link" href={item.href}>
-                View Case Study
-              </a>
             </div>
           </article>
         ))}
