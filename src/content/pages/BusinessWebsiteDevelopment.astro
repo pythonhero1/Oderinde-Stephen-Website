@@ -1,194 +1,62 @@
 ---
-import ClosingCta from '../../components/premium/ClosingCta.astro';
-import PageHero from '../../components/premium/PageHero.astro';
-import site from '../../config/site.json';
+// Business website development uses the shared solution template, plus two sections of its own:
+// the pages a business website needs, and how to choose the platform.
+import PlatformServicePage from './PlatformServicePage.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
-import Accordion from '../../components/content/Accordion.astro';
-import LottieArt from '../../components/site/LottieArt.astro';
-import SectionHead from '../../components/ui/SectionHead.astro';
-import PricingOverview from '../../components/pricing/PricingOverview.astro';
-import AuthorCard from '../../components/trust/AuthorCard.astro';
-import ConsultSteps from '../../components/trust/ConsultSteps.astro';
-import pages from '../pages.json';
+import businessWebsiteCss from '../../styles/sections/business-website.css?url';
 
-const half = '(max-width: 860px) 90vw, 600px';
-const benefits = [
-  'Strategy-led structure',
-  'Responsive development',
-  'CMS you can manage',
-  'Built for enquiries',
-];
-const challenges = [
-  [
-    'Confused-businessman-laptop-scaled.avif',
-    'WEBSITE MESSAGING & CLARITY',
-    "Visitors don't understand your services",
-    'Unclear messaging and poorly organized website content make it difficult for potential customers to understand what your business offers and why they should choose you.',
-    '/business-website-development/',
-    'Website usability',
-  ],
-  [
-    'professionals-analyzing-data-charts-on-a-large-computer-scaled.avif',
-    'LEAD GENERATION & CONVERSION',
-    "Your website isn't generating enough enquiries",
-    "A visually attractive website may still struggle to generate leads when its calls to action, trust signals and customer journey aren't aligned with visitor needs.",
-    '/contact/',
-    'Conversion rate',
-  ],
-  [
-    'A-developer-or-business-owner-working-with-a-CMS-dashboard-editing-pages-or-managing-website-content-scaled.avif',
-    'WEBSITE MANAGEMENT & SCALABILITY',
-    'Your website is hard to update',
-    'An inflexible content management system can make updating pages, publishing content and adding new services unnecessarily complicated as your business grows.',
-    '/contact/',
-    'Website development',
-  ],
-  [
-    'A-premium-modern-business-website-presented-across-desktop-and-mobile-devices-demonstrating-clarity-professionalism-and-responsive-design-scaled.avif',
-    'USER EXPERIENCE & BUSINESS GROWTH',
-    'A website built to inform, build trust and convert',
-    'A well-structured business website combines clear messaging, intuitive navigation, responsive design and effective conversion paths to support customer enquiries and long-term growth.',
-    '/contact/',
-    'Business website',
-  ],
-];
-const projects = [
-  [
-    'pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif',
-    'Pipe Patch Pro WordPress product website showcasing emergency pipe repair kits and product information.',
-    'Pipe Patch Pro WordPress Product Website Development',
-    'A WordPress product website featuring three pipe-repair kits, Amazon purchase links and WooCommerce infrastructure.',
-    '/portfolio/',
-  ],
-  [
-    'samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif',
-    'Samuel Edmondstone Homeless Trilogy WordPress website homepage showcasing the mission-driven project, book presentation and storytelling content.',
-    'Doug Steinman building a launch-ready author website for Samuel Edmond Stone',
-    'Doug needed help creating an online presence for the Samuel Edmondstone / Homeless Trilogy project. The work started around improving the website experience and later expanded into helping establish supporting social media presence.',
-    '/case-studies/',
-  ],
-  [
-    'einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif',
-    'Einbruchschutz Baumgaertner WordPress homepage showing alarm and video surveillance services, retained red branding, service calls to action and the branded security van.',
-    'Einbruchschutz Baumgaertner modernizing an 11-page security site while protecting what already worked',
-    'A larger repeat-client WordPress engagement covering visual redesign, responsive rebuilding, on-page SEO, video, manufacturer proof, Google reviews, staging and production migration for a German security business.',
-    '/case-studies/',
-  ],
-];
-const includes = [
-  [
-    '01 · WEBSITE MESSAGING & POSITIONING',
-    'Communicate your services clearly',
-    'Clear headlines, service descriptions and calls to action help potential customers understand what your business offers, who you serve and why they should choose you.',
-    'website-messaging-border-removed.avif',
-  ],
-  [
-    '02 · SEO & WEBSITE CONTENT STRUCTURE',
-    'Organize content for search and discovery',
-    'A logical sitemap, well-structured service pages, clear headings and contextual internal links help visitors and search engines understand your website.',
-    'website-content-structure-border-removed.avif',
-  ],
-  [
-    '03 · LEAD GENERATION & CONVERSION',
-    'Guide visitors toward enquiries',
-    'Strategically placed contact forms, booking options and calls to action make it easier for interested visitors to take the next step.',
-    'lead-generation-border-removed.avif',
-  ],
-  [
-    '04 · CMS & WEBSITE SCALABILITY',
-    'Keep your website easy to manage',
-    'A flexible content management system, reusable layouts and organized page templates make it easier to update content, publish new pages and expand your website.',
-    'cms-scalability-border-removed.avif',
-  ],
-];
-const quotes = [
-  [
-    'Business Website Development',
-    'Stephen understood that we needed more than just an attractive website. He focused on presenting our services clearly, improving the website structure and creating a professional experience for our customers. His attention to detail and understanding of our business requirements made the entire process worthwhile.',
-  ],
-  [
-    'Website Redesign & User Experience',
-    'Working with Stephen was a smooth and well-organized experience. He took the time to understand our goals and transformed our existing website into a cleaner, more modern and easier-to-navigate platform. We particularly appreciated his communication, thoughtful design decisions and commitment to delivering a website that reflects our business.',
-  ],
-  [
-    'WordPress & CMS Development',
-    'Stephen brought together professional design and practical website functionality. He created a well-structured website with a flexible content management system, making it easier for our team to manage pages and update information. His technical knowledge, responsiveness and attention to our requirements were valuable throughout the project.',
-  ],
-];
-const reviews = [
-  ['G2', 'g2-review-platform-icon.png'],
-  ['Trustpilot', 'trustpilot-review-platform-icon.png'],
-  ['Google', 'google-reviews-icon.png'],
-  ['Clutch', 'clutch-review-platform-icon.png'],
-];
 const journey = [
   [
-    'UNDERSTAND-—-Icon.svg',
-    'CLEAR WEBSITE MESSAGING',
+    'Understand',
     'Help visitors understand your services',
-    'Explain what your business offers, who you help and why your services matter through clear, well-organized website content.',
+    'Explain what you offer, who you help and why it matters through clear, well-organised content.',
   ],
   [
-    'TRUST-—-Icon.svg',
-    'TRUST & CREDIBILITY',
+    'Trust',
     'Build confidence in your business',
-    'Use genuine testimonials, relevant case studies, service information and professional design to help visitors evaluate your credibility.',
+    'Use genuine testimonials, relevant case studies, service information and professional design.',
   ],
   [
-    'EVALUATE-—-Icon.svg',
-    'CUSTOMER DECISION JOURNEY',
+    'Evaluate',
     'Make comparing options easier',
-    'Provide service details, helpful FAQs, transparent information and examples that support informed buying decisions.',
+    'Provide service details, helpful FAQs, transparent information and examples that support a decision.',
   ],
   [
-    'ACT-—-Icon.svg',
-    'LEAD GENERATION & ACTION',
+    'Act',
     'Make enquiries and bookings simple',
-    'Guide interested visitors toward a clear next step using accessible contact forms, booking options and relevant calls to action.',
+    'Guide interested visitors to a clear next step with accessible forms, booking options and calls to action.',
   ],
 ];
 const pageTypes = [
   [
     'HOMEPAGE-—-Icon.svg',
-    '01',
-    'HOMEPAGE DESIGN',
     'Homepage',
-    'Introduce your business, communicate your main value proposition and guide visitors toward your most important services or next steps.',
+    'Introduce your business, communicate your main value and guide visitors toward your most important services or next steps.',
   ],
   [
     'SERVICE-PAGES-—-Icon.svg',
-    '02',
-    'SERVICE PAGE DEVELOPMENT',
-    'Service Pages',
-    'Explain individual services, customer benefits, relevant proof and clear calls to action so visitors can evaluate the right solution.',
+    'Service pages',
+    'Explain each service, its benefits, relevant proof and a clear call to action so visitors can choose the right option.',
   ],
   [
     'ABOUT-TRUST-—-Icon.svg',
-    '03',
-    'ABOUT & CREDIBILITY',
-    'About & Trust',
-    'Present your business story, expertise, team, credentials and genuine testimonials to help potential customers build confidence.',
+    'About and trust',
+    'Present your story, expertise, team, credentials and genuine testimonials so potential customers feel confident.',
   ],
   [
     'CASE-STUDIES-—-Icon.svg',
-    '02',
-    'PORTFOLIO & CASE STUDIES',
-    'Case Studies',
-    'Show real projects, business challenges, delivered solutions and verified outcomes that demonstrate your experience.',
+    'Case studies',
+    'Show real projects, the challenge, the solution delivered and verified outcomes that demonstrate your experience.',
   ],
   [
     'INSIGHTS-RESOURCES-—-Icon.svg',
-    '02',
-    'SEO CONTENT & RESOURCES',
-    'Insights & Resources',
-    'Publish useful articles, practical guides and answers to common customer questions that support organic discovery.',
+    'Insights and resources',
+    'Publish useful articles, guides and answers to common customer questions that support organic discovery.',
   ],
   [
     'CONTACT-BOOKING-—-Icon.svg',
-    '02',
-    'CONTACT & LEAD GENERATION',
-    'Contact & Booking',
-    'Make it straightforward for visitors to ask questions, request quotations or schedule consultations through accessible contact options.',
+    'Contact and booking',
+    'Make it easy to ask questions, request a quote or book a consultation through accessible contact options.',
   ],
 ];
 const platforms = [
@@ -196,530 +64,126 @@ const platforms = [
     '/wordpress-development/',
     'website-cms-platform-icon-300x300.png',
     'WordPress',
-    'Ideal for growing businesses that need customizable pages, SEO-friendly content, advanced integrations and long-term flexibility.',
-    'Content-rich and scalable websites',
+    'For growing businesses that need customisable pages, search-friendly content, integrations and long-term flexibility.',
+    'Content-rich, scalable websites',
   ],
   [
     '/wix-website-development/',
     'wix-studio-platform-icon.png',
     'Wix Studio',
-    'Suitable for businesses that want a professionally designed website with built-in hosting, visual editing and streamlined maintenance.',
+    'For businesses that want a professionally designed site with built-in hosting, visual editing and simple maintenance.',
     'Managed, design-led websites',
   ],
   [
     '/squarespace-development/',
     'squarespace-website-platform-icon.png',
     'Squarespace',
-    'A practical choice for service businesses that prefer elegant templates, integrated features and straightforward content updates.',
+    'A practical choice for service businesses that prefer elegant templates, built-in features and easy updates.',
     'Small business and service websites',
   ],
   [
     '/framer-development/',
     'framer-website-platform-icon.png',
     'Framer',
-    'Well suited to visually distinctive websites, modern layouts and interactive experiences with relatively straightforward content requirements.',
-    'Design-focused business websites',
+    'Suited to visually distinctive websites, modern layouts and interactive experiences with simple content needs.',
+    'Design-focused websites',
   ],
   [
     '/elementor-divi-development/',
     'elementor-website-builder-icon.png',
     'Elementor',
-    'A WordPress page builder that supports flexible layouts, reusable templates and visual content editing without rebuilding pages from scratch.',
-    'Custom WordPress website layouts',
+    'A WordPress page builder for flexible layouts, reusable templates and visual editing without rebuilding pages.',
+    'Custom WordPress layouts',
   ],
   [
     '/elementor-divi-development/',
     'site-website-builder-icon-300x300.png',
     'Divi',
-    'A visual WordPress builder for creating consistent page layouts, reusable components and manageable website design systems.',
+    'A visual WordPress builder for consistent layouts, reusable components and a manageable design system.',
     'Branded WordPress websites',
-  ],
-];
-const process = [
-  [
-    'Discovery & Business Goals',
-    'We discuss your business, target audience, services and current website challenges. This helps identify what your new website needs to achieve and which features matter most.',
-    'CLEAR PROJECT DIRECTION',
-    'discover',
-  ],
-  [
-    'Website Strategy & Structure',
-    'I plan your website pages, content hierarchy, navigation, calls to action and platform requirements to create a clear foundation for design and development.',
-    'STRATEGIC WEBSITE PLAN',
-    'plan',
-  ],
-  [
-    'Design & Development',
-    'I create responsive page layouts and build your website with clear messaging, consistent branding, accessible navigation and the agreed functionality.',
-    'FUNCTIONAL BUSINESS WEBSITE',
-    'builder',
-  ],
-  [
-    'Testing, Launch & Handover',
-    'I review the website across screen sizes, test key forms and navigation, complete agreed launch checks and provide guidance for managing your website.',
-    'LONG-TERM VALUE',
-    'launch',
-  ],
-];
-const guides = [
-  [
-    'WEBSITE CONVERSION STRATEGY',
-    'What Makes a Business Website Generate Qualified Enquiries?',
-    'Learn how service messaging, trust signals, navigation and effective calls to action help turn website visitors into potential customers.',
-    'leads',
-  ],
-  [
-    'SEO & WEBSITE ARCHITECTURE',
-    'How Internal Linking Improves Business Website Structure',
-    'Understand how connecting service pages, case studies, helpful articles and contact pages makes your website easier to explore.',
-    'search',
-  ],
-  [
-    'WEBSITE CONTENT PLANNING',
-    'What Content Should a Professional Business Website Include?',
-    'Discover the essential pages, service information, credibility elements and contact options to prepare before website development.',
-    'plan',
-  ],
-];
-const faqs = [
-  [
-    '1. How much does a professional business website cost?',
-    'The cost of a professional business website depends on the number of pages, design requirements, content, integrations and functionality involved. A straightforward service website generally requires less development work than a more customized website with advanced features. I provide a tailored quotation after reviewing your business goals and project requirements.',
-  ],
-  [
-    '2. How long does it take to develop a business website?',
-    "The timeline depends on the project's size, content readiness, design complexity and required functionality. A smaller business website may take a few weeks, while larger or more customized projects can take longer. I outline the expected milestones and delivery schedule before development begins.",
-  ],
-  [
-    '3. Which platform is best for my business website?',
-    'WordPress is often a strong option for businesses that need flexible content management and room to expand. Wix Studio, Squarespace or Framer may be suitable for other requirements. I recommend a platform based on your business goals, editing preferences, budget and long-term needs rather than choosing one system for every project.',
-  ],
-  [
-    '4. Will my business website be mobile-friendly and SEO-ready?',
-    'Yes, responsive layouts and foundational on-page SEO considerations are part of the website planning and development approach. These can include clear page structure, descriptive headings, internal links and mobile usability. Specific SEO deliverables are agreed during project scoping, and no website can guarantee particular search rankings.',
-  ],
-  [
-    '5. Can you redesign my existing website without rebuilding everything?',
-    'Yes. Depending on the condition of your current website, I can improve its layout, navigation, messaging, responsiveness or selected pages without necessarily replacing the entire system. If the existing setup has major technical limitations, I may recommend a more comprehensive rebuild.',
-  ],
-  [
-    '6. Will I be able to update my website after launch?',
-    "Yes, when your project includes an editable CMS, you can manage content such as text, images and pages according to the platform's capabilities and your assigned permissions. I can also provide handover guidance, while ongoing maintenance or additional support can be discussed separately.",
   ],
 ];
 ---
 
-<article id="page-entry" class="rx bwd-page">
-  <PageHero
-    eyebrow="BUSINESS WEBSITE DEVELOPMENT"
-    title="A business website that"
-    highlight="explains, convinces and converts."
-    lead="Responsive, fast websites that make your services clear, build trust and turn visitors into enquiries. Planned around your customers, written for search and AI answers, and easy for you to update."
-    form
-    secondary={['Starting from scratch? Book a free call', site.booking]}
-  >
-    <ul class="pm-chip-row" slot="after" style="margin-top:22px">
-      {benefits.map((benefit) => (
-        <li>{benefit}</li>
-      ))}
-    </ul>
-    <div class="pm-hero-media" slot="media" data-no-tilt>
-      <div class="pm-hero-media__frame">
-        <ResponsiveImage
-          source="paper-cutout-hand-pressing-business-solution-like-button-scaled.avif"
-          sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
-          priority
-        />
-      </div>
-      <span class="pm-hero-media__tag pm-anim-float">
-        <i></i>From £450
-      </span>
-    </div>
-  </PageHero>
+<link rel="stylesheet" href={businessWebsiteCss} />
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="THE PROBLEM"
-        lead="A website that looks fine but brings no enquiries is costing you. These are the gaps I fix most often."
-      >
-        Is your website <span>winning you clients?</span>
-      </SectionHead>
-      <div class="rx-cases">
-        {challenges.map(([image, tag, title, text, href, link], index) => (
-          <article class="rx-case rx-reveal">
-            <div class="rx-case-media rx-media">
-              <ResponsiveImage source={image} sizes={half} />
-            </div>
-            <div class="rx-case-body">
-              <span class="rx-num">{String(index + 1).padStart(2, '0')}</span>
-              <p class="rx-eyebrow">{tag}</p>
-              <h3>{title}</h3>
-              <p class="rx-muted">{text}</p>
-              <a class="rx-link" href={href}>
-                {link}
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-      <div class="rx-note rx-inline-cta rx-reveal">
-        <ResponsiveImage
-          source="CASE-STUDIES-—-Icon.svg"
-          width="44"
-          height="44"
-          class="rx-note-icon"
-        />
-        <p>
-          A professional website is one part of a successful digital presence. I also build
-          connected digital solutions that help businesses attract customers, streamline operations
-          and support long-term growth.
-        </p>
-        <a class="rx-link" href="/">
-          Explore My Digital Solutions
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="SELECTED PROJECTS"
-        lead="Business websites for different industries and countries, each with a full write-up of what was built and why."
-      >
-        Business websites <span>built for real goals.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
-        {projects.map(([image, alt, title, text, href]) => (
-          <article class="rx-card rx-story rx-reveal">
-            <a class="rx-story-media" href={href} tabindex="-1">
-              <ResponsiveImage source={image} alt={alt} sizes={half} />
-            </a>
-            <div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-              <a class="rx-link" href={href}>
-                View Selected Work
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-      <p class="rx-center">
-        <a class="rx-btn rx-btn-line" href="/portfolio/">
-          View Full Portfolio
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="WHAT IS INCLUDED"
-        lead="Clear messaging, a structure search engines and AI assistants can read, an easy path to contact you and a site you can edit yourself."
-      >
-        What goes into a website <span>that works.</span>
-      </SectionHead>
-      <div class="rx-tabs rx-reveal" data-tabs="auto">
-        <div data-tab-list aria-label="What your website includes">
-          {includes.map(([, title]) => (
-            <button type="button">{title}</button>
-          ))}
-        </div>
-        <div>
-          {includes.map(([tag, title, text, image]) => (
-            <section class="rx-feature" data-tab-panel>
-              <div>
-                <p class="rx-eyebrow">{tag}</p>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-              <div class="rx-feature-art">
-                <ResponsiveImage source={image} sizes={half} />
-              </div>
-            </section>
-          ))}
-        </div>
-      </div>
-      <div class="rx-note rx-inline-cta rx-reveal">
-        <ResponsiveImage
-          source="CASE-STUDIES-—-Icon.svg"
-          width="44"
-          height="44"
-          class="rx-note-icon"
-        />
-        <p>
-          Looking for a broader approach to your online presence? Explore my Business Website
-          Solutions to see how website development, redesign and supporting digital functionality
-          can work together around your business goals.
-        </p>
-        <a class="rx-link" href="/business-website-solutions/">
-          Explore Business Website Solutions
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="CLIENT FEEDBACK"
-        lead="Real words from real projects. Each quote links to the case study behind it."
-      >
-        What clients <span>say.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
-        {quotes.map(([label, quote]) => (
-          <div class="rx-card st-quote rx-reveal">
-            <span class="rx-pill is-plain">{label}</span>
-            <h3 class="rx-quote-mark" aria-hidden="true">
-              “
-            </h3>
-            <blockquote>{quote}</blockquote>
+<PlatformServicePage slug="business-website-development">
+  <Fragment slot="extra">
+    <section class="rx-section rx-cloud" aria-labelledby="bw-pages-title">
+      <div class="rx-wrap">
+        <div class="pm-split-head">
+          <div>
+            <p class="rx-eyebrow">PAGES AND CUSTOMER JOURNEY</p>
+            <h2 id="bw-pages-title">
+              The pages a business <span>website needs.</span>
+            </h2>
           </div>
-        ))}
-      </div>
-      <div class="rx-rated-grid" style="margin-top:20px">
-        {reviews.map(([name, icon]) => (
-          <div class="rx-rating">
-            <ResponsiveImage source={icon} sizes="96px" />
-            <span>
-              <b>{name}</b>
-              <small>Profile link pending</small>
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section rx-sky">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="FROM VISITOR TO ENQUIRY"
-        lead="Every page should move a visitor through four stages: understand, trust, compare and act."
-      >
-        How visitors become <span>enquiries.</span>
-      </SectionHead>
-      <div class="rx-chain is-4" data-flow>
-        {journey.map(([icon, tag, title, text], index) => (
-          <>
-            {index > 0 && (
-              <span class="rx-chain-arrow" aria-hidden="true">
-                <ResponsiveImage source="Flow-Arrow.svg" width="32" height="18" />
+          <p class="rx-lead">
+            A good business website walks each visitor from “what is this?” to “let's talk”. Every
+            page has one job in that journey.
+          </p>
+        </div>
+        <ol class="bw-journey" aria-label="The visitor journey">
+          {journey.map(([step, title, text], index) => (
+            <li class="rx-reveal" style={`--d:${index}`}>
+              <span class="bw-journey__step">
+                <b>{index + 1}</b>
+                {step}
               </span>
-            )}
-            <div class="rx-card rx-chain-step" data-flow-step tabindex="0">
-              <div class="rx-card-top">
-                <ResponsiveImage source={icon} width="84" height="84" sizes="96px" />
-                <b class="rx-step-dot">{String(index + 1).padStart(2, '0')}</b>
-              </div>
-              <p class="rx-eyebrow">{tag}</p>
               <h3>{title}</h3>
               <p>{text}</p>
-            </div>
-          </>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="PAGES & STRUCTURE"
-        lead="The core pages most business websites need, and the job each one does."
-      >
-        The pages your website needs, <span>and why.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
-        {pageTypes.map(([icon, number, tag, title, text]) => (
-          <div class="rx-card rx-reveal">
-            <div class="rx-card-top">
-              <ResponsiveImage
-                source={icon}
-                width="84"
-                height="84"
-                sizes="96px"
-                class="rx-fit-icon"
-              />
-              <span class="rx-num">{number}</span>
-            </div>
-            <p class="rx-eyebrow">{tag}</p>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </div>
-        ))}
-      </div>
-      <div class="rx-note rx-inline-cta rx-reveal">
-        <ResponsiveImage
-          source="CASE-STUDIES-—-Icon.svg"
-          width="44"
-          height="44"
-          class="rx-note-icon"
-        />
-        <div>
-          <h3>Every business website is tailored to its goals.</h3>
-          <p>
-            Not every business needs the same pages. I recommend a website structure based on your
-            services, target audience, content requirements and the actions you want visitors to
-            take.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="PLATFORMS"
-        lead="WordPress, Wix Studio, Squarespace, Framer, Elementor or Divi. The right one depends on your content, budget, integrations and who will edit the site."
-      >
-        The right platform <span>for your goals.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
-        {platforms.map(([href, icon, name, text, best]) => (
-          <div class="rx-card rx-platform rx-reveal">
-            <a class="rx-platform-icon" href={href} tabindex="-1">
-              <ResponsiveImage source={icon} sizes="96px" />
-            </a>
-            <h3>
-              <a href={href}>{name}</a>
-            </h3>
-            <p>{text}</p>
-            <div class="rx-platform-best">
-              <small>BEST SUITED FOR</small>
-              <b>{best}</b>
-            </div>
-            <a class="rx-link" href={href}>
-              Explore This Platform
-            </a>
-          </div>
-        ))}
-      </div>
-      <div class="rx-note rx-inline-cta rx-reveal">
-        <ResponsiveImage
-          source="CASE-STUDIES-—-Icon.svg"
-          width="44"
-          height="44"
-          class="rx-note-icon"
-        />
-        <p>
-          Not sure which website platform fits your business? Explore my Business Website Solutions
-          for a broader view of the approaches available, or contact me to discuss your
-          requirements.
-        </p>
-        <a class="rx-link" href="/business-website-solutions/">
-          Compare Business Website Solutions
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="THE PROCESS"
-        lead="Discovery, planning, design, build and testing, with something for you to see and approve at every step."
-      >
-        From first call <span>to launch day.</span>
-      </SectionHead>
-      <ol class="rx-steps" data-flow>
-        {process.map(([title, text, output, art], index) => (
-          <li class="rx-card rx-step" data-flow-step tabindex="0">
-            <div class="rx-card-top">
-              <b class="rx-step-dot">{String(index + 1).padStart(2, '0')}</b>
-            </div>
-            <LottieArt name={art} class="rx-art" />
-            <h3>{title}</h3>
-            <p>{text}</p>
-            <span class="rx-step-meta">{output}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="GUIDES"
-        lead="Practical reading for the questions clients ask before they start."
-      >
-        Guides to plan <span>your website.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
-        {guides.map(([tag, title, text, art]) => (
-          <div class="rx-card rx-reveal">
-            <span class="rx-icon is-big">
-              <LottieArt name={art} />
-            </span>
-            <p class="rx-eyebrow">{tag}</p>
-            <h3>{title}</h3>
-            <p>{text}</p>
-            <a class="rx-link" href="/insights/">
-              Read the Guide
-            </a>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <PricingOverview />
-
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="FAQ"
-        lead="Short answers. If yours is specific to your business, ask on a free call."
-      >
-        Business website <span>questions.</span>
-      </SectionHead>
-      <div class="rx-faq">
-        <aside class="rx-aside">
-          <ResponsiveImage source="neon-growth-chart-icon.avif" sizes="96px" />
-          <span class="rx-pill">WEBSITE PROJECT CONSULTATION</span>
-          <h3>Not sure what your business website needs?</h3>
-          <p>
-            Whether you're starting from scratch or improving an existing website, I can help you
-            clarify the pages, functionality, platform and development approach that best suit your
-            business.
-          </p>
-          <ul class="rx-tags">
-            <li>PLATFORMS</li>
-            <li>TIMELINES</li>
-            <li>FEATURES</li>
-          </ul>
-          <a class="rx-btn" href="/contact/">
-            Ask About Your Website Project
-          </a>
-        </aside>
-        <div class="rx-faq-list">
-          {faqs.map(([question, answer]) => (
-            <Accordion>
-              <Fragment slot="title">{question}</Fragment>
-              <p>{answer}</p>
-            </Accordion>
+            </li>
+          ))}
+        </ol>
+        <div class="bw-pages">
+          {pageTypes.map(([icon, title, text]) => (
+            <article class="bw-page rx-reveal">
+              <span class="bw-page__icon">
+                <ResponsiveImage source={icon} width="40" height="40" />
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
           ))}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <AuthorCard
-    updated={pages.find((page) => page.path === 'business-website-development')?.updated}
-    cloud={false}
-  />
-
-  <ClosingCta
-    eyebrow="READY WHEN YOU ARE"
-    title="A business website that"
-    highlight="works as hard as you do."
-    text="Enter your current website for a free, written proposal, or book a call if you are starting from scratch."
-    id="end-cta-website"
-  />
-</article>
+    <section class="rx-section" aria-labelledby="bw-platform-title">
+      <div class="rx-wrap">
+        <div class="pm-split-head">
+          <div>
+            <p class="rx-eyebrow">PLATFORMS</p>
+            <h2 id="bw-platform-title">
+              Choose the platform <span>that fits you.</span>
+            </h2>
+          </div>
+          <p class="rx-lead">
+            I recommend the platform after hearing how you work, not before. Here is what each one
+            is best at.
+          </p>
+        </div>
+        <div class="bw-platforms">
+          {platforms.map(([href, icon, name, text, best]) => (
+            <a class="bw-platform rx-reveal" href={href}>
+              <span class="bw-platform__top">
+                <span class="bw-platform__logo">
+                  <ResponsiveImage source={icon} width="44" height="44" />
+                </span>
+                <span class="bw-platform__go" aria-hidden="true">
+                  →
+                </span>
+              </span>
+              <h3>{name}</h3>
+              <p>{text}</p>
+              <span class="bw-platform__best">
+                <small>Best for</small>
+                {best}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </Fragment>
+</PlatformServicePage>

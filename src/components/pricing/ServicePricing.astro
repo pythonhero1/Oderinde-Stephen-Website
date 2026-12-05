@@ -1,10 +1,10 @@
 ---
 // "How much does it cost?" section for service, guide and location pages: the service's starting
-// price and what it covers on the left, the pricing image on the right. The estimator and the
+// price and what it covers on the left, an animated quote card on the right. The estimator and the
 // full price list live on the pricing page.
 import site from '../../config/site.json';
-import ResponsiveImage from '../content/ResponsiveImage.astro';
 import { formatPrice, priceFor } from '../../data/pricing';
+import servicePricingCss from '../../styles/sections/service-pricing.css?url';
 
 interface Props {
   service: string;
@@ -16,6 +16,8 @@ const { service, subject, cloud = false } = Astro.props;
 const price = priceFor(service);
 if (!price) throw new Error(`Missing price for ${service}`);
 ---
+
+<link rel="stylesheet" href={servicePricingCss} />
 
 <section
   class:list={['rx-section hp-pricing', { 'rx-cloud': cloud }]}
@@ -46,7 +48,7 @@ if (!price) throw new Error(`Missing price for ${service}`);
             Extra products from £{price.products.per} each after the first {price.products.included}
           </li>
         )}
-        <li>You own your website, accounts and content</li>
+        <li>Domain and main accounts set up in your name</li>
       </ul>
       <div class="rx-actions">
         <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
@@ -57,12 +59,37 @@ if (!price) throw new Error(`Missing price for ${service}`);
         </a>
       </div>
     </div>
-    <div class="rx-price-art rx-reveal">
-      <ResponsiveImage
-        source="Split-Tone-3D-Pricing-Badge.avif"
-        alt="Pricing"
-        sizes="(max-width: 1080px) 90vw, 560px"
-      />
+    <div class="sp-quote pm-dark" data-theme-artwork aria-hidden="true">
+      <span class="sp-quote__glow"></span>
+      <p class="sp-quote__label">How your quote is built</p>
+      <ol>
+        <li style="--d:0">
+          <span>Starting price</span>
+          <b>{formatPrice(price)}</b>
+          <i style="--w:46%"></i>
+        </li>
+        <li style="--d:1">
+          <span>Your pages, products or features</span>
+          <b>scoped</b>
+          <i style="--w:72%"></i>
+        </li>
+        <li style="--d:2">
+          <span>Extras you choose</span>
+          <b>optional</b>
+          <i style="--w:58%"></i>
+        </li>
+        <li style="--d:3" class="is-total">
+          <span>Fixed price in writing</span>
+          <b>before work starts</b>
+          <i style="--w:100%"></i>
+        </li>
+      </ol>
+      <p class="sp-quote__foot">
+        <svg viewBox="0 0 20 20">
+          <path d="M5 10.5l3 3 7-7"></path>
+        </svg>
+        No surprise invoices
+      </p>
     </div>
   </div>
 </section>

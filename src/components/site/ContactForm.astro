@@ -1,122 +1,482 @@
 ---
+// Project enquiry form for the contact page: three short steps with selectable service cards,
+// budget and timeline chips, a progress bar, a live summary and an in-page success state. Without
+// JavaScript every step shows at once and the form posts to Formspree as a normal form.
 import contact from '../../config/contact.json';
+import site from '../../config/site.json';
+import contactFormCss from '../../styles/sections/contact-form.css?url';
 if (!contact.verified || !/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(contact.endpoint))
   throw new Error('Configure and verify the Formspree endpoint before publishing.');
+
+const services: [string, string, string][] = [
+  [
+    'Business Website Development',
+    'Business website',
+    'A new site that explains, convinces and brings enquiries.',
+  ],
+  [
+    'E-commerce Development',
+    'Online store',
+    'Shopify, WooCommerce or another platform that sells.',
+  ],
+  ['Website Redesign', 'Redesign', 'Keep what works, fix what does not, move to a better setup.'],
+  [
+    'Client Portal / Digital Systems',
+    'Portal or system',
+    'Bookings, memberships, portals and automations.',
+  ],
+  ['Not Sure Yet', 'Not sure yet', 'Describe the problem and I will suggest the right fit.'],
+];
+const icons = [
+  'M4 5h16v11H4zM8 20h8M12 16v4',
+  'M5 7h14l-1.5 10h-11zM9 7a3 3 0 0 1 6 0',
+  'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',
+  'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5',
+];
+const budgets = ['Not decided yet', 'Under £1,000', '£1,000–£3,000', '£3,000–£7,500', '£7,500+'];
+const timelines = ['Flexible', 'As soon as practical', 'Within 1–2 months', '3 months or later'];
 ---
 
-<form class="rx-form contact-form" action={contact.endpoint} method="post">
-  <div class="rx-field">
-    <label for="field-yourname-0">Your Name</label>
-    <input
-      type="text"
-      id="field-yourname-0"
-      placeholder="Your Name"
-      title=""
-      value=""
-      name="name"
-      aria-label="Your name"
-      required=""
-      maxlength="254"
-      autocomplete="name"
-    />
+<link rel="stylesheet" href={contactFormCss} />
+
+<div class="cf" data-cf>
+  <form class="cf-form" action={contact.endpoint} method="post" data-cf-form>
+    <input type="hidden" name="_subject" value="New project enquiry" data-cf-subject />
+    <div class="cf-progress" data-cf-only hidden>
+      <div class="cf-progress__steps">
+        <button type="button" data-cf-goto="0" class="is-on">
+          <b>1</b>
+          <span>Project</span>
+        </button>
+        <button type="button" data-cf-goto="1">
+          <b>2</b>
+          <span>Details</span>
+        </button>
+        <button type="button" data-cf-goto="2">
+          <b>3</b>
+          <span>Contact</span>
+        </button>
+      </div>
+      <span class="cf-progress__bar">
+        <i></i>
+      </span>
+    </div>
+
+    <fieldset class="cf-step" data-cf-step>
+      <legend tabindex="-1">
+        <span class="cf-step__no">Step 1</span>
+        What can I help you with?
+      </legend>
+      <div class="cf-services" role="radiogroup" aria-label="Service required">
+        {services.map(([value, label, text], index) => (
+          <label class="cf-service">
+            <input
+              type="radio"
+              name="service"
+              value={value}
+              aria-label={label}
+              required
+              data-cf-label={label}
+            />
+            <span class="cf-service__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={icons[index]}></path>
+              </svg>
+            </span>
+            <b>{label}</b>
+            <small>{text}</small>
+            <span class="cf-service__tick" aria-hidden="true">
+              <svg viewBox="0 0 20 20">
+                <path d="M5 10.5l3 3 7-7"></path>
+              </svg>
+            </span>
+          </label>
+        ))}
+      </div>
+      <p class="cf-error" data-cf-error="service" hidden>
+        Please choose one option.
+      </p>
+
+      <div class="cf-chips-block">
+        <p class="cf-sub" id="cf-budget-label">
+          Budget <em>optional</em>
+        </p>
+        <div class="cf-chips" role="radiogroup" aria-labelledby="cf-budget-label">
+          {budgets.map((budget, index) => (
+            <label class="cf-chip">
+              <input
+                type="radio"
+                name="budget"
+                value={budget}
+                aria-label={index ? undefined : 'Project budget (optional)'}
+              />
+              <span>{budget}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+      <div class="cf-chips-block">
+        <p class="cf-sub" id="cf-timeline-label">
+          Timeline <em>optional</em>
+        </p>
+        <div class="cf-chips" role="radiogroup" aria-labelledby="cf-timeline-label">
+          {timelines.map((timeline, index) => (
+            <label class="cf-chip">
+              <input
+                type="radio"
+                name="timeline"
+                value={timeline}
+                aria-label={index ? undefined : 'Preferred timeline (optional)'}
+              />
+              <span>{timeline}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+      <div class="cf-nav" data-cf-only hidden>
+        <span></span>
+        <button type="button" class="rx-btn" data-cf-next>
+          Continue
+        </button>
+      </div>
+    </fieldset>
+
+    <fieldset class="cf-step" data-cf-step>
+      <legend tabindex="-1">
+        <span class="cf-step__no">Step 2</span>
+        Tell me about the project
+      </legend>
+      <div class="cf-field">
+        <textarea
+          id="cf-message"
+          name="message"
+          placeholder=" "
+          aria-label="Tell me about your project"
+          required
+          maxlength="6000"
+          rows="6"
+          data-cf-count
+        ></textarea>
+        <label for="cf-message">Your goals, features you need, and any links</label>
+        <span class="cf-count" aria-live="polite" data-cf-counter>
+          0 / 6000
+        </span>
+      </div>
+      <p class="cf-error" data-cf-error="message" hidden>
+        A short description helps me reply properly.
+      </p>
+      <div class="cf-prompts" data-cf-only hidden>
+        <span>Ideas:</span>
+        <button type="button" data-cf-prompt="My current website is ">
+          Current website
+        </button>
+        <button type="button" data-cf-prompt="The main goal is ">
+          Main goal
+        </button>
+        <button type="button" data-cf-prompt="It needs to ">
+          Must-have features
+        </button>
+        <button type="button" data-cf-prompt="Sites I like: ">
+          Sites you like
+        </button>
+      </div>
+      <div class="cf-field">
+        <input
+          type="text"
+          id="cf-company"
+          name="company"
+          placeholder=" "
+          aria-label="Company or website (optional)"
+          maxlength="254"
+        />
+        <label for="cf-company">
+          Company or website <em>optional</em>
+        </label>
+      </div>
+      <p class="cf-hint">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M10 2l6 3v5c0 4-2.7 6.7-6 8-3.3-1.3-6-4-6-8V5z"></path>
+        </svg>
+        Please leave out passwords, private access links and customer data.
+      </p>
+      <div class="cf-nav" data-cf-only hidden>
+        <button type="button" class="rx-btn rx-btn-line" data-cf-back>
+          Back
+        </button>
+        <button type="button" class="rx-btn" data-cf-next>
+          Continue
+        </button>
+      </div>
+    </fieldset>
+
+    <fieldset class="cf-step" data-cf-step>
+      <legend tabindex="-1">
+        <span class="cf-step__no">Step 3</span>
+        Where should I reply?
+      </legend>
+      <div class="cf-pair">
+        <div class="cf-field">
+          <input
+            type="text"
+            id="cf-name"
+            name="name"
+            placeholder=" "
+            aria-label="Your name"
+            required
+            maxlength="254"
+            autocomplete="name"
+          />
+          <label for="cf-name">Your name</label>
+        </div>
+        <div class="cf-field">
+          <input
+            type="email"
+            id="cf-email"
+            name="email"
+            placeholder=" "
+            aria-label="Email address"
+            required
+            maxlength="254"
+            autocomplete="email"
+          />
+          <label for="cf-email">Email address</label>
+        </div>
+      </div>
+      <p class="cf-error" data-cf-error="contact" hidden>
+        Please add your name and a valid email.
+      </p>
+      <div class="cf-nav">
+        <button type="button" class="rx-btn rx-btn-line" data-cf-back data-cf-only hidden>
+          Back
+        </button>
+        <button type="submit" class="rx-btn cf-send" data-cf-submit>
+          Send enquiry
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 10h13M11 5l5 5-5 5"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="cf-status" role="status" data-cf-status></p>
+    </fieldset>
+  </form>
+
+  <aside class="cf-summary pm-dark" data-theme-artwork aria-label="Your enquiry so far">
+    <span class="cf-summary__glow" aria-hidden="true"></span>
+    <p class="cf-summary__label">Your enquiry</p>
+    <dl>
+      <div>
+        <dt>Service</dt>
+        <dd data-cf-show="service">Not chosen yet</dd>
+      </div>
+      <div>
+        <dt>Budget</dt>
+        <dd data-cf-show="budget">Not set</dd>
+      </div>
+      <div>
+        <dt>Timeline</dt>
+        <dd data-cf-show="timeline">Not set</dd>
+      </div>
+      <div>
+        <dt>Details</dt>
+        <dd data-cf-show="message">Not written yet</dd>
+      </div>
+    </dl>
+    <div class="cf-summary__meter" aria-hidden="true">
+      <span>Ready to send</span>
+      <b data-cf-percent>0%</b>
+      <i>
+        <em data-cf-meter></em>
+      </i>
+    </div>
+    <ul class="cf-summary__notes">
+      <li>A personal reply by email, not an automated sequence</li>
+      <li>Free, no obligation</li>
+      <li>
+        Rather talk?{' '}
+        <a href={site.booking} target="_blank" rel="noopener noreferrer">
+          Book a free call
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <div class="cf-done" tabindex="-1" data-cf-done hidden>
+    <span class="cf-done__badge" aria-hidden="true">
+      <svg viewBox="0 0 52 52">
+        <circle cx="26" cy="26" r="24"></circle>
+        <path d="M15 27l7 7 15-15"></path>
+      </svg>
+    </span>
+    <h3>Thank you, your enquiry is on its way.</h3>
+    <p>
+      I read every message personally and will reply by email. If it is urgent, you can also book a
+      free call.
+    </p>
+    <div class="rx-actions">
+      <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
+        Book a free call
+      </a>
+      <a class="rx-btn rx-btn-line" href="/case-studies/">
+        See case studies
+      </a>
+    </div>
   </div>
+</div>
 
-  <div class="rx-field">
-    <label for="field-emailaddress-1">Email Address</label>
-    <input
-      id="field-emailaddress-1"
-      placeholder="Email Address"
-      title=""
-      value=""
-      name="email"
-      aria-label="Email address"
-      required=""
-      maxlength="254"
-      type="email"
-      autocomplete="email"
-    />
-  </div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cf]');
+  const form = root?.querySelector<HTMLFormElement>('[data-cf-form]');
+  if (root && form) {
+    root.classList.add('is-js');
+    form.noValidate = true;
+    root.querySelectorAll<HTMLElement>('[data-cf-only]').forEach((node) => (node.hidden = false));
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-cf-step]')];
+    const dots = [...form.querySelectorAll<HTMLButtonElement>('[data-cf-goto]')];
+    let current = 0;
+    let furthest = 0;
 
-  <div class="rx-field is-full">
-    <label for="field-companyorwebsiteoptional-2">Company or Website (optional)</label>
-    <input
-      type="text"
-      id="field-companyorwebsiteoptional-2"
-      placeholder="Company or Website (optional)"
-      title=""
-      value=""
-      name="company"
-      aria-label="Company or website (optional)"
-      maxlength="254"
-    />
-  </div>
+    const field = (name: string) => form.elements.namedItem(name);
+    const value = (name: string) => {
+      const item = field(name);
+      if (item instanceof RadioNodeList) {
+        const picked = form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+        return picked?.dataset.cfLabel || picked?.value || '';
+      }
+      return item instanceof HTMLInputElement || item instanceof HTMLTextAreaElement
+        ? item.value.trim()
+        : '';
+    };
+    const showError = (key: string, show: boolean) => {
+      const node = form.querySelector<HTMLElement>(`[data-cf-error="${key}"]`);
+      if (node) node.hidden = !show;
+      return !show;
+    };
+    const checks = [
+      () => showError('service', !value('service')),
+      () => {
+        const ok = value('message').length > 0;
+        form.querySelector('#cf-message')?.setAttribute('aria-invalid', String(!ok));
+        return showError('message', !ok);
+      },
+      () => {
+        const name = form.querySelector<HTMLInputElement>('#cf-name')!;
+        const email = form.querySelector<HTMLInputElement>('#cf-email')!;
+        name.setAttribute('aria-invalid', String(!name.value.trim()));
+        email.setAttribute('aria-invalid', String(!email.value || !email.validity.valid));
+        return showError('contact', !name.value.trim() || !email.value || !email.validity.valid);
+      },
+    ];
 
-  <div class="rx-field is-full">
-    <label for="field-servicerequired-3">Service Required</label>
-    <select
-      id="field-servicerequired-3"
+    const go = (index: number, focus = true) => {
+      current = index;
+      furthest = Math.max(furthest, index);
+      steps.forEach((step, place) => {
+        step.hidden = place !== index;
+        step.classList.toggle('is-entering', place === index);
+      });
+      dots.forEach((dot, place) => {
+        dot.classList.toggle('is-on', place === index);
+        dot.classList.toggle('is-done', place < index);
+        dot.disabled = place > furthest;
+      });
+      form.style.setProperty('--cf-step', String(index));
+      if (focus) steps[index].querySelector<HTMLElement>('legend')?.focus({ preventScroll: true });
+      if (focus && form.getBoundingClientRect().top < 0)
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
 
-      name="service"
-      aria-label="Service required"
-      required=""
-    >
-      <option value="">Service Required</option>
-      <option value="Business Website Development">Business Website Development</option>
-      <option value="E-commerce Development">E-commerce Development</option>
-      <option value="Website Redesign">Website Redesign</option>
-      <option value="Client Portal / Digital Systems">Client Portal / Digital Systems</option>
-      <option value="Not Sure Yet">Not Sure Yet</option>
-    </select>
-  </div>
+    const summary = () => {
+      const fields: [string, string][] = [
+        ['service', 'Not chosen yet'],
+        ['budget', 'Not set'],
+        ['timeline', 'Not set'],
+        ['message', 'Not written yet'],
+      ];
+      for (const [name, empty] of fields) {
+        const node = root.querySelector<HTMLElement>(`[data-cf-show="${name}"]`);
+        if (!node) continue;
+        let text = value(name);
+        if (name === 'message' && text.length > 90) text = `${text.slice(0, 90)}…`;
+        node.textContent = text || empty;
+        node.classList.toggle('is-set', Boolean(text));
+      }
+      const parts = [
+        value('service'),
+        value('message'),
+        value('name'),
+        form.querySelector<HTMLInputElement>('#cf-email')?.validity.valid && value('email'),
+      ];
+      const percent = Math.round((parts.filter(Boolean).length / parts.length) * 100);
+      root.querySelector('[data-cf-percent]')!.textContent = `${percent}%`;
+      root.querySelector<HTMLElement>('[data-cf-meter]')!.style.width = `${percent}%`;
+      const counter = form.querySelector('[data-cf-counter]');
+      if (counter) counter.textContent = `${value('message').length} / 6000`;
+    };
 
-  <div class="rx-field is-full">
-    <label for="field-projectbudgetoptional-4">Project Budget (optional)</label>
-    <select
-      id="field-projectbudgetoptional-4"
+    form.addEventListener('input', summary);
+    form.addEventListener('change', (event) => {
+      summary();
+      const target = event.target as HTMLInputElement;
+      if (target.name === 'service') showError('service', false);
+    });
+    form.querySelectorAll('[data-cf-next]').forEach((button) =>
+      button.addEventListener('click', () => {
+        if (checks[current]()) go(current + 1);
+      }),
+    );
+    form
+      .querySelectorAll('[data-cf-back]')
+      .forEach((button) => button.addEventListener('click', () => go(current - 1)));
+    dots.forEach((dot, index) =>
+      dot.addEventListener('click', () => {
+        if (index <= furthest) go(index);
+      }),
+    );
+    form.querySelectorAll<HTMLButtonElement>('[data-cf-prompt]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const area = form.querySelector<HTMLTextAreaElement>('#cf-message')!;
+        const start = area.value && !area.value.endsWith('\n') ? '\n' : '';
+        area.value += start + button.dataset.cfPrompt;
+        area.focus();
+        area.setSelectionRange(area.value.length, area.value.length);
+        summary();
+      }),
+    );
 
-      name="budget"
-      aria-label="Project budget (optional)"
-    >
-      <option value="">Project Budget (optional)</option>
-      <option value="Not decided yet">Not decided yet</option>
-      <option value="Under $1,000">Under $1,000</option>
-      <option value="$1,000–$3,000">$1,000–$3,000</option>
-      <option value="$3,000–$7,500">$3,000–$7,500</option>
-      <option value="$7,500+">$7,500+</option>
-    </select>
-  </div>
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      for (let index = 0; index < checks.length; index += 1) if (!checks[index]()) return go(index);
+      const subject = form.querySelector<HTMLInputElement>('[data-cf-subject]');
+      if (subject) subject.value = `New project enquiry: ${value('service')}`;
+      const status = form.querySelector<HTMLElement>('[data-cf-status]')!;
+      const button = form.querySelector<HTMLButtonElement>('[data-cf-submit]')!;
+      button.disabled = true;
+      button.classList.add('is-busy');
+      status.classList.remove('is-error');
+      status.textContent = 'Sending…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        root.classList.add('is-sent');
+        form.hidden = true;
+        const done = root.querySelector<HTMLElement>('[data-cf-done]')!;
+        done.hidden = false;
+        done.focus();
+      } catch {
+        status.classList.add('is-error');
+        status.textContent =
+          'Sorry, the message did not send. Please try again or email Contact@oderindestephen.com.';
+        button.disabled = false;
+        button.classList.remove('is-busy');
+      }
+    });
 
-  <div class="rx-field is-full">
-    <label for="field-preferredtimelineoptional-5">Preferred Timeline (optional)</label>
-    <select
-      id="field-preferredtimelineoptional-5"
-
-      name="timeline"
-      aria-label="Preferred timeline (optional)"
-    >
-      <option value="">Preferred Timeline (optional)</option>
-      <option value="Flexible">Flexible</option>
-      <option value="As soon as practical">As soon as practical</option>
-      <option value="Within 1–2 months">Within 1–2 months</option>
-      <option value="3 months or later">3 months or later</option>
-    </select>
-  </div>
-
-  <div class="rx-field is-full">
-    <label for="field-tellmeaboutyourproject-6">Tell Me About Your Project</label>
-    <textarea
-      id="field-tellmeaboutyourproject-6"
-
-      placeholder="Tell Me About Your Project"
-      name="message"
-      aria-label="Tell me about your project"
-      required=""
-      maxlength="6000"
-    ></textarea>
-  </div>
-  <div class="rx-field is-full">
-    <button type="submit" class="rx-btn rx-btn-block">
-      Submit
-    </button>
-  </div>
-</form>
+    go(0, false);
+    summary();
+  }
+</script>

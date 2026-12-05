@@ -93,6 +93,174 @@ const commonProjects = {
 };
 
 export const servicePages: Record<string, ServicePageData> = {
+  'business-website-development': {
+    path: 'business-website-development',
+    serviceType: 'Business website design and development',
+    eyebrow: 'BUSINESS WEBSITE DEVELOPMENT',
+    heroTitle: 'A business website that',
+    heroAccent: 'explains, convinces and converts.',
+    intro:
+      'Responsive, fast websites that make your services clear, build trust and turn visitors into enquiries. Planned around your customers, written for search and AI answers, and easy for you to update.',
+    heroImage: '',
+    heroImageAlt: '',
+    nodes: ['Discover', 'Plan', 'Build', 'Launch'],
+    benefits: [
+      'Strategy-led structure',
+      'Responsive development',
+      'CMS you can manage',
+      'Built for enquiries',
+    ],
+    challengeEyebrow: 'THE PROBLEM',
+    challengeTitle: 'Is your website winning you clients?',
+    challengeIntro:
+      'A website that looks fine but brings no enquiries is costing you. These are the gaps I fix most often.',
+    challenges: [
+      {
+        title: "Visitors don't understand your services",
+        description:
+          'Unclear messaging and poorly organised content make it hard for potential customers to see what your business offers and why they should choose you.',
+      },
+      {
+        title: "Your website isn't generating enough enquiries",
+        description:
+          "An attractive website can still struggle to bring leads when its calls to action, trust signals and customer journey aren't aligned with what visitors need.",
+      },
+      {
+        title: 'Your website is hard to update',
+        description:
+          'An inflexible content system makes updating pages, publishing content and adding new services harder than it should be as your business grows.',
+      },
+    ],
+    scopeTitle: 'What a business website includes.',
+    scopeIntro:
+      'Every build covers the parts that help a visitor understand, trust and contact you.',
+    services: [
+      {
+        title: 'Website messaging and positioning',
+        description:
+          'Clear headlines, service descriptions and calls to action help potential customers understand what your business offers, who you serve and why they should choose you.',
+        outcome: 'Services people understand',
+      },
+      {
+        title: 'SEO and content structure',
+        description:
+          'A logical sitemap, well-structured service pages, clear headings and contextual internal links help visitors and search engines understand your website.',
+        outcome: 'Pages search engines understand',
+      },
+      {
+        title: 'Lead generation and conversion',
+        description:
+          'Well-placed contact forms, booking options and calls to action make it easier for interested visitors to take the next step.',
+        outcome: 'More enquiries from the same traffic',
+      },
+      {
+        title: 'CMS and room to grow',
+        description:
+          'A flexible content system, reusable layouts and organised page templates make it easier to update content, publish new pages and expand your website.',
+        outcome: 'A site you can manage yourself',
+      },
+      {
+        title: 'Trust and credibility',
+        description:
+          'Genuine testimonials, relevant case studies, service information and professional design help visitors judge your credibility.',
+        outcome: 'Visitors who trust you',
+      },
+      {
+        title: 'The pages a business needs',
+        description:
+          'Homepage, service pages, about and trust, case studies, insights and a contact or booking page, each with a clear job to do.',
+        outcome: 'A complete customer journey',
+      },
+    ],
+    portfolioTitle: 'Business websites I have built.',
+    portfolioIntro:
+      'Real projects for product brands, authors and service businesses, each with a live site you can visit.',
+    projects: [
+      commonProjects.pipePatch,
+      {
+        title: 'Samuel Edmondstone / Homeless Trilogy',
+        description:
+          'A launch-ready author website for a mission-driven book project, later expanded with a supporting social media presence.',
+        url: 'https://samueledmondstone.com/',
+        image: 'samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif',
+        caseStudy: '/case-study/samuel-edmond-stone-landing-page/',
+        tag: 'WordPress author website',
+      },
+      commonProjects.baumgaertner,
+      commonProjects.bauhelden,
+      commonProjects.born,
+    ],
+    processTitle: 'Four steps from idea to launch.',
+    processIntro:
+      'Each stage ends with something you can review, so nothing is built on guesswork.',
+    process: [
+      {
+        title: 'Discovery and business goals',
+        description:
+          'We discuss your business, audience, services and current website challenges to agree what the new website needs to achieve.',
+        outcome: 'Clear project direction',
+      },
+      {
+        title: 'Website strategy and structure',
+        description:
+          'I plan the pages, content hierarchy, navigation, calls to action and platform, creating a clear foundation for design and development.',
+        outcome: 'An approved website plan',
+      },
+      {
+        title: 'Design and development',
+        description:
+          'I design responsive layouts and build the website with clear messaging, consistent branding, accessible navigation and the agreed features.',
+        outcome: 'A working business website',
+      },
+      {
+        title: 'Testing, launch and handover',
+        description:
+          'I review the site across screen sizes, test forms and navigation, complete launch checks and show you how to manage it.',
+        outcome: 'A confident launch',
+      },
+    ],
+    decisionTitle: 'Is a new business website the right step?',
+    decisionCopy: [
+      'A new website makes sense when your current one no longer explains what you do, does not bring enquiries or is too hard to update.',
+      'If the foundations are sound, a redesign or targeted improvements can cost less. I will tell you which one fits after looking at your site.',
+    ],
+    decisionPoints: [
+      'Visitors are unsure what you offer',
+      'Your site brings few or no enquiries',
+      'Updating pages needs a developer',
+      'It looks dated next to competitors',
+      'It does not work well on phones',
+      'You are launching a new business or service',
+    ],
+    relatedTitle: 'Related services.',
+    relatedIntro: 'Services that often go together with a business website.',
+    faqs: [
+      {
+        question: 'Which platform is best for my business website?',
+        answer:
+          'WordPress is often a strong option for businesses that need flexible content management and room to expand. Wix Studio, Squarespace or Framer may suit other requirements. I recommend a platform based on your goals, editing preferences, budget and long-term needs rather than using one system for every project.',
+      },
+      {
+        question: 'Will my business website be mobile-friendly and SEO-ready?',
+        answer:
+          'Yes. Responsive layouts and on-page SEO foundations are part of every build: clear page structure, descriptive headings, internal links and mobile usability. Specific SEO deliverables are agreed during scoping, and no website can guarantee particular rankings.',
+      },
+      {
+        question: 'Can you redesign my existing website without rebuilding everything?',
+        answer:
+          'Yes. Depending on the condition of your current website, I can improve its layout, navigation, messaging, responsiveness or selected pages without replacing the whole system. If the setup has major technical limits, I may recommend a fuller rebuild.',
+      },
+      {
+        question: 'Will I be able to update my website after launch?',
+        answer:
+          "Yes. When the project includes an editable CMS, you can manage text, images and pages within the platform's capabilities. I provide handover guidance, and ongoing maintenance or support can be discussed separately.",
+      },
+    ],
+    ctaTitle: 'Ready for a website that brings enquiries?',
+    ctaCopy:
+      'Send your current website or describe your business. You will get a written proposal with a clear scope and a fixed price.',
+  },
+
   'wordpress-development': {
     path: 'wordpress-development',
     serviceType: 'WordPress website design, development and redesign',

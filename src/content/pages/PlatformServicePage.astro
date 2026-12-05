@@ -2,20 +2,21 @@
 import { accent, sentence } from '../../lib/headline';
 import LottieArt from '../../components/site/LottieArt.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
-import SectionHead from '../../components/ui/SectionHead.astro';
 import { servicePages, servicePageLinks } from '../../data/service-pages';
 import { platformGuides } from '../../data/platforms';
 import site from '../../config/site.json';
 import pages from '../pages.json';
-import AtAGlance from '../../components/trust/AtAGlance.astro';
 import ClientProof from '../../components/trust/ClientProof.astro';
 import AuthorCard from '../../components/trust/AuthorCard.astro';
 import ServicePricing from '../../components/pricing/ServicePricing.astro';
 import PageHero from '../../components/premium/PageHero.astro';
 import FaqBlock from '../../components/premium/FaqBlock.astro';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
+import { faqsFor, serviceSeo } from '../../data/service-seo';
+import { formatPrice, priceFor } from '../../data/pricing';
+import serviceCss from '../../styles/sections/service.css?url';
 
-const slug = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
+const slug = Astro.props.slug ?? Astro.url.pathname.replace(/^\/+|\/+$/g, '');
 const data = servicePages[slug];
 if (!data) throw new Error(`Missing service-page data for ${slug}`);
 const guides = platformGuides.filter((guide) => guide.service.href === `/${slug}/`);
@@ -23,13 +24,6 @@ const guides = platformGuides.filter((guide) => guide.service.href === `/${slug}
 const screenshotUrl = (url: string) =>
   `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200&h=675`;
 const updated = pages.find((page) => page.path === slug)?.updated;
-const summary = servicePageLinks.find((item) => item.href === `/${data.path}/`)?.description;
-const glance: [string, string | string[]][] = [
-  ['Best for', data.decisionPoints.slice(0, 3)],
-  ['What is included', data.services.slice(0, 6).map((item) => item.title)],
-  ['How it works', data.process.map((step) => step.title).join(' → ')],
-  ['How to start', 'A free consultation call, then a clear scope, timeline and price'],
-];
 const ownGroup = servicePageLinks.find((item) => item.href === `/${data.path}/`)?.group;
 const others = servicePageLinks.filter((item) => item.href !== `/${data.path}/`);
 // Services from the same group come first.
@@ -68,8 +62,19 @@ const scene = scenes[data.path] || 'website';
 const scopeScenes = [scene, 'plan', 'design', 'builder', 'automation', 'launch'];
 const isInternal = (url: string) => url.startsWith('/');
 const head = (text: string, words = 3) => accent(text, words);
+const seo = serviceSeo[data.path];
+if (!seo) throw new Error(`Missing service-seo entry for ${data.path}`);
+const price = priceFor(data.path);
+const faqs = faqsFor(data.path);
+const audienceIcons = [
+  'M4 20v-1a6 6 0 0 1 12 0v1M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+  'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z',
+  'M3 7h18v12H3zM8 7V5h8v2M3 12h18',
+];
 const [ctaLead, ctaAccent] = head(data.ctaTitle);
 ---
+
+<link rel="stylesheet" href={serviceCss} />
 
 <article id="page-entry" class="rx platform-service-page">
   <PageHero
@@ -108,33 +113,99 @@ const [ctaLead, ctaAccent] = head(data.ctaTitle);
       </div>
     </div>
   </PageHero>
-  <section class="rx-section is-tight" style="padding-top:0" aria-label="Service strengths">
-    <div class="rx-wrap rx-benefits" aria-label="Service strengths">
-      {data.benefits.map((benefit) => (
-        <span>{benefit}</span>
-      ))}
+
+  <section class="rx-section is-tight sv-strip-wrap" aria-label="Service strengths">
+    <div class="rx-wrap">
+      <ul class="sv-strip">
+        {data.benefits.map((benefit) => (
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 10.5l3 3 7-7"></path>
+            </svg>
+            {benefit}
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <AtAGlance
-    question={`${data.serviceType}: what is included?`}
-    answer={`${summary ? `${summary} ` : ''}Every project follows ${data.process.length} clear steps and starts with a free consultation, so you know the scope, timeline and price before any work begins.`}
-    items={glance}
-  />
+  <section class="rx-section sv-answer" aria-labelledby="sv-answer-title">
+    <div class="rx-wrap sv-answer__grid">
+      <div class="sv-answer__copy">
+        <p class="rx-eyebrow">IN SHORT</p>
+        <h2 id="sv-answer-title">
+          What is <span class="pm-grad">{seo.noun}?</span>
+        </h2>
+        <p class="sv-answer__lead">{seo.answer}</p>
+        <p class="sv-answer__by">
+          Answer by <a href="/about/">Oderinde Stephen</a>, website designer &amp; developer
+          {updated && (
+            <>
+              {' '}
+              · reviewed{' '}
+              {new Date(`${updated}T00:00:00`).toLocaleDateString('en-GB', {
+                month: 'long',
+                year: 'numeric',
+              })}
+            </>
+          )}
+        </p>
+      </div>
+      <aside class="sv-glance pm-dark" data-theme-artwork aria-label="At a glance">
+        <span class="sv-glance__glow" aria-hidden="true"></span>
+        <p class="sv-glance__label">At a glance</p>
+        {price && (
+          <p class="sv-glance__price">
+            <small>Starting from</small>
+            {formatPrice(price)}
+          </p>
+        )}
+        <dl>
+          <div>
+            <dt>Includes</dt>
+            <dd>{seo.get.slice(0, 3).join(' · ')}</dd>
+          </div>
+          <div>
+            <dt>Process</dt>
+            <dd>{data.process.map((step) => step.title).join(' → ')}</dd>
+          </div>
+          <div>
+            <dt>Where</dt>
+            <dd>Online, for clients in any country</dd>
+          </div>
+          <div>
+            <dt>How to start</dt>
+            <dd>A free written proposal or a short call</dd>
+          </div>
+        </dl>
+        <a class="rx-btn" href="/proposal/">
+          Get a free proposal
+        </a>
+      </aside>
+    </div>
+  </section>
 
-  <section class="rx-section" aria-labelledby="service-challenges-title">
+  <section class="rx-section rx-cloud" aria-labelledby="sv-signs-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow={data.challengeEyebrow}
-        lead={data.challengeIntro}
-        id="service-challenges-title"
-      >
-        {head(data.challengeTitle)[0]} <span>{head(data.challengeTitle)[1]}</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">{data.challengeEyebrow}</p>
+          <h2 id="sv-signs-title">
+            Signs you need <span class="pm-grad">{seo.noun}.</span>
+          </h2>
+        </div>
+        <p>
+          {sentence(data.challengeTitle)} {data.challengeIntro}
+        </p>
+      </div>
+      <div class="sv-signs">
         {data.challenges.map((challenge, index) => (
-          <article class="rx-card rx-reveal">
-            <span class="rx-icon is-big">
+          <article
+            class:list={['sv-sign', index === 0 ? 'pm-dark' : 'pm-card']}
+            data-theme-artwork={index === 0 ? '' : undefined}
+          >
+            <span class="sv-sign__num">{String(index + 1).padStart(2, '0')}</span>
+            <span class="sv-sign__icon" aria-hidden="true">
               <LottieArt name={['discover', 'chat', 'speed'][index % 3]} />
             </span>
             <h3>{challenge.title}</h3>
@@ -145,190 +216,259 @@ const [ctaLead, ctaAccent] = head(data.ctaTitle);
     </div>
   </section>
 
-  <section class="rx-section rx-cloud" aria-labelledby="service-scope-title">
+  <section class="rx-section" aria-labelledby="sv-scope-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="WHAT I CAN HELP YOU WITH"
-        lead={data.scopeIntro}
-        id="service-scope-title"
-      >
-        {head(data.scopeTitle)[0]} <span>{head(data.scopeTitle)[1]}</span>
-      </SectionHead>
-      <div class="rx-tabs rx-reveal" data-tabs="auto">
-        <div data-tab-list aria-label="What is included">
-          {data.services.map((service) => (
-            <button type="button">{service.title}</button>
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">WHAT IS INCLUDED</p>
+          <h2 id="sv-scope-title">
+            What {seo.noun} <span class="pm-grad">includes.</span>
+          </h2>
+        </div>
+        <p>{data.scopeIntro} Select a part to see what it covers and what you get from it.</p>
+      </div>
+      <div class="sv-scope">
+        {data.services.map((service, index) => (
+          <input
+            class="sv-scope__radio"
+            type="radio"
+            name="sv-scope"
+            id={`sv-scope-${index}`}
+            aria-label={service.title}
+            checked={index === 0}
+          />
+        ))}
+        <div class="sv-scope__list">
+          {data.services.map((service, index) => (
+            <label class="sv-scope__tab" for={`sv-scope-${index}`}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              {service.title}
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M7 4l6 6-6 6"></path>
+              </svg>
+            </label>
           ))}
         </div>
-        <div>
+        <div class="sv-scope__panels">
           {data.services.map((service, index) => (
-            <section class="rx-panel" data-tab-panel>
-              <span class="rx-icon is-big">
+            <article class="sv-scope__panel" data-i={index}>
+              <span class="sv-scope__art" aria-hidden="true">
                 <LottieArt name={scopeScenes[index % scopeScenes.length]} />
               </span>
-              <div>
-                <span class="rx-num">{String(index + 1).padStart(2, '0')}</span>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <span class="rx-pill" style="margin-top:16px">
-                  {service.outcome}
-                </span>
-              </div>
-            </section>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section" id="selected-work" aria-labelledby="service-portfolio-title">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="SELECTED WORK & RELEVANT EXPERIENCE"
-        lead={data.portfolioIntro}
-        id="service-portfolio-title"
-      >
-        {head(data.portfolioTitle)[0]} <span>{head(data.portfolioTitle)[1]}</span>
-      </SectionHead>
-      <div class="rx-carousel" data-carousel>
-        <div class="rx-track" data-track tabindex="0" aria-label="Projects">
-          {data.projects.map((project, index) => (
-            <article class="rx-card rx-story">
-              <a
-                class="rx-story-media"
-                href={project.url}
-                target={isInternal(project.url) ? undefined : '_blank'}
-                rel={isInternal(project.url) ? undefined : 'noopener noreferrer'}
-                aria-label={`View ${project.title}`}
-              >
-                <span class="rx-scene-bar" aria-hidden="true">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <small>
-                    {isInternal(project.url)
-                      ? 'oderindestephen.com'
-                      : new URL(project.url).hostname.replace(/^www\./, '')}
-                  </small>
-                </span>
-                {project.image ? (
-                  <ResponsiveImage
-                    source={project.image}
-                    alt={`${project.title} website preview`}
-                    sizes="(max-width: 767px) 90vw, (max-width: 1100px) 45vw, 390px"
-                  />
-                ) : (
-                  <img
-                    src={screenshotUrl(project.url)}
-                    alt={`${project.title} website homepage preview`}
-                    width="1200"
-                    height="675"
-                    loading="lazy"
-                    decoding="async"
-                    referrerpolicy="no-referrer"
-                  />
-                )}
-              </a>
-              <div>
-                <p class="rx-eyebrow">{project.tag}</p>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div class="rx-story-links">
-                  <a
-                    class="rx-link"
-                    href={project.url}
-                    target={isInternal(project.url) ? undefined : '_blank'}
-                    rel={isInternal(project.url) ? undefined : 'noopener noreferrer'}
-                  >
-                    {isInternal(project.url) ? 'Explore portfolio' : 'Visit live website'}
-                  </a>
-                  {project.caseStudy && (
-                    <a class="rx-link" href={project.caseStudy}>
-                      Read case study
-                    </a>
-                  )}
-                </div>
-              </div>
-              <span class="rx-story-number" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
+              <span class="pm-num">
+                Part {index + 1} of {data.services.length}
               </span>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <p class="sv-scope__outcome">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M5 10.5l3 3 7-7"></path>
+                </svg>
+                You get: <b>{service.outcome}</b>
+              </p>
             </article>
           ))}
         </div>
       </div>
-      <div class="rx-note rx-inline-cta">
-        <p>Want to see more work across business and e-commerce websites?</p>
-        <a class="rx-link" href="/portfolio/">
-          Explore the complete website portfolio
-        </a>
+      <div class="sv-get">
+        <p class="sv-get__title">Every project comes with</p>
+        <ul>
+          {seo.get.map((item) => (
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M5 10.5l3 3 7-7"></path>
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
-  <ClientProof caseStudies={data.projects.map((project) => project.caseStudy)} cloud />
+  <slot name="extra" />
 
-  <section class="rx-section rx-sky" aria-labelledby="service-process-title">
+  <section class="rx-section rx-cloud" aria-labelledby="sv-who-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="HOW THE PROJECT MOVES FORWARD"
-        lead={data.processIntro}
-        id="service-process-title"
-      >
-        {head(data.processTitle)[0]} <span>{head(data.processTitle)[1]}</span>
-      </SectionHead>
-      <ol class="rx-steps" data-flow style={`--n:${data.process.length}`}>
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">WHO IT IS FOR</p>
+          <h2 id="sv-who-title">
+            Built for owners, <span class="pm-grad">creators and agencies.</span>
+          </h2>
+        </div>
+        <p>
+          The same careful process whether you run a business, work for yourself or need a reliable
+          developer behind your agency.
+        </p>
+      </div>
+      <div class="sv-who">
+        {seo.forWho.map(([audience, text], index) => (
+          <article
+            class:list={['sv-who__card', index === 2 ? 'pm-dark' : 'pm-card']}
+            data-theme-artwork={index === 2 ? '' : undefined}
+          >
+            <span class="sv-who__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={audienceIcons[index]}></path>
+              </svg>
+            </span>
+            <h3>{audience}</h3>
+            <p>{text}</p>
+            {index === 2 && (
+              <a class="pm-link" href="/white-label-website-development/">
+                How white-label works →
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="sv-process-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">HOW IT WORKS</p>
+          <h2 id="sv-process-title">
+            {head(data.processTitle)[0]} <span class="pm-grad">{head(data.processTitle)[1]}</span>
+          </h2>
+        </div>
+        <p>{data.processIntro} Something to see and approve at every step.</p>
+      </div>
+      <ol class="sv-steps" style={`--n:${data.process.length}`}>
         {data.process.map((step, index) => (
-          <li class="rx-card rx-step" data-flow-step tabindex="0">
-            <div class="rx-card-top">
-              <b class="rx-step-dot">{index + 1}</b>
-            </div>
-            <LottieArt name={['discover', 'plan', 'builder', 'launch'][index % 4]} class="rx-art" />
+          <li class="sv-step" style={`--i:${index}`}>
+            <span class="sv-step__dot">{index + 1}</span>
             <h3>{step.title}</h3>
             <p>{step.description}</p>
-            <strong class="rx-step-meta">✓ {step.outcome}</strong>
+            <span class="sv-step__out">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M5 10.5l3 3 7-7"></path>
+              </svg>
+              {step.outcome}
+            </span>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <ServicePricing service={data.path} subject={data.serviceType} />
+  <ServicePricing service={data.path} subject={data.serviceType} cloud />
+
+  <section class="rx-section" id="selected-work" aria-labelledby="sv-work-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">SELECTED WORK</p>
+          <h2 id="sv-work-title">
+            {head(data.portfolioTitle)[0]}{' '}
+            <span class="pm-grad">{head(data.portfolioTitle)[1]}</span>
+          </h2>
+        </div>
+        <div>
+          <p>{data.portfolioIntro}</p>
+          <a class="pm-link" href="/portfolio/">
+            Full portfolio →
+          </a>
+        </div>
+      </div>
+      <div class="sv-work">
+        {data.projects.slice(0, 3).map((project) => (
+          <article class="sv-work__card pm-card">
+            <a
+              class="sv-work__media"
+              href={project.caseStudy ?? project.url}
+              target={isInternal(project.caseStudy ?? project.url) ? undefined : '_blank'}
+              rel={isInternal(project.caseStudy ?? project.url) ? undefined : 'noopener noreferrer'}
+              aria-label={`${project.title}: ${project.caseStudy ? 'read the case study' : 'visit the website'}`}
+            >
+              <span class="sv-work__bar" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <small>
+                  {isInternal(project.url)
+                    ? 'oderindestephen.com'
+                    : new URL(project.url).hostname.replace(/^www\./, '')}
+                </small>
+              </span>
+              {project.image ? (
+                <ResponsiveImage
+                  source={project.image}
+                  alt={`${project.title} website preview`}
+                  sizes="(max-width: 767px) 90vw, (max-width: 1100px) 45vw, 380px"
+                />
+              ) : (
+                <img
+                  src={screenshotUrl(project.url)}
+                  alt={`${project.title} website homepage preview`}
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+              )}
+            </a>
+            <div class="sv-work__body">
+              <span class="pm-num">{project.tag}</span>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div class="sv-work__links">
+                {project.caseStudy && (
+                  <a class="pm-link" href={project.caseStudy}>
+                    Case study →
+                  </a>
+                )}
+                {!isInternal(project.url) && (
+                  <a href={project.url} target="_blank" rel="noopener noreferrer">
+                    Live site ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ClientProof caseStudies={data.projects.map((project) => project.caseStudy)} cloud />
 
   <section class="rx-section" aria-labelledby="service-decision-title">
-    <div class="rx-wrap rx-split is-top">
-      <div class="rx-reveal">
-        <p class="rx-eyebrow">PLATFORM &amp; PROJECT FIT</p>
+    <div class="rx-wrap sv-fit">
+      <div>
+        <p class="rx-eyebrow">IS IT THE RIGHT FIT?</p>
         <h2 id="service-decision-title">
           {head(data.decisionTitle)[0]} <span class="pm-grad">{head(data.decisionTitle)[1]}</span>
         </h2>
-        <div class="rx-prose" style="margin:18px 0 0">
+        <div class="sv-fit__copy">
           {data.decisionCopy.map((paragraph) => (
             <p>{paragraph}</p>
           ))}
         </div>
-        <p style="margin-top:22px">
-          <a class="rx-link" href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/">
-            Read the WordPress vs Shopify vs Wix guide
-          </a>
-        </p>
         {guides.length > 0 && (
-          <p class="pg-guide-note">
+          <p class="sv-fit__guide">
             New to the platform? Read the{' '}
             {guides.map((guide, index) => (
               <>
                 {index > 0 && ' and '}
-                <a class="rx-inline-link" href={`/platforms/${guide.slug}/`}>
-                  {guide.name} platform guide
-                </a>
+                <a href={`/platforms/${guide.slug}/`}>{guide.name} platform guide</a>
               </>
-            ))}{' '}
-            to learn what it does, who it suits and what to consider.
+            ))}
+            .
           </p>
         )}
+        <a class="pm-link" href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/">
+          Compare WordPress, Shopify and Wix →
+        </a>
       </div>
-      <div class="rx-card rx-fit-card rx-reveal" data-fit data-no-tilt>
-        <h3>Is this right for you?</h3>
-        <div class="rx-fit">
+      <div class="sv-check pm-card" data-fit data-no-tilt>
+        <p class="sv-check__title">Quick fit check</p>
+        <p class="sv-check__hint">Tick what sounds like you.</p>
+        <div class="sv-check__list">
           {data.decisionPoints.map((point) => (
             <label>
               <input type="checkbox" autocomplete="off" />
@@ -336,61 +476,59 @@ const [ctaLead, ctaAccent] = head(data.ctaTitle);
             </label>
           ))}
         </div>
-        <div class="rx-fit-meter" aria-hidden="true"></div>
-        <p class="rx-fit-note" data-fit-note role="status">
+        <div class="sv-check__meter" aria-hidden="true">
+          <i></i>
+        </div>
+        <p class="sv-check__note" data-fit-note role="status">
           Tick the points that match you.
         </p>
+        <a class="rx-btn" href="/proposal/">
+          Get a free proposal
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="rx-section rx-cloud" aria-labelledby="related-services-title">
-    <div class="rx-wrap">
-      <SectionHead eyebrow="RELATED SERVICES" lead={data.relatedIntro} id="related-services-title">
-        {head(data.relatedTitle)[0]} <span>{head(data.relatedTitle)[1]}</span>
-      </SectionHead>
-      <nav class="rx-grid rx-cols-3" aria-label="Related website services">
-        {related.map((item) => (
-          <a class="rx-card rx-reveal" href={item.href}>
-            <span class="rx-num">Explore service</span>
-            <h3>{item.label}</h3>
-            <p>{item.description}</p>
-            <span class="rx-link" aria-hidden="true"></span>
-          </a>
-        ))}
-      </nav>
-      <p class="rx-center rx-muted">
-        <span>
-          You can also review{' '}
-          <a class="rx-inline-link" href="/business-website-development/">
-            business website development
-          </a>
-          , browse detailed{' '}
-          <a class="rx-inline-link" href="/case-studies/">
-            website case studies
-          </a>{' '}
-          or compare{' '}
-          <a class="rx-inline-link" href="/pricing/">
-            starting prices
-          </a>
-          .
-        </span>
-      </p>
-    </div>
-  </section>
-
-  <section class="rx-section" aria-labelledby="service-faq-title">
+  <section class="rx-section rx-cloud" aria-labelledby="service-faq-title">
     <div class="rx-wrap">
       <FaqBlock
-        faqs={data.faqs.map((faq) => [faq.question, faq.answer])}
+        faqs={faqs}
         id="service-faq"
         title={`${data.serviceType}: common questions`}
-        intro="Straight answers to what clients ask before they start. Not covered here? Ask on a free call."
+        intro="Straight answers on cost, timing and how the work runs. Not covered here? Ask on a free call."
       />
     </div>
   </section>
 
-  <AuthorCard updated={updated} />
+  <section class="rx-section" aria-labelledby="related-services-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">RELATED SERVICES</p>
+          <h2 id="related-services-title">
+            {head(data.relatedTitle)[0]} <span class="pm-grad">{head(data.relatedTitle)[1]}</span>
+          </h2>
+        </div>
+        <div>
+          <p>{data.relatedIntro}</p>
+          <a class="pm-link" href="/services/">
+            All services →
+          </a>
+        </div>
+      </div>
+      <nav class="sv-related" aria-label="Related website services">
+        {related.map((item) => (
+          <a class="sv-related__card pm-card" href={item.href}>
+            <b>{item.label}</b>
+            <span>{item.description}</span>
+            <i aria-hidden="true">→</i>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <AuthorCard updated={updated} cloud />
 
   <ClosingCta
     eyebrow="READY WHEN YOU ARE"

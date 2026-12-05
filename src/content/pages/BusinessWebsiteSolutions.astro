@@ -1,54 +1,59 @@
 ---
 import ClosingCta from '../../components/premium/ClosingCta.astro';
 import PageHero from '../../components/premium/PageHero.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
 import site from '../../config/site.json';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
-import Accordion from '../../components/content/Accordion.astro';
-import LottieArt from '../../components/site/LottieArt.astro';
-import SectionHead from '../../components/ui/SectionHead.astro';
 import PricingOverview from '../../components/pricing/PricingOverview.astro';
+import ClientProof from '../../components/trust/ClientProof.astro';
+import { solutionFaqs } from '../../data/solutions';
+import { formatPrice, priceFor } from '../../data/pricing';
+import solutionsCss from '../../styles/sections/solutions.css?url';
 
 const half = '(max-width: 860px) 90vw, 600px';
+const from = (key: string) => {
+  const price = priceFor(key);
+  return price ? `From ${formatPrice(price)}` : '';
+};
 const routes = [
   [
     'business-professionals-working-at-modern-office-work-scaled.avif',
     'I need a professional website for my business.',
     'You need a website that explains the business clearly, builds credibility and creates a reliable path to enquiry.',
-    'BEST FIT - BUSINESS WEBSITE DEVELOPMENT',
+    'Business website development',
     '/business-website-development/',
-    'Explore Business Website Development',
+    'business-website-development',
   ],
   [
     'woman-selling-product-and-man-shopping-for-clothes-together-scaled.avif',
     'I want to sell products or services online.',
     'You need an e-commerce system built around product discovery, buying decisions, checkout, payments and order operations.',
-    'BEST FIT - E-COMMERCE DEVELOPMENT',
+    'E-commerce development',
     '/ecommerce-development/',
-    'Explore E-commerce Development',
+    'ecommerce-development',
   ],
   [
     'frustrated-businessman-working-on-his-website-with-compute-scaled.avif',
     'I already have a website, but it is not working well.',
     'Your current site may look outdated, communicate the wrong message, perform poorly or make it difficult for visitors to take action.',
-    'BEST FIT - WEBSITE REDESIGN',
+    'Website redesign',
     '/website-redesign/',
-    'Explore Website Redesign',
+    'website-redesign',
   ],
   [
     'typing-on-laptop-displaying-online-payment-interfa-2026-01-22-23-21-01-utc-scaled.avif',
     'I need clients, members or students to do more online.',
     'You may need a client portal, membership area, learning system, onboarding workflow or connected business workspace.',
-    'BEST FIT - CLIENT PORTALS & BUSINESS SYSTEMS',
+    'Client portals and business systems',
     '/client-portals/',
-    'Explore Client Systems',
+    'client-portals',
   ],
 ];
 const clarify = [
-  'Redesign vs. a completely new website',
-  'Business website vs. e-commerce system',
+  'Redesign or a completely new website',
+  'Business website or e-commerce system',
   'WordPress, WooCommerce, Shopify or another platform',
-  'Which integrations are useful - and which are unnecessary',
-  'Which integrations are useful - and which are unnecessary',
+  'Which integrations are useful, and which are unnecessary',
 ];
 const tools = [
   ['WordPress', 'website-cms-platform-icon.png'],
@@ -68,114 +73,74 @@ const platforms = [
   [
     '/wordpress-development/',
     'website-cms-platform-icon-300x300.png',
-    'WordPress Development',
-    'Flexible, content led and customised business websites that need room to grow.',
+    'WordPress development',
+    'Flexible, content-led and customised business websites that need room to grow.',
   ],
   [
     '/woocommerce-development/',
     'woocommerce-ecommerce-platform-icon-300x300.png',
-    'WooCommerce Development',
-    'WordPress based stores that need flexible catalogue, checkout and business integrations.',
+    'WooCommerce development',
+    'WordPress-based stores that need a flexible catalogue, checkout and business integrations.',
   ],
   [
     '/shopify-development/',
     'shopify-ecommerce-platform-icon-300x300.png',
-    'Shopify Development',
-    'Dedicated commerce builds for businesses that want a managed store platform and streamlined operations.',
+    'Shopify development',
+    'Dedicated commerce builds for businesses that want a managed store platform and simple operations.',
   ],
 ];
 const projects = [
   [
     'pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif',
     'Pipe Patch Pro WordPress product website showcasing emergency pipe repair kits and product information.',
-    'Pipe Patch Pro WordPress Product Website Development',
+    'Pipe Patch Pro',
+    'WordPress product website',
     'A WordPress product website featuring three pipe-repair kits, Amazon purchase links and WooCommerce infrastructure.',
-    '/portfolio/',
+    '/case-study/pipe-patch-pro-amazon-listing-website/',
   ],
   [
     'samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif',
     'Samuel Edmondstone Homeless Trilogy WordPress website homepage showcasing the mission-driven project, book presentation and storytelling content.',
-    'Doug Steinman building a launch-ready author website for Samuel Edmond Stone',
-    'Doug needed help creating an online presence for the Samuel Edmondstone / Homeless Trilogy project. The work started around improving the website experience and later expanded into helping establish supporting social media presence.',
-    '/case-studies/',
+    'Samuel Edmondstone / Homeless Trilogy',
+    'Author website',
+    'Doug needed an online presence for the Samuel Edmondstone / Homeless Trilogy project. The work began with the website and later expanded into a supporting social media presence.',
+    '/case-study/samuel-edmond-stone-landing-page/',
   ],
   [
     'einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif',
     'Einbruchschutz Baumgaertner WordPress homepage showing alarm and video surveillance services, retained red branding, service calls to action and the branded security van.',
-    'Einbruchschutz Baumgaertner modernizing an 11-page security site while protecting what already worked',
-    'A larger repeat-client WordPress engagement covering visual redesign, responsive rebuilding, on-page SEO, video, manufacturer proof, Google reviews, staging and production migration for a German security business.',
-    '/case-studies/',
+    'Einbruchschutz Baumgaertner',
+    'WordPress redesign',
+    'A repeat-client engagement covering visual redesign, responsive rebuilding, on-page SEO, video, manufacturer proof, Google reviews, staging and production migration for a German security business.',
+    '/case-study/einbruchschutz-baumgaertner-modernizing-website-redesign-case-study/',
   ],
-];
-const quotes = [
-  [
-    'Website Development',
-    'Stephen understood that we needed more than just a website. He focused on the structure, user experience and the message we wanted visitors to understand. The final result feels professional, clear and built around our business goals.',
-  ],
-  [
-    'BUSINESS WEBSITE',
-    'The redesign process was smooth and well organised. Stephen improved the layout, visual direction and overall usability while keeping the focus on helping our customers find the right information faster.',
-  ],
-  [
-    'WordPress / E-commerce Development',
-    'Stephen combined design and development in a way that made the website easier to manage and ready for future improvements. The communication was excellent throughout the project.',
-  ],
-];
-const reviews = [
-  ['G2', 'g2-review-platform-icon.png'],
-  ['Trustpilot', 'trustpilot-review-platform-icon.png'],
-  ['Google', 'google-reviews-icon.png'],
-  ['Clutch', 'clutch-review-platform-icon.png'],
 ];
 const steps = [
   [
     'Clarify the problem',
     'Understand the business goal and what is currently getting in the way.',
-    'CLEAR DIRECTION',
-    'discover',
+    'Clear direction',
   ],
   [
     'Define the right system',
     'Choose the website type, structure, platform and required integrations.',
-    'RIGHT FOUNDATION',
-    'plan',
+    'The right foundation',
   ],
   [
     'Design and build',
-    'Create the experience around the customer journey and the business objective.',
-    'WORKING SYSTEM',
-    'builder',
+    'Create the experience around the customer journey and the business goal.',
+    'A working system',
   ],
   [
     'Launch and improve',
     'Release, measure and strengthen the website as the business grows.',
-    'LONG-TERM VALUE',
-    'launch',
+    'Long-term value',
   ],
 ];
-const faqs = [
-  [
-    '1. Do I need a new website or a redesign?',
-    'A redesign is usually appropriate when the existing website foundation can still support the business but the message, structure, visual experience or customer journey needs improvement. A new build makes more sense when the current system cannot support the required functionality or long-term direction.',
-  ],
-  [
-    '2. Should I choose WordPress or Shopify?',
-    'WordPress is often a strong fit for flexible, content-led business websites and WooCommerce stores, while Shopify is designed specifically around managed e-commerce. The right choice depends on your business model, catalogue, integrations, team and long-term requirements.',
-  ],
-  [
-    '3. Can you improve my existing website instead of rebuilding it?',
-    'Yes. If the existing platform and technical foundation are still suitable, the work can focus on the areas that are holding the website back rather than rebuilding everything unnecessarily.',
-  ],
-  [
-    '4. What if I am not sure what platform I need?',
-    'You do not need to choose the platform before the project is understood. The business goal, required functionality, maintenance expectations and growth plans should determine the technology - not the other way around.',
-  ],
-  [
-    '5. Can one project include a website, e-commerce and business integrations?',
-    'Yes. A project can combine public website pages, e-commerce, booking, CRM, email, analytics, client areas or other integrations when they genuinely support the same business objective.',
-  ],
-];
+const caseStudies = projects.map((project) => project[5]);
 ---
+
+<link rel="stylesheet" href={solutionsCss} />
 
 <article id="page-entry" class="rx solutions-page">
   <PageHero
@@ -192,51 +157,71 @@ const faqs = [
       <li>Structured client experience</li>
       <li>Built for long-term growth</li>
     </ul>
-    <div class="pm-hero-media" slot="media" data-no-tilt>
-      <div class="pm-hero-media__frame">
-        <ResponsiveImage
-          source="paper-cutout-hand-pressing-business-solution-like-button-scaled.avif"
-          sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
-          priority
-        />
-      </div>
-      <span class="pm-hero-media__tag pm-anim-float">
-        <i></i>Goal first
-      </span>
+    <div class="sl-map pm-dark" slot="media" data-theme-artwork aria-hidden="true">
+      <span class="sl-map__glow"></span>
+      <p class="sl-map__label">Problem → solution</p>
+      <ul>
+        {routes.map(([, problem, , fit, , key], index) => (
+          <li style={`--d:${index}`}>
+            <span class="sl-map__problem">{problem}</span>
+            <span class="sl-map__arrow"></span>
+            <span class="sl-map__fit">
+              <b>{fit}</b>
+              <small>{from(key)}</small>
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   </PageHero>
 
-  <section class="rx-section">
+  <section class="rx-section" id="solution-paths" aria-labelledby="sl-routes-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="FIND THE RIGHT ROUTE"
-        id="solution-paths"
-        lead="Start with the problem you recognise. Each route takes you to a focused page explaining the right solution in more detail."
-      >
-        Which situation <span>sounds like yours?</span>
-      </SectionHead>
-      <div class="rx-tabs rx-routes rx-reveal" data-tabs>
-        <div data-tab-list aria-label="Choose your situation">
-          {routes.map(([, title]) => (
-            <button type="button">{title}</button>
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">FIND THE RIGHT ROUTE</p>
+          <h2 id="sl-routes-title">
+            Which situation <span>sounds like yours?</span>
+          </h2>
+        </div>
+        <p class="rx-lead">
+          Start with the problem you recognise. Each route takes you to a focused page explaining
+          the right solution in more detail.
+        </p>
+      </div>
+      <div class="sl-routes">
+        {routes.map(([, title], index) => (
+          <input
+            class="sl-routes__radio"
+            type="radio"
+            name="sl-route"
+            id={`sl-route-${index}`}
+            aria-label={title}
+            checked={index === 0}
+          />
+        ))}
+        <div class="sl-routes__list">
+          {routes.map(([, title], index) => (
+            <label class="sl-routes__tab" for={`sl-route-${index}`}>
+              <b>{String(index + 1).padStart(2, '0')}</b>
+              <span>{title}</span>
+            </label>
           ))}
         </div>
-        <div>
-          {routes.map(([image, title, text, fit, href, link], index) => (
-            <section class="rx-feature" data-tab-panel>
-              <div>
-                <span class="rx-num">{String(index + 1).padStart(2, '0')}</span>
+        <div class="sl-routes__panels">
+          {routes.map(([image, title, text, fit, href, key], index) => (
+            <section class="sl-routes__panel" data-i={index} aria-label={title}>
+              <div class="sl-routes__media">
+                <ResponsiveImage source={image} sizes={half} />
+                <span class="sl-routes__price">{from(key)}</span>
+              </div>
+              <div class="sl-routes__copy">
+                <p class="sl-routes__fit">Best fit: {fit}</p>
                 <h3>{title}</h3>
                 <p>{text}</p>
-                <p class="rx-pill" style="margin:18px 0">
-                  {fit}
-                </p>
                 <a class="rx-btn" href={href}>
-                  {link}
+                  Explore {fit.toLowerCase()}
                 </a>
-              </div>
-              <div class="rx-feature-art">
-                <ResponsiveImage source={image} sizes={half} />
               </div>
             </section>
           ))}
@@ -245,206 +230,166 @@ const faqs = [
     </div>
   </section>
 
-  <section class="rx-section rx-sky" id="diagnostic">
-    <div class="rx-wrap rx-split is-top">
+  <section class="rx-section rx-cloud" id="diagnostic" aria-labelledby="sl-diag-title">
+    <div class="rx-wrap sl-diag">
       <div class="rx-reveal">
         <p class="rx-eyebrow">NOT SURE YET?</p>
-        <h2>
+        <h2 id="sl-diag-title">
           Not sure which solution <span>fits your business?</span>
         </h2>
-        <p class="rx-lead" style="margin-top:18px">
+        <p class="rx-lead">
           That is exactly what the first conversation is for. We can clarify whether you need a
           redesign or rebuild, what the website must do, which platform is appropriate and which
           integrations are actually necessary.
         </p>
         <div class="rx-actions">
           <a class="rx-btn" href="/contact/">
-            Discuss My Project
+            Discuss my project
+          </a>
+          <a
+            class="rx-btn rx-btn-line"
+            href={site.booking}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book a free call
           </a>
         </div>
       </div>
-      <div class="rx-card rx-reveal">
-        <h3>A strategy conversation can help clarify:</h3>
-        <ul class="rx-checks">
-          {clarify.map((point) => (
-            <li>{point}</li>
+      <div class="sl-diag__card pm-dark rx-reveal" data-theme-artwork>
+        <p class="sl-diag__label">A strategy conversation can help clarify</p>
+        <ol>
+          {clarify.map((point, index) => (
+            <li>
+              <b>{index + 1}</b>
+              {point}
+            </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="rx-section">
+  <section class="rx-section" aria-labelledby="sl-tech-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="PLATFORMS I BUILD WITH"
-        lead="WordPress, WooCommerce, Shopify and other platforms are selected around the project, not forced onto it. The goal is the right foundation for the business now and later."
-      >
-        Technology comes <span>after the need.</span>
-      </SectionHead>
-      <ul class="rx-dock rx-reveal">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">PLATFORMS I BUILD WITH</p>
+          <h2 id="sl-tech-title">
+            Technology comes <span>after the need.</span>
+          </h2>
+        </div>
+        <p class="rx-lead">
+          WordPress, WooCommerce, Shopify and other platforms are chosen around the project, not
+          forced onto it. The goal is the right foundation for the business now and later.
+        </p>
+      </div>
+      <ul class="sl-tools rx-reveal">
         {tools.map(([name, icon]) => (
-          <li data-name={name}>
-            <ResponsiveImage source={icon} alt={name} sizes="96px" />
+          <li>
+            <ResponsiveImage source={icon} alt="" sizes="40px" />
+            <span>{name}</span>
           </li>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="ALREADY KNOW YOUR PLATFORM?"
-        lead="Already know your platform? Go straight to the service page for it."
-      >
-        Go straight to <span>your platform.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
+      <p class="sl-tools__note">
+        Already know your platform? Go straight to the service page for it.
+      </p>
+      <div class="sl-platforms">
         {platforms.map(([href, icon, name, text]) => (
-          <div class="rx-card rx-platform rx-reveal">
-            <a class="rx-platform-icon" href={href} tabindex="-1">
+          <a class="sl-platform rx-reveal" href={href}>
+            <span class="sl-platform__logo">
               <ResponsiveImage source={icon} sizes="96px" />
-            </a>
-            <h3>
-              <a href={href}>{name}</a>
-            </h3>
-            <p>{text}</p>
-            <a class="rx-link" href={href}>
-              Explore This Platform
-            </a>
-          </div>
+            </span>
+            <span>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </span>
+            <span class="sl-platform__go" aria-hidden="true">
+              →
+            </span>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="rx-section">
+  <section class="rx-section rx-cloud" aria-labelledby="sl-work-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="SELECTED WORK"
-        lead="Websites, stores and redesigns built around real business goals, each with a full case study."
-      >
-        Solutions that became <span>real results.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
-        {projects.map(([image, alt, title, text, href]) => (
-          <article class="rx-card rx-story rx-reveal">
-            <a class="rx-story-media" href={href} tabindex="-1">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">SELECTED WORK</p>
+          <h2 id="sl-work-title">
+            Solutions that became <span>real websites.</span>
+          </h2>
+        </div>
+        <p class="rx-lead">
+          Websites, stores and redesigns built around real business goals, each with a full case
+          study.
+        </p>
+      </div>
+      <div class="sl-work">
+        {projects.map(([image, alt, title, tag, text, href]) => (
+          <a class="sl-work__card rx-reveal" href={href}>
+            <span class="sl-work__media">
               <ResponsiveImage source={image} alt={alt} sizes={half} />
-            </a>
-            <div>
+            </span>
+            <span class="sl-work__body">
+              <small>{tag}</small>
               <h3>{title}</h3>
               <p>{text}</p>
-              <a class="rx-link" href={href}>
-                View Selected Work
-              </a>
-            </div>
-          </article>
+              <span class="sl-work__link">Read the case study →</span>
+            </span>
+          </a>
         ))}
       </div>
       <p class="rx-center">
         <a class="rx-btn rx-btn-line" href="/portfolio/">
-          View Full Portfolio
+          View full portfolio
         </a>
       </p>
     </div>
   </section>
 
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="CLIENT FEEDBACK"
-        lead="Feedback from clients across website, redesign and systems projects."
-      >
-        What clients <span>say.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
-        {quotes.map(([label, quote]) => (
-          <div class="rx-card st-quote rx-reveal">
-            <span class="rx-pill is-plain">{label}</span>
-            <h3 class="rx-quote-mark" aria-hidden="true">
-              “
-            </h3>
-            <blockquote>{quote}</blockquote>
-          </div>
-        ))}
-      </div>
-      <div class="rx-rated-grid" style="margin-top:20px">
-        {reviews.map(([name, icon]) => (
-          <div class="rx-rating">
-            <ResponsiveImage source={icon} sizes="96px" />
-            <span>
-              <b>{name}</b>
-              <small>Profile link pending</small>
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <ClientProof caseStudies={caseStudies} />
 
-  <section class="rx-section">
+  <section class="rx-section rx-cloud" aria-labelledby="sl-steps-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="HOW WE MOVE FORWARD"
-        lead="A clear process keeps the project focused on the business outcome instead of getting lost in tools and features."
-      >
-        From problem <span>to the right system.</span>
-      </SectionHead>
-      <ol class="rx-steps" data-flow>
-        {steps.map(([title, text, output, art], index) => (
-          <li class="rx-card rx-step" data-flow-step tabindex="0">
-            <div class="rx-card-top">
-              <b class="rx-step-dot">{String(index + 1).padStart(2, '0')}</b>
-            </div>
-            <LottieArt name={art} class="rx-art" />
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">HOW WE MOVE FORWARD</p>
+          <h2 id="sl-steps-title">
+            From problem <span>to the right system.</span>
+          </h2>
+        </div>
+        <p class="rx-lead">
+          A clear process keeps the project focused on the business outcome instead of getting lost
+          in tools and features.
+        </p>
+      </div>
+      <ol class="sl-steps">
+        {steps.map(([title, text, output], index) => (
+          <li class="rx-reveal" style={`--d:${index}`}>
+            <span class="sl-steps__dot">{String(index + 1).padStart(2, '0')}</span>
             <h3>{title}</h3>
             <p>{text}</p>
-            <span class="rx-step-meta">{output}</span>
+            <span class="sl-steps__out">{output}</span>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <PricingOverview cloud />
+  <PricingOverview />
 
-  <section class="rx-section">
+  <section class="rx-section rx-cloud" aria-labelledby="solutions-faq-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="COMMON DECISION QUESTIONS"
-        lead="If your question is specific to your business, the quickest route is to discuss the goal before you commit to a platform or scope."
-      >
-        Questions that help <span>you decide.</span>
-      </SectionHead>
-      <div class="rx-faq">
-        <aside class="rx-aside">
-          <ResponsiveImage source="neon-growth-chart-icon.avif" sizes="96px" />
-          <span class="rx-pill">CONTENT STRUCTURE</span>
-          <h3>Not sure what your project needs yet?</h3>
-          <p>
-            That is normal. The first conversation is used to clarify the business goal, the website
-            requirements and the most suitable next step.
-          </p>
-          <ul class="rx-tags">
-            <li>PLATFORMS</li>
-            <li>TIMELINES</li>
-            <li>SUPPORT</li>
-          </ul>
-          <a class="rx-btn" href="/contact/">
-            Ask a Project Question
-          </a>
-        </aside>
-        <div class="rx-faq-list">
-          {faqs.map(([question, answer]) => (
-            <Accordion>
-              <Fragment slot="title">{question}</Fragment>
-              <p>{answer}</p>
-            </Accordion>
-          ))}
-        </div>
-      </div>
+      <FaqBlock
+        faqs={solutionFaqs}
+        id="solutions-faq"
+        title="Questions that help you decide."
+        intro="Not sure what your project needs yet? That is normal. The first conversation is used to clarify the business goal, the website requirements and the most suitable next step."
+      />
     </div>
   </section>
 
