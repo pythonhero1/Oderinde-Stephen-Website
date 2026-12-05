@@ -233,6 +233,22 @@ if (!reduced) {
     hero.addEventListener('pointerleave', () => (pointer.x = pointer.y = -999));
   }
 
+  // Framed hero media tilts toward the pointer.
+  if (finePointer)
+    for (const frame of document.querySelectorAll<HTMLElement>('[data-tilt]')) {
+      frame.addEventListener('pointermove', (event) => {
+        const box = frame.getBoundingClientRect();
+        frame.classList.add('is-tilting');
+        frame.style.setProperty('--ry', `${((event.clientX - box.left) / box.width - 0.5) * 6}deg`);
+        frame.style.setProperty('--rx', `${(0.5 - (event.clientY - box.top) / box.height) * 6}deg`);
+      });
+      frame.addEventListener('pointerleave', () => {
+        frame.classList.remove('is-tilting');
+        frame.style.setProperty('--rx', '0deg');
+        frame.style.setProperty('--ry', '0deg');
+      });
+    }
+
   // Cards lean gently towards the pointer and carry a soft light.
   if (finePointer) {
     const cards = [...main.querySelectorAll<HTMLElement>('article, a, div, li')].filter((item) => {
@@ -243,7 +259,9 @@ if (!reduced) {
         parseFloat(style.borderTopLeftRadius) >= 12 &&
         parseFloat(style.borderTopWidth) > 0 &&
         style.position !== 'absolute' &&
-        !item.closest('form, dialog, .os-workspace, [data-no-tilt], [data-tabs], [data-flow]')
+        !item.closest(
+          'form, dialog, .os-workspace, [data-no-tilt], [data-tilt], [data-tabs], [data-flow], .tm-partner',
+        )
       );
     });
     const cardSet = new Set(cards);

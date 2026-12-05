@@ -1,0 +1,137 @@
+---
+// Partner recommendation for Rankingfy (SEO and AI search), shown on the insights pages.
+// The address lives in site.json (partners.rankingfy) so it can change in one place.
+import site from '../../config/site.json';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const href = site.partners.rankingfy;
+---
+
+<aside
+  class:list={['tm-partner', { 'is-compact': compact }]}
+  aria-labelledby={compact ? 'partner-compact-title' : 'partner-title'}
+>
+  <div class="tm-partner__copy">
+    <p class="rx-eyebrow">RECOMMENDED SEO PARTNER</p>
+    <h2 id={compact ? 'partner-compact-title' : 'partner-title'}>
+      Want your website found in search <span>and cited in AI answers?</span>
+    </h2>
+    <p>
+      I build and improve websites. When a business needs ongoing SEO, I recommend{' '}
+      <strong>Rankingfy</strong>, an SEO and AI search agency that plans technical SEO, content,
+      local search and AI visibility.
+    </p>
+    {!compact && (
+      <ul class="tm-partner__chips" aria-label="Rankingfy services">
+        <li>Technical SEO</li>
+        <li>Local SEO</li>
+        <li>Content SEO</li>
+        <li>AI search visibility</li>
+      </ul>
+    )}
+    <a class="rx-btn" href={href} target="_blank" rel="noopener">
+      Visit Rankingfy
+    </a>
+  </div>
+  {!compact && (
+    <div class="tm-partner__art" aria-hidden="true">
+      <svg viewBox="0 0 360 260" focusable="false">
+        <defs>
+          <linearGradient id="tmpg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2556CC" />
+            <stop offset=".55" stop-color="#8A7BFF" />
+            <stop offset="1" stop-color="#61E3BA" />
+          </linearGradient>
+        </defs>
+        <rect
+          x="18"
+          y="16"
+          width="324"
+          height="148"
+          rx="18"
+          fill="#fff"
+          stroke="#19253A"
+          stroke-opacity=".08"
+        />
+        <rect
+          x="36"
+          y="34"
+          width="210"
+          height="26"
+          rx="13"
+          fill="#F3F6FD"
+          stroke="#2556CC"
+          stroke-opacity=".18"
+        />
+        <circle cx="52" cy="47" r="6" fill="none" stroke="#2556CC" stroke-width="2" />
+        <path d="m56.5 51.5 4 4" stroke="#2556CC" stroke-width="2" stroke-linecap="round" />
+        <rect class="tm-caret" x="70" y="41" width="96" height="12" rx="6" fill="#DDE7FB" />
+        <rect
+          x="36"
+          y="76"
+          width="288"
+          height="34"
+          rx="10"
+          fill="#ECFBF5"
+          stroke="#0F7A5A"
+          stroke-opacity=".3"
+        />
+        <rect x="48" y="85" width="64" height="6" rx="3" fill="#0F7A5A" fill-opacity=".45" />
+        <rect x="48" y="96" width="170" height="7" rx="3.5" fill="#2556CC" />
+        <rect x="36" y="120" width="288" height="30" rx="10" fill="#F6F8FC" />
+        <rect x="48" y="130" width="140" height="6" rx="3" fill="#C9D7F5" />
+        <rect x="48" y="140" width="96" height="5" rx="2.5" fill="#DDE7FB" />
+        <g class="tm-float">
+          <rect
+            x="150"
+            y="150"
+            width="192"
+            height="92"
+            rx="18"
+            fill="#fff"
+            stroke="url(#tmpg)"
+            stroke-width="1.5"
+          />
+          <circle cx="174" cy="176" r="10" fill="url(#tmpg)" />
+          <path
+            d="m169.5 176 3 3 6-6"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect x="192" y="170" width="64" height="6" rx="3" fill="#2556CC" fill-opacity=".5" />
+          <rect x="168" y="196" width="156" height="6" rx="3" fill="#DDE7FB" />
+          <rect x="168" y="208" width="132" height="6" rx="3" fill="#DDE7FB" />
+          <rect
+            x="168"
+            y="222"
+            width="44"
+            height="10"
+            rx="5"
+            fill="#ECFBF5"
+            stroke="#0F7A5A"
+            stroke-opacity=".35"
+          />
+        </g>
+        <g class="tm-pulse">
+          <circle cx="40" cy="214" r="18" fill="url(#tmpg)" fill-opacity=".14" />
+          <circle cx="40" cy="214" r="7" fill="url(#tmpg)" />
+        </g>
+        <path
+          d="M58 214 C 100 214, 110 196, 150 196"
+          fill="none"
+          stroke="#2556CC"
+          stroke-opacity=".35"
+          stroke-width="1.5"
+          stroke-dasharray="4 6"
+          class="tm-dash"
+        />
+      </svg>
+    </div>
+  )}
+</aside>

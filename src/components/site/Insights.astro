@@ -2,6 +2,7 @@
 import ResponsiveImage from '../content/ResponsiveImage.astro';
 import SectionHead from '../ui/SectionHead.astro';
 import LottieArt from './LottieArt.astro';
+import RankingfyPromo from '../insights/RankingfyPromo.astro';
 const { posts } = Astro.props;
 ---
 
@@ -27,7 +28,7 @@ const { posts } = Astro.props;
           </a>
         </div>
       </div>
-      <figure class="rx-hero-visual">
+      <figure class="rx-hero-visual" data-tilt>
         <div class="rx-hero-image">
           <ResponsiveImage
             source="insights-hero-badge.jpg"
@@ -56,32 +57,40 @@ const { posts } = Astro.props;
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {posts.map((post, index) => (
-          <article class="insight-card">
-            <a class="rx-story-media" href={`/${post.path}/`} aria-label={`Read ${post.title}`}>
+          <article class="rx-card tm-cover-card insight-card">
+            <a
+              class="tm-cover-card__art rx-story-media"
+              href={`/${post.path}/`}
+              aria-label={`Read ${post.title}`}
+            >
               <ResponsiveImage
                 source={post.image}
                 alt={post.imageAlt}
                 priority={index === 0}
                 sizes="(max-width: 800px) 90vw, 30vw"
               />
-              <span class="rx-story-number">{String(index + 1).padStart(2, '0')}</span>
-            </a>
-            <div>
-              <div class="rx-meta">
+              <span class="tm-cover-card__tag">
                 <span class="rx-pill is-plain">{post.category}</span>
                 <span>{post.readingTime} min read</span>
-              </div>
-              <h3>
-                <a href={`/${post.path}/`}>{post.title}</a>
-              </h3>
-              <p>{post.description}</p>
-              <a class="rx-link" href={`/${post.path}/`}>
-                Read article
-              </a>
-            </div>
+              </span>
+              <span class="rx-story-number">{String(index + 1).padStart(2, '0')}</span>
+            </a>
+            <h3>
+              <a href={`/${post.path}/`}>{post.title}</a>
+            </h3>
+            <p>{post.description}</p>
+            <a class="rx-link" href={`/${post.path}/`}>
+              Read article
+            </a>
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="rx-section is-tight">
+    <div class="rx-wrap">
+      <RankingfyPromo />
     </div>
   </section>
 
