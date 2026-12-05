@@ -8,6 +8,7 @@ import foundation from '../styles/foundation.css?url';
 import enhanceStyles from '../styles/enhance.css?url';
 import preferencesStyles from '../styles/preferences.css?url';
 import designStyles from '../styles/rx.css?url';
+import themeStyles from '../styles/theme.css?url';
 const { page, stylesheet, bodyClass } = Astro.props;
 ---
 
@@ -25,12 +26,20 @@ const { page, stylesheet, bodyClass } = Astro.props;
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" type="image/avif" href="/favicon.avif" />
     <link rel="stylesheet" href={foundation} />
     {stylesheet && <link rel="stylesheet" href={stylesheet} />}
     <link rel="stylesheet" href={preferencesStyles} />
     <link rel="stylesheet" href={enhanceStyles} />
     <link rel="stylesheet" href={designStyles} />
+    <link rel="stylesheet" href={themeStyles} />
   </head>
   <body class={bodyClass}>
     <div id="page-top">

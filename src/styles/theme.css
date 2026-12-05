@@ -1,0 +1,490 @@
+/* Site theme: the owner-approved visual language (light-led, glass and gradient depth,
+   Bricolage Grotesque display type, pill eyebrows, split section heads, dark footer).
+   Loaded after rx.css. It restyles existing markup only: no content lives here. */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+:root {
+  --tm-midnight: #0a1324;
+  --tm-deep: #111f36;
+  --tm-canvas: #f6f8fc;
+  --tm-ink: #19253a;
+  --tm-ink-soft: #46536b;
+  --tm-electric: #568aff;
+  --tm-electric-ink: #2556cc;
+  --tm-indigo: #4a3fd0;
+  --tm-mint: #61e3ba;
+  --tm-mint-ink: #0f7a5a;
+  --tm-violet: #8a7bff;
+  --tm-mist: #b9c6dc;
+  --tm-sky: #e3ecff;
+  --tm-display: 'Bricolage Grotesque', Inter, ui-sans-serif, system-ui, sans-serif;
+  --tm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tm-card-shadow:
+    0 1px 0 #fff inset, 0 1px 2px rgb(25 37 58 / 4%), 0 18px 40px -28px rgb(25 37 58 / 25%);
+  --tm-float-shadow:
+    0 1px 0 #fff inset, 0 40px 80px -40px rgb(25 37 58 / 45%), 0 12px 24px -16px rgb(25 37 58 / 18%);
+  --tm-grad-text: linear-gradient(100deg, #1d47c2 0%, #4a3fd0 45%, #0f7a5a 100%);
+  --tm-grad-btn: linear-gradient(135deg, #1d47c2 0%, #2556cc 45%, #4a3fd0 100%);
+}
+
+/* Light-theme tokens: the existing components read these */
+html:not([data-theme='dark']) {
+  --rx-ink: var(--tm-ink);
+  --rx-text: #2e3b52;
+  --rx-mute: var(--tm-ink-soft);
+  --rx-faint: #7c879b;
+  --rx-blue: var(--tm-electric-ink);
+  --rx-blue-d: #1d47c2;
+  --rx-blue-50: #eef3ff;
+  --rx-blue-100: var(--tm-sky);
+  --rx-cloud: var(--tm-canvas);
+  --rx-pale: #f9fbff;
+  --rx-line: #e2e8f1;
+  --rx-line-2: #cbd4e2;
+  --rx-shadow: var(--tm-card-shadow);
+  --rx-shadow-lg: var(--tm-float-shadow);
+}
+:root {
+  --rx-r: 24px;
+  --rx-header: 76px;
+}
+
+/* Canvas */
+html:not([data-theme='dark']),
+html:not([data-theme='dark']) body,
+html:not([data-theme='dark']) body #page-top,
+html:not([data-theme='dark']) body #site-root,
+html:not([data-theme='dark']) body #site-main {
+  background: var(--tm-canvas) !important;
+}
+::selection {
+  background: var(--tm-electric);
+  color: #fff;
+}
+
+/* Type */
+.rx :is(h1, h2, h3, h4),
+.nx-footer-contact > p,
+.nx-panel-title {
+  font-family: var(--tm-display);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.rx h1 {
+  font-size: clamp(2.3rem, 1.5rem + 3vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.rx h2 {
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+.rx h3 {
+  font-size: clamp(1.15rem, 1.07rem + 0.4vw, 1.35rem);
+  line-height: 1.2;
+}
+html:not([data-theme='dark']) .rx :is(h1, h2) span,
+html:not([data-theme='dark']) .rx-hero h1 span,
+html:not([data-theme='dark']) .rx-gradient {
+  background: var(--tm-grad-text);
+  background-size: 100% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: none;
+}
+.rx-lead {
+  color: var(--rx-mute);
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+}
+
+/* Eyebrow: a glass pill with a mint dot */
+.rx-eyebrow {
+  gap: 9px;
+  width: fit-content;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid rgb(37 86 204 / 16%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 72%);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 90%) inset,
+    0 6px 18px -12px rgb(37 86 204 / 50%);
+  color: var(--tm-electric-ink);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  backdrop-filter: blur(8px);
+}
+.rx-eyebrow::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9ff3d6, var(--tm-mint-ink));
+  box-shadow: 0 0 0 3px rgb(97 227 186 / 22%);
+}
+
+/* Buttons */
+.rx-btn,
+.nx-button:not(.nx-button-ghost) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background: var(--tm-grad-btn);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 25%) inset,
+    0 12px 28px -14px rgb(37 86 204 / 95%),
+    0 2px 6px -2px rgb(25 37 58 / 30%);
+  transition:
+    transform 0.2s var(--tm-ease),
+    box-shadow 0.2s;
+}
+.rx-btn:hover,
+.nx-button:not(.nx-button-ghost):hover {
+  border-color: transparent;
+  background: var(--tm-grad-btn);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 25%) inset,
+    0 18px 34px -14px rgb(37 86 204 / 100%),
+    0 2px 6px -2px rgb(25 37 58 / 30%);
+}
+.rx-btn::before,
+.nx-button:not(.nx-button-ghost)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 28%) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--tm-ease);
+}
+.rx-btn:hover::before,
+.nx-button:not(.nx-button-ghost):hover::before {
+  transform: translateX(120%);
+}
+.rx-btn-line,
+.rx-btn-line:hover,
+.nx-button-ghost {
+  border-color: rgb(25 37 58 / 16%);
+  background: rgb(255 255 255 / 70%);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+.rx-btn-line::before,
+.rx-btn-soft::before {
+  display: none;
+}
+.rx-btn-line:hover,
+.nx-button-ghost:hover {
+  border-color: var(--tm-ink);
+  background: #fff;
+  color: var(--tm-ink) !important;
+}
+.rx-btn-soft {
+  border-color: var(--tm-sky);
+  background: #eef3ff;
+  box-shadow: none;
+}
+.rx-link::after {
+  background: var(--tm-sky);
+  color: var(--tm-electric-ink);
+}
+
+/* Sections: soft tinted surfaces instead of hard seams */
+.rx-section + .rx-section:not(.rx-cloud, .rx-sky) {
+  border-top: 0;
+}
+html:not([data-theme='dark']) .rx-cloud,
+html:not([data-theme='dark']) .rx-sky {
+  background:
+    radial-gradient(60rem 30rem at 8% 0%, rgb(86 138 255 / 11%), transparent 60%),
+    radial-gradient(50rem 28rem at 100% 100%, rgb(97 227 186 / 13%), transparent 60%),
+    radial-gradient(40rem 24rem at 80% 10%, rgb(138 123 255 / 8%), transparent 60%), #f3f6fc;
+}
+
+/* Section heads: left aligned, heading on the left and the intro on the right */
+.rx-head,
+.rx-head:not(.is-left),
+.rx-head:not(.is-left) :is(h1, h2, p) {
+  text-align: left;
+}
+.rx-head {
+  max-width: none;
+  margin: 0 0 clamp(36px, 4.5vw, 56px);
+}
+@media (min-width: 900px) {
+  .rx-head:has(> .rx-lead) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    column-gap: clamp(32px, 6vw, 96px);
+    align-items: end;
+  }
+  .rx-head:has(> .rx-lead) > * {
+    grid-column: 1 / -1;
+  }
+  .rx-head:has(> .rx-lead) > :is(h1, h2) {
+    grid-column: 1;
+    max-width: 760px;
+  }
+  .rx-head:has(> .rx-lead) > .rx-lead {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    padding-bottom: 6px;
+  }
+}
+.rx-head .rx-eyebrow {
+  margin-bottom: 20px !important;
+}
+
+/* Cards */
+.rx-card {
+  border-color: rgb(25 37 58 / 9%);
+  border-radius: 24px;
+  box-shadow: var(--tm-card-shadow);
+}
+.rx-card:hover {
+  box-shadow: var(--tm-float-shadow);
+}
+.rx-tags li,
+.rx-chips > *,
+.rx-pill {
+  border-color: rgb(25 37 58 / 12%);
+}
+.rx-checks li::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5.5 10.2 3 3 6-6.4' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 14px no-repeat,
+    var(--tm-mint-ink);
+}
+.rx-note {
+  border-radius: 16px;
+}
+
+/* Hero: aurora light over a fading line grid */
+html:not([data-theme='dark']) .rx-hero {
+  background:
+    radial-gradient(38rem 38rem at -6% -20%, rgb(86 138 255 / 26%), transparent 65%),
+    radial-gradient(32rem 32rem at 104% -4%, rgb(138 123 255 / 20%), transparent 65%),
+    radial-gradient(30rem 30rem at 45% 120%, rgb(97 227 186 / 20%), transparent 65%),
+    var(--tm-canvas);
+}
+.rx-hero::before {
+  background-image:
+    linear-gradient(rgb(25 37 58 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(25 37 58 / 6%) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 75%);
+}
+
+/* Closing call to action: a tinted glass panel */
+html:not([data-theme='dark']) .rx-cta {
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 32px;
+  background:
+    radial-gradient(40rem 22rem at 0% 0%, rgb(86 138 255 / 20%), transparent 60%),
+    radial-gradient(34rem 20rem at 100% 100%, rgb(97 227 186 / 22%), transparent 60%),
+    radial-gradient(30rem 18rem at 90% 0%, rgb(138 123 255 / 14%), transparent 60%), #f1f5fd;
+  box-shadow: var(--tm-float-shadow);
+}
+
+/* Header: glass bar with the menu in a pill */
+html:not([data-theme='dark']) .nx-header {
+  background: rgb(246 248 252 / 82%);
+}
+.nx-header.is-scrolled {
+  border-color: rgb(25 37 58 / 8%);
+}
+@media (min-width: 1241px) {
+  .nx-nav > ul {
+    width: fit-content;
+    margin-inline: auto;
+    padding: 5px 8px;
+    border: 1px solid rgb(25 37 58 / 9%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 70%);
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 10px 30px -22px rgb(25 37 58 / 35%);
+  }
+  .nx-nav > ul > li > a {
+    border-radius: 999px;
+  }
+}
+.nx-nav > ul > li > a.is-active {
+  background: #eef3ff;
+  color: var(--tm-electric-ink);
+}
+.nx-panel > * {
+  border-radius: 20px;
+}
+
+/* Footer: deep midnight with a quiet grid */
+.nx-footer {
+  position: relative;
+  border-top: 0;
+  background:
+    radial-gradient(50rem 26rem at 20% 0%, rgb(37 86 204 / 32%), transparent 60%),
+    radial-gradient(40rem 24rem at 100% 100%, rgb(97 227 186 / 10%), transparent 60%),
+    var(--tm-midnight);
+  color: var(--tm-mist);
+}
+.nx-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+.nx-footer > * {
+  position: relative;
+}
+.nx-footer-inner {
+  padding-top: clamp(56px, 7vw, 88px);
+}
+.nx-footer .nx-brand-text,
+.nx-footer-contact > p {
+  color: #fff;
+}
+.nx-footer .nx-brand-text b {
+  color: #9dbbff;
+}
+.nx-footer .nx-brand-text small,
+.nx-footer-brand p {
+  color: var(--tm-mist);
+}
+.nx-footer-contact {
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 4%);
+}
+.nx-footer-contact::after {
+  background: radial-gradient(circle, rgb(97 227 186 / 22%), transparent 70%);
+}
+.nx-footer-mail {
+  color: var(--tm-mint);
+}
+.nx-footer .nx-button-ghost {
+  border-color: rgb(255 255 255 / 28%);
+  background: rgb(255 255 255 / 4%);
+  color: #fff !important;
+}
+.nx-footer .nx-button-ghost:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 10%);
+  color: #fff !important;
+}
+.nx-footer-grid,
+.nx-footer-row {
+  border-color: rgb(255 255 255 / 12%);
+}
+.nx-footer-grid summary {
+  color: var(--tm-mint);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.nx-footer-grid a,
+.nx-footer-inline a {
+  color: #d5deec;
+}
+.nx-footer-grid a:hover,
+.nx-footer-inline a:hover,
+.nx-top {
+  color: #fff;
+}
+.nx-footer-base p {
+  color: var(--tm-mist);
+}
+.nx-socials > * {
+  border-color: rgb(255 255 255 / 16%);
+}
+.nx-footer :focus-visible {
+  outline-color: var(--tm-mint);
+}
+
+/* Articles: a centred title and a compact side panel heading */
+.insight-article-hero h1 {
+  text-align: center;
+}
+.rx-aside h2 {
+  font-size: clamp(1.35rem, 1.2rem + 0.75vw, 1.8rem);
+  line-height: 1.15;
+}
+.rx-prose h2 {
+  font-size: clamp(1.65rem, 1.35rem + 1.4vw, 2.5rem);
+}
+
+/* Logo strips: glass chips on a transparent band; the footer strip sits on midnight */
+.rx-logos {
+  border-color: rgb(25 37 58 / 7%);
+  background: transparent;
+}
+.rx-logos-track :is(span, a):not(.rx-logos-copy) {
+  border-color: rgb(25 37 58 / 9%);
+  background: rgb(255 255 255 / 72%);
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 8px 20px -16px rgb(25 37 58 / 35%);
+}
+.nx-footer > .rx-logos {
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+.nx-footer .rx-logos-track :is(span, a):not(.rx-logos-copy) {
+  border-color: rgb(255 255 255 / 14%);
+  background: rgb(255 255 255 / 5%);
+  box-shadow: none;
+  color: #fff;
+  filter: none;
+  opacity: 0.85;
+}
+
+.nx-footer-grid details {
+  border-color: rgb(255 255 255 / 12%) !important;
+}
+.nx-footer-grid summary::after {
+  color: var(--tm-mint);
+}
+
+/* The light-theme preference forces body text colours; restore them on the dark footer */
+html[data-theme='light'] #site-root .nx-footer :is(p, li) {
+  color: var(--tm-mist) !important;
+}
+html[data-theme='light'] #site-root .nx-footer .nx-footer-contact > p {
+  color: #fff !important;
+}
+html[data-theme='light'] #site-root .nx-footer :is(h1, h2, h3, h4) {
+  color: #fff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-btn::before,
+  .nx-button::before {
+    transition: none;
+  }
+}

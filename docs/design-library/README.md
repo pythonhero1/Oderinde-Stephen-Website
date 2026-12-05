@@ -2,6 +2,18 @@
 
 Saved from the owner's ten original screenshots on 10 November 2026. These are the visual references for future reusable Astro components. This library records the designs; it does not mean all ten have already been implemented as reusable components. No public page was changed while saving this library.
 
+## Site-wide visual theme (5 December 2026)
+
+The owner asked for the whole site to follow the visual design of their Rankingfy project (`~/Desktop/Rankingfy`), using its design, layout and components only, never its content. That theme lives in `src/styles/theme.css`, loaded after `rx.css`:
+
+- Bricolage Grotesque for headings (`public/fonts/bricolage-grotesque-*.woff2`, OFL licence), Inter for body text.
+- Midnight, electric blue, indigo and mint palette on a `#f6f8fc` canvas; highlighted heading words use the blue-indigo-green gradient.
+- Glass pill eyebrows with a mint dot; gradient pill buttons; 24px cards with soft deep shadows.
+- Left-aligned section heads with the intro paragraph on the right on wide screens.
+- Aurora-lit heroes over a fading line grid, tinted section surfaces, a glass pill menu and a midnight footer.
+
+The templates below still guide section composition, artwork and content placement; the theme above governs colour, type and surfaces.
+
 ## How to reuse
 
 - Match the relevant screenshot's composition, image placement, proportions, typography, colour accents, borders, radii and spacing. Do not replace it with a new interpretation of a dark theme.
