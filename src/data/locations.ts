@@ -30,7 +30,7 @@ export const locations: LocationPage[] = [
     region: 'Greater London',
     country: 'United Kingdom',
     countryCode: 'GB',
-    draft: true,
+    draft: false,
     updated: '2026-12-04',
     description:
       'London website developer building business websites, online stores and automation for service businesses. See real projects and book a free consultation.',
@@ -46,8 +46,8 @@ export const locations: LocationPage[] = [
         'Many searches include an area or “near me”. Clear service pages, location details and a consistent business profile help the right people find you.',
       ],
       [
-        'Meet in person or online',
-        'Being based in London means we can talk online or, where it helps, meet in person to plan the project.',
+        'Simple online collaboration',
+        'Projects run online, with video calls, shared files and progress updates in your private client portal, so it fits around your working day wherever you are in London.',
       ],
     ],
     services: [
@@ -64,8 +64,8 @@ export const locations: LocationPage[] = [
         'No. I’m based in London and work with clients across the UK and worldwide.',
       ],
       [
-        'Can we meet in person?',
-        'Most projects run online, but an in-person planning meeting in London can be arranged when it helps.',
+        'How do we work together?',
+        'Everything runs online. We start with a free video call, then you follow progress, share files and give feedback in a private client portal.',
       ],
       [
         'How much does a website cost in London?',
@@ -77,6 +77,12 @@ export const locations: LocationPage[] = [
 
 export const publishedLocations = locations.filter((location) => !location.draft);
 export const locationPath = (location: LocationPage) => `website-developer-${location.slug}`;
+
+/** Links to the published location pages, for the footer and the HTML sitemap. */
+export const locationLinks = publishedLocations.map((location) => ({
+  label: `Website developer in ${location.city}`,
+  href: `/${locationPath(location)}/`,
+}));
 
 /** Page-manifest entries, in the same shape as src/content/pages.json. */
 export const locationManifest = publishedLocations.map((location) => ({

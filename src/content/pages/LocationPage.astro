@@ -72,7 +72,8 @@ const projects = Object.values(workLibrary);
         eyebrow={`WEBSITES FOR ${location.city.toUpperCase()} BUSINESSES`}
         lead={`What matters when you build or improve a website for customers in ${location.city}.`}
       >
-        Built for how {location.city} <span>customers choose.</span>
+        {`Built for how ${location.city} `}
+        <span>customers choose.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {location.localNotes.map(([title, text]) => (
