@@ -1,67 +1,50 @@
 ---
 import LottieArt from '../../components/site/LottieArt.astro';
 import site from '../../config/site.json';
-import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import PageCta from '../../components/site/PageCta.astro';
+import PageHero from '../../components/premium/PageHero.astro';
+import PortraitSlot from '../../components/premium/PortraitSlot.astro';
+import VideoSlot from '../../components/premium/VideoSlot.astro';
+import WorldReach from '../../components/premium/WorldReach.astro';
 
 const values = [
   [
     'Clarity',
     'Communicate your value',
-    'Visitors should understand your services and why your business matters to them.',
+    'Visitors should understand within seconds what you offer and why it matters to them.',
   ],
   [
     'Conversion',
     'Guide visitors to act',
-    'Each page should lead naturally to an enquiry, booking, sign-up or purchase.',
+    'Every page should lead naturally to an enquiry, booking, sign-up or sale.',
   ],
   [
     'Growth',
     'Build for the long term',
-    'Your website should be easy to change as your business changes.',
+    'Your website should be easy to update as your business grows and changes.',
   ],
 ];
 ---
 
 <article id="page-entry" class="rx platform-service-page">
-  <section class="rx-hero">
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">ABOUT STEPHEN</p>
-        <h1>
-          I'm Stephen, a Website Developer <span>Focused on Business Growth.</span>
-        </h1>
-        <p class="rx-lead">
-          I build business websites, online stores and connected digital tools. I help businesses
-          turn ideas into websites that explain their value and help customers take action.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/contact/">
-            Start a Project
-          </a>
-          <a class="rx-btn rx-btn-line" href="/portfolio/">
-            View My Work
-          </a>
-        </div>
-      </div>
-      <div class="st-portrait" data-no-tilt>
-        <ResponsiveImage
-          source="oderinde-stephen-cms-developer-portrait-picture.avif"
-          alt="Portrait of Stephen Oderinde"
-          priority
-          sizes="(max-width: 850px) 90vw, 560px"
-        />
-        <span>Based in London</span>
-        <span>Working with clients worldwide</span>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="ABOUT STEPHEN"
+    title="One developer, from first call"
+    highlight="to launch day and beyond."
+    lead="I’m Stephen Oderinde, a website designer and developer. I build business websites, online stores and connected systems for business owners, individuals and agencies around the world, and you work with me directly the whole way through."
+    primary={['Get a proposal', '/proposal/']}
+    secondary={['See my work', '/portfolio/']}
+  >
+    <PortraitSlot slot="media" priority />
+  </PageHero>
 
   <section class="rx-section rx-cloud">
     <div class="rx-wrap rx-split is-top">
       <div class="st-copy">
         <p class="rx-eyebrow">MY APPROACH</p>
-        <h2>The Goal Comes Before the Platform.</h2>
+        <h2>
+          The goal comes <span class="pm-grad">before the platform.</span>
+        </h2>
         <p>
           I start by learning about your business, your audience and what you want the website to
           do. Then I plan the structure, design and tools that fit.
@@ -95,7 +78,7 @@ const values = [
       <header class="rx-head rx-reveal">
         <p class="rx-eyebrow">WHAT GUIDES MY WORK</p>
         <h2>
-          Three Simple <span>Ideas</span>
+          Three ideas behind <span>every website.</span>
         </h2>
       </header>
       <div class="rx-grid rx-cols-3">
@@ -113,12 +96,38 @@ const values = [
     </div>
   </section>
 
+  <section class="rx-section rx-cloud" aria-label="Working worldwide">
+    <div class="rx-wrap">
+      <WorldReach />
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="meet-title">
+    <div class="rx-wrap pm-split-head" style="align-items:center">
+      <div>
+        <p class="rx-eyebrow">MEET STEPHEN</p>
+        <h2 id="meet-title">
+          A short hello, <span class="pm-grad">before we talk.</span>
+        </h2>
+        <p>
+          A two-minute introduction: who I am, the kind of projects I take on and what working
+          together looks like.
+        </p>
+      </div>
+      <VideoSlot
+        title="Introduction from Stephen"
+        text="A short video introduction is on its way."
+        chips={['Who I am', 'How I work', 'What to expect']}
+      />
+    </div>
+  </section>
+
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <header class="rx-head rx-reveal">
         <p class="rx-eyebrow">FIND ME ONLINE</p>
         <h2>
-          Check My <span>Profiles</span>
+          Verified profiles and <span>client reviews.</span>
         </h2>
       </header>
       <div class="rx-grid rx-cols-3">

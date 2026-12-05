@@ -1109,6 +1109,38 @@ const connector = [
     }),
   ),
 ];
+// Proposal review: a page is scanned from top to bottom while review checks pop in.
+art.proposal = [
+  halo(C.mist),
+  ...screen(92, 100, 140, 112),
+  wipe(34, 70, 58, 6, C.navy, 9),
+  wipe(34, 84, 44, 12, C.violet, 9),
+  wipe(34, 100, 76, 18, C.grey, 5),
+  wipe(34, 110, 60, 22, C.grey, 5),
+  layer([rect(52, 126, 36, 12, 6, { fill: C.blue })], pop(52, 126, 28)),
+  layer([rect(130, 96, 34, 40, 8, { fill: C.pale })], pop(130, 96, 20)),
+  layer([rect(92, 0, 136, 3, 1.5, { fill: C.cyan })], {
+    p: K([0, [0, 52]], [60, [0, 150]], [120, [0, 52]]),
+    o: 90,
+  }),
+  layer([rect(92, 0, 136, 22, 4, { fill: C.sky })], {
+    p: K([0, [0, 41]], [60, [0, 139]], [120, [0, 41]]),
+    o: 14,
+  }),
+  layer([rect(166, 66, 52, 22, 11, { fill: C.white, stroke: C.pale, width: 2 })], pop(166, 66, 24)),
+  ...check(152, 66, 26, 110, 14),
+  layer(
+    [rect(166, 100, 52, 22, 11, { fill: C.white, stroke: C.pale, width: 2 })],
+    pop(166, 100, 44),
+  ),
+  ...check(152, 100, 46, 110, 14),
+  layer(
+    [rect(166, 134, 52, 22, 11, { fill: C.white, stroke: C.pale, width: 2 })],
+    pop(166, 134, 64),
+  ),
+  ...check(152, 134, 66, 110, 14),
+];
+
 const file = (name, layers, w = 200, h = 200) => ({
   v: '5.7.4',
   fr: 40,

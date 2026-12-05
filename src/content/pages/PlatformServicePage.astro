@@ -1,4 +1,5 @@
 ---
+import { accent, sentence } from '../../lib/headline';
 import LottieArt from '../../components/site/LottieArt.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
@@ -9,8 +10,10 @@ import pages from '../pages.json';
 import AtAGlance from '../../components/trust/AtAGlance.astro';
 import ClientProof from '../../components/trust/ClientProof.astro';
 import AuthorCard from '../../components/trust/AuthorCard.astro';
-import ConsultSteps from '../../components/trust/ConsultSteps.astro';
 import ServicePricing from '../../components/pricing/ServicePricing.astro';
+import PageHero from '../../components/premium/PageHero.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
+import ClosingCta from '../../components/premium/ClosingCta.astro';
 
 const slug = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
 const data = servicePages[slug];
@@ -64,55 +67,48 @@ const scenes: Record<string, string> = {
 const scene = scenes[data.path] || 'website';
 const scopeScenes = [scene, 'plan', 'design', 'builder', 'automation', 'launch'];
 const isInternal = (url: string) => url.startsWith('/');
+const head = (text: string, words = 3) => accent(text, words);
+const [ctaLead, ctaAccent] = head(data.ctaTitle);
 ---
 
 <article id="page-entry" class="rx platform-service-page">
-  <section class="rx-hero">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">{data.eyebrow}</p>
-        <h1>
-          {data.heroTitle} <span>{data.heroAccent}</span>
-        </h1>
-        <p class="rx-lead">{data.intro}</p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/contact/">
-            Discuss Your Project
-          </a>
-          <a class="rx-btn rx-btn-line" href="#selected-work">
-            View Relevant Work
-          </a>
+  <PageHero
+    eyebrow={data.eyebrow}
+    title={sentence(data.heroTitle)}
+    highlight={sentence(`x ${data.heroAccent}`).slice(2)}
+    lead={data.intro}
+    form
+    secondary={['Starting from scratch? Book a free call', site.booking]}
+  >
+    <div class="rx-hero-visual" data-no-tilt slot="media">
+      <div class="rx-scene">
+        <div class="rx-scene-bar" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <small>oderindestephen.com</small>
         </div>
-      </div>
-      <div class="rx-hero-visual" data-no-tilt>
-        <div class="rx-scene">
-          <div class="rx-scene-bar" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-            <small>oderindestephen.com</small>
-          </div>
-          <div class="rx-scene-body">
-            <LottieArt name={scene} />
-            {data.heroImage && (
-              <ResponsiveImage
-                source={data.heroImage}
-                alt={data.heroImageAlt}
-                priority
-                sizes="96px"
-                class="rx-scene-badge"
-              />
-            )}
-          </div>
-          <ol class="rx-nodes" data-flow aria-label="How it fits together">
-            {nodes.slice(0, 4).map((node) => (
-              <li data-flow-step>{node}</li>
-            ))}
-          </ol>
+        <div class="rx-scene-body">
+          <LottieArt name={scene} />
+          {data.heroImage && (
+            <ResponsiveImage
+              source={data.heroImage}
+              alt={data.heroImageAlt}
+              priority
+              sizes="96px"
+              class="rx-scene-badge"
+            />
+          )}
         </div>
+        <ol class="rx-nodes" data-flow aria-label="How it fits together">
+          {nodes.slice(0, 4).map((node) => (
+            <li data-flow-step>{node}</li>
+          ))}
+        </ol>
       </div>
     </div>
+  </PageHero>
+  <section class="rx-section is-tight" style="padding-top:0" aria-label="Service strengths">
     <div class="rx-wrap rx-benefits" aria-label="Service strengths">
       {data.benefits.map((benefit) => (
         <span>{benefit}</span>
@@ -121,7 +117,7 @@ const isInternal = (url: string) => url.startsWith('/');
   </section>
 
   <AtAGlance
-    question={`What is included in ${data.serviceType}?`}
+    question={`${data.serviceType}: what is included?`}
     answer={`${summary ? `${summary} ` : ''}Every project follows ${data.process.length} clear steps and starts with a free consultation, so you know the scope, timeline and price before any work begins.`}
     items={glance}
   />
@@ -133,7 +129,7 @@ const isInternal = (url: string) => url.startsWith('/');
         lead={data.challengeIntro}
         id="service-challenges-title"
       >
-        {data.challengeTitle}
+        {head(data.challengeTitle)[0]} <span>{head(data.challengeTitle)[1]}</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {data.challenges.map((challenge, index) => (
@@ -156,7 +152,7 @@ const isInternal = (url: string) => url.startsWith('/');
         lead={data.scopeIntro}
         id="service-scope-title"
       >
-        {data.scopeTitle}
+        {head(data.scopeTitle)[0]} <span>{head(data.scopeTitle)[1]}</span>
       </SectionHead>
       <div class="rx-tabs rx-reveal" data-tabs="auto">
         <div data-tab-list aria-label="What is included">
@@ -192,7 +188,7 @@ const isInternal = (url: string) => url.startsWith('/');
         lead={data.portfolioIntro}
         id="service-portfolio-title"
       >
-        {data.portfolioTitle}
+        {head(data.portfolioTitle)[0]} <span>{head(data.portfolioTitle)[1]}</span>
       </SectionHead>
       <div class="rx-carousel" data-carousel>
         <div class="rx-track" data-track tabindex="0" aria-label="Projects">
@@ -278,7 +274,7 @@ const isInternal = (url: string) => url.startsWith('/');
         lead={data.processIntro}
         id="service-process-title"
       >
-        {data.processTitle}
+        {head(data.processTitle)[0]} <span>{head(data.processTitle)[1]}</span>
       </SectionHead>
       <ol class="rx-steps" data-flow style={`--n:${data.process.length}`}>
         {data.process.map((step, index) => (
@@ -302,7 +298,9 @@ const isInternal = (url: string) => url.startsWith('/');
     <div class="rx-wrap rx-split is-top">
       <div class="rx-reveal">
         <p class="rx-eyebrow">PLATFORM &amp; PROJECT FIT</p>
-        <h2 id="service-decision-title">{data.decisionTitle}</h2>
+        <h2 id="service-decision-title">
+          {head(data.decisionTitle)[0]} <span class="pm-grad">{head(data.decisionTitle)[1]}</span>
+        </h2>
         <div class="rx-prose" style="margin:18px 0 0">
           {data.decisionCopy.map((paragraph) => (
             <p>{paragraph}</p>
@@ -349,7 +347,7 @@ const isInternal = (url: string) => url.startsWith('/');
   <section class="rx-section rx-cloud" aria-labelledby="related-services-title">
     <div class="rx-wrap">
       <SectionHead eyebrow="RELATED SERVICES" lead={data.relatedIntro} id="related-services-title">
-        {data.relatedTitle}
+        {head(data.relatedTitle)[0]} <span>{head(data.relatedTitle)[1]}</span>
       </SectionHead>
       <nav class="rx-grid rx-cols-3" aria-label="Related website services">
         {related.map((item) => (
@@ -383,68 +381,21 @@ const isInternal = (url: string) => url.startsWith('/');
 
   <section class="rx-section" aria-labelledby="service-faq-title">
     <div class="rx-wrap">
-      <SectionHead eyebrow="FREQUENTLY ASKED QUESTIONS" id="service-faq-title">
-        Questions About {data.serviceType}.
-      </SectionHead>
-      <div class="rx-faq">
-        <aside class="rx-aside">
-          <span class="rx-pill">NEED PROJECT GUIDANCE?</span>
-          <h3>Not sure what your project needs yet?</h3>
-          <p>
-            Share your current website, goals and main concerns. I will help you identify a suitable
-            scope and the most practical next step.
-          </p>
-          <ul class="rx-tags">
-            <li>PLATFORM</li>
-            <li>SCOPE</li>
-            <li>RISKS</li>
-          </ul>
-          <a class="rx-btn" href="/contact/">
-            Ask a Project Question
-          </a>
-        </aside>
-        <div class="rx-faq-list">
-          {data.faqs.map((faq, index) => (
-            <details class="rx-details">
-              <summary>
-                <span>
-                  {index + 1}. {faq.question}
-                </span>
-              </summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </div>
+      <FaqBlock
+        faqs={data.faqs.map((faq) => [faq.question, faq.answer])}
+        id="service-faq"
+        title={`${data.serviceType}: common questions`}
+        intro="Straight answers to what clients ask before they start. Not covered here? Ask on a free call."
+      />
     </div>
   </section>
 
   <AuthorCard updated={updated} />
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <p class="rx-eyebrow">READY TO DISCUSS YOUR PROJECT?</p>
-        <h2>{data.ctaTitle}</h2>
-        <p class="rx-lead">{data.ctaCopy}</p>
-        <ConsultSteps />
-        <div class="rx-actions">
-          <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
-            Book a Free Consultation
-          </a>
-          <a class="rx-btn rx-btn-line" href="/contact/">
-            Request a Project Review
-          </a>
-          <a class="rx-btn rx-btn-line" href="/pricing/">
-            View Starting Prices
-          </a>
-        </div>
-        <nav class="rx-cta-links" aria-label="Project resources">
-          <a href="/portfolio/">Portfolio</a>
-          <a href="/case-studies/">Case studies</a>
-          <a href="/insights/">Insights</a>
-        </nav>
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow="READY WHEN YOU ARE"
+    title={ctaLead}
+    highlight={ctaAccent}
+    text={`${data.ctaCopy} Enter your website for a tailored proposal, or book a free call if you are starting from scratch.`}
+  />
 </article>

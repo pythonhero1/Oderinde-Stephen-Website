@@ -1,4 +1,6 @@
 ---
+import ClosingCta from '../premium/ClosingCta.astro';
+import PageHero from '../premium/PageHero.astro';
 import ResponsiveImage from '../content/ResponsiveImage.astro';
 import SectionHead from '../ui/SectionHead.astro';
 import LottieArt from './LottieArt.astro';
@@ -7,45 +9,34 @@ const { posts } = Astro.props;
 ---
 
 <article id="page-entry" class="rx insights-page">
-  <section class="rx-hero">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">INSIGHTS &amp; PRACTICAL GUIDES</p>
-        <h1>
-          Build a Better Website. Make <span>Clearer Digital Decisions.</span>
-        </h1>
-        <p class="rx-lead">
-          Practical guidance on website strategy, platforms, performance and digital systems—written
-          to help businesses make confident decisions before, during and after a project.
-        </p>
-        <div class="rx-actions">
-          <a href="#latest-insights" class="rx-btn">
-            Explore Insights
-          </a>
-          <a href="/contact/" class="rx-btn rx-btn-line">
-            Ask a Project Question
-          </a>
-        </div>
+  <PageHero
+    eyebrow="INSIGHTS & GUIDES"
+    title="Make clearer website decisions,"
+    highlight="before you spend a penny."
+    lead="Practical guides on website strategy, platforms, speed, search and AI answers, written to help you decide with confidence before, during and after a project."
+    primary={['Read the latest', '#latest-insights']}
+    secondary={['Get a proposal', '/proposal/']}
+  >
+    <ul class="pm-chip-row" slot="after" style="margin-top:22px">
+      <li>Clear platform decisions</li>
+      <li>Practical website planning</li>
+      <li>Performance guidance</li>
+      <li>Business-first thinking</li>
+    </ul>
+    <div class="pm-hero-media" slot="media" data-no-tilt>
+      <div class="pm-hero-media__frame">
+        <ResponsiveImage
+          source="insights-hero-badge.jpg"
+          alt="Glossy teal and coral Insights badge"
+          priority={true}
+          sizes="(max-width: 767px) 90vw, (max-width: 1200px) 42vw, 560px"
+        />
       </div>
-      <figure class="rx-hero-visual" data-tilt>
-        <div class="rx-hero-image">
-          <ResponsiveImage
-            source="insights-hero-badge.jpg"
-            alt="Glossy teal and coral Insights badge"
-            priority={true}
-            sizes="(max-width: 767px) 90vw, (max-width: 1200px) 42vw, 560px"
-          />
-        </div>
-      </figure>
+      <span class="pm-hero-media__tag pm-anim-float">
+        <i></i>New guides
+      </span>
     </div>
-    <div class="rx-wrap rx-benefits" aria-label="What the insights cover">
-      <span>Clear platform decisions</span>
-      <span>Practical website planning</span>
-      <span>Performance guidance</span>
-      <span>Business-first thinking</span>
-    </div>
-  </section>
+  </PageHero>
 
   <section class="rx-section" id="latest-insights">
     <div class="rx-wrap">
@@ -53,7 +44,7 @@ const { posts } = Astro.props;
         eyebrow="LATEST INSIGHTS"
         lead="Explore clear, experience-led articles designed to make website and technology decisions easier to understand and act on."
       >
-        Practical Ideas for <span>Better Digital Growth.</span>
+        Practical ideas for <span>a better website.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {posts.map((post, index) => (
@@ -94,32 +85,11 @@ const { posts } = Astro.props;
     </div>
   </section>
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <LottieArt name="rocket" />
-        <p class="rx-eyebrow">READY TO APPLY THESE IDEAS?</p>
-        <h2>
-          Turn Website Insight Into a <span>Practical Next Step.</span>
-        </h2>
-        <p class="rx-lead">
-          If you are planning a new website, redesign, e-commerce store or connected digital system,
-          let’s clarify the right approach for your business.
-        </p>
-        <div class="rx-actions">
-          <a href="/contact/" class="rx-btn">
-            Start Your Project
-          </a>
-          <a href="https://cal.com/oderinde/free" class="rx-btn rx-btn-line">
-            Book a Strategy Call
-          </a>
-        </div>
-        <nav class="rx-cta-links" aria-label="Explore more pages">
-          Explore more: <a href="/">Homepage</a> ·{' '}
-          <a href="/business-website-solutions/">Solutions</a> ·{' '}
-          <a href="/case-studies/">Case Studies</a> · <a href="/portfolio/">Portfolio</a>
-        </nav>
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow="PUT IT INTO PRACTICE"
+    title="Turn what you have read"
+    highlight="into a plan."
+    text="Enter your website for a free, written proposal, or book a call to talk through a new project."
+    id="end-cta-website"
+  />
 </article>

@@ -27,9 +27,9 @@ export async function GET() {
   const text = [
     `# ${site.name}`,
     '',
-    `> ${site.name} is a London-based website developer working with clients worldwide. He designs and builds business websites, online stores and connected digital tools on WordPress, WooCommerce, Shopify, Wix, Squarespace, Framer and more, and handles redesigns, migrations, speed, SEO foundations and workflow automation.`,
+    `> ${site.name} is a website designer and developer working online with business owners, creators and agencies worldwide. He designs and builds business websites, online stores and connected digital tools on WordPress, WooCommerce, Shopify, Wix, Squarespace, Framer and more, and handles redesigns, migrations, white-label builds for agencies, speed, SEO and AI-search foundations and workflow automation.`,
     '',
-    `Contact: ${site.email} · Book a free consultation: ${site.booking}`,
+    `Contact: ${site.email} · Book a free consultation: ${site.booking} · Request a website proposal: ${site.origin}/proposal/`,
     `Profiles: ${site.linkedin} · ${site.upwork} · ${site.fiverr}`,
     '',
     '## Key pages',

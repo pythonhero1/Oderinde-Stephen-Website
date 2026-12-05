@@ -1,4 +1,6 @@
 ---
+import ClosingCta from '../../components/premium/ClosingCta.astro';
+import PageHero from '../../components/premium/PageHero.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import site from '../../config/site.json';
 import SectionHead from '../../components/ui/SectionHead.astro';
@@ -338,64 +340,47 @@ const categories = ['All projects', 'Featured', 'Business', 'E-commerce'];
 ---
 
 <article id="page-entry" class="rx portfolio-page">
-  <section class="rx-hero">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">SELECTED WEBSITE PORTFOLIO</p>
-        <h1>
-          Websites Built for <span>Real Businesses, Brands &amp; Ideas.</span>
-        </h1>
-        <p class="rx-lead">
-          Explore a broad selection of business websites, e-commerce stores, professional service
-          platforms and international projects delivered across different industries.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="#portfolio-library">
-            Explore Portfolio
-          </a>
-          <a class="rx-btn rx-btn-line" href="/case-studies/">
-            View Case Studies
-          </a>
-        </div>
-        <div class="rx-hero-meta">
-          <p class="rx-num">REAL PROJECT STORIES</p>
-          <div class="rx-count" aria-label="52 plus selected website projects">
-            <strong data-portfolio-counter data-target="52" aria-label="52 plus">
-              52+
-            </strong>
-            <span>selected website projects across business and e-commerce</span>
-          </div>
-        </div>
-      </div>
-      <div class="rx-hero-visual">
-        <div class="rx-hero-image">
-          <ResponsiveImage
-            source="case-study-on-blue-and-red-background-scaled.avif"
-            alt="Case study signs presented on a vivid red and blue background"
-            width="2560"
-            height="1920"
-            sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
-            priority
-          />
-        </div>
+  <PageHero
+    eyebrow="PORTFOLIO"
+    title="Websites for real businesses,"
+    highlight="brands and ideas."
+    lead="A wide selection of business websites, online stores and service platforms across many industries and countries. Open any project to visit the live site."
+    primary={['Browse the portfolio', '#portfolio-library']}
+    secondary={['Get a proposal', '/proposal/']}
+  >
+    <div class="rx-hero-meta" slot="after">
+      <p class="rx-num">REAL PROJECT STORIES</p>
+      <div class="rx-count" aria-label="52 plus selected website projects">
+        <strong data-portfolio-counter data-target="52" aria-label="52 plus">
+          52+
+        </strong>
+        <span>selected website projects across business and e-commerce</span>
       </div>
     </div>
-    <div class="rx-wrap rx-benefits" aria-label="Portfolio strengths">
-      <span>Business-first design</span>
-      <span>Responsive development</span>
-      <span>Platform-flexible builds</span>
-      <span>International project experience</span>
+    <div class="pm-hero-media" slot="media" data-no-tilt>
+      <div class="pm-hero-media__frame">
+        <ResponsiveImage
+          source="case-study-on-blue-and-red-background-scaled.avif"
+          alt="Case study signs presented on a vivid red and blue background"
+          width="2560"
+          height="1920"
+          sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
+          priority
+        />
+      </div>
+      <span class="pm-hero-media__tag pm-anim-float">
+        <i></i>Live websites
+      </span>
     </div>
-  </section>
+  </PageHero>
 
   <section class="rx-section" id="portfolio-library">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="THE PORTFOLIO LIBRARY"
-        lead="Filter the collection by project type, open a larger on-page preview, or visit any live website in a new tab."
+        eyebrow="THE LIBRARY"
+        lead="Filter by project type, open a larger preview or visit any live website."
       >
-        Explore <span>Selected Website Projects.</span>
+        Selected <span>website projects.</span>
       </SectionHead>
 
       <div class="st-filters" role="group" aria-label="Filter portfolio projects">
@@ -463,39 +448,13 @@ const categories = ['All projects', 'Featured', 'Business', 'E-commerce'];
     </div>
   </section>
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <p class="rx-eyebrow">READY TO DISCUSS YOUR NEXT PROJECT?</p>
-        <h2>
-          Let’s Turn Your <span>Project Goals</span> Into a Practical Solution.
-        </h2>
-        <p class="rx-lead">
-          Seen a project that reflects your business goals? Whether you're planning a professional
-          website, an e-commerce store or a custom digital solution, let's discuss your requirements
-          and explore the right approach for your business.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/contact/">
-            Start Your Project
-          </a>
-          <a
-            class="rx-btn rx-btn-line"
-            href={site.booking}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Book a Strategy Call
-          </a>
-        </div>
-        <p class="rx-cta-links">
-          Explore more: <a href="/">Homepage</a> ·{' '}
-          <a href="/business-website-solutions/">Business Website Solutions</a> ·{' '}
-          <a href="/case-studies/">Case Studies</a> · <a href="/portfolio/">Portfolio</a>
-        </p>
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow="YOUR PROJECT NEXT"
+    title="Like what you see?"
+    highlight="Let’s plan yours."
+    text="Enter your website for a free, written proposal, or book a call if you are starting from scratch."
+    id="end-cta-website"
+  />
 
   <div class="portfolio-preview-modal" data-portfolio-modal hidden>
     <button

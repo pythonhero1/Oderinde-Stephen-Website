@@ -1,0 +1,810 @@
+---
+// Interactive hero showcase: four tabs (Design, Build, Launch, Grow), each an animated SVG scene.
+// Tabs are radio inputs, so switching works without JavaScript; a small script rotates them until
+// the visitor interacts. All artwork is illustrative and labelled as such.
+const tabs = [
+  [
+    'Design',
+    'Design that earns trust',
+    'Layouts, type and colour planned around what your customers need to see first.',
+  ],
+  [
+    'Build',
+    'Built on the right platform',
+    'WordPress, Shopify, Wix, Framer or custom: clean, editable and fast.',
+  ],
+  [
+    'Launch',
+    'Launched without surprises',
+    'Mobile, speed, tracking and redirects checked before anyone sees it.',
+  ],
+  [
+    'Grow',
+    'Found, chosen and contacted',
+    'Search-ready and answer-ready pages that turn visits into enquiries.',
+  ],
+];
+---
+
+<div class="pm-stage" data-stage>
+  <div class="pm-stage__tabs" role="radiogroup" aria-label="What I do">
+    {tabs.map(([label], index) => (
+      <>
+        <input type="radio" name="pm-stage" id={`stage-${index + 1}`} checked={index === 0} />
+        <label for={`stage-${index + 1}`}>{label}</label>
+      </>
+    ))}
+  </div>
+
+  <div class="pm-stage__frame">
+    <div class="pm-stage__bar" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <span>yourbusiness.com</span>
+      <em class="pm-badge">Illustrative</em>
+    </div>
+    <div class="pm-stage__panels" aria-hidden="true">
+      <!-- 1 · Design -->
+      <div class="pm-stage__panel" data-panel="1">
+        <svg viewBox="0 0 520 380" focusable="false">
+          <defs>
+            <pattern id="hs-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.1" fill="#19253A" fill-opacity=".1"></circle>
+            </pattern>
+            <linearGradient id="hs-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2556CC"></stop>
+              <stop offset=".55" stop-color="#8A7BFF"></stop>
+              <stop offset="1" stop-color="#61E3BA"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="380" fill="url(#hs-dots)"></rect>
+          <rect
+            x="28"
+            y="26"
+            width="330"
+            height="328"
+            rx="18"
+            fill="#fff"
+            stroke="#19253A"
+            stroke-opacity=".08"
+          ></rect>
+          <rect
+            class="pm-anim-wipe"
+            x="52"
+            y="54"
+            width="70"
+            height="10"
+            rx="5"
+            fill="#19253A"
+          ></rect>
+          <rect
+            class="pm-anim-wipe pm-d1"
+            x="250"
+            y="54"
+            width="82"
+            height="10"
+            rx="5"
+            fill="#DDE7FB"
+          ></rect>
+          <rect
+            class="pm-anim-wipe pm-d2"
+            x="52"
+            y="96"
+            width="220"
+            height="22"
+            rx="8"
+            fill="#19253A"
+          ></rect>
+          <rect
+            class="pm-anim-wipe pm-d3"
+            x="52"
+            y="126"
+            width="170"
+            height="22"
+            rx="8"
+            fill="url(#hs-g)"
+          ></rect>
+          <rect
+            class="pm-anim-wipe pm-d4"
+            x="52"
+            y="162"
+            width="240"
+            height="8"
+            rx="4"
+            fill="#C9D7F5"
+          ></rect>
+          <rect
+            class="pm-anim-wipe pm-d4"
+            x="52"
+            y="178"
+            width="196"
+            height="8"
+            rx="4"
+            fill="#DDE7FB"
+          ></rect>
+          <rect
+            class="pm-anim-pop pm-d5"
+            x="52"
+            y="202"
+            width="96"
+            height="30"
+            rx="15"
+            fill="#2556CC"
+          ></rect>
+          <rect
+            class="pm-anim-pop pm-d6"
+            x="156"
+            y="202"
+            width="86"
+            height="30"
+            rx="15"
+            fill="#fff"
+            stroke="#2556CC"
+            stroke-opacity=".4"
+          ></rect>
+          <g class="pm-anim-pop pm-d6">
+            <rect x="52" y="256" width="92" height="74" rx="12" fill="#EEF3FF"></rect>
+            <rect x="152" y="256" width="92" height="74" rx="12" fill="#ECFBF5"></rect>
+            <rect x="252" y="256" width="82" height="74" rx="12" fill="#F1EEFF"></rect>
+            <circle cx="72" cy="278" r="9" fill="#2556CC" fill-opacity=".8"></circle>
+            <circle cx="172" cy="278" r="9" fill="#0F7A5A" fill-opacity=".8"></circle>
+            <circle cx="272" cy="278" r="9" fill="#8A7BFF"></circle>
+            <rect x="64" y="298" width="60" height="6" rx="3" fill="#C9D7F5"></rect>
+            <rect x="164" y="298" width="60" height="6" rx="3" fill="#C9E9DC"></rect>
+            <rect x="264" y="298" width="54" height="6" rx="3" fill="#D8D2FF"></rect>
+          </g>
+          <!-- Palette and type panel -->
+          <g class="pm-anim-pop pm-d3">
+            <rect
+              x="378"
+              y="26"
+              width="118"
+              height="168"
+              rx="16"
+              fill="#fff"
+              stroke="#19253A"
+              stroke-opacity=".08"
+            ></rect>
+            <text
+              x="394"
+              y="52"
+              font-size="11"
+              font-weight="700"
+              fill="#46536B"
+              letter-spacing="1.2"
+            >
+              PALETTE
+            </text>
+            <circle cx="404" cy="76" r="12" fill="#2556CC"></circle>
+            <circle cx="434" cy="76" r="12" fill="#8A7BFF"></circle>
+            <circle cx="464" cy="76" r="12" fill="#61E3BA"></circle>
+            <circle cx="404" cy="106" r="12" fill="#19253A"></circle>
+            <circle
+              cx="434"
+              cy="106"
+              r="12"
+              fill="#F6F8FC"
+              stroke="#19253A"
+              stroke-opacity=".12"
+            ></circle>
+            <circle cx="464" cy="106" r="12" fill="#FFB547"></circle>
+            <text
+              x="394"
+              y="160"
+              font-size="34"
+              font-weight="700"
+              fill="#19253A"
+              font-family="Bricolage Grotesque, Inter, sans-serif"
+            >
+              Aa
+            </text>
+            <rect x="448" y="140" width="34" height="5" rx="2.5" fill="#C9D7F5"></rect>
+            <rect x="448" y="152" width="24" height="5" rx="2.5" fill="#DDE7FB"></rect>
+          </g>
+          <g class="pm-anim-pop pm-d5">
+            <rect x="378" y="210" width="118" height="80" rx="16" fill="#0A1324"></rect>
+            <text
+              x="394"
+              y="236"
+              font-size="11"
+              font-weight="700"
+              fill="#61E3BA"
+              letter-spacing="1.2"
+            >
+              GRID
+            </text>
+            <g fill="#fff" fill-opacity=".14">
+              <rect x="394" y="248" width="20" height="26" rx="4"></rect>
+              <rect x="418" y="248" width="20" height="26" rx="4"></rect>
+              <rect x="442" y="248" width="20" height="26" rx="4"></rect>
+              <rect x="466" y="248" width="14" height="26" rx="4"></rect>
+            </g>
+          </g>
+          <!-- Cursor -->
+          <g class="pm-anim-cursor">
+            <path
+              d="M430 330 l0 -26 l19 18 l-10 1 l6 12 l-5 2 l-6 -12z"
+              fill="#19253A"
+              stroke="#fff"
+              stroke-width="2"
+            ></path>
+            <rect x="452" y="318" width="54" height="22" rx="11" fill="#8A7BFF"></rect>
+            <text x="462" y="333" font-size="11" font-weight="700" fill="#fff">
+              Design
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 2 · Build -->
+      <div class="pm-stage__panel" data-panel="2">
+        <svg viewBox="0 0 520 380" focusable="false">
+          <rect x="26" y="26" width="250" height="328" rx="18" fill="#0A1324"></rect>
+          <circle cx="46" cy="46" r="4" fill="#F87171"></circle>
+          <circle cx="60" cy="46" r="4" fill="#FBBF24"></circle>
+          <circle cx="74" cy="46" r="4" fill="#34D399"></circle>
+          <g>
+            <rect
+              class="pm-anim-wipe"
+              x="46"
+              y="76"
+              width="64"
+              height="7"
+              rx="3.5"
+              fill="#8A7BFF"
+            ></rect>
+            <rect
+              class="pm-anim-wipe pm-d1"
+              x="118"
+              y="76"
+              width="90"
+              height="7"
+              rx="3.5"
+              fill="#568AFF"
+            ></rect>
+            <rect
+              class="pm-anim-wipe pm-d2"
+              x="62"
+              y="96"
+              width="120"
+              height="7"
+              rx="3.5"
+              fill="#61E3BA"
+            ></rect>
+            <rect
+              class="pm-anim-wipe pm-d3"
+              x="62"
+              y="116"
+              width="80"
+              height="7"
+              rx="3.5"
+              fill="#fff"
+              fill-opacity=".35"
+            ></rect>
+            <rect
+              class="pm-anim-wipe pm-d3"
+              x="150"
+              y="116"
+              width="70"
+              height="7"
+              rx="3.5"
+              fill="#FFB547"
+            ></rect>
+            <rect
+              class="pm-anim-wipe pm-d4"
+              x="78"
+              y="136"
+              width="150"
+              height="7"
+              rx="3.5"
+              fill="#fff"
+              fill-opacity=".25"
+            ></rect>
+            <rect
+              class="pm-anim-wipe pm-d5"
+              x="78"
+              y="156"
+              width="100"
+              height="7"
+              rx="3.5"
+              fill="#568AFF"
+            ></rect>
+            <rect
+              class="pm-anim-wipe pm-d5"
+              x="186"
+              y="156"
+              width="40"
+              height="7"
+              rx="3.5"
+              fill="#61E3BA"
+            ></rect>
+            <rect
+              class="pm-anim-wipe pm-d6"
+              x="62"
+              y="176"
+              width="60"
+              height="7"
+              rx="3.5"
+              fill="#8A7BFF"
+            ></rect>
+            <rect
+              class="pm-anim-wipe pm-d7"
+              x="46"
+              y="196"
+              width="40"
+              height="7"
+              rx="3.5"
+              fill="#8A7BFF"
+            ></rect>
+            <rect class="pm-anim-blink" x="92" y="194" width="3" height="12" fill="#61E3BA"></rect>
+          </g>
+          <g class="pm-anim-pop pm-d4">
+            <rect
+              x="46"
+              y="236"
+              width="210"
+              height="96"
+              rx="12"
+              fill="#fff"
+              fill-opacity=".06"
+              stroke="#fff"
+              stroke-opacity=".1"
+            ></rect>
+            <text
+              x="62"
+              y="262"
+              font-size="11"
+              font-weight="700"
+              fill="#61E3BA"
+              letter-spacing="1.2"
+            >
+              BUILD CHECKS
+            </text>
+            <circle cx="68" cy="284" r="7" fill="#61E3BA"></circle>
+            <rect
+              x="84"
+              y="280"
+              width="110"
+              height="7"
+              rx="3.5"
+              fill="#fff"
+              fill-opacity=".4"
+            ></rect>
+            <circle cx="68" cy="308" r="7" fill="#61E3BA"></circle>
+            <rect
+              x="84"
+              y="304"
+              width="140"
+              height="7"
+              rx="3.5"
+              fill="#fff"
+              fill-opacity=".4"
+            ></rect>
+          </g>
+          <!-- Component stack -->
+          <g class="pm-anim-pop pm-d2">
+            <rect
+              x="300"
+              y="36"
+              width="194"
+              height="70"
+              rx="16"
+              fill="#fff"
+              stroke="#19253A"
+              stroke-opacity=".08"
+            ></rect>
+            <rect x="318" y="54" width="34" height="34" rx="10" fill="#EEF3FF"></rect>
+            <path
+              d="M327 71h16M335 63v16"
+              stroke="#2556CC"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            ></path>
+            <rect x="362" y="58" width="96" height="8" rx="4" fill="#19253A"></rect>
+            <rect x="362" y="74" width="70" height="6" rx="3" fill="#C9D7F5"></rect>
+          </g>
+          <g class="pm-anim-pop pm-d4">
+            <rect
+              x="300"
+              y="118"
+              width="194"
+              height="70"
+              rx="16"
+              fill="#fff"
+              stroke="#19253A"
+              stroke-opacity=".08"
+            ></rect>
+            <rect x="318" y="136" width="34" height="34" rx="10" fill="#ECFBF5"></rect>
+            <path
+              d="m327 153 5 5 10-11"
+              fill="none"
+              stroke="#0F7A5A"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+            <rect x="362" y="140" width="80" height="8" rx="4" fill="#19253A"></rect>
+            <rect x="362" y="156" width="104" height="6" rx="3" fill="#C9E9DC"></rect>
+          </g>
+          <g class="pm-anim-pop pm-d6">
+            <rect
+              x="300"
+              y="200"
+              width="194"
+              height="70"
+              rx="16"
+              fill="#fff"
+              stroke="url(#hs-g)"
+              stroke-width="1.5"
+            ></rect>
+            <rect x="318" y="218" width="34" height="34" rx="10" fill="#F1EEFF"></rect>
+            <path
+              d="M326 235h18M326 229h12M326 241h8"
+              stroke="#4A3FD0"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            ></path>
+            <rect x="362" y="222" width="92" height="8" rx="4" fill="#19253A"></rect>
+            <rect x="362" y="238" width="60" height="6" rx="3" fill="#D8D2FF"></rect>
+          </g>
+          <g class="pm-anim-pop pm-d8" font-size="11.5" font-weight="650">
+            <rect x="300" y="290" width="86" height="28" rx="14" fill="#EEF3FF"></rect>
+            <text x="314" y="308" fill="#2556CC">
+              WordPress
+            </text>
+            <rect x="394" y="290" width="70" height="28" rx="14" fill="#ECFBF5"></rect>
+            <text x="408" y="308" fill="#0F7A5A">
+              Shopify
+            </text>
+            <rect x="300" y="326" width="56" height="28" rx="14" fill="#F1EEFF"></rect>
+            <text x="318" y="344" fill="#4A3FD0">
+              Wix
+            </text>
+            <rect x="364" y="326" width="70" height="28" rx="14" fill="#FFF4E0"></rect>
+            <text x="378" y="344" fill="#9A5B00">
+              Framer
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 3 · Launch -->
+      <div class="pm-stage__panel" data-panel="3">
+        <svg viewBox="0 0 520 380" focusable="false">
+          <rect
+            x="26"
+            y="40"
+            width="300"
+            height="250"
+            rx="18"
+            fill="#fff"
+            stroke="#19253A"
+            stroke-opacity=".08"
+          ></rect>
+          <rect x="26" y="40" width="300" height="30" rx="18" fill="#F3F6FD"></rect>
+          <rect x="48" y="90" width="150" height="14" rx="7" fill="#19253A"></rect>
+          <rect x="48" y="112" width="110" height="14" rx="7" fill="url(#hs-g)"></rect>
+          <rect x="48" y="138" width="180" height="7" rx="3.5" fill="#C9D7F5"></rect>
+          <rect x="48" y="152" width="150" height="7" rx="3.5" fill="#DDE7FB"></rect>
+          <rect x="48" y="172" width="80" height="24" rx="12" fill="#2556CC"></rect>
+          <rect x="48" y="214" width="80" height="56" rx="10" fill="#EEF3FF"></rect>
+          <rect x="136" y="214" width="80" height="56" rx="10" fill="#ECFBF5"></rect>
+          <rect x="224" y="214" width="80" height="56" rx="10" fill="#F1EEFF"></rect>
+          <!-- Phone -->
+          <g class="pm-anim-float">
+            <rect x="268" y="120" width="104" height="200" rx="20" fill="#0A1324"></rect>
+            <rect x="276" y="132" width="88" height="176" rx="14" fill="#fff"></rect>
+            <rect x="286" y="150" width="60" height="8" rx="4" fill="#19253A"></rect>
+            <rect x="286" y="164" width="44" height="8" rx="4" fill="#8A7BFF"></rect>
+            <rect x="286" y="182" width="68" height="5" rx="2.5" fill="#C9D7F5"></rect>
+            <rect x="286" y="192" width="56" height="5" rx="2.5" fill="#DDE7FB"></rect>
+            <rect x="286" y="206" width="46" height="16" rx="8" fill="#2556CC"></rect>
+            <rect x="286" y="232" width="68" height="60" rx="10" fill="#EEF3FF"></rect>
+          </g>
+          <!-- Speed ring -->
+          <g transform="translate(440 110)">
+            <circle r="52" fill="#fff" stroke="#19253A" stroke-opacity=".06"></circle>
+            <circle r="40" fill="none" stroke="#E3ECFF" stroke-width="10"></circle>
+            <circle
+              class="pm-anim-draw"
+              r="40"
+              fill="none"
+              stroke="#0F7A5A"
+              stroke-width="10"
+              stroke-linecap="round"
+              pathLength="1"
+              transform="rotate(-90)"
+              style="stroke-dasharray:.92 1"
+            ></circle>
+            <text y="2" text-anchor="middle" font-size="15" font-weight="700" fill="#19253A">
+              Fast
+            </text>
+            <text y="18" text-anchor="middle" font-size="9.5" fill="#46536B">
+              page speed
+            </text>
+          </g>
+          <g font-size="12" font-weight="650" fill="#19253A">
+            <g class="pm-anim-pop pm-d2">
+              <rect
+                x="390"
+                y="186"
+                width="110"
+                height="30"
+                rx="15"
+                fill="#fff"
+                stroke="#19253A"
+                stroke-opacity=".08"
+              ></rect>
+              <circle cx="406" cy="201" r="7" fill="#0F7A5A"></circle>
+              <text x="420" y="205">
+                Mobile ready
+              </text>
+            </g>
+            <g class="pm-anim-pop pm-d4">
+              <rect
+                x="390"
+                y="224"
+                width="110"
+                height="30"
+                rx="15"
+                fill="#fff"
+                stroke="#19253A"
+                stroke-opacity=".08"
+              ></rect>
+              <circle cx="406" cy="239" r="7" fill="#0F7A5A"></circle>
+              <text x="420" y="243">
+                Tracking set
+              </text>
+            </g>
+            <g class="pm-anim-pop pm-d6">
+              <rect
+                x="390"
+                y="262"
+                width="110"
+                height="30"
+                rx="15"
+                fill="#fff"
+                stroke="#19253A"
+                stroke-opacity=".08"
+              ></rect>
+              <circle cx="406" cy="277" r="7" fill="#0F7A5A"></circle>
+              <text x="420" y="281">
+                Redirects ok
+              </text>
+            </g>
+            <g class="pm-anim-pop pm-d8">
+              <rect x="390" y="300" width="110" height="30" rx="15" fill="#0A1324"></rect>
+              <circle cx="406" cy="315" r="7" fill="#61E3BA" class="pm-anim-pulse"></circle>
+              <text x="420" y="319" fill="#fff">
+                Live
+              </text>
+            </g>
+          </g>
+          <path
+            d="M60 340 C 160 330, 260 350, 380 316"
+            fill="none"
+            stroke="#2556CC"
+            stroke-opacity=".35"
+            stroke-width="1.6"
+            stroke-dasharray="4 6"
+            class="pm-anim-dash"
+          ></path>
+        </svg>
+      </div>
+
+      <!-- 4 · Grow -->
+      <div class="pm-stage__panel" data-panel="4">
+        <svg viewBox="0 0 520 380" focusable="false">
+          <rect
+            x="26"
+            y="26"
+            width="296"
+            height="166"
+            rx="18"
+            fill="#fff"
+            stroke="#19253A"
+            stroke-opacity=".08"
+          ></rect>
+          <rect
+            x="44"
+            y="44"
+            width="200"
+            height="26"
+            rx="13"
+            fill="#F3F6FD"
+            stroke="#2556CC"
+            stroke-opacity=".2"
+          ></rect>
+          <circle cx="60" cy="57" r="5.5" fill="none" stroke="#2556CC" stroke-width="2"></circle>
+          <path d="m64 61 4 4" stroke="#2556CC" stroke-width="2" stroke-linecap="round"></path>
+          <rect
+            class="pm-anim-wipe"
+            x="76"
+            y="52"
+            width="110"
+            height="10"
+            rx="5"
+            fill="#C9D7F5"
+          ></rect>
+          <g class="pm-anim-pop pm-d2">
+            <rect
+              x="44"
+              y="84"
+              width="260"
+              height="48"
+              rx="12"
+              fill="#ECFBF5"
+              stroke="#0F7A5A"
+              stroke-opacity=".35"
+            ></rect>
+            <text x="58" y="102" font-size="10.5" fill="#0F7A5A">
+              yourbusiness.com › services
+            </text>
+            <rect x="58" y="110" width="170" height="9" rx="4.5" fill="#2556CC"></rect>
+            <text x="262" y="102" font-size="10" font-weight="700" fill="#0F7A5A">
+              Your page
+            </text>
+          </g>
+          <rect x="44" y="142" width="260" height="34" rx="12" fill="#F6F8FC"></rect>
+          <rect x="58" y="152" width="130" height="6" rx="3" fill="#DDE7FB"></rect>
+          <rect x="58" y="164" width="90" height="5" rx="2.5" fill="#E8EEF9"></rect>
+          <!-- AI answer -->
+          <g class="pm-anim-pop pm-d4">
+            <rect x="338" y="26" width="160" height="166" rx="18" fill="#0A1324"></rect>
+            <text
+              x="354"
+              y="52"
+              font-size="10.5"
+              font-weight="700"
+              fill="#61E3BA"
+              letter-spacing="1.1"
+            >
+              AI ANSWER
+            </text>
+            <rect
+              x="354"
+              y="66"
+              width="128"
+              height="6"
+              rx="3"
+              fill="#fff"
+              fill-opacity=".45"
+            ></rect>
+            <rect x="354" y="78" width="112" height="6" rx="3" fill="#fff" fill-opacity=".3"></rect>
+            <rect x="354" y="90" width="120" height="6" rx="3" fill="#fff" fill-opacity=".3"></rect>
+            <rect x="354" y="102" width="84" height="6" rx="3" fill="#fff" fill-opacity=".3"></rect>
+            <rect
+              x="354"
+              y="122"
+              width="120"
+              height="22"
+              rx="11"
+              fill="#61E3BA"
+              fill-opacity=".18"
+            ></rect>
+            <circle cx="366" cy="133" r="5" fill="#61E3BA"></circle>
+            <text x="376" y="137" font-size="10" font-weight="650" fill="#61E3BA">
+              yourbusiness.com
+            </text>
+            <rect
+              x="354"
+              y="156"
+              width="64"
+              height="6"
+              rx="3"
+              fill="#8A7BFF"
+              fill-opacity=".7"
+            ></rect>
+          </g>
+          <!-- Enquiries chart -->
+          <rect
+            x="26"
+            y="206"
+            width="472"
+            height="148"
+            rx="18"
+            fill="#fff"
+            stroke="#19253A"
+            stroke-opacity=".08"
+          ></rect>
+          <text x="46" y="232" font-size="11.5" font-weight="650" fill="#46536B">
+            Enquiries · illustrative
+          </text>
+          <g stroke="#19253A" stroke-opacity=".06" stroke-dasharray="3 5">
+            <path d="M46 262h430M46 292h430M46 322h430"></path>
+          </g>
+          <g fill="#DDE7FB">
+            <rect class="pm-anim-rise" x="64" y="300" width="26" height="36" rx="6"></rect>
+            <rect class="pm-anim-rise pm-d1" x="124" y="290" width="26" height="46" rx="6"></rect>
+            <rect class="pm-anim-rise pm-d2" x="184" y="296" width="26" height="40" rx="6"></rect>
+            <rect class="pm-anim-rise pm-d3" x="244" y="276" width="26" height="60" rx="6"></rect>
+            <rect class="pm-anim-rise pm-d4" x="304" y="266" width="26" height="70" rx="6"></rect>
+            <rect class="pm-anim-rise pm-d5" x="364" y="254" width="26" height="82" rx="6"></rect>
+          </g>
+          <rect
+            class="pm-anim-rise pm-d6"
+            x="424"
+            y="236"
+            width="26"
+            height="100"
+            rx="6"
+            fill="url(#hs-g)"
+          ></rect>
+          <path
+            class="pm-anim-draw"
+            pathLength="1"
+            d="M77 304 L137 290 L197 298 L257 276 L317 262 L377 250 L437 234"
+            fill="none"
+            stroke="#2556CC"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <circle
+            class="pm-anim-pulse"
+            cx="437"
+            cy="234"
+            r="7"
+            fill="#fff"
+            stroke="#2556CC"
+            stroke-width="3"
+          ></circle>
+          <g class="pm-anim-pop pm-d7">
+            <rect x="300" y="208" width="128" height="32" rx="16" fill="#0A1324"></rect>
+            <circle cx="318" cy="224" r="7" fill="#61E3BA"></circle>
+            <text x="332" y="228" font-size="11.5" font-weight="650" fill="#fff">
+              New enquiry
+            </text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="pm-stage__float is-a" aria-hidden="true">
+    <span class="pm-tick">
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        <path
+          d="m3.5 8.4 3 3 6-6.4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </span>
+    <span>
+      <b>Reviewed by a person</b>
+      <small>Not an automated score</small>
+    </span>
+  </div>
+
+  <div class="pm-stage__caption">
+    {tabs.map(([, title, text], index) => (
+      <p data-caption={index + 1}>
+        <strong>{title}</strong>
+        {text}
+      </p>
+    ))}
+  </div>
+</div>
+
+<script>
+  // Rotate the tabs until the visitor takes over. Stops for reduced motion or paused motion.
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  const radios = stage ? [...stage.querySelectorAll<HTMLInputElement>('input[type=radio]')] : [];
+  if (stage && radios.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let timer = 0;
+    const stop = () => clearInterval(timer);
+    timer = window.setInterval(() => {
+      if (document.documentElement.classList.contains('motion-off') || stage.matches(':hover'))
+        return;
+      const next = (radios.findIndex((radio) => radio.checked) + 1) % radios.length;
+      radios[next].checked = true;
+    }, 6500);
+    stage.addEventListener('pointerdown', stop, { once: true });
+    stage.addEventListener('keydown', stop, { once: true });
+  }
+</script>

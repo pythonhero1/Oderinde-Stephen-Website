@@ -10,6 +10,11 @@ const inGroup = (group: ServiceLink['group']): NavLink[] =>
 export const websiteLinks: NavLink[] = [
   { label: 'Business website development', href: '/business-website-development/' },
   ...inGroup('websites'),
+  {
+    label: 'White-label for agencies',
+    href: '/white-label-website-development/',
+    note: 'Builds delivered under your brand',
+  },
 ];
 export const systemLinks = inGroup('systems');
 export const platformLinks = inGroup('platforms');
@@ -28,8 +33,9 @@ export const workLinks: NavLink[] = [
 ];
 export const aboutLinks: NavLink[] = [
   { label: 'About Stephen', href: '/about/', note: 'Who you will work with' },
-  { label: 'How I Work', href: '/how-i-work/', note: 'Four steps from idea to launch' },
+  { label: 'How I Work', href: '/how-i-work/', note: 'Five steps from idea to launch' },
   { label: 'FAQ', href: '/faq/', note: 'Quick answers' },
+  { label: 'Get a Proposal', href: '/proposal/', note: 'Free review and a fixed price' },
 ];
 export const insightLinks: NavLink[] = [
   { label: 'All Insights', href: '/insights/', note: 'Helpful website guides' },
@@ -58,10 +64,19 @@ export const policyLinks: NavLink[] = [
   { label: 'Sitemap', href: '/sitemap/' },
 ];
 
+export type MenuFeature = {
+  title: string;
+  body: string;
+  link: string;
+  art: 'grid' | 'work' | 'person' | 'guide';
+};
 export type MenuItem = {
   label: string;
   href: string;
   columns?: { title: string; links: NavLink[] }[];
+  /** Compact chip row under the columns (platform guides in the Solutions menu). */
+  chips?: { title: string; href: string; links: NavLink[] };
+  feature?: MenuFeature;
 };
 export const mainMenu: MenuItem[] = [
   { label: 'Home', href: '/' },
@@ -71,17 +86,53 @@ export const mainMenu: MenuItem[] = [
     columns: [
       { title: 'Websites', links: websiteLinks },
       { title: 'Business systems', links: systemLinks },
-      { title: 'Platforms', links: platformLinks },
+      { title: 'Platform development', links: platformLinks },
     ],
+    chips: {
+      title: 'Platform guides',
+      href: '/platforms/',
+      links: platformGuideLinks.map(({ label, href }) => ({ label, href })),
+    },
+    feature: {
+      title: 'Websites, stores & systems',
+      body: 'Planned around your goal and built on the platform that fits it.',
+      link: 'All solutions',
+      art: 'grid',
+    },
   },
-  { label: 'Platforms', href: '/platforms/', columns: platformGuideColumns },
   {
     label: 'Work',
     href: '/case-studies/',
     columns: [{ title: 'Real projects', links: workLinks }],
+    feature: {
+      title: 'Real projects',
+      body: 'Case studies, live websites and what clients said afterwards.',
+      link: 'See the case studies',
+      art: 'work',
+    },
   },
   { label: 'Pricing', href: '/pricing/' },
-  { label: 'About', href: '/about/', columns: [{ title: 'Get to know me', links: aboutLinks }] },
-  { label: 'Insights', href: '/insights/', columns: [{ title: 'Learn', links: insightLinks }] },
+  {
+    label: 'About',
+    href: '/about/',
+    columns: [{ title: 'Get to know me', links: aboutLinks }],
+    feature: {
+      title: 'Work with me directly',
+      body: 'One developer from the first call to launch day and beyond.',
+      link: 'About Stephen',
+      art: 'person',
+    },
+  },
+  {
+    label: 'Insights',
+    href: '/insights/',
+    columns: [{ title: 'Learn', links: insightLinks }],
+    feature: {
+      title: 'Guides & checklists',
+      body: 'Plain-language advice to read before you spend on a website.',
+      link: 'All insights',
+      art: 'guide',
+    },
+  },
   { label: 'Contact', href: '/contact/' },
 ];

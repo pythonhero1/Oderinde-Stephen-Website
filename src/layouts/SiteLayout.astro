@@ -10,6 +10,7 @@ import enhanceStyles from '../styles/enhance.css?url';
 import preferencesStyles from '../styles/preferences.css?url';
 import designStyles from '../styles/rx.css?url';
 import themeStyles from '../styles/theme.css?url';
+import premiumStyles from '../styles/premium.css?url';
 const { page, stylesheet, bodyClass } = Astro.props;
 ---
 
@@ -41,6 +42,7 @@ const { page, stylesheet, bodyClass } = Astro.props;
     <link rel="stylesheet" href={enhanceStyles} />
     <link rel="stylesheet" href={designStyles} />
     <link rel="stylesheet" href={themeStyles} />
+    <link rel="stylesheet" href={premiumStyles} />
   </head>
   <body class={bodyClass}>
     <div id="page-top">

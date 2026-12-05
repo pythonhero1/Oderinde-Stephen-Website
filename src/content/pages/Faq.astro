@@ -1,104 +1,56 @@
 ---
-import LottieArt from '../../components/site/LottieArt.astro';
-import PageCta from '../../components/site/PageCta.astro';
+// FAQ hub. Questions come from src/data/faqs.ts, the same source as the FAQPage structured data.
+import PageHero from '../../components/premium/PageHero.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
+import ClosingCta from '../../components/premium/ClosingCta.astro';
+import { faqGroups } from '../../data/faqs';
 
-const groups = [
-  [
-    'Getting started',
-    [
-      [
-        'What do you need from me first?',
-        'A short note about your business, your goal and your current website is enough to begin.',
-      ],
-      [
-        'Can I contact you before my plan is ready?',
-        'Yes. I can help you turn a rough idea into a clear list of needs.',
-      ],
-      [
-        'Do you work with clients outside the UK?',
-        'Yes. I am based in London and work online with clients in many countries.',
-      ],
-    ],
-  ],
-  [
-    'Cost and time',
-    [
-      [
-        'How much does a website cost?',
-        'Business websites start from £450, online stores from £250, redesigns from £400 and custom digital systems from £700. Your quote depends on the work needed.',
-      ],
-      [
-        'Are there extra costs?',
-        'There may be fees for a domain, hosting, apps or paid plugins. I list known costs in your quote.',
-      ],
-      [
-        'How long will my project take?',
-        'It depends on size, content and feedback. I give you a schedule after I understand the work.',
-      ],
-    ],
-  ],
-  [
-    'Design and platforms',
-    [
-      [
-        'Which platform should I use?',
-        'The right choice depends on what you sell, how you edit the site and what it must connect to. I explain the best options.',
-      ],
-      [
-        'Will my website work on phones?',
-        'Yes. Phone, tablet and desktop layouts are part of the build.',
-      ],
-      ['Can I edit the website myself?', 'Yes. I show you how to update the parts you need.'],
-    ],
-  ],
-  [
-    'After launch',
-    [
-      ['Do you offer support?', 'Yes. You can ask for a single fix or regular website care.'],
-      [
-        'Will my site appear on Google?',
-        'I prepare the pages so search engines can read them. No one can promise a fixed position.',
-      ],
-      [
-        'Who owns the website?',
-        'The ownership details are set out in your written quote. Your domain and main accounts should be in your name.',
-      ],
-    ],
-  ],
-] as const;
+const intros: Record<string, string> = {
+  'Getting started': 'What to send, how to begin and how working online together runs.',
+  'Cost and time': 'Starting prices, what is included and how schedules are set.',
+  'Design and platforms': 'Choosing a platform, phone layouts and editing the site yourself.',
+  'After launch': 'Support, search visibility and who owns what.',
+};
+const slug = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, '-');
 ---
 
-<article id="page-entry" class="rx platform-service-page">
-  <section class="rx-hero rx-hero-center">
+<div class="rx">
+  <PageHero
+    eyebrow="FREQUENTLY ASKED QUESTIONS"
+    title="Straight answers"
+    highlight="before you start."
+    lead="Short, direct answers about cost, timing, platforms, ownership and support. If your question is not here, book a free call or request a proposal and ask me directly."
+    art="questions"
+  />
+
+  <nav class="rx-section is-tight" aria-label="FAQ topics" style="padding-top:0">
     <div class="rx-wrap">
-      <div class="rx-hero-copy">
-        <LottieArt name="discover" />
-        <p class="rx-eyebrow">FREQUENTLY ASKED QUESTIONS</p>
-        <h1>
-          Clear Answers Before <span>You Begin.</span>
-        </h1>
-        <p class="rx-lead">Open a question to see a short answer.</p>
-      </div>
+      <ul class="pm-chip-row">
+        {faqGroups.map(([title]) => (
+          <li>
+            <a href={`#${slug(title)}-title`}>{title}</a>
+          </li>
+        ))}
+      </ul>
     </div>
-  </section>
-  {groups.map(([title, items], index) => (
-    <section class:list={['rx-section', { 'rx-cloud': index % 2 === 0 }]}>
-      <div class="rx-wrap rx-faq">
-        <div class="st-faq-title">
-          <h2>{title}</h2>
-        </div>
-        <div class="rx-faq-list">
-          {items.map(([question, answer]) => (
-            <details class="rx-details">
-              <summary>
-                <span>{question}</span>
-              </summary>
-              <p>{answer}</p>
-            </details>
-          ))}
-        </div>
+  </nav>
+
+  {faqGroups.map(([title, faqs], index) => (
+    <section
+      class:list={['rx-section', { 'rx-cloud': index % 2 === 0 }]}
+      aria-labelledby={`${slug(title)}-title`}
+    >
+      <div class="rx-wrap">
+        <FaqBlock faqs={faqs} id={slug(title)} title={title} intro={intros[title] ?? ''} />
       </div>
     </section>
   ))}
-  <PageCta title="Still have a question? Ask me directly." />
-</article>
+
+  <ClosingCta
+    eyebrow="STILL WONDERING?"
+    title="Ask about your own project,"
+    highlight="not a general one."
+    text="Enter your website for a free proposal, or book a short call and ask anything."
+    id="faq-cta-website"
+  />
+</div>

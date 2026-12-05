@@ -1,4 +1,5 @@
 ---
+import PageHero from '../../components/premium/PageHero.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import PageCta from '../../components/site/PageCta.astro';
 
@@ -19,22 +20,16 @@ const checks = [
 ---
 
 <article id="page-entry" class="rx platform-service-page">
-  <section class="rx-hero rx-hero-center">
-    <div class="rx-wrap">
-      <div class="rx-hero-copy">
-        <LottieArt name="portal" />
-        <p class="rx-eyebrow">FREE 12-POINT CHECKLIST</p>
-        <h1>
-          How Ready Is <span>Your Website?</span>
-        </h1>
-        <p class="rx-lead">
-          Tick what your website already does well. Your score updates as you go. Your answers stay
-          on this page and are not sent to anyone.
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="rx-section rx-cloud">
+  <PageHero
+    eyebrow="FREE 12-POINT CHECKLIST"
+    title="How ready is"
+    highlight="your website?"
+    lead="Tick what your website already does well and your score updates as you go. Your answers stay on this page and are not sent to anyone."
+    art="shield"
+    primary={['Start the checklist', '#checklist']}
+    secondary={['Get a full proposal', '/proposal/']}
+  />
+  <section class="rx-section rx-cloud" id="checklist">
     <form class="rx-wrap st-check-layout" data-checklist>
       <ol class="st-check-list">
         {checks.map(([title, text]) => (

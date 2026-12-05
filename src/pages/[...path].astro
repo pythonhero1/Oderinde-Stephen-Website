@@ -155,7 +155,13 @@ const sectionCount = page.headings?.filter((heading) => heading.depth === 2).len
       <div class="tm-article-body">
         <div class="rx-wrap tm-article-grid">
           <aside class="tm-article-rail">
-            <ArticleToc headings={page.headings} minutes={page.readingTime} />
+            <div class="tm-rail-stick">
+              <ArticleToc headings={page.headings} minutes={page.readingTime} />
+              <div class="tm-partners">
+                <p class="tm-partners__label">Recommended partners</p>
+                <RankingfyPromo compact />
+              </div>
+            </div>
           </aside>
           <div class="tm-article-main" data-article-body>
             <div class="rx-prose insight-article-content tm-prose">
@@ -169,11 +175,13 @@ const sectionCount = page.headings?.filter((heading) => heading.depth === 2).len
                   Turn the ideas in this article into a clear, practical plan for your business.
                 </p>
               </div>
-              <a class="rx-btn" href="/contact/">
-                Discuss your project
+              <a class="rx-btn" href="/proposal/">
+                Get a proposal
               </a>
             </section>
-            <RankingfyPromo />
+            <div class="tm-partners-m">
+              <RankingfyPromo />
+            </div>
           </div>
         </div>
       </div>
@@ -210,6 +218,6 @@ const sectionCount = page.headings?.filter((heading) => heading.depth === 2).len
   ) : page.type === 'collection' ? (
     <Insights posts={posts} />
   ) : (
-    <Component />
+    <Component posts={posts} page={page} />
   )}
 </SiteLayout>

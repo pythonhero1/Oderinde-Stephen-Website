@@ -1,10 +1,12 @@
 ---
+import ClosingCta from '../../components/premium/ClosingCta.astro';
 import site from '../../config/site.json';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import ContactForm from '../../components/site/ContactForm.astro';
 import Accordion from '../../components/content/Accordion.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
+import PageHero from '../../components/premium/PageHero.astro';
 
 const googleProfile =
   'https://www.google.com/search?kgmid=/g/11zzmz2_dk&hl=en-GB&q=Oderinde+Stephen+Web+%26+Digital+Solutions';
@@ -111,47 +113,21 @@ const explore = [
 ---
 
 <article id="page-entry" class="rx contact-page">
-  <section class="rx-hero">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">LET'S BUILD SOMETHING MEANINGFUL</p>
-        <h1>
-          Have a <span>Website or Digital Project</span> in Mind? Let's Talk.
-        </h1>
-        <p class="rx-lead">
-          Whether you need a professional business website, an online store, a redesign or a custom
-          digital solution, tell me what you're planning. I'll help you explore a practical approach
-          based on your goals.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/about/">
-            Learn More About Me
-          </a>
-          <a class="rx-btn rx-btn-line" href={site.booking}>
-            Book a Strategy Call
-          </a>
-        </div>
-      </div>
-      <div class="rx-hero-visual">
-        <div class="rx-hero-image">
-          <ResponsiveImage
-            source="Contact-Me.avif"
-            title="Contact Me"
-            width="1448"
-            height="1086"
-            sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
-            priority
-          />
-        </div>
-      </div>
-    </div>
-    <div class="rx-wrap rx-benefits">
+  <PageHero
+    eyebrow="CONTACT"
+    title="Three ways to start,"
+    highlight="pick the one that suits you."
+    lead="Already have a website? Enter it for a free, written proposal. Starting from scratch? Book a free call. Prefer to write? Use the project form below and I will reply by email."
+    art="chat"
+    form
+    secondary={['Starting from scratch? Book a free call', site.booking]}
+  >
+    <ul class="pm-chip-row" slot="after" style="margin-top:22px">
       {benefits.map((benefit) => (
-        <span>{benefit}</span>
+        <li>{benefit}</li>
       ))}
-    </div>
-  </section>
+    </ul>
+  </PageHero>
 
   <section class="rx-section" id="project-form">
     <div class="rx-wrap rx-split is-top">
@@ -162,7 +138,7 @@ const explore = [
       <div class="rx-form-side rx-reveal">
         <p class="rx-eyebrow">PROJECT ENQUIRY</p>
         <h2>
-          Tell Me About <span>Your Project.</span>
+          Tell me about <span>your project.</span>
         </h2>
         <p class="rx-lead">
           Share a few details about your website or digital project, including the services you
@@ -189,17 +165,17 @@ const explore = [
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="DIRECT CONTACT & PROFESSIONAL PROFILES"
-        lead="Connect with Oderinde Stephen Web & Digital Solutions for business website development, WordPress projects, e-commerce, website redesigns and custom digital solutions. Choose the contact method that works best for you, or explore my professional profiles."
+        eyebrow="OTHER WAYS TO REACH ME"
+        lead="Email, phone, a booked call or my professional profiles: use whichever suits you."
       >
-        Choose How You’d Like to <span>Connect.</span>
+        Choose how <span>to connect.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3 rx-connect">
         <div class="rx-card rx-reveal">
           <span class="rx-icon is-big">
             <LottieArt name="chat" />
           </span>
-          <h3>Email Your Project Brief</h3>
+          <h3>Email your project brief</h3>
           <p>
             Share your goals, current website and the features you need. Email is ideal for a
             detailed brief.
@@ -239,7 +215,7 @@ const explore = [
           <h3>Google Business Profile</h3>
           <p>
             Find Oderinde Stephen Web & Digital Solutions on Google, including business information
-            and its listed location in London, United Kingdom.
+            and reviews.
           </p>
           <a class="rx-link" href={googleProfile} target="_blank" rel="noopener noreferrer">
             Open Google Business Profile
@@ -279,10 +255,10 @@ const explore = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="AFTER YOU REACH OUT"
-        lead="Once you submit your enquiry, I'll review your project details, clarify any questions and discuss the most suitable next steps. Here's what you can generally expect when starting a website or digital development project."
+        eyebrow="AFTER YOU GET IN TOUCH"
+        lead="What happens once your message or proposal request arrives."
       >
-        What Happens <span>After You Contact Me?</span>
+        What happens <span>next.</span>
       </SectionHead>
       <ol class="rx-steps" data-flow style="--n:3">
         {steps.map(([tag, title, text, art], index) => (
@@ -303,10 +279,10 @@ const explore = [
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="CONTACT QUESTIONS"
-        lead="Find answers to common questions about project enquiries, website development, timelines and working together before you get in touch."
+        eyebrow="QUESTIONS"
+        lead="About enquiries, timelines and working together online."
       >
-        Questions Before <span>Getting Started?</span>
+        Questions before <span>you start?</span>
       </SectionHead>
       <div class="rx-faq">
         <aside class="rx-aside">
@@ -342,10 +318,10 @@ const explore = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="EXPLORE RELATED SERVICES"
-        lead="Explore my services to understand the options available for your website or digital project."
+        eyebrow="SERVICES"
+        lead="An overview of what I build, to help you describe what you need."
       >
-        Find the Right <span>Digital Solution.</span>
+        Find the right <span>solution.</span>
       </SectionHead>
       <div class="rx-center" style="margin-top:0">
         <a class="rx-btn rx-btn-line" href="/business-website-solutions/">
@@ -364,16 +340,15 @@ const explore = [
   <section class="rx-section rx-sky">
     <div class="rx-wrap rx-split is-top">
       <div class="rx-reveal">
-        <p class="rx-eyebrow">WORKING TOGETHER ACROSS REGIONS</p>
+        <p class="rx-eyebrow">WORKING WITH CLIENTS WORLDWIDE</p>
         <h2>
-          Professional <span>Website Development</span> for Businesses Worldwide.
+          Website development for <span>clients worldwide.</span>
         </h2>
         <p class="rx-lead" style="margin-top:18px">
           Oderinde Stephen Web & Digital Solutions provides website development, e-commerce
-          solutions, website redesigns and digital services for businesses in the United Kingdom,
-          Europe, the United States, Canada, Australia and beyond. Based in London, the business
-          collaborates remotely with clients to plan, develop and deliver digital projects tailored
-          to their goals.
+          solutions, website redesigns, white-label builds and digital services for business owners,
+          individuals and agencies in any country. Every project is planned, built and delivered
+          online, with calls arranged around your time zone.
         </p>
       </div>
       <div class="rx-grid">
@@ -398,10 +373,10 @@ const explore = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="EXPLORE SERVICES & SELECTED WORK"
-        lead="Not sure what your project needs? Review my services and project examples to understand the options before submitting an enquiry."
+        eyebrow="BEFORE YOU ENQUIRE"
+        lead="See the services and real projects before you send your message."
       >
-        Explore the <span>Right Solution</span> Before You Enquire.
+        See the work <span>before you write.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {explore.map(([title, text, href, link, art]) => (
@@ -420,33 +395,11 @@ const explore = [
     </div>
   </section>
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <LottieArt name="rocket" />
-        <p class="rx-eyebrow">LET’S DISCUSS YOUR NEXT PROJECT</p>
-        <h2>
-          Ready to Turn Your <span>Project Idea</span> Into Reality?
-        </h2>
-        <p class="rx-lead">
-          Whether you're planning a business website, an e-commerce store or a custom digital
-          solution, let's discuss your goals and explore the right approach. Share your project
-          details or book a strategy call to get started.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/contact/">
-            Start Your Project
-          </a>
-          <a class="rx-btn rx-btn-line" href={site.booking}>
-            Book a Strategy Call
-          </a>
-        </div>
-        <p class="rx-cta-links">
-          Explore more: <a href="/">Homepage</a> ·{' '}
-          <a href="/business-website-solutions/">Business Website Solutions</a> ·{' '}
-          <a href="/case-studies/">Case Studies</a> · <a href="/portfolio/">Portfolio</a>
-        </p>
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow="NOT SURE WHERE TO START?"
+    title="Send your website,"
+    highlight="get a written proposal."
+    text="The fastest way to a clear scope and a fixed price. Free and with no obligation."
+    id="end-cta-website"
+  />
 </article>

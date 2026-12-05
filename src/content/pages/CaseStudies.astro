@@ -1,4 +1,6 @@
 ---
+import ClosingCta from '../../components/premium/ClosingCta.astro';
+import PageHero from '../../components/premium/PageHero.astro';
 import ProjectCount from '../../components/site/ProjectCount.astro';
 import site from '../../config/site.json';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
@@ -191,60 +193,42 @@ const explore = [
 ---
 
 <article id="page-entry" class="rx case-studies-page">
-  <section class="rx-hero">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">CASE STUDIES &amp; CLIENT PROJECTS</p>
-        <h1>
-          Real <span>Website &amp; Digital Project Case Studies</span> Built Around Business Goals.
-        </h1>
-        <p class="rx-lead">
-          Explore website development, e-commerce, redesign and digital solution projects from
-          Oderinde Stephen Web &amp; Digital Solutions. Discover the business challenges,
-          technologies, development strategies and documented outcomes behind each project.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="#case-library">
-            Explore Case Studies
-          </a>
-          <a class="rx-btn rx-btn-line" href="/portfolio/">
-            View Full Portfolio
-          </a>
-        </div>
-        <div class="rx-hero-meta rx-project-count">
-          <p class="rx-num">REAL PROJECT STORIES</p>
-          <ProjectCount />
-        </div>
-      </div>
-      <div class="rx-hero-visual">
-        <div class="rx-hero-image">
-          <ResponsiveImage
-            source="case-study-on-blue-and-red-background-scaled.avif"
-            alt="Case Study signs representing Website development case studies"
-            width="2560"
-            height="1920"
-            sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
-            priority
-          />
-        </div>
-      </div>
+  <PageHero
+    eyebrow="CASE STUDIES"
+    title="Real projects,"
+    highlight="told from brief to launch."
+    lead="Each case study shows the business problem, the platform chosen, how the website was built and what changed. No invented numbers: outcomes are shown only where they can be backed up."
+    primary={['Read the case studies', '#case-library']}
+    secondary={['Get a proposal', '/proposal/']}
+  >
+    <div class="rx-hero-meta rx-project-count" slot="after">
+      <p class="rx-num">REAL PROJECT STORIES</p>
+      <ProjectCount />
     </div>
-    <div class="rx-wrap rx-benefits">
-      <span>Business-first strategy</span>
-      <span>Platform-flexible builds</span>
-      <span>Structured client experience</span>
-      <span>Built for long-term growth</span>
+    <div class="pm-hero-media" slot="media" data-no-tilt>
+      <div class="pm-hero-media__frame">
+        <ResponsiveImage
+          source="case-study-on-blue-and-red-background-scaled.avif"
+          alt="Case Study signs representing Website development case studies"
+          width="2560"
+          height="1920"
+          sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
+          priority
+        />
+      </div>
+      <span class="pm-hero-media__tag pm-anim-float">
+        <i></i>Full write-ups
+      </span>
     </div>
-  </section>
+  </PageHero>
 
   <section class="rx-section" id="case-library">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="THE CASE STUDY LIBRARY"
-        lead="Explore real client projects covering WordPress website development, business website redesign and digital solutions. Each case study explains the project's objectives, challenges, technologies, development approach and documented outcomes."
+        eyebrow="THE LIBRARY"
+        lead="Each case study covers the goal, the challenge, the platform chosen, how it was built and what changed."
       >
-        Explore <span>Website &amp; Digital Project</span> Case Studies.
+        Every project, <span>told in full.</span>
       </SectionHead>
       <div class="rx-cases">
         {cases.map((item) => (
@@ -287,10 +271,10 @@ const explore = [
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="SELECTED PORTFOLIO"
-        lead="Explore a selection of completed business websites, product websites and redesign projects. Preview the designs, visit available live websites or browse my full Portfolio for more examples of my work."
+        eyebrow="MORE WORK"
+        lead="Business, product and redesign projects. Preview the designs or visit the live websites."
       >
-        Explore My <span>Selected Website Projects.</span>
+        More websites <span>to explore.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {previews.map((item, index) => (
@@ -394,10 +378,10 @@ const explore = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="CLIENT FEEDBACK & EXPERIENCES"
-        lead="Explore genuine client experiences and feedback on website development, business website redesign and e-commerce projects. These reviews provide insight into the communication, collaboration and work delivered throughout each project."
+        eyebrow="CLIENT FEEDBACK"
+        lead="Real words from real projects. Each quote links to the case study behind it."
       >
-        What <span>Clients Say</span> About Working With Me.
+        What clients <span>say.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {quotes.map(([label, quote]) => (
@@ -427,10 +411,10 @@ const explore = [
   <section class="rx-section rx-sky">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="HOW I APPROACH CLIENT PROJECTS"
-        lead="Every client project begins with understanding the business, its audience and the problem that needs solving. From website planning and design to development and delivery, I focus on practical solutions that align with the project's requirements and long-term goals."
+        eyebrow="HOW I APPROACH PROJECTS"
+        lead="Every project starts with the business, its customers and the problem to solve. The platform and design follow from there."
       >
-        From Business <span>Challenges</span> to Practical Digital <span>Solutions.</span>
+        From the challenge <span>to the solution.</span>
       </SectionHead>
       <ol class="rx-steps" data-flow style="--n:3">
         {approach.map(([tag, title, text, art], index) => (
@@ -468,10 +452,10 @@ const explore = [
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="CASE STUDY QUESTIONS"
-        lead="Straightforward answers about the case studies, project evidence and how to enquire about a similar solution."
+        eyebrow="FAQ"
+        lead="About the case studies, the evidence behind them and how to ask for something similar."
       >
-        Frequently Asked Questions About <span>Website Projects.</span>
+        Questions about <span>the projects.</span>
       </SectionHead>
       <div class="rx-faq">
         <aside class="rx-aside">
@@ -571,10 +555,10 @@ const explore = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="EXPLORE SERVICES & MORE WORK"
-        lead="Discover website development, e-commerce and digital solutions from Oderinde Stephen Web & Digital Solutions. Explore related services, browse completed projects or contact me to discuss your business goals."
+        eyebrow="KEEP EXPLORING"
+        lead="Related services, more projects, or a free proposal for your own website."
       >
-        Explore More <span>Services &amp; Selected Work.</span>
+        Where to <span>go next.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {explore.map(([title, text, href, link]) => (
@@ -590,35 +574,13 @@ const explore = [
     </div>
   </section>
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <LottieArt name="rocket" />
-        <p class="rx-eyebrow">READY TO DISCUSS YOUR NEXT PROJECT?</p>
-        <h2>
-          Let’s Turn Your <span>Project Goals</span> Into a Practical Solution.
-        </h2>
-        <p class="rx-lead">
-          Seen a project that reflects your business goals? Whether you're planning a professional
-          website, an e-commerce store or a custom digital solution, let's discuss your requirements
-          and explore the right approach for your business.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/contact/">
-            Start Your Project
-          </a>
-          <a class="rx-btn rx-btn-line" href={site.booking}>
-            Book a Strategy Call
-          </a>
-        </div>
-        <p class="rx-cta-links">
-          Explore more: <a href="/">Homepage</a> ·{' '}
-          <a href="/business-website-solutions/">Business Website Solutions</a> ·{' '}
-          <a href="/case-studies/">Case Studies</a> · <a href="/portfolio/">Portfolio</a>
-        </p>
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow="YOUR PROJECT NEXT"
+    title="Want results like these"
+    highlight="for your website?"
+    text="Enter your website for a free, written proposal, or book a call if you are starting from scratch."
+    id="end-cta-website"
+  />
 </article>
 
 <script>

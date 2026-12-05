@@ -1,102 +1,117 @@
 ---
-import LottieArt from '../../components/site/LottieArt.astro';
-import PageCta from '../../components/site/PageCta.astro';
+// How a project runs: the five-step scroll story plus what the client brings and receives.
+import PageHero from '../../components/premium/PageHero.astro';
+import ProcessScroll from '../../components/premium/ProcessScroll.astro';
+import VideoSlot from '../../components/premium/VideoSlot.astro';
+import ClosingCta from '../../components/premium/ClosingCta.astro';
 
-const steps = [
-  [
-    'Discover',
-    'Understand your business goals',
-    'We talk about your customers, goals, priorities and the problems your website needs to solve.',
-    ['Your goals', 'Your audience', 'Your must-haves'],
-  ],
-  [
-    'Plan',
-    'Plan the website',
-    'I define the pages, platform, content and customer path. You approve the direction before the main build.',
-    ['Page map', 'Platform choice', 'Content plan'],
-  ],
-  [
-    'Build',
-    'Design and develop',
-    'I create the website and connect the tools it needs. You review progress, and I refine it for every screen.',
-    ['Design', 'Development', 'Testing'],
-  ],
-  [
-    'Launch & improve',
-    'Launch, review and improve',
-    'I test the website, help put it live and show you how to use it. Then we look for the next useful improvement.',
-    ['Launch', 'Training', 'Next steps'],
-  ],
-] as const;
 const needs = [
-  ['Your goal', 'Tell me what the website should help you achieve.'],
+  [
+    'Your goal',
+    'Tell me what the website should help you achieve: enquiries, bookings, sales or sign-ups.',
+  ],
   [
     'Your content',
-    'Share the text, logo and images you have. We agree who prepares what is missing.',
+    'Share the text, logo and images you have. We agree who prepares anything still missing.',
   ],
-  ['Your feedback', 'Clear and timely feedback helps the project stay on schedule.'],
+  ['Your feedback', 'Clear, timely feedback at each review keeps the project on schedule.'],
+];
+const promises = [
+  ['A written quote', 'Scope, price and schedule agreed before any work begins.'],
+  ['A private preview link', 'Watch the website grow and comment before anything goes live.'],
+  ['Direct contact', 'You speak with the person doing the work, never a hand-off.'],
+  ['Handover & training', 'Notes and a walkthrough so you can update the site yourself.'],
 ];
 ---
 
-<article id="page-entry" class="rx platform-service-page">
-  <section class="rx-hero rx-hero-center">
+<div class="rx">
+  <PageHero
+    eyebrow="HOW I WORK"
+    title="A clear path from idea"
+    highlight="to a live website."
+    lead="Five steps, each with something you can see and approve. You always know what is happening, what comes next and what you will receive."
+    art="growth"
+  />
+
+  <section class="rx-section rx-cloud" aria-labelledby="steps-title">
     <div class="rx-wrap">
-      <div class="rx-hero-copy">
-        <LottieArt name="plan" />
-        <p class="rx-eyebrow">HOW I WORK</p>
-        <h1>
-          A Clear Path From <span>Idea to Launch.</span>
-        </h1>
-        <p class="rx-lead">
-          Four steps keep your project easy to follow. You always know what is happening and what
-          comes next.
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap st-steps" data-no-tilt>
-      {steps.map(([tag, title, text, outputs], index) => (
-        <div class="st-step">
-          <LottieArt name={['discover', 'plan', 'builder', 'launch'][index]} />
-          <div>
-            <span class="rx-pill is-plain">
-              {String(index + 1).padStart(2, '0')} · {tag}
-            </span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </div>
-          <ul>
-            {outputs.map((output) => (
-              <li>{output}</li>
-            ))}
-          </ul>
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">THE FIVE STEPS</p>
+          <h2 id="steps-title">
+            Discover, plan, build, <span class="pm-grad">launch and grow.</span>
+          </h2>
         </div>
-      ))}
+        <p>Scroll through each step to see what happens and what you receive at the end of it.</p>
+      </div>
+      <ProcessScroll />
     </div>
   </section>
-  <section class="rx-section">
+
+  <section class="rx-section" aria-labelledby="promise-title">
     <div class="rx-wrap">
-      <header class="rx-head rx-reveal">
-        <p class="rx-eyebrow">WHAT I NEED FROM YOU</p>
-        <h2>
-          Good Projects Are <span>Teamwork</span>
-        </h2>
-      </header>
-      <div class="rx-grid rx-cols-3">
-        {needs.map(([title, text]) => (
-          <div class="rx-card rx-reveal">
-            <LottieArt
-              name={
-                title === 'Your goal' ? 'convert' : title === 'Your content' ? 'portal' : 'chat'
-              }
-            />
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">ON EVERY PROJECT</p>
+          <h2 id="promise-title">
+            What you can <span class="pm-grad">count on.</span>
+          </h2>
+        </div>
+        <p>The same working basics, whether it is a one-page site or a full online store.</p>
+      </div>
+      <div class="pm-bento">
+        {promises.map(([title, text], index) => (
+          <article
+            class:list={['pm-tile is-6', index === 0 ? 'pm-dark' : 'pm-card']}
+            data-theme-artwork={index === 0 ? '' : undefined}
+          >
+            <span class="pm-num">{String(index + 1).padStart(2, '0')}</span>
             <h3>{title}</h3>
             <p>{text}</p>
-          </div>
+          </article>
         ))}
       </div>
     </div>
   </section>
-  <PageCta title="Ready for step one? Tell me about your goal." />
-</article>
+
+  <section class="rx-section rx-cloud" aria-labelledby="needs-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">WHAT I NEED FROM YOU</p>
+          <h2 id="needs-title">
+            Good projects are <span class="pm-grad">teamwork.</span>
+          </h2>
+        </div>
+        <p>Three things from your side keep everything moving.</p>
+      </div>
+      <ol class="pm-proof" style="list-style:none">
+        {needs.map(([title, text], index) => (
+          <li>
+            <span class="pm-num">{String(index + 1).padStart(2, '0')}</span>
+            <b style="font-size:1.35rem;margin-top:8px">{title}</b>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="rx-section" aria-label="Project walkthrough video">
+    <div class="rx-wrap">
+      <VideoSlot
+        title="Walkthrough: from first call to live website"
+        text="A short screen-recorded tour of a real project, from the brief to launch day."
+        chips={['Brief', 'Design', 'Build', 'Launch']}
+      />
+    </div>
+  </section>
+
+  <ClosingCta
+    eyebrow="READY FOR STEP ONE?"
+    title="Start with a free proposal"
+    highlight="for your website."
+    text="Enter your website and I will review it and send a written proposal, or book a call if you are starting from scratch."
+    id="hiw-cta-website"
+  />
+</div>

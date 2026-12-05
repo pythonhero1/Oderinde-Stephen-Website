@@ -1,6 +1,8 @@
 ---
 import LottieArt from '../../components/site/LottieArt.astro';
 import PageCta from '../../components/site/PageCta.astro';
+import PageHero from '../../components/premium/PageHero.astro';
+import ServiceBento from '../../components/premium/ServiceBento.astro';
 import { servicePageLinks } from '../../data/service-pages';
 
 const groups = { websites: 'Websites', systems: 'Business systems', platforms: 'Platforms' };
@@ -54,27 +56,31 @@ const finder = [
 ---
 
 <article id="page-entry" class="rx platform-service-page">
-  <section class="rx-hero rx-hero-center">
+  <PageHero
+    eyebrow="SERVICES"
+    title="Websites, stores and systems,"
+    highlight="planned around your goal."
+    lead="Pick one service or combine a few. Every project gets a written quote, a private preview link and a website you can update yourself. Not sure where to start? Enter your website for a free proposal, or use the finder below."
+    art="layers"
+    form
+    secondary={['Find my service', '#finder']}
+  />
+
+  <section class="rx-section is-tight" aria-labelledby="core-title">
     <div class="rx-wrap">
-      <div class="rx-hero-copy">
-        <LottieArt name="platform" />
-        <p class="rx-eyebrow">ALL SERVICES</p>
-        <h1>
-          Everything Your Business Needs to <span>Work Better Online.</span>
-        </h1>
-        <p class="rx-lead">
-          Choose one service or combine a few. Start with the finder if you know your goal but not
-          the solution.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="#finder">
-            Find My Service
-          </a>
-          <a class="rx-btn rx-btn-line" href="#all-services">
-            View All Services
-          </a>
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">CORE SERVICES</p>
+          <h2 id="core-title">
+            Eight ways I help <span class="pm-grad">businesses grow online.</span>
+          </h2>
         </div>
+        <p>
+          The main services most clients start with. Each one links to a full page with what is
+          included, prices and common questions.
+        </p>
       </div>
+      <ServiceBento />
     </div>
   </section>
 
@@ -83,7 +89,7 @@ const finder = [
       <header class="rx-head rx-reveal">
         <p class="rx-eyebrow">SERVICE FINDER</p>
         <h2>
-          What Do You <span>Want to Do?</span>
+          What do you <span>want to achieve?</span>
         </h2>
       </header>
       <div class="st-finder rx-reveal" data-no-tilt>
@@ -119,9 +125,9 @@ const finder = [
   <section class="rx-section" id="all-services">
     <div class="rx-wrap">
       <header class="rx-head rx-reveal">
-        <p class="rx-eyebrow">EXPLORE</p>
+        <p class="rx-eyebrow">EVERY SERVICE</p>
         <h2>
-          All <span>Services</span>
+          Every service, <span>in one place.</span>
         </h2>
       </header>
       <div class="st-filters" role="group" aria-label="Filter services">

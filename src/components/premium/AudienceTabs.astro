@@ -1,0 +1,219 @@
+---
+// Who I work with: three audiences as CSS-only tabs (radio inputs), each with its own CTA.
+import site from '../../config/site.json';
+---
+
+<div class="pm-tabs">
+  <div class="pm-tabs__list" role="radiogroup" aria-label="Choose who you are">
+    <input type="radio" name="pm-aud" id="aud-1" checked />
+    <label for="aud-1">Business owners</label>
+    <input type="radio" name="pm-aud" id="aud-2" />
+    <label for="aud-2">Individuals & creators</label>
+    <input type="radio" name="pm-aud" id="aud-3" />
+    <label for="aud-3">Agencies</label>
+  </div>
+
+  <div class="pm-card pm-tabs__panel" data-tab="1">
+    <div>
+      <span class="pm-num">For business owners</span>
+      <h3>
+        A website that brings in <span class="pm-grad">real enquiries</span>
+      </h3>
+      <p>
+        You need customers to find you, trust you and get in touch. I plan the pages around the
+        questions they ask, build them properly and connect the tools you already use.
+      </p>
+      <ul class="pm-ticks">
+        <li>Clear pages for each service, with proof and prices where they help</li>
+        <li>Online booking, quotes, payments or a shop when you need them</li>
+        <li>A site your team can update without calling a developer</li>
+      </ul>
+      <div class="rx-actions">
+        <a class="rx-btn" href="/proposal/">
+          Get a proposal
+        </a>
+        <a class="rx-btn rx-btn-line" href={site.booking} target="_blank" rel="noopener">
+          Book a free call
+        </a>
+      </div>
+    </div>
+    <div class="pm-tabs__art" aria-hidden="true">
+      <svg viewBox="0 0 360 300">
+        <rect
+          x="20"
+          y="30"
+          width="250"
+          height="200"
+          rx="18"
+          fill="#fff"
+          stroke="#19253A"
+          stroke-opacity=".08"
+        ></rect>
+        <rect x="40" y="56" width="130" height="12" rx="6" fill="#19253A"></rect>
+        <rect x="40" y="76" width="96" height="12" rx="6" fill="#2556CC"></rect>
+        <rect x="40" y="102" width="170" height="6" rx="3" fill="#C9D7F5"></rect>
+        <rect x="40" y="124" width="70" height="22" rx="11" fill="#2556CC"></rect>
+        <rect x="40" y="164" width="64" height="46" rx="10" fill="#EEF3FF"></rect>
+        <rect x="112" y="164" width="64" height="46" rx="10" fill="#ECFBF5"></rect>
+        <rect x="184" y="164" width="64" height="46" rx="10" fill="#F1EEFF"></rect>
+        <g class="pm-anim-float">
+          <rect x="190" y="200" width="160" height="70" rx="16" fill="#0A1324"></rect>
+          <circle cx="214" cy="224" r="9" fill="#61E3BA"></circle>
+          <text x="232" y="228" font-size="12" font-weight="650" fill="#fff">
+            New enquiry
+          </text>
+          <rect x="210" y="244" width="120" height="6" rx="3" fill="#fff" fill-opacity=".3"></rect>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="pm-card pm-tabs__panel" data-tab="2">
+    <div>
+      <span class="pm-num">For individuals & creators</span>
+      <h3>
+        A personal site that <span class="pm-grad">feels like you</span>
+      </h3>
+      <p>
+        Authors, coaches, consultants and creators need a home online that looks professional and is
+        simple to run. You get a polished site without the agency price tag.
+      </p>
+      <ul class="pm-ticks">
+        <li>Portfolio, book, course or personal brand websites</li>
+        <li>Newsletter sign-ups, bookings and simple sales built in</li>
+        <li>Plain-English guidance from first idea to launch day</li>
+      </ul>
+      <div class="rx-actions">
+        <a class="rx-btn" href={site.booking} target="_blank" rel="noopener">
+          Book a free call
+        </a>
+        <a class="rx-btn rx-btn-line" href="/portfolio/">
+          See the portfolio
+        </a>
+      </div>
+    </div>
+    <div class="pm-tabs__art" aria-hidden="true">
+      <svg viewBox="0 0 360 300">
+        <circle
+          cx="180"
+          cy="150"
+          r="110"
+          fill="none"
+          stroke="#8A7BFF"
+          stroke-opacity=".2"
+          stroke-dasharray="3 7"
+          class="pm-anim-spin"
+        ></circle>
+        <rect
+          x="90"
+          y="50"
+          width="180"
+          height="200"
+          rx="20"
+          fill="#fff"
+          stroke="#19253A"
+          stroke-opacity=".08"
+        ></rect>
+        <circle cx="180" cy="110" r="34" fill="#F1EEFF"></circle>
+        <circle cx="180" cy="100" r="13" fill="#8A7BFF"></circle>
+        <path d="M156 132c6-14 42-14 48 0" fill="#8A7BFF"></path>
+        <rect x="130" y="160" width="100" height="10" rx="5" fill="#19253A"></rect>
+        <rect x="145" y="178" width="70" height="6" rx="3" fill="#C9D7F5"></rect>
+        <rect x="140" y="200" width="80" height="24" rx="12" fill="#2556CC"></rect>
+        <g class="pm-anim-float">
+          <rect x="250" y="70" width="90" height="34" rx="17" fill="#0A1324"></rect>
+          <text x="266" y="92" font-size="12" font-weight="650" fill="#61E3BA">
+            + Subscriber
+          </text>
+        </g>
+        <g class="pm-anim-float" style="animation-delay:-3s">
+          <rect
+            x="20"
+            y="190"
+            width="96"
+            height="34"
+            rx="17"
+            fill="#fff"
+            stroke="#19253A"
+            stroke-opacity=".1"
+          ></rect>
+          <text x="36" y="212" font-size="12" font-weight="650" fill="#19253A">
+            Book a session
+          </text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="pm-dark pm-tabs__panel" data-tab="3" data-theme-artwork>
+    <div>
+      <span class="pm-num">For agencies</span>
+      <h3>
+        A reliable development partner, <span class="pm-grad">under your brand</span>
+      </h3>
+      <p>
+        Design and marketing agencies outsource builds to me when they need extra hands. You keep
+        the client relationship; I deliver the website quietly, to your standards and deadlines.
+      </p>
+      <ul class="pm-ticks">
+        <li>Figma, XD or brief to WordPress, Shopify, Wix Studio, Framer and more</li>
+        <li>White-label delivery, no contact with your client unless you ask</li>
+        <li>Clear quotes, progress updates and tidy handover notes</li>
+      </ul>
+      <div class="rx-actions">
+        <a class="rx-btn" href="/white-label-website-development/">
+          White-label development
+        </a>
+        <a class="rx-btn rx-btn-line" href={site.booking} target="_blank" rel="noopener">
+          Book a partner call
+        </a>
+      </div>
+    </div>
+    <div class="pm-tabs__art" aria-hidden="true">
+      <svg viewBox="0 0 360 300">
+        <rect
+          x="30"
+          y="40"
+          width="170"
+          height="130"
+          rx="16"
+          fill="#fff"
+          fill-opacity=".06"
+          stroke="#fff"
+          stroke-opacity=".14"
+        ></rect>
+        <text x="48" y="68" font-size="11" font-weight="700" fill="#61E3BA" letter-spacing="1.1">
+          DESIGN FILE
+        </text>
+        <rect x="48" y="82" width="60" height="40" rx="8" fill="#8A7BFF" fill-opacity=".6"></rect>
+        <rect x="116" y="82" width="66" height="40" rx="8" fill="#568AFF" fill-opacity=".5"></rect>
+        <rect x="48" y="132" width="134" height="20" rx="6" fill="#fff" fill-opacity=".14"></rect>
+        <path
+          class="pm-anim-dash"
+          d="M200 106 C 240 106, 230 170, 270 170"
+          fill="none"
+          stroke="#61E3BA"
+          stroke-width="2"
+          stroke-dasharray="5 6"
+        ></path>
+        <g class="pm-anim-float">
+          <rect x="170" y="150" width="170" height="120" rx="16" fill="#fff"></rect>
+          <text
+            x="188"
+            y="176"
+            font-size="10.5"
+            font-weight="700"
+            fill="#46536B"
+            letter-spacing="1"
+          >
+            CLIENT SITE · LIVE
+          </text>
+          <rect x="188" y="188" width="100" height="10" rx="5" fill="#19253A"></rect>
+          <rect x="188" y="206" width="130" height="6" rx="3" fill="#C9D7F5"></rect>
+          <rect x="188" y="228" width="64" height="22" rx="11" fill="#2556CC"></rect>
+          <circle cx="314" cy="174" r="7" fill="#0F7A5A"></circle>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>

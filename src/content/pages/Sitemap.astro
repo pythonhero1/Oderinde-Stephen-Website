@@ -1,4 +1,5 @@
 ---
+import PageHero from '../../components/premium/PageHero.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import { getCollection } from 'astro:content';
 import pages from '../pages.json';
@@ -52,17 +53,14 @@ const groups = [
 ---
 
 <article id="page-entry" class="rx platform-service-page">
-  <section class="rx-hero rx-hero-center">
-    <div class="rx-wrap">
-      <div class="rx-hero-copy">
-        <LottieArt name="search" />
-        <p class="rx-eyebrow">SITEMAP</p>
-        <h1>
-          Find Any <span>Page.</span>
-        </h1>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="SITEMAP"
+    title="Find any"
+    highlight="page."
+    lead="Every service, platform guide, case study and article on this website, in one place."
+    art="layers"
+    primary={['Get a proposal', '/proposal/']}
+  />
   <section class="rx-section rx-cloud">
     <nav class="rx-wrap st-map" aria-label="All pages">
       {groups.map((group) => (

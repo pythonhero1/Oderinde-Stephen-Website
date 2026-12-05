@@ -1,0 +1,103 @@
+---
+// Starting-price cards read from src/data/pricing.ts, so they always match the pricing page.
+import { priceFor } from '../../data/pricing';
+
+const keys = [
+  ['business-website-development', 'Websites'],
+  ['ecommerce-development', 'Online stores'],
+  ['website-redesign', 'Redesigns'],
+  ['digital-solutions', 'Systems & automation'],
+  ['website-maintenance', 'Care plans'],
+];
+const cards = keys
+  .map(([key, label]) => ({ label, price: priceFor(key) }))
+  .filter((card) => card.price);
+---
+
+<div class="pm-prices">
+  {cards.map(({ label, price }, index) => (
+    <a
+      class:list={['pm-card pm-price', { 'pm-dark': index === 0 }]}
+      href={price!.href}
+      data-theme-artwork={index === 0 ? '' : undefined}
+    >
+      <span class="pm-num">{label}</span>
+      <span class="pm-price__from">
+        <small>from</small>£{price!.from.toLocaleString('en-GB')}
+        {price!.monthly && <em>/ month</em>}
+      </span>
+      <span class="pm-price__text">{price!.includes}</span>
+      <span class="pm-link">See details →</span>
+    </a>
+  ))}
+</div>
+
+<style is:global>
+  .pm-prices {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .pm-price {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 0.5s var(--tm-ease),
+      box-shadow 0.5s var(--tm-ease);
+  }
+  .pm-price:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--tm-float-shadow);
+  }
+  .pm-price__from {
+    color: var(--pm-ink);
+    font-family: var(--tm-display);
+    font-size: clamp(1.7rem, 1.3rem + 1vw, 2.3rem);
+    font-weight: 650;
+    line-height: 1;
+  }
+  .pm-dark .pm-price__from {
+    color: #fff;
+  }
+  .pm-price__from em {
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+  }
+  .pm-price__from small {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--pm-soft);
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .pm-dark .pm-price__from small,
+  .pm-dark .pm-price__text {
+    color: var(--tm-mist);
+  }
+  .pm-price__text {
+    flex: 1;
+    color: var(--pm-soft);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .pm-dark .pm-link {
+    color: var(--tm-mint);
+  }
+  @media (max-width: 1100px) {
+    .pm-prices {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 760px) {
+    .pm-prices {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
