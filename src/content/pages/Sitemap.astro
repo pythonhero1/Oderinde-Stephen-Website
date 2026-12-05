@@ -11,6 +11,7 @@ import {
   policyLinks,
 } from '../../data/navigation';
 import { platformGuideLinks } from '../../data/platforms';
+import { locationLinks } from '../../data/locations';
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const groups = [
@@ -45,6 +46,7 @@ const groups = [
     title: 'Articles',
     links: posts.map((post) => ({ label: post.data.title, href: `/${post.data.slug}/` })),
   },
+  ...(locationLinks.length ? [{ title: 'Locations', links: locationLinks }] : []),
   { title: 'Policies', links: policyLinks.slice(0, 4) },
 ];
 ---

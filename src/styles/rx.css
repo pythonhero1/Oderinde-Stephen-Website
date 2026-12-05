@@ -3889,6 +3889,7 @@ a.rx-rating:hover {
 }
 .rx-hero-center .rx-hero-copy {
   max-width: 820px;
+  margin-inline: auto;
 }
 .rx-hero-center .rx-eyebrow {
   justify-content: center;
