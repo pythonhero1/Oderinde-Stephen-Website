@@ -1,0 +1,49 @@
+---
+// Visible breadcrumb trail for inner pages. Mirrors the BreadcrumbList in SEO.astro.
+import { platformGuides } from '../../data/platforms';
+
+const { page } = Astro.props;
+const guide = page.path?.startsWith('platforms/')
+  ? platformGuides.find((item) => `platforms/${item.slug}` === page.path)
+  : undefined;
+const parent =
+  page.type === 'service'
+    ? ['Services', '/services/']
+    : page.type === 'project'
+      ? ['Case Studies', '/case-studies/']
+      : page.type === 'post'
+        ? ['Insights', '/insights/']
+        : guide
+          ? ['Platform Guides', '/platforms/']
+          : undefined;
+const current = guide?.name || page.title.replace(/\s*\|\s*Oderinde Stephen$/, '');
+---
+
+{page.path && (
+  <nav class="tm-crumbs" aria-label="Breadcrumb">
+    <ol class="tm-crumbs__list">
+      <li>
+        <a href="/">
+          <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M2.5 7.2 8 2.8l5.5 4.4V13a.5.5 0 0 1-.5.5H9.5V10h-3v3.5H3a.5.5 0 0 1-.5-.5z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Home
+        </a>
+      </li>
+      {parent && (
+        <li>
+          <a href={parent[1]}>{parent[0]}</a>
+        </li>
+      )}
+      <li>
+        <span aria-current="page">{current}</span>
+      </li>
+    </ol>
+  </nav>
+)}

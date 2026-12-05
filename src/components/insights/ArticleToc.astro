@@ -1,0 +1,143 @@
+---
+// Article table of contents. Desktop: a sticky numbered rail with active-section tracking and a
+// reading-progress meter. Phones: a sticky collapsible bar naming the current section.
+// Plain in-page links, so it works without JavaScript.
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+interface Props {
+  headings: Heading[];
+  minutes?: number;
+}
+const { headings, minutes } = Astro.props;
+const sections = headings.filter((heading) => heading.depth === 2);
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+{sections.length > 1 && (
+  <>
+    <details class="tm-toc-m" data-toc-mobile>
+      <summary>
+        <span class="tm-toc-m__icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16">
+            <path
+              d="M5 4h8M5 8h8M5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
+        <span class="tm-toc-m__text">
+          <span class="tm-toc-m__label">On this page · {sections.length} sections</span>
+          <span class="tm-toc-m__current" data-toc-current>
+            {sections[0].text}
+          </span>
+        </span>
+        <svg class="tm-toc-m__chev" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true">
+          <path
+            d="M2.5 4.5 6 8l3.5-3.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span class="tm-toc-m__bar" aria-hidden="true">
+          <span />
+        </span>
+      </summary>
+      <nav aria-label="On this page (mobile)">
+        <ol>
+          {sections.map((section, index) => (
+            <li>
+              <a href={`#${section.slug}`} data-toc-link={section.slug} class="tm-toc-link">
+                <span class="tm-toc-num">{number(index)}</span>
+                <span>{section.text}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+
+    <nav class="tm-toc" aria-label="On this page" data-toc>
+      <div class="tm-toc__head">
+        <p>On this page</p>
+        <p aria-hidden="true">
+          <span data-toc-pct>0</span>%
+        </p>
+      </div>
+      <div class="tm-toc__rail">
+        <span class="tm-toc__track" aria-hidden="true">
+          <span />
+        </span>
+        <ol>
+          {sections.map((section, index) => (
+            <li>
+              <a href={`#${section.slug}`} data-toc-link={section.slug} class="tm-toc-link">
+                <span class="tm-toc-dot">{number(index)}</span>
+                <span>{section.text}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="tm-toc__foot">
+        {minutes && <span>{minutes} min read</span>}
+        <a href="#page-top">↑ Back to top</a>
+      </div>
+    </nav>
+  </>
+)}
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  const ids = [...new Set(links.map((link) => link.dataset.tocLink!))];
+  const targets = ids
+    .map((id) => document.getElementById(id))
+    .filter((item): item is HTMLElement => Boolean(item));
+  const current = document.querySelector('[data-toc-current]');
+  const mobile = document.querySelector<HTMLDetailsElement>('[data-toc-mobile]');
+  const body = document.querySelector<HTMLElement>('[data-article-body]');
+  if (targets.length) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const line = innerHeight * 0.3;
+      let active = targets[0];
+      for (const target of targets)
+        if (target.getBoundingClientRect().top - line <= 0) active = target;
+      const activeIndex = targets.indexOf(active);
+      for (const link of links) {
+        const index = ids.indexOf(link.dataset.tocLink!);
+        link.classList.toggle('is-active', index === activeIndex);
+        link.classList.toggle('is-done', index < activeIndex);
+        if (index === activeIndex) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      if (current) current.textContent = active.textContent?.trim() ?? '';
+      if (body) {
+        const box = body.getBoundingClientRect();
+        const percent = Math.max(0, Math.min(100, ((line - box.top) / box.height) * 100));
+        document.documentElement.style.setProperty('--read', `${percent}%`);
+        const label = document.querySelector('[data-toc-pct]');
+        if (label) label.textContent = String(Math.round(percent));
+      }
+    };
+    const schedule = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    update();
+    mobile
+      ?.querySelectorAll('a')
+      .forEach((link) => link.addEventListener('click', () => (mobile.open = false)));
+  }
+</script>

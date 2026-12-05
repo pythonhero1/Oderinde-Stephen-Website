@@ -128,7 +128,7 @@ test('Insights publishes exactly six complete article cards and article routes',
   const sitemap = await readFile('dist/sitemap.xml', 'utf8');
   const articles = (await readdir('src/content/blog')).filter((file) => file.endsWith('.md'));
   assert.equal(articles.length, 6);
-  assert.equal((insights.match(/class="insight-card"/g) || []).length, 6);
+  assert.equal((insights.match(/class="(?:[^"]*\s)?insight-card(?:\s[^"]*)?"/g) || []).length, 6);
   for (const file of articles) {
     const slug = file.replace(/\.md$/, '');
     assert.ok(sitemap.includes(`/${slug}/`), slug);
