@@ -1,0 +1,78 @@
+---
+// Portrait placeholder for Stephen. The owner will supply a new photo: pass `source` (a file in
+// src/assets, as used by ResponsiveImage) and the photo replaces the monogram artwork.
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+
+interface Props {
+  source?: string;
+  priority?: boolean;
+  compact?: boolean;
+}
+const { source, priority = false, compact = false } = Astro.props;
+---
+
+<figure class:list={['pm-portrait', { 'is-compact': compact }]} data-theme-artwork>
+  <div class="pm-portrait__frame">
+    {source ? (
+      <ResponsiveImage
+        source={source}
+        alt="Portrait of Stephen Oderinde"
+        priority={priority}
+        sizes="(max-width: 850px) 90vw, 520px"
+      />
+    ) : (
+      <div class="pm-portrait__art" role="img" aria-label="Portrait photo coming soon">
+        <svg viewBox="0 0 400 480" aria-hidden="true">
+          <defs>
+            <linearGradient id="pp-g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#7aa2ff"></stop>
+              <stop offset="1" stop-color="#5ce1b6"></stop>
+            </linearGradient>
+          </defs>
+          <circle
+            class="pm-portrait__ring"
+            cx="200"
+            cy="210"
+            r="150"
+            fill="none"
+            stroke="url(#pp-g)"
+            stroke-width="1.5"
+            stroke-dasharray="4 10"
+          ></circle>
+          <circle
+            cx="200"
+            cy="210"
+            r="112"
+            fill="rgba(255,255,255,.05)"
+            stroke="rgba(255,255,255,.18)"
+          ></circle>
+          <circle cx="200" cy="176" r="46" fill="rgba(255,255,255,.12)"></circle>
+          <path d="M112 300c10-48 46-74 88-74s78 26 88 74" fill="rgba(255,255,255,.12)"></path>
+          <text
+            x="200"
+            y="420"
+            text-anchor="middle"
+            fill="url(#pp-g)"
+            font-size="64"
+            font-weight="700"
+            font-family="inherit"
+            letter-spacing="6"
+          >
+            OS
+          </text>
+        </svg>
+        <span class="pm-portrait__soon">Portrait coming soon</span>
+      </div>
+    )}
+  </div>
+  <figcaption class="pm-portrait__plate">
+    <b>Oderinde Stephen</b>
+    <span>Website designer &amp; developer</span>
+  </figcaption>
+  {!compact && (
+    <ul class="pm-portrait__chips" aria-label="At a glance">
+      <li>Clients worldwide</li>
+      <li>English · German projects</li>
+    </ul>
+  )}
+</figure>

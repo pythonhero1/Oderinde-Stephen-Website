@@ -1,0 +1,61 @@
+---
+// Two rows of capability chips drifting in opposite directions. The second copy of each row is
+// hidden from assistive technology so every item is read once.
+interface Props {
+  rows?: string[][];
+  label?: string;
+}
+const {
+  rows = [
+    [
+      'Business websites',
+      'Online stores',
+      'Website redesign',
+      'Landing pages',
+      'Platform migration',
+      'White-label development',
+      'Booking systems',
+      'Membership sites',
+    ],
+    [
+      'SEO-ready structure',
+      'Answer-ready content',
+      'Core Web Vitals',
+      'Structured data',
+      'CRM integrations',
+      'Workflow automation',
+      'Analytics dashboards',
+      'Website care plans',
+    ],
+  ],
+  label = 'What I work on',
+} = Astro.props;
+const icons = [
+  'M3 8h10M8 3v10',
+  'M3 11 6.5 7.5 9 10l4-5',
+  'M8 2.5 13.5 8 8 13.5 2.5 8z',
+  'M8 3a5 5 0 1 0 0 10A5 5 0 0 0 8 3z',
+];
+---
+
+<div class="pm-marquee" aria-label={label} role="region">
+  {rows.map((row, rowIndex) => (
+    <ul class:list={['pm-marquee__row', { 'is-reverse': rowIndex % 2 }]}>
+      {[...row, ...row].map((item, index) => (
+        <li aria-hidden={index >= row.length ? 'true' : undefined}>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d={icons[(index + rowIndex) % icons.length]}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          {item}
+        </li>
+      ))}
+    </ul>
+  ))}
+</div>

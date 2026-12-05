@@ -1,0 +1,456 @@
+---
+// Website proposal request. Visitors arrive from any "Enter your website" form (?website=), see a
+// live snapshot of their site in a browser frame and send a two-step proposal request.
+// Without JavaScript the whole form shows at once and posts straight to Formspree.
+import site from '../../config/site.json';
+import contact from '../../config/contact.json';
+import LottieArt from '../../components/site/LottieArt.astro';
+import UrlForm from '../../components/premium/UrlForm.astro';
+
+const projectTypes = [
+  'New website',
+  'Website redesign',
+  'Online store',
+  'Platform migration',
+  'Landing page',
+  'Booking, CRM or automation',
+  'White-label for my agency',
+  'Ongoing care & speed',
+];
+const budgets = [
+  'Under £500',
+  '£500 – £1,500',
+  '£1,500 – £3,000',
+  '£3,000 – £6,000',
+  '£6,000+',
+  'Not sure yet',
+];
+const timelines = ['As soon as possible', 'Within 1 month', '1–3 months', 'Just exploring'];
+const covers = [
+  'First impression',
+  'Mobile experience',
+  'Speed & technical health',
+  'Search & AI readiness',
+  'Path to enquiry',
+  'Scope, timeline & price',
+];
+---
+
+<div class="rx">
+  <section class="pm-hero" style="padding-bottom:clamp(28px,3vw,44px)">
+    <div class="rx-wrap">
+      <p class="rx-eyebrow">WEBSITE PROPOSAL</p>
+      <h1 style="max-width:16ch">
+        Your website, <span class="pm-grad">reviewed and costed.</span>
+      </h1>
+      <p class="rx-lead">
+        Tell me what you need. I review your current site personally and send a written proposal:
+        what to keep, what to change, the platform that fits and a fixed price. Free and with no
+        obligation.
+      </p>
+    </div>
+  </section>
+
+  <section class="rx-section" style="padding-top:0">
+    <div class="rx-wrap pm-proposal">
+      <div class="pm-snap">
+        <div class="pm-snap__frame">
+          <div class="pm-stage__bar">
+            <i></i>
+            <i></i>
+            <i></i>
+            <span data-snap-address>yourwebsite.com</span>
+            <em class="pm-badge" data-snap-badge>
+              Live preview
+            </em>
+          </div>
+          <div class="pm-snap__view" data-snap>
+            <img alt="" data-snap-image width="1280" height="800" decoding="async" />
+            <div class="pm-snap__loader" data-snap-loader hidden>
+              <LottieArt name="proposal" />
+              <p data-snap-status>Loading a snapshot of your website…</p>
+            </div>
+            <span class="pm-snap__scanline" aria-hidden="true" data-snap-scan hidden></span>
+            <div class="pm-snap__empty" data-snap-empty>
+              <LottieArt name="proposal" />
+              <p>
+                <strong>See your website here</strong>
+              </p>
+              <p class="pm-fine">Enter your address to load a live snapshot beside your request.</p>
+              <UrlForm id="snap-website" button="Load preview" />
+            </div>
+          </div>
+        </div>
+        <p class="pm-label" style="margin-top:22px">
+          What your proposal covers
+        </p>
+        <ul class="pm-snap__review">
+          {covers.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <ol class="pm-steps-mini">
+          <li>
+            <span>1</span>
+            <div>
+              <b>You send the request</b>
+              <p>Two short steps, about two minutes.</p>
+            </div>
+          </li>
+          <li>
+            <span>2</span>
+            <div>
+              <b>I review your website</b>
+              <p>
+                A person, not an automated score, looks at design, mobile, speed, search and how
+                visitors get in touch.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span>3</span>
+            <div>
+              <b>You receive a written proposal</b>
+              <p>
+                Scope, platform, timeline and a fixed price, plus an optional call to talk it
+                through.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <form
+          class="pm-card pm-form"
+          action={contact.endpoint}
+          method="post"
+          data-proposal
+          aria-labelledby="proposal-title"
+          novalidate
+        >
+          <div class="pm-form__top">
+            <h2 id="proposal-title">Request your proposal</h2>
+            <p class="pm-form__progress" aria-live="polite">
+              <b data-progress-label>Step 1 of 2</b>
+              <span aria-hidden="true"></span>
+            </p>
+          </div>
+          <input type="hidden" name="form_type" value="Website proposal request" />
+          <input type="hidden" name="_subject" value="New website proposal request" data-subject />
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="proposal-gotcha">Leave this field empty</label>
+            <input
+              id="proposal-gotcha"
+              name="_gotcha"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <fieldset data-step="1">
+            <legend tabindex="-1">1 · Your project</legend>
+            <div class="pm-field">
+              <label for="proposal-website">Current website</label>
+              <small id="proposal-website-hint">
+                Leave empty if you are starting from scratch.
+              </small>
+              <input
+                id="proposal-website"
+                name="website"
+                type="text"
+                inputmode="url"
+                autocomplete="url"
+                placeholder="yourwebsite.com"
+                maxlength="200"
+                aria-describedby="proposal-website-hint"
+                data-website
+              />
+            </div>
+            <div class="pm-field">
+              <span class="pm-field__label" id="proposal-type-label">
+                What do you need?
+              </span>
+              <div class="pm-options" role="group" aria-labelledby="proposal-type-label" data-types>
+                {projectTypes.map((type, index) => (
+                  <>
+                    <input
+                      type="checkbox"
+                      id={`proposal-type-${index}`}
+                      name="project_type"
+                      value={type}
+                    />
+                    <label for={`proposal-type-${index}`}>{type}</label>
+                  </>
+                ))}
+              </div>
+              <p class="pm-field__error" data-error="types" hidden>
+                Choose at least one option.
+              </p>
+            </div>
+            <div class="pm-two">
+              <div class="pm-field">
+                <label for="proposal-budget">Budget</label>
+                <select id="proposal-budget" name="budget">
+                  {budgets.map((budget) => (
+                    <option value={budget}>{budget}</option>
+                  ))}
+                </select>
+              </div>
+              <div class="pm-field">
+                <label for="proposal-timeline">Timeline</label>
+                <select id="proposal-timeline" name="timeline">
+                  {timelines.map((timeline) => (
+                    <option value={timeline}>{timeline}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div class="pm-form__actions" data-only-js hidden>
+              <button type="button" class="rx-btn" data-next>
+                Continue to your details
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset data-step="2">
+            <legend tabindex="-1">2 · Your details</legend>
+            <div class="pm-two">
+              <div class="pm-field">
+                <label for="proposal-name">Your name</label>
+                <input
+                  id="proposal-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  maxlength="120"
+                />
+                <p class="pm-field__error" data-error="name" hidden>
+                  Please enter your name.
+                </p>
+              </div>
+              <div class="pm-field">
+                <label for="proposal-email">Email</label>
+                <input
+                  id="proposal-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  maxlength="254"
+                />
+                <p class="pm-field__error" data-error="email" hidden>
+                  Please enter a valid email address.
+                </p>
+              </div>
+            </div>
+            <div class="pm-field">
+              <label for="proposal-company">
+                Business or agency name <span style="font-weight:400">(optional)</span>
+              </label>
+              <input
+                id="proposal-company"
+                name="company"
+                type="text"
+                autocomplete="organization"
+                maxlength="160"
+              />
+            </div>
+            <div class="pm-field">
+              <label for="proposal-details">
+                Anything I should know? <span style="font-weight:400">(optional)</span>
+              </label>
+              <small id="proposal-details-hint">
+                Goals, pages you need, sites you like, deadlines or problems with the current site.
+              </small>
+              <textarea
+                id="proposal-details"
+                name="message"
+                rows="4"
+                maxlength="2000"
+                aria-describedby="proposal-details-hint"
+              ></textarea>
+            </div>
+            <label class="pm-consent" for="proposal-consent">
+              <input id="proposal-consent" name="consent" type="checkbox" value="yes" required />
+              <span>
+                You may contact me about this request. My details are used only to reply.{' '}
+                <a href="/privacy/">Privacy</a>
+              </span>
+            </label>
+            <p class="pm-field__error" data-error="consent" hidden>
+              Please tick the box so I can reply.
+            </p>
+            <div class="pm-form__actions">
+              <button type="button" class="rx-btn rx-btn-line" data-back data-only-js hidden>
+                ← Back
+              </button>
+              <button type="submit" class="rx-btn" data-submit>
+                Send my proposal request
+              </button>
+            </div>
+          </fieldset>
+          <p class="pm-form__status" role="status" data-status></p>
+        </form>
+
+        <div class="pm-card pm-done" data-done hidden tabindex="-1">
+          <p class="rx-eyebrow">REQUEST RECEIVED</p>
+          <h2>Thank you. Your proposal is on its way.</h2>
+          <p>Here is what happens next:</p>
+          <ol>
+            <li>I review your website and notes personally.</li>
+            <li>You receive a written proposal by email with scope, timeline and a fixed price.</li>
+            <li>If it helps, we talk it through on a short call. No pressure, no obligation.</li>
+          </ol>
+          <div class="rx-actions">
+            <a class="rx-btn" href={site.booking} target="_blank" rel="noopener">
+              Book a call now
+            </a>
+            <a class="rx-btn rx-btn-line" href="/case-studies/">
+              See recent work
+            </a>
+          </div>
+        </div>
+
+        <p class="pm-fine" style="margin-top:16px">
+          The preview image is created by WordPress.com’s public screenshot service from the address
+          you enter. Starting a brand-new website?{' '}
+          <a class="pm-link" href={site.booking} target="_blank" rel="noopener">
+            Book a free call
+          </a>{' '}
+          instead.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const view = document.querySelector<HTMLElement>('[data-snap]');
+  const image = document.querySelector<HTMLImageElement>('[data-snap-image]');
+  const loader = document.querySelector<HTMLElement>('[data-snap-loader]');
+  const status = document.querySelector<HTMLElement>('[data-snap-status]');
+  const empty = document.querySelector<HTMLElement>('[data-snap-empty]');
+  const scan = document.querySelector<HTMLElement>('[data-snap-scan]');
+  const address = document.querySelector<HTMLElement>('[data-snap-address]');
+  const form = document.querySelector<HTMLFormElement>('[data-proposal]');
+  const done = document.querySelector<HTMLElement>('[data-done]');
+
+  // Accept "example.com", "www.example.com/page" or a full URL; return a clean https URL.
+  const normalise = (value: string) => {
+    const text = value.trim();
+    if (!text) return '';
+    try {
+      const url = new URL(/^https?:\/\//i.test(text) ? text : `https://${text}`);
+      return url.hostname.includes('.') ? url.href : '';
+    } catch {
+      return '';
+    }
+  };
+
+  const showSnapshot = (url: string) => {
+    if (!view || !image || !url) return;
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    if (address) address.textContent = host;
+    empty!.hidden = true;
+    loader!.hidden = false;
+    scan!.hidden = false;
+    view.classList.remove('is-ready');
+    const source = `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1280&h=800`;
+    let tries = 0;
+    // The service returns a small "generating" image first; retry until the real capture arrives.
+    image.onload = () => {
+      if (image.naturalWidth >= 800) {
+        view.classList.add('is-ready');
+        image.alt = `Snapshot of ${host}`;
+      } else if (tries < 10) {
+        tries += 1;
+        if (status) status.textContent = 'Capturing your homepage…';
+        setTimeout(() => (image.src = `${source}&r=${tries}`), 3000);
+      } else if (status)
+        status.textContent = 'The preview is taking a while. Your request still works.';
+    };
+    image.onerror = () => {
+      if (status) status.textContent = 'A preview could not be loaded. Your request still works.';
+    };
+    image.src = source;
+  };
+
+  const params = new URLSearchParams(location.search);
+  const handed = normalise(params.get('website') || '');
+  const websiteField = form?.querySelector<HTMLInputElement>('[data-website]');
+  if (handed) {
+    if (websiteField) websiteField.value = handed;
+    showSnapshot(handed);
+  }
+  websiteField?.addEventListener('change', () => {
+    const url = normalise(websiteField.value);
+    if (url) showSnapshot(url);
+  });
+
+  if (form && done) {
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+    const label = form.querySelector('[data-progress-label]');
+    form.querySelectorAll<HTMLElement>('[data-only-js]').forEach((node) => (node.hidden = false));
+    const go = (index: number) => {
+      steps.forEach((step, place) => (step.hidden = place !== index));
+      form.style.setProperty('--progress', index ? '100%' : '50%');
+      if (label) label.textContent = `Step ${index + 1} of 2`;
+      steps[index].querySelector<HTMLElement>('legend')?.focus();
+    };
+    const error = (key: string, show: boolean, field?: HTMLElement | null) => {
+      const node = form.querySelector<HTMLElement>(`[data-error="${key}"]`);
+      if (node) node.hidden = !show;
+      field?.setAttribute('aria-invalid', String(show));
+      return show;
+    };
+    const stepOneOk = () => !error('types', !form.querySelector('[data-types] input:checked'));
+    steps[1].hidden = true;
+    form.style.setProperty('--progress', '50%');
+    form.querySelector('[data-next]')?.addEventListener('click', () => {
+      if (stepOneOk()) go(1);
+    });
+    form.querySelector('[data-back]')?.addEventListener('click', () => go(0));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const name = form.querySelector<HTMLInputElement>('#proposal-name')!;
+      const email = form.querySelector<HTMLInputElement>('#proposal-email')!;
+      const consent = form.querySelector<HTMLInputElement>('#proposal-consent')!;
+      const bad = [
+        !stepOneOk(),
+        error('name', !name.value.trim(), name),
+        error('email', !email.validity.valid || !email.value, email),
+        error('consent', !consent.checked, consent),
+      ];
+      if (bad[0]) return go(0);
+      if (bad.some(Boolean)) return;
+      const website = normalise(websiteField?.value || '');
+      form.querySelector<HTMLInputElement>('[data-subject]')!.value =
+        `Website proposal request${website ? `: ${new URL(website).hostname}` : ' (new website)'}`;
+      const statusLine = form.querySelector<HTMLElement>('[data-status]')!;
+      const button = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+      button.disabled = true;
+      statusLine.classList.remove('is-error');
+      statusLine.textContent = 'Sending…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch {
+        statusLine.classList.add('is-error');
+        statusLine.textContent =
+          'Sorry, the request did not send. Please try again or email Contact@oderindestephen.com.';
+        button.disabled = false;
+      }
+    });
+  }
+</script>

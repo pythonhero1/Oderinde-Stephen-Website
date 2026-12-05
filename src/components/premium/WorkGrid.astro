@@ -1,0 +1,38 @@
+---
+// Project cards from src/data/featured-work.ts.
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+import { projects } from '../../data/featured-work';
+
+interface Props {
+  limit?: number;
+  exclude?: string;
+}
+const { limit = 6, exclude } = Astro.props;
+const list = projects.filter((project) => project.href !== exclude).slice(0, limit);
+---
+
+<div class="pm-work">
+  {list.map((project) => (
+    <a class="pm-card pm-work__card" href={project.href}>
+      <div class="pm-work__media">
+        <ResponsiveImage
+          source={project.image}
+          alt={project.alt}
+          sizes="(max-width: 640px) 90vw, (max-width: 1020px) 45vw, 380px"
+        />
+        <span class="pm-chip">{project.type}</span>
+      </div>
+      <div class="pm-work__body">
+        <h3>{project.name}</h3>
+        <p>{project.summary}</p>
+        <p class="pm-fine">{project.proof}</p>
+        <ul class="pm-chip-row" aria-label="Built with">
+          {project.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+        <span class="pm-link">Read the case study →</span>
+      </div>
+    </a>
+  ))}
+</div>

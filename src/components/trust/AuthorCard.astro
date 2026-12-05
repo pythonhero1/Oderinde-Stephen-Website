@@ -3,7 +3,7 @@
 // Every fact here is taken from the About page, the site settings and the case studies.
 import site from '../../config/site.json';
 import pages from '../../content/pages.json';
-import ResponsiveImage from '../content/ResponsiveImage.astro';
+import PortraitSlot from '../premium/PortraitSlot.astro';
 import { platformGuides } from '../../data/platforms';
 
 interface Props {
@@ -28,54 +28,48 @@ const profiles = [
 
 <section class:list={['rx-section', { 'rx-cloud': cloud }]} aria-labelledby="author-card-title">
   <div class="rx-wrap">
-    <div class="tg-author rx-reveal">
-      <div class="tg-author-photo">
-        <ResponsiveImage
-          source="oderinde-stephen-cms-developer-portrait-picture.avif"
-          alt="Portrait of Stephen Oderinde"
-          sizes="(max-width: 760px) 60vw, 280px"
-        />
-      </div>
-      <div class="tg-author-copy">
+    <div class="pm-author">
+      <PortraitSlot compact />
+      <div class="pm-author__copy">
         <p class="rx-eyebrow">WHO YOU WILL WORK WITH</p>
         <h2 id="author-card-title">
-          Hi, I’m Stephen. <span>Here’s who you’ll work with.</span>
+          The developer behind <span class="pm-grad">every project.</span>
         </h2>
         <p>
-          I’m a website developer based in London, working with clients worldwide. I build business
-          websites, online stores and connected digital tools, and I help businesses turn ideas into
-          websites that explain their value and help customers take action.
+          I’m Stephen Oderinde, a website designer and developer working with business owners,
+          creators and agencies worldwide. You deal with me directly from the first call to launch,
+          with no account managers and no hand-offs.
         </p>
-        <ul class="tg-author-facts">
+        <ul class="pm-author__facts">
           <li>
             <b>{caseStudies}</b>
             <span>
-              documented <a href="/case-studies/">case studies</a> with full project context
+              documented <a href="/case-studies/">case studies</a>
             </span>
           </li>
           <li>
             <b>{platformGuides.length}</b>
             <span>
-              website platforms and tools explained in my <a href="/platforms/">platform guides</a>
+              <a href="/platforms/">platforms</a> I build with
             </span>
           </li>
           <li>
-            <b>4</b>
+            <b>5</b>
             <span>
-              clear project steps, explained in <a href="/how-i-work/">how I work</a>
+              clear <a href="/how-i-work/">project steps</a>
             </span>
           </li>
         </ul>
-        <p class="tg-author-links">
-          <a class="rx-link" href="/about/">
+        <div class="pm-author__links">
+          <a class="rx-btn rx-btn-line" href="/about/">
             More about me
           </a>
           {profiles.map(([name, href]) => (
-            <a href={href} target="_blank" rel="noopener noreferrer me">
-              {name}
+            <a class="pm-author__profile" href={href} target="_blank" rel="noopener noreferrer me">
+              {name} ↗
             </a>
           ))}
-        </p>
+        </div>
         <p class="tg-byline">
           Written and reviewed by <a href="/about/">Oderinde Stephen</a>, website developer.
           {date && (

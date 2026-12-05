@@ -1,4 +1,6 @@
 ---
+import ClosingCta from '../../components/premium/ClosingCta.astro';
+import PageHero from '../../components/premium/PageHero.astro';
 import site from '../../config/site.json';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import Accordion from '../../components/content/Accordion.astro';
@@ -212,57 +214,45 @@ const more = [
 ---
 
 <article id="page-entry" class="rx pricing-page">
-  <section class="rx-hero">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">SERVICES &amp; PRICING</p>
-        <h1>
-          Clear <span>Starting Prices.</span> Solutions Built Around Your Goals.
-        </h1>
-        <p class="rx-lead">
-          Explore clear starting prices for professional website development, Shopify and
-          WooCommerce stores, website redesigns and custom digital solutions. Every project is
-          quoted based on your goals, requirements and the work involved.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/pricing/#packages">
-            Explore Packages
-          </a>
-          <a class="rx-btn rx-btn-line" href="/contact/">
-            Request a Quote
-          </a>
-        </div>
-      </div>
-      <div class="rx-hero-visual">
-        <div class="rx-hero-image">
-          <ResponsiveImage
-            source="Split-Color-PRICING-Chalkboard.avif"
-            alt="Website development pricing and service packages"
-            title="Split-Color PRICING Chalkboard"
-            width="1448"
-            height="1086"
-            sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
-            priority
-          />
-        </div>
-      </div>
-    </div>
-    <div class="rx-wrap rx-benefits">
+  <PageHero
+    eyebrow="PRICES"
+    title="Clear prices,"
+    highlight="written quotes."
+    lead="Starting prices for business websites, online stores, redesigns, systems and care plans. Use the estimator for a quick range, or enter your website for a free, written proposal."
+    form
+    secondary={['See packages', '#packages']}
+  >
+    <ul class="pm-chip-row" slot="after" style="margin-top:22px">
       {benefits.map((benefit) => (
-        <span>{benefit}</span>
+        <li>{benefit}</li>
       ))}
+    </ul>
+    <div class="pm-hero-media" slot="media" data-no-tilt>
+      <div class="pm-hero-media__frame">
+        <ResponsiveImage
+          source="Split-Color-PRICING-Chalkboard.avif"
+          alt="Website development pricing and service packages"
+          title="Split-Color PRICING Chalkboard"
+          width="1448"
+          height="1086"
+          sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
+          priority
+        />
+      </div>
+      <span class="pm-hero-media__tag pm-anim-float">
+        <i></i>Prices in GBP
+      </span>
     </div>
-  </section>
+  </PageHero>
 
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="STARTING-PRICE PACKAGES"
+        eyebrow="PACKAGES"
         id="packages"
-        lead="Four service categories, transparent minimum prices and room to tailor the scope. The final quotation depends on your requirements."
+        lead="Four service types with clear starting prices. Your written quote sets the final price for your scope."
       >
-        Website &amp; Digital Solutions <span>Pricing.</span>
+        Starting prices <span>by service.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-4 rx-prices">
         {packages.map((item) => (
@@ -342,10 +332,10 @@ const more = [
   <section class="rx-section rx-sky">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="SCOPE BEFORE COMMITMENT"
-        lead="Before development begins, your proposal outlines the agreed project scope, deliverables, milestones and requirements. Whether you're planning a business website, online store or custom digital solution, you'll understand what's included and what may require a separate quotation."
+        eyebrow="SCOPE FIRST"
+        lead="Your proposal sets out scope, deliverables, milestones and anything that would need a separate quote, before work starts."
       >
-        Know Exactly What Your <span>Project Includes.</span>
+        Know what is included <span>before you commit.</span>
       </SectionHead>
       <div class="rx-chain" data-flow>
         {deliverables.map(([icon, title, text], index) => (
@@ -373,9 +363,9 @@ const more = [
     <div class="rx-wrap">
       <SectionHead
         eyebrow="FIND YOUR FIT"
-        lead="Not sure which service fits your project? Explore the options below, or share your business goals and requirements. We'll help identify a suitable approach based on what you're looking to achieve."
+        lead="Not sure which service fits? Start from the goal, or send your website for a proposal."
       >
-        Which service <span>matches your goal?</span>
+        Which service <span>fits your goal?</span>
       </SectionHead>
       <div class="rx-grid rx-cols-4">
         {fits.map(([icon, title, text, link, href]) => (
@@ -400,9 +390,9 @@ const more = [
     <div class="rx-wrap">
       <SectionHead
         eyebrow="HOW IT WORKS"
-        lead="Every project begins with understanding your goals and requirements. Through a straightforward discovery process, we define the scope, discuss relevant features and prepare a quotation tailored to your project."
+        lead="A short discovery, an agreed scope and a written quote."
       >
-        From your enquiry to a <span>clear quotation.</span>
+        From enquiry <span>to a clear quote.</span>
       </SectionHead>
       <ol class="rx-steps" data-flow style="--n:3">
         {steps.map(([title, text, art], index) => (
@@ -428,10 +418,10 @@ const more = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="PRICING FACTORS"
-        lead="Website development, e-commerce and custom digital projects vary in complexity. Your final quotation reflects the agreed scope, platform, functionality, content requirements and delivery arrangements rather than a fixed package price."
+        eyebrow="PRICE FACTORS"
+        lead="Your final price reflects scope, platform, features, content and timing, not a fixed package."
       >
-        What <span>Affects Your Project Price?</span>
+        What affects <span>the price?</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {factors.map(([title, text, art]) => (
@@ -489,10 +479,10 @@ const more = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="EXPLORE MORE"
-        lead="Explore my website development services, review documented client projects and browse selected live websites to understand my approach before requesting a quotation."
+        eyebrow="KEEP EXPLORING"
+        lead="Look at the services and real projects before you ask for a quote."
       >
-        Explore My Services &amp; <span>Selected Work.</span>
+        Services <span>and selected work.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {more.map(([title, text, href, link]) => (
@@ -508,32 +498,11 @@ const more = [
     </div>
   </section>
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <LottieArt name="rocket" />
-        <p class="rx-eyebrow">READY TO PLAN YOUR PROJECT?</p>
-        <h2>
-          Tell me what you need. Let’s define the <span>right scope.</span>
-        </h2>
-        <p class="rx-lead">
-          Planning a business website, Shopify or WooCommerce store, redesign or custom digital
-          solution? Tell me about your goals and requirements, and I'll help identify the right next
-          step.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/contact/">
-            Request a Project Quote
-          </a>
-          <a class="rx-btn rx-btn-line" href={site.booking}>
-            Book a Strategy Call
-          </a>
-        </div>
-        <p class="rx-cta-note">
-          Starting prices are indicative. Your final quotation will confirm the agreed scope,
-          deliverables and project cost before work begins.
-        </p>
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow="GET YOUR PRICE"
+    title="A fixed price for"
+    highlight="your exact project."
+    text="Enter your website and I will send a written proposal with scope and a fixed price, free and with no obligation."
+    id="end-cta-website"
+  />
 </article>

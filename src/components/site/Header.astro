@@ -13,7 +13,8 @@ const profiles = [
 const isCurrent = (href: string) => path === href;
 const isActive = (item: (typeof mainMenu)[number]) =>
   isCurrent(item.href) ||
-  item.columns?.some((column) => column.links.some((link) => isCurrent(link.href)));
+  item.columns?.some((column) => column.links.some((link) => isCurrent(link.href))) ||
+  item.chips?.links.some((link) => path.startsWith(link.href));
 ---
 
 <a class="nx-skip" href="#main-content">
@@ -37,9 +38,7 @@ const isActive = (item: (typeof mainMenu)[number]) =>
     <nav class="nx-nav" aria-label="Main menu">
       <ul>
         {mainMenu.map((item) => (
-          <li
-            class:list={{ 'has-panel': item.columns, 'is-wide': (item.columns?.length || 0) > 1 }}
-          >
+          <li class:list={{ 'has-panel': item.columns, 'is-wide': item.columns }}>
             <a
               href={item.href}
               class:list={{ 'is-active': isActive(item) }}
@@ -60,45 +59,69 @@ const isActive = (item: (typeof mainMenu)[number]) =>
                   </svg>
                 </button>
                 <div class="nx-panel">
-                  <div class="nx-panel-columns">
-                    {item.columns.map((column) => (
-                      <div>
-                        <p class="nx-panel-title">{column.title}</p>
-                        <ul>
-                          {column.links.map((link) => (
-                            <li>
-                              <a
-                                href={link.href}
-                                aria-current={isCurrent(link.href) ? 'page' : undefined}
-                              >
-                                <span>{link.label}</span>
-                                {item.columns?.length === 1 && link.note && (
-                                  <small>{link.note}</small>
-                                )}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                  {item.href === '/platforms/' ? (
-                    <div class="nx-panel-foot">
-                      <span>Choosing a platform?</span>
-                      <a href="/platforms/">See all platform guides →</a>
-                      <a href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/">
-                        WordPress vs Shopify vs Wix →
+                  <div class="nx-mega">
+                    {item.feature && (
+                      <a class="nx-mega-feature" href={item.href} data-art={item.feature.art}>
+                        <span class="nx-mega-art" aria-hidden="true">
+                          <i></i>
+                          <i></i>
+                          <i></i>
+                        </span>
+                        <span class="nx-mega-card">
+                          <b>{item.feature.title}</b>
+                          <span>{item.feature.body}</span>
+                          <em>{item.feature.link} →</em>
+                        </span>
                       </a>
-                    </div>
-                  ) : (
-                    item.columns.length > 1 && (
-                      <div class="nx-panel-foot">
-                        <span>Not sure what you need?</span>
-                        <a href="/services/#finder">Use the service finder →</a>
-                        <a href="/business-website-solutions/">Business website solutions →</a>
+                    )}
+                    <div class="nx-mega-body">
+                      <div class="nx-panel-columns">
+                        {item.columns.map((column) => (
+                          <div>
+                            <p class="nx-panel-title">{column.title}</p>
+                            <ul>
+                              {column.links.map((link) => (
+                                <li>
+                                  <a
+                                    href={link.href}
+                                    aria-current={isCurrent(link.href) ? 'page' : undefined}
+                                  >
+                                    <i aria-hidden="true"></i>
+                                    <span>
+                                      {link.label}
+                                      {item.columns?.length === 1 && link.note && (
+                                        <small>{link.note}</small>
+                                      )}
+                                    </span>
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
                       </div>
-                    )
-                  )}
+                      {item.chips && (
+                        <div class="nx-mega-chips">
+                          <p class="nx-panel-title">{item.chips.title}</p>
+                          <ul>
+                            {item.chips.links.map((link) => (
+                              <li>
+                                <a
+                                  href={link.href}
+                                  aria-current={isCurrent(link.href) ? 'page' : undefined}
+                                >
+                                  {link.label}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                          <a class="nx-mega-more" href={item.chips.href}>
+                            All platform guides →
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </>
             )}
@@ -123,8 +146,8 @@ const isActive = (item: (typeof mainMenu)[number]) =>
       >
         Client Portal
       </a>
-      <a class="nx-button" href={site.booking} target="_blank" rel="noopener noreferrer">
-        Book a Call
+      <a class="nx-button" href="/proposal/">
+        Get a Proposal
       </a>
       <button
         class="nx-burger"
@@ -180,6 +203,18 @@ const isActive = (item: (typeof mainMenu)[number]) =>
                 ))}
               </>
             ))}
+            {item.chips && (
+              <>
+                <p>{item.chips.title}</p>
+                <span class="nx-drawer-chips">
+                  {item.chips.links.map((link) => (
+                    <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                      {link.label}
+                    </a>
+                  ))}
+                </span>
+              </>
+            )}
           </div>
         </details>
       ) : (
@@ -203,8 +238,16 @@ const isActive = (item: (typeof mainMenu)[number]) =>
       >
         Client Portal
       </a>
-      <a class="nx-button" href={site.booking} target="_blank" rel="noopener noreferrer">
+      <a
+        class="nx-button nx-button-ghost"
+        href={site.booking}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Book a Call
+      </a>
+      <a class="nx-button" href="/proposal/">
+        Get a Proposal
       </a>
     </div>
     <p class="nx-drawer-label">Find me online</p>

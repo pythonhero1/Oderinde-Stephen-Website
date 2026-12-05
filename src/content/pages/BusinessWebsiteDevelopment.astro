@@ -1,4 +1,6 @@
 ---
+import ClosingCta from '../../components/premium/ClosingCta.astro';
+import PageHero from '../../components/premium/PageHero.astro';
 import site from '../../config/site.json';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import Accordion from '../../components/content/Accordion.astro';
@@ -14,13 +16,13 @@ const benefits = [
   'Strategy-led structure',
   'Responsive development',
   'CMS you can manage',
-  '- Built for enquiries',
+  'Built for enquiries',
 ];
 const challenges = [
   [
     'Confused-businessman-laptop-scaled.avif',
     'WEBSITE MESSAGING & CLARITY',
-    "Visitors Don't Understand Your Services",
+    "Visitors don't understand your services",
     'Unclear messaging and poorly organized website content make it difficult for potential customers to understand what your business offers and why they should choose you.',
     '/business-website-development/',
     'Website usability',
@@ -28,7 +30,7 @@ const challenges = [
   [
     'professionals-analyzing-data-charts-on-a-large-computer-scaled.avif',
     'LEAD GENERATION & CONVERSION',
-    "Your Website Isn't Generating Enough Enquiries",
+    "Your website isn't generating enough enquiries",
     "A visually attractive website may still struggle to generate leads when its calls to action, trust signals and customer journey aren't aligned with visitor needs.",
     '/contact/',
     'Conversion rate',
@@ -36,7 +38,7 @@ const challenges = [
   [
     'A-developer-or-business-owner-working-with-a-CMS-dashboard-editing-pages-or-managing-website-content-scaled.avif',
     'WEBSITE MANAGEMENT & SCALABILITY',
-    "Visitors Don't Understand Your Services",
+    'Your website is hard to update',
     'An inflexible content management system can make updating pages, publishing content and adding new services unnecessarily complicated as your business grows.',
     '/contact/',
     'Website development',
@@ -44,7 +46,7 @@ const challenges = [
   [
     'A-premium-modern-business-website-presented-across-desktop-and-mobile-devices-demonstrating-clarity-professionalism-and-responsive-design-scaled.avif',
     'USER EXPERIENCE & BUSINESS GROWTH',
-    'A Website Built to Inform, Build Trust and Convert',
+    'A website built to inform, build trust and convert',
     'A well-structured business website combines clear messaging, intuitive navigation, responsive design and effective conversion paths to support customer enquiries and long-term growth.',
     '/contact/',
     'Business website',
@@ -76,25 +78,25 @@ const projects = [
 const includes = [
   [
     '01 · WEBSITE MESSAGING & POSITIONING',
-    'Communicate Your Services Clearly',
+    'Communicate your services clearly',
     'Clear headlines, service descriptions and calls to action help potential customers understand what your business offers, who you serve and why they should choose you.',
     'website-messaging-border-removed.avif',
   ],
   [
     '02 · SEO & WEBSITE CONTENT STRUCTURE',
-    'Organize Content for Search and Discovery',
+    'Organize content for search and discovery',
     'A logical sitemap, well-structured service pages, clear headings and contextual internal links help visitors and search engines understand your website.',
     'website-content-structure-border-removed.avif',
   ],
   [
     '03 · LEAD GENERATION & CONVERSION',
-    'Guide Visitors Toward Enquiries',
+    'Guide visitors toward enquiries',
     'Strategically placed contact forms, booking options and calls to action make it easier for interested visitors to take the next step.',
     'lead-generation-border-removed.avif',
   ],
   [
     '04 · CMS & WEBSITE SCALABILITY',
-    'Keep Your Website Easy to Manage',
+    'Keep your website easy to manage',
     'A flexible content management system, reusable layouts and organized page templates make it easier to update content, publish new pages and expand your website.',
     'cms-scalability-border-removed.avif',
   ],
@@ -123,25 +125,25 @@ const journey = [
   [
     'UNDERSTAND-—-Icon.svg',
     'CLEAR WEBSITE MESSAGING',
-    'Help Visitors Understand Your Services',
+    'Help visitors understand your services',
     'Explain what your business offers, who you help and why your services matter through clear, well-organized website content.',
   ],
   [
     'TRUST-—-Icon.svg',
     'TRUST & CREDIBILITY',
-    'Build Confidence in Your Business',
+    'Build confidence in your business',
     'Use genuine testimonials, relevant case studies, service information and professional design to help visitors evaluate your credibility.',
   ],
   [
     'EVALUATE-—-Icon.svg',
     'CUSTOMER DECISION JOURNEY',
-    'Make Comparing Options Easier',
+    'Make comparing options easier',
     'Provide service details, helpful FAQs, transparent information and examples that support informed buying decisions.',
   ],
   [
     'ACT-—-Icon.svg',
     'LEAD GENERATION & ACTION',
-    'Make Enquiries and Bookings Simple',
+    'Make enquiries and bookings simple',
     'Guide interested visitors toward a clear next step using accessible contact forms, booking options and relevant calls to action.',
   ],
 ];
@@ -308,52 +310,40 @@ const faqs = [
 ---
 
 <article id="page-entry" class="rx bwd-page">
-  <section class="rx-hero">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">BUSINESS WEBSITE DEVELOPMENT</p>
-        <h1>
-          Professional <span>Business Websites</span> Built to <span>Attract Clients.</span>
-        </h1>
-        <p class="rx-lead">
-          I design and develop professional, responsive business websites that communicate your
-          services clearly, build customer trust and turn visitor interest into enquiries. Every
-          website is tailored to your audience, business goals and long-term growth.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/contact/">
-            Start a Website Project
-          </a>
-          <a class="rx-btn rx-btn-line" href="/case-studies/">
-            View Selected Work
-          </a>
-        </div>
-      </div>
-      <div class="rx-hero-visual">
-        <div class="rx-hero-image">
-          <ResponsiveImage
-            source="paper-cutout-hand-pressing-business-solution-like-button-scaled.avif"
-            sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
-            priority
-          />
-        </div>
-      </div>
-    </div>
-    <div class="rx-wrap rx-benefits">
+  <PageHero
+    eyebrow="BUSINESS WEBSITE DEVELOPMENT"
+    title="A business website that"
+    highlight="explains, convinces and converts."
+    lead="Responsive, fast websites that make your services clear, build trust and turn visitors into enquiries. Planned around your customers, written for search and AI answers, and easy for you to update."
+    form
+    secondary={['Starting from scratch? Book a free call', site.booking]}
+  >
+    <ul class="pm-chip-row" slot="after" style="margin-top:22px">
       {benefits.map((benefit) => (
-        <span>{benefit}</span>
+        <li>{benefit}</li>
       ))}
+    </ul>
+    <div class="pm-hero-media" slot="media" data-no-tilt>
+      <div class="pm-hero-media__frame">
+        <ResponsiveImage
+          source="paper-cutout-hand-pressing-business-solution-like-button-scaled.avif"
+          sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
+          priority
+        />
+      </div>
+      <span class="pm-hero-media__tag pm-anim-float">
+        <i></i>From £450
+      </span>
     </div>
-  </section>
+  </PageHero>
 
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="BUSINESS WEBSITE CHALLENGES & SOLUTIONS"
-        lead="If your website struggles to communicate your services, generate enquiries or support business growth, professional website development can help create a clearer, more effective customer experience."
+        eyebrow="THE PROBLEM"
+        lead="A website that looks fine but brings no enquiries is costing you. These are the gaps I fix most often."
       >
-        Is Your <span>Business Website</span> Helping You <span>Attract and Convert Clients?</span>
+        Is your website <span>winning you clients?</span>
       </SectionHead>
       <div class="rx-cases">
         {challenges.map(([image, tag, title, text, href, link], index) => (
@@ -395,10 +385,10 @@ const faqs = [
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="SELECTED BUSINESS WEBSITE PROJECTS"
-        lead="Explore selected business website development projects across different industries. Each example highlights how website structure, professional design and tailored functionality can support a business's specific needs."
+        eyebrow="SELECTED PROJECTS"
+        lead="Business websites for different industries and countries, each with a full write-up of what was built and why."
       >
-        Real <span>Business Website Projects</span> Built for Different Business Goals.
+        Business websites <span>built for real goals.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {projects.map(([image, alt, title, text, href]) => (
@@ -427,10 +417,10 @@ const faqs = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="WHAT YOUR BUSINESS WEBSITE INCLUDES"
-        lead="A successful business website needs more than an attractive design. I combine clear service messaging, SEO-friendly content structure, conversion-focused user journeys and a manageable content management system to create websites that support your business goals."
+        eyebrow="WHAT IS INCLUDED"
+        lead="Clear messaging, a structure search engines and AI assistants can read, an easy path to contact you and a site you can edit yourself."
       >
-        What Goes Into a <span>Professional Business Website</span> That Works?
+        What goes into a website <span>that works.</span>
       </SectionHead>
       <div class="rx-tabs rx-reveal" data-tabs="auto">
         <div data-tab-list aria-label="What your website includes">
@@ -475,10 +465,10 @@ const faqs = [
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="CLIENT FEEDBACK & WEBSITE DEVELOPMENT REVIEWS"
-        lead="Discover client experiences with my website design and development services, from initial planning and communication to the finished website. These reviews highlight the importance of collaboration, attention to detail and solutions tailored to real business needs."
+        eyebrow="CLIENT FEEDBACK"
+        lead="Real words from real projects. Each quote links to the case study behind it."
       >
-        What <span>Clients Say</span> About Working With Me.
+        What clients <span>say.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {quotes.map(([label, quote]) => (
@@ -509,9 +499,9 @@ const faqs = [
     <div class="rx-wrap">
       <SectionHead
         eyebrow="FROM VISITOR TO ENQUIRY"
-        lead="A conversion focused website guides visitors through four important stages: understanding your services, building trust, evaluating their options and taking action."
+        lead="Every page should move a visitor through four stages: understand, trust, compare and act."
       >
-        How a <span>Business Website</span> Turns Visitors into <span>Potential Clients.</span>
+        How visitors become <span>enquiries.</span>
       </SectionHead>
       <div class="rx-chain is-4" data-flow>
         {journey.map(([icon, tag, title, text], index) => (
@@ -539,10 +529,10 @@ const faqs = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="BUSINESS WEBSITE PAGES & STRUCTURE"
-        lead="A well-structured business website helps potential customers find the information they need, understand your services and take action. Depending on your business goals, your website may include these six core page types, each serving a specific purpose in the customer journey."
+        eyebrow="PAGES & STRUCTURE"
+        lead="The core pages most business websites need, and the job each one does."
       >
-        Essential <span>Business Website Pages</span> and What Each One Should Achieve.
+        The pages your website needs, <span>and why.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {pageTypes.map(([icon, number, tag, title, text]) => (
@@ -585,10 +575,10 @@ const faqs = [
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="WEBSITE PLATFORMS & CMS SOLUTIONS"
-        lead="I build professional business websites using WordPress, Wix Studio, Squarespace, Framer and modern page builders such as Elementor and Divi. The right platform depends on your content requirements, design flexibility, budget, integrations and long-term plans."
+        eyebrow="PLATFORMS"
+        lead="WordPress, Wix Studio, Squarespace, Framer, Elementor or Divi. The right one depends on your content, budget, integrations and who will edit the site."
       >
-        The Right <span>Website Platform</span> for Your Business Goals.
+        The right platform <span>for your goals.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {platforms.map(([href, icon, name, text, best]) => (
@@ -632,10 +622,10 @@ const faqs = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="BUSINESS WEBSITE DEVELOPMENT PROCESS"
-        lead="Every successful business website starts with a clear plan. My development process combines business discovery, website strategy, responsive design, technical implementation and testing to create a professional website tailored to your goals."
+        eyebrow="THE PROCESS"
+        lead="Discovery, planning, design, build and testing, with something for you to see and approve at every step."
       >
-        My <span>Business Website Development</span> Process, From Planning to Launch.
+        From first call <span>to launch day.</span>
       </SectionHead>
       <ol class="rx-steps" data-flow>
         {process.map(([title, text, output, art], index) => (
@@ -656,10 +646,10 @@ const faqs = [
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="BUSINESS WEBSITE INSIGHTS & RESOURCES"
-        lead="Use your Insights content to answer the questions clients often have before starting a website project."
+        eyebrow="GUIDES"
+        lead="Practical reading for the questions clients ask before they start."
       >
-        Expert <span>Business Website Guides</span> to Help You Plan, Build and Grow.
+        Guides to plan <span>your website.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {guides.map(([tag, title, text, art]) => (
@@ -684,16 +674,16 @@ const faqs = [
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="BUSINESS WEBSITE DEVELOPMENT FAQs"
-        lead="If your question is specific to your business, the quickest route is to discuss the goal before you commit to a platform or scope."
+        eyebrow="FAQ"
+        lead="Short answers. If yours is specific to your business, ask on a free call."
       >
-        Frequently Asked Questions About <span>Business Website Development.</span>
+        Business website <span>questions.</span>
       </SectionHead>
       <div class="rx-faq">
         <aside class="rx-aside">
           <ResponsiveImage source="neon-growth-chart-icon.avif" sizes="96px" />
           <span class="rx-pill">WEBSITE PROJECT CONSULTATION</span>
-          <h3>Not Sure What Your Business Website Needs?</h3>
+          <h3>Not sure what your business website needs?</h3>
           <p>
             Whether you're starting from scratch or improving an existing website, I can help you
             clarify the pages, functionality, platform and development approach that best suit your
@@ -725,29 +715,11 @@ const faqs = [
     cloud={false}
   />
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <LottieArt name="rocket" />
-        <p class="rx-eyebrow">READY TO BUILD A STRONGER BUSINESS WEBSITE?</p>
-        <h2>
-          Ready for a <span>Professional Business Website</span> That Supports Your Growth?
-        </h2>
-        <p class="rx-lead">
-          Whether you're launching a new business website or improving an existing one, I can help
-          you plan the right structure, design and functionality. Let's discuss your goals and build
-          a website that communicates your value and makes it easier for customers to reach you.
-        </p>
-        <ConsultSteps />
-        <div class="rx-actions">
-          <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
-            Book a Strategy Call
-          </a>
-          <a class="rx-btn rx-btn-line" href="/contact/">
-            Start a Project
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow="READY WHEN YOU ARE"
+    title="A business website that"
+    highlight="works as hard as you do."
+    text="Enter your current website for a free, written proposal, or book a call if you are starting from scratch."
+    id="end-cta-website"
+  />
 </article>

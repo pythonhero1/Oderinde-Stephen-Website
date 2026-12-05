@@ -1,0 +1,87 @@
+---
+// Premium hero for inner pages: copy on the left, animated art (or any slotted media) on the right.
+// With `form`, the hero carries the "enter your website" proposal launcher.
+import site from '../../config/site.json';
+import UrlForm from './UrlForm.astro';
+import PageArt, { type ArtVariant } from './PageArt.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  highlight?: string;
+  lead: string;
+  art?: ArtVariant;
+  form?: boolean;
+  primary?: [string, string];
+  secondary?: [string, string];
+  id?: string;
+}
+const {
+  eyebrow,
+  title,
+  highlight,
+  lead,
+  art = 'browser',
+  form = false,
+  primary = ['Get a proposal', '/proposal/'],
+  secondary = ['Book a free call', site.booking],
+  id = 'page-title',
+} = Astro.props;
+const external = (href: string) => href.startsWith('http');
+---
+
+<section class="pm-hero is-page" aria-labelledby={id}>
+  <div class="rx-wrap pm-hero__grid">
+    <div>
+      <p class="rx-eyebrow">{eyebrow}</p>
+      <h1 id={id}>
+        {title}
+        {highlight && (
+          <>
+            {' '}
+            <span class="pm-grad">{highlight}</span>
+          </>
+        )}
+      </h1>
+      <p class="rx-lead">{lead}</p>
+      {form ? (
+        <>
+          <UrlForm id={`${id}-website`} />
+          <div class="pm-url-foot">
+            <a
+              class="pm-link"
+              href={secondary[1]}
+              target={external(secondary[1]) ? '_blank' : undefined}
+              rel={external(secondary[1]) ? 'noopener' : undefined}
+            >
+              {secondary[0]} →
+            </a>
+          </div>
+        </>
+      ) : (
+        <div class="rx-actions">
+          <a
+            class="rx-btn"
+            href={primary[1]}
+            target={external(primary[1]) ? '_blank' : undefined}
+            rel={external(primary[1]) ? 'noopener' : undefined}
+          >
+            {primary[0]}
+          </a>
+          <a
+            class="rx-btn rx-btn-line"
+            href={secondary[1]}
+            target={external(secondary[1]) ? '_blank' : undefined}
+            rel={external(secondary[1]) ? 'noopener' : undefined}
+          >
+            {secondary[0]}
+          </a>
+        </div>
+      )}
+      <slot name="after" />
+    </div>
+    <slot name="media">
+      <PageArt variant={art} />
+    </slot>
+  </div>
+</section>

@@ -1,0 +1,87 @@
+---
+// Video slot. With `src` it plays a real video (with a poster); without one it shows a clearly
+// labelled animated placeholder until the owner supplies the recording.
+interface Props {
+  title: string;
+  text?: string;
+  chips?: string[];
+  src?: string;
+  poster?: string;
+}
+const { title, text, chips = [], src, poster } = Astro.props;
+---
+
+<figure class="pm-video">
+  <div class="pm-video__screen pm-dark" data-theme-artwork>
+    {src ? (
+      <video src={src} poster={poster} controls preload="none" playsinline>
+        <track kind="captions" />
+      </video>
+    ) : (
+      <>
+        <span class="pm-video__badge">Video placeholder · coming soon</span>
+        <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="pm-anim-float">
+            <rect
+              x="330"
+              y="70"
+              width="260"
+              height="190"
+              rx="18"
+              fill="#fff"
+              fill-opacity=".96"
+              transform="rotate(-4 460 165)"
+            ></rect>
+            <g transform="rotate(-4 460 165)">
+              <rect x="352" y="94" width="110" height="10" rx="5" fill="#19253A"></rect>
+              <rect x="352" y="118" width="64" height="40" rx="10" fill="#E3ECFF"></rect>
+              <rect x="424" y="118" width="64" height="40" rx="10" fill="#F1EEFF"></rect>
+              <rect x="496" y="118" width="64" height="40" rx="10" fill="#DDF8EF"></rect>
+              <path
+                d="M360 236 L400 222 L440 228 L480 204 L520 196 L560 172"
+                fill="none"
+                stroke="#2556CC"
+                stroke-width="4"
+                stroke-linecap="round"
+              ></path>
+            </g>
+          </g>
+          <circle
+            cx="160"
+            cy="300"
+            r="60"
+            fill="none"
+            stroke="#61E3BA"
+            stroke-opacity=".35"
+            stroke-dasharray="3 6"
+            class="pm-anim-spin"
+          ></circle>
+          <circle cx="110" cy="120" r="5" fill="#8A7BFF" class="pm-anim-pulse"></circle>
+          <circle cx="560" cy="330" r="4" fill="#61E3BA" class="pm-anim-pulse"></circle>
+        </svg>
+        <span class="pm-video__play" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24">
+            <path d="M8 5.5v13l11-6.5z" fill="currentColor"></path>
+          </svg>
+        </span>
+        <span class="pm-video__bar" aria-hidden="true">
+          <span></span>
+        </span>
+      </>
+    )}
+  </div>
+  <figcaption>
+    <strong>{title}</strong>
+    {text && <p>{text}</p>}
+    {chips.length > 0 && (
+      <ul class="pm-chip-row">
+        {chips.map((chip, index) => (
+          <li>
+            <span class="pm-num">{String(index + 1).padStart(2, '0')}</span>
+            {chip}
+          </li>
+        ))}
+      </ul>
+    )}
+  </figcaption>
+</figure>

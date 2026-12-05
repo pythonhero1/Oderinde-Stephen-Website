@@ -1,0 +1,44 @@
+---
+// "Enter your website" launcher. A plain GET form: the proposal page reads ?website= and shows a
+// live snapshot of the site beside the proposal request. Works without JavaScript.
+interface Props {
+  id: string;
+  button?: string;
+  label?: string;
+}
+const { id, button = 'Get my proposal', label = 'Your website address' } = Astro.props;
+---
+
+<form
+  class="pm-url"
+  action="/proposal/"
+  method="get"
+  role="search"
+  aria-label="Request a website proposal"
+>
+  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+    <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+    <path
+      d="M2.5 10h15M10 2.5c2.2 2.4 2.2 12.6 0 15M10 2.5c-2.2 2.4-2.2 12.6 0 15"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.4"
+    ></path>
+  </svg>
+  <label class="visually-hidden" for={id}>
+    {label}
+  </label>
+  <input
+    id={id}
+    name="website"
+    type="text"
+    inputmode="url"
+    autocomplete="url"
+    placeholder="yourwebsite.com"
+    maxlength="200"
+    required
+  />
+  <button class="rx-btn" type="submit">
+    {button}
+  </button>
+</form>

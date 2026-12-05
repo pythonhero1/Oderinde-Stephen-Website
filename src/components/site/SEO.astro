@@ -9,6 +9,7 @@ import { platformGuides } from '../../data/platforms';
 import { sameAs } from '../../data/reviews';
 import { locations, locationPath } from '../../data/locations';
 import { priceFor } from '../../data/pricing';
+import { homeFaqs, faqGroups, agencyFaqs } from '../../data/faqs';
 
 const { page } = Astro.props;
 // seoTitle / seoDescription (pages.json) are search-only overrides: they change what search
@@ -25,8 +26,9 @@ const id = {
   page: `${canonical}#webpage`,
   breadcrumb: `${canonical}#breadcrumb`,
 };
-const address = { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' };
-const areaServed = ['United Kingdom', 'Europe', 'United States', 'Canada', 'Australia'];
+const address = { '@type': 'PostalAddress', addressCountry: 'GB' };
+// Clients are served online in any country.
+const areaServed = { '@type': 'Place', name: 'Worldwide' };
 
 const person = {
   '@type': 'Person',
@@ -35,7 +37,7 @@ const person = {
   alternateName: 'Stephen Oderinde',
   jobTitle: 'Website Developer',
   description:
-    'London-based website developer building business websites, online stores and connected digital tools for clients worldwide.',
+    'Website designer and developer building business websites, online stores and connected digital tools for business owners, creators and agencies worldwide.',
   url: `${site.origin}/about/`,
   image,
   email: site.email,
@@ -58,7 +60,7 @@ const business = {
   name: site.name,
   alternateName: 'Oderinde Stephen Web & Digital Solutions',
   description:
-    'Website design and development, e-commerce, platform migration and business automation for small and growing businesses.',
+    'Website design and development, e-commerce, redesign, platform migration, white-label development and business automation for clients worldwide.',
   url: site.origin,
   image,
   logo: `${site.origin}/favicon.avif`,
@@ -159,6 +161,9 @@ const offerFor = (key: string) => {
       }
     : {};
 };
+if (page.path === '') extra.push(faqPage(homeFaqs));
+if (page.path === 'faq') extra.push(faqPage(faqGroups.flatMap(([, faqs]) => faqs)));
+if (page.path === 'white-label-website-development') extra.push(faqPage(agencyFaqs));
 const serviceData = page.type === 'service' ? servicePages[page.path] : undefined;
 if (serviceData) {
   extra.push({

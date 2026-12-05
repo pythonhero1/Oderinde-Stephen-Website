@@ -89,7 +89,10 @@ test('all native pages have public canonical URLs and review indexing protection
 });
 
 test('contact enquiries use native validation and the verified email endpoint', async () => {
-  const form = find(await documentFor('contact'), (node) => node.tagName === 'form');
+  const form = find(
+    await documentFor('contact'),
+    (node) => node.tagName === 'form' && attribute(node, 'method') === 'post',
+  );
   assert.equal(attribute(form, 'action'), 'https://formspree.io/f/mnppkklg');
   assert.equal(attribute(form, 'method'), 'post');
   for (const name of ['name', 'email', 'service', 'message']) {
@@ -109,10 +112,13 @@ test('contact enquiries use native validation and the verified email endpoint', 
 
 test('FAQ controls expose their state and content without a builder runtime', async () => {
   const document = await documentFor('');
-  const accordion = find(document, (node) => attribute(node, 'data-accordion') !== undefined);
-  const button = find(accordion, (node) => node.tagName === 'button');
-  assert.equal(attribute(button, 'aria-expanded'), 'false');
-  assert.ok(text(accordion).includes('project-specific quotations'));
+  const faq = find(document, (node) =>
+    (attribute(node, 'class') || '').split(' ').includes('pm-faq'),
+  );
+  const details = find(faq, (node) => node.tagName === 'details');
+  const summary = find(details, (node) => node.tagName === 'summary');
+  assert.ok(text(summary).trim().length > 0);
+  assert.ok(text(details).includes('£450'));
 });
 
 test('the local Markdown article is rendered and listed in the sitemap', async () => {

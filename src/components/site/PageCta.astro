@@ -1,21 +1,12 @@
 ---
-import site from '../../config/site.json';
-const { title = 'Tell me what you want to build. I will help you find the next step.' } =
-  Astro.props;
+// Closing call to action for inner pages: the premium proposal panel with the page's own heading.
+import ClosingCta from '../premium/ClosingCta.astro';
+
+const { title } = Astro.props;
 ---
 
-<section class="rx-section">
-  <div class="rx-wrap">
-    <div class="rx-cta rx-reveal">
-      <h2>{title}</h2>
-      <div class="rx-actions">
-        <a class="rx-btn" href="/contact/">
-          Start a Project
-        </a>
-        <a class="rx-btn rx-btn-line" href={site.booking}>
-          Book a Strategy Call
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+{title ? (
+  <ClosingCta title={title} highlight="" id="page-cta-website" />
+) : (
+  <ClosingCta id="page-cta-website" />
+)}

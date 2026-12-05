@@ -122,13 +122,14 @@
   },
   {
     "path": "",
-    "title": "Website Development & Digital Solutions | Oderinde Stephen",
-    "description": "Oderinde Stephen builds professional websites, e-commerce stores and digital automation solutions using WordPress, Shopify and connected business systems.",
+    "title": "Website Designer & Developer for Businesses Worldwide | Oderinde Stephen",
+    "description": "Premium websites, online stores and automations for business owners, creators and agencies. Get a tailored proposal for your website or book a free call.",
     "type": "page",
-    "updated": "2026-10-21",
+    "updated": "2026-12-05",
     "component": "Home",
     "style": "home",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Designer & Developer | Oderinde Stephen"
   },
   {
     "path": "case-study/pipe-patch-pro-amazon-listing-website",
@@ -432,13 +433,13 @@
   {
     "path": "about",
     "title": "About Stephen",
-    "description": "Meet Stephen Oderinde, a London-based website developer building business websites, online stores and connected digital systems.",
+    "description": "Meet Oderinde Stephen, a website designer and developer building business websites, online stores and automations for clients worldwide.",
     "type": "page",
-    "updated": "2026-12-03",
+    "updated": "2026-12-05",
     "component": "About",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "About Oderinde Stephen, London Website Developer"
+    "seoTitle": "About Oderinde Stephen, Website Designer & Developer"
   },
   {
     "path": "how-i-work",
@@ -461,7 +462,7 @@
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Client Testimonials & Reviews | Oderinde Stephen",
-    "seoDescription": "Read real feedback from clients of London website developer Oderinde Stephen, with a link to the case study behind every quote."
+    "seoDescription": "Read real feedback from clients of website developer Oderinde Stephen, with a link to the case study behind every quote."
   },
   {
     "path": "website-results",
@@ -485,7 +486,7 @@
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Website Design & Development FAQ | Oderinde Stephen",
-    "seoDescription": "Clear answers about website cost, timelines, platforms, content, SEO and support from London website developer Oderinde Stephen."
+    "seoDescription": "Clear answers about website cost, timelines, platforms, content, SEO and support from website developer Oderinde Stephen."
   },
   {
     "path": "website-checklist",
@@ -679,5 +680,27 @@
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "What Is n8n? A Guide for Businesses | Oderinde Stephen"
+  },
+  {
+    "path": "proposal",
+    "title": "Request a Website Proposal",
+    "description": "Enter your website and request a free, tailored proposal: what to keep, what to change, the right platform and a fixed price. Reviewed by a person.",
+    "type": "page",
+    "updated": "2026-12-05",
+    "component": "Proposal",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Get a Free Website Proposal | Oderinde Stephen"
+  },
+  {
+    "path": "white-label-website-development",
+    "title": "White-Label Website Development for Agencies",
+    "description": "Outsource WordPress, Shopify, Wix Studio and Framer builds to a reliable developer. White-label delivery under your brand, fixed quotes and clean handover.",
+    "type": "page",
+    "updated": "2026-12-05",
+    "component": "WhiteLabel",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "White-Label Web Development for Agencies | Oderinde Stephen"
   }
 ]

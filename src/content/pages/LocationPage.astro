@@ -1,5 +1,7 @@
 ---
 // "Website developer in <city>" pages, built from src/data/locations.ts.
+import ClosingCta from '../../components/premium/ClosingCta.astro';
+import PageHero from '../../components/premium/PageHero.astro';
 import site from '../../config/site.json';
 import LottieArt from '../../components/site/LottieArt.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
@@ -31,35 +33,21 @@ const projects = Object.values(workLibrary);
 ---
 
 <article id="page-entry" class="rx location-page">
-  <section class="rx-hero rx-hero-center">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap">
-      <div class="rx-hero-copy">
-        <LottieArt name="website" />
-        <p class="rx-eyebrow">
-          {location.city.toUpperCase()} · {location.country.toUpperCase()}
-        </p>
-        <h1>
-          Website Developer in <span>{location.city}.</span>
-        </h1>
-        <p class="rx-lead">{location.intro}</p>
-        <div class="rx-actions">
-          <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
-            Book a Free Consultation
-          </a>
-          <a class="rx-btn rx-btn-line" href="#services">
-            See How I Can Help
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    eyebrow={`${location.city.toUpperCase()} · ${location.country.toUpperCase()}`}
+    title={`Website developer in ${location.city},`}
+    highlight="working with you online."
+    lead={location.intro}
+    art="browser"
+    form
+    secondary={['Starting from scratch? Book a free call', site.booking]}
+  />
 
   <AtAGlance
     question={`Looking for a website developer in ${location.city}?`}
-    answer={`${site.name} is a website developer based in London who builds business websites, online stores and automation for ${location.city} businesses and clients worldwide. Every project starts with a free consultation, so you know the scope, timeline and price first.`}
+    answer={`${site.name} is a website designer and developer who builds business websites, online stores and automation for ${location.city} businesses, working fully online. Every project starts with a free consultation, so you know the scope, timeline and price first.`}
     items={[
-      ['Based in', 'London, United Kingdom'],
+      ['Works', 'Online, with clients worldwide'],
       ['Serving', `${location.city}, ${location.region} and clients worldwide`],
       ['Services', services.slice(0, 4).map((item) => item.label)],
       ['How to start', 'A free consultation call, then a clear scope, timeline and price'],
@@ -107,10 +95,7 @@ const projects = Object.values(workLibrary);
     </div>
   </section>
 
-  <ServicePricing
-    service="business-website-development"
-    subject={`a website in ${location.city}`}
-  />
+  <ServicePricing service="business-website-development" subject={`Websites in ${location.city}`} />
 
   <ProjectCards projects={projects} topic="website" cloud />
   <ClientProof caseStudies={projects.map((project) => project.caseStudy)} />
@@ -133,28 +118,11 @@ const projects = Object.values(workLibrary);
 
   <AuthorCard updated={location.updated} cloud={false} />
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <LottieArt name="rocket" />
-        <p class="rx-eyebrow">READY TO START?</p>
-        <h2>
-          Let’s plan your <span>{location.city}</span> website.
-        </h2>
-        <p class="rx-lead">
-          Tell me about your business and what the website needs to do. You will get a clear
-          recommendation and next step.
-        </p>
-        <ConsultSteps />
-        <div class="rx-actions">
-          <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
-            Book a Free Consultation
-          </a>
-          <a class="rx-btn rx-btn-line" href="/contact/">
-            Send a Project Brief
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow="READY TO START?"
+    title={`Let’s plan your ${location.city}`}
+    highlight="website."
+    text="Enter your current website for a free, written proposal, or book a call if you are starting from scratch."
+    id="end-cta-website"
+  />
 </article>

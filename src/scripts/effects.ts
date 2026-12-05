@@ -136,6 +136,28 @@ if (!reduced) {
     }
   }
 
+  // Premium illustrations below the screen wait, then play their entrance when scrolled to.
+  {
+    const scenes = main.querySelectorAll<HTMLElement>(
+      '.pm-tile, .pm-cta__art, .pm-process__art, .pm-tabs__art, .pm-globe, .pm-page-art, .pm-video',
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          entry.target.classList.remove('pm-wait');
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    for (const scene of scenes) {
+      if (scene.getBoundingClientRect().top < innerHeight) continue;
+      scene.classList.add('pm-wait');
+      observer.observe(scene);
+    }
+  }
+
   // Count up real numbers that are already printed in the page.
   for (const counter of main.querySelectorAll<HTMLElement>('[data-count], #project-count-value')) {
     const end = Number(counter.textContent);

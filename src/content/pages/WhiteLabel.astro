@@ -1,0 +1,189 @@
+---
+// White-label development for agencies: a partner page for design and marketing agencies that
+// outsource website builds.
+import site from '../../config/site.json';
+import PageHero from '../../components/premium/PageHero.astro';
+import TopicMarquee from '../../components/premium/TopicMarquee.astro';
+import WorkGrid from '../../components/premium/WorkGrid.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
+import ClosingCta from '../../components/premium/ClosingCta.astro';
+import { agencyFaqs } from '../../data/faqs';
+
+const handovers = [
+  [
+    'Design to build',
+    'Figma, Adobe XD or a written brief turned into a responsive, editable website that matches the design closely.',
+    'From your design file',
+  ],
+  [
+    'Online stores',
+    'Shopify and WooCommerce builds with product pages, collections, payments and the apps your client needs.',
+    'Shopify · WooCommerce',
+  ],
+  [
+    'Redesigns & migrations',
+    'Rebuild a client’s ageing site or move it to a new platform with content, links and redirects mapped.',
+    'Without losing rankings',
+  ],
+  [
+    'Overflow & care',
+    'Extra hands when your team is full, plus updates, fixes and speed work for sites you already manage.',
+    'When you need capacity',
+  ],
+];
+const steps = [
+  [
+    'Send the brief',
+    'Share the design or brief, the platform and the deadline. I reply with questions and a fixed quote.',
+  ],
+  [
+    'I build on staging',
+    'Development happens on a private preview link you control, with progress updates as it grows.',
+  ],
+  [
+    'You review',
+    'Your team checks it against the design and your client’s needs. I make the agreed changes.',
+  ],
+  [
+    'Launch & handover',
+    'Go-live, final checks and handover notes written for your team or your client, under your brand.',
+  ],
+];
+---
+
+<div class="rx">
+  <PageHero
+    eyebrow="WHITE-LABEL DEVELOPMENT FOR AGENCIES"
+    title="Your agency’s websites, built quietly"
+    highlight="under your brand."
+    lead="Design and marketing agencies outsource website builds to me when they need a reliable developer. You keep the client, the branding and the margin. I deliver clean, editable websites on time."
+    art="agency"
+    primary={['Book a partner call', site.booking]}
+    secondary={['Request a project quote', '/proposal/']}
+  />
+
+  <section class="rx-section is-tight" style="padding-top:0" aria-label="Platforms">
+    <TopicMarquee
+      rows={[
+        [
+          'WordPress',
+          'WooCommerce',
+          'Shopify',
+          'Wix Studio',
+          'Squarespace',
+          'Framer',
+          'Elementor',
+          'Divi',
+        ],
+        [
+          'Figma to website',
+          'Adobe XD to website',
+          'Responsive builds',
+          'Store setup',
+          'Migrations',
+          'Speed fixes',
+          'Structured data',
+          'Care plans',
+        ],
+      ]}
+      label="Platforms and services for agencies"
+    />
+  </section>
+
+  <section class="rx-section" aria-labelledby="handover-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">WHAT YOU CAN HAND OVER</p>
+          <h2 id="handover-title">
+            From a single landing page <span class="pm-grad">to a full store.</span>
+          </h2>
+        </div>
+        <p>
+          Use me for one project or as an ongoing extension of your team. Every job gets a fixed
+          quote, a private preview link and tidy handover notes.
+        </p>
+      </div>
+      <div class="pm-bento">
+        {handovers.map(([title, text, chip], index) => (
+          <article
+            class:list={['pm-tile is-6', index === 0 ? 'pm-dark' : 'pm-card']}
+            data-theme-artwork={index === 0 ? '' : undefined}
+          >
+            <span class="pm-num">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <ul class="pm-chip-row">
+              <li>{chip}</li>
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" aria-labelledby="partner-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">HOW THE PARTNERSHIP WORKS</p>
+          <h2 id="partner-title">
+            Four steps, <span class="pm-grad">your client never sees the seams.</span>
+          </h2>
+        </div>
+        <p>
+          I don’t contact your client unless you ask me to. Questions, previews and handover all go
+          through your team.
+        </p>
+      </div>
+      <ol class="pm-proof" style="list-style:none">
+        {steps.map(([title, text], index) => (
+          <li>
+            <span class="pm-num">Step {index + 1}</span>
+            <b style="font-size:1.35rem;margin-top:8px">{title}</b>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="agency-work-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">RECENT BUILDS</p>
+          <h2 id="agency-work-title">
+            The standard <span class="pm-grad">your clients will see.</span>
+          </h2>
+        </div>
+        <div>
+          <p>Redesigns, bilingual platforms and product sites, each with a full case study.</p>
+          <a class="pm-link" href="/case-studies/">
+            All case studies →
+          </a>
+        </div>
+      </div>
+      <WorkGrid limit={3} />
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" aria-labelledby="agency-faq-title">
+    <div class="rx-wrap">
+      <FaqBlock
+        faqs={agencyFaqs}
+        id="agency-faq"
+        title="Questions agencies ask first"
+        intro="How white-label work runs, who talks to whom and how pricing works."
+      />
+    </div>
+  </section>
+
+  <ClosingCta
+    eyebrow="PARTNER WITH ME"
+    title="Need a developer your clients"
+    highlight="will never have to meet?"
+    text="Send the project website or brief for a fixed quote, or book a short partner call to talk through how we would work together."
+    id="agency-cta-website"
+  />
+</div>

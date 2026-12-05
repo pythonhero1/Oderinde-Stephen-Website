@@ -1,23 +1,18 @@
 ---
+import PageHero from '../../components/premium/PageHero.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import site from '../../config/site.json';
 ---
 
 <article id="page-entry" class="rx platform-service-page">
-  <section class="rx-hero rx-hero-center">
-    <div class="rx-wrap">
-      <div class="rx-hero-copy">
-        <LottieArt name="landing" />
-        <p class="rx-eyebrow">ACCESSIBILITY</p>
-        <h1>
-          A Website More People <span>Can Use</span>
-        </h1>
-        <p class="rx-lead">
-          I want this website to be clear and easy to use for as many people as possible.
-        </p>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="ACCESSIBILITY"
+    title="A website more people"
+    highlight="can use."
+    lead="I want this website to be clear and easy to use for as many people as possible, on any device and with any assistive technology."
+    art="shield"
+    primary={['Get a proposal', '/proposal/']}
+  />
   <section class="rx-section rx-cloud">
     <div class="rx-wrap rx-prose rx-prose-card">
       <h2>What is included</h2>

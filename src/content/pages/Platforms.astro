@@ -1,4 +1,5 @@
 ---
+import PageHero from '../../components/premium/PageHero.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
@@ -7,33 +8,18 @@ import { platformGuides, platformGroups } from '../../data/platforms';
 ---
 
 <article id="page-entry" class="rx platforms-page">
-  <section class="rx-hero rx-hero-center">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <LottieArt name="platform" />
-        <p class="rx-eyebrow">PLATFORM GUIDES</p>
-        <h1>
-          Choose the right platform <span>for your business.</span>
-        </h1>
-        <p class="rx-lead">
-          Plain-language guides to the platforms I build with. Learn what each one does, who it
-          suits and how I can help you plan, build or improve a website on it.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="#guides">
-            Browse the Guides
-          </a>
-          <a
-            class="rx-btn rx-btn-line"
-            href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/"
-          >
-            Compare the Big Three
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="PLATFORM GUIDES"
+    title="Choose the right platform"
+    highlight="for your business."
+    lead="Plain-language guides to the platforms I build with: what each one does, who it suits and how I can help you plan, build or improve a website on it."
+    art="systems"
+    primary={['Browse the guides', '#guides']}
+    secondary={[
+      'Compare the big three',
+      '/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/',
+    ]}
+  />
 
   <section class="rx-section" id="guides">
     <div class="rx-wrap">

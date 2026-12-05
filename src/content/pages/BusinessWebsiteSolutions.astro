@@ -1,4 +1,6 @@
 ---
+import ClosingCta from '../../components/premium/ClosingCta.astro';
+import PageHero from '../../components/premium/PageHero.astro';
 import site from '../../config/site.json';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import Accordion from '../../components/content/Accordion.astro';
@@ -176,45 +178,33 @@ const faqs = [
 ---
 
 <article id="page-entry" class="rx solutions-page">
-  <section class="rx-hero">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">SOLUTIONS FOR BUSINESS PROBLEMS</p>
-        <h1>
-          Start with what your business needs the <span>website to solve.</span>
-        </h1>
-        <p class="rx-lead">
-          Whether you need a new website, a better online store, a strategic redesign or a more
-          connected client system, start with the business problem. I will help you identify the
-          right type of website system, then choose the technology that supports it.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="#solution-paths">
-            Find the Right Solution
-          </a>
-          <a class="rx-btn rx-btn-line" href="#diagnostic">
-            Not Sure? Discuss Your Goal
-          </a>
-        </div>
+  <PageHero
+    eyebrow="SOLUTIONS"
+    title="Start with the problem"
+    highlight="your website needs to solve."
+    lead="More enquiries, online sales, fewer manual tasks or a site that finally looks the part: start with the business problem, then choose the website and tools that solve it."
+    primary={['Find the right solution', '#solution-paths']}
+    secondary={['Not sure? Discuss your goal', '#diagnostic']}
+  >
+    <ul class="pm-chip-row" slot="after" style="margin-top:22px">
+      <li>Business-first strategy</li>
+      <li>Platform-flexible builds</li>
+      <li>Structured client experience</li>
+      <li>Built for long-term growth</li>
+    </ul>
+    <div class="pm-hero-media" slot="media" data-no-tilt>
+      <div class="pm-hero-media__frame">
+        <ResponsiveImage
+          source="paper-cutout-hand-pressing-business-solution-like-button-scaled.avif"
+          sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
+          priority
+        />
       </div>
-      <div class="rx-hero-visual">
-        <div class="rx-hero-image">
-          <ResponsiveImage
-            source="paper-cutout-hand-pressing-business-solution-like-button-scaled.avif"
-            sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 640px"
-            priority
-          />
-        </div>
-      </div>
+      <span class="pm-hero-media__tag pm-anim-float">
+        <i></i>Goal first
+      </span>
     </div>
-    <div class="rx-wrap rx-benefits">
-      <span>Business-first strategy</span>
-      <span>Platform-flexible builds</span>
-      <span>Structured client experience</span>
-      <span>Built for long-term growth</span>
-    </div>
-  </section>
+  </PageHero>
 
   <section class="rx-section">
     <div class="rx-wrap">
@@ -223,7 +213,7 @@ const faqs = [
         id="solution-paths"
         lead="Start with the problem you recognise. Each route takes you to a focused page explaining the right solution in more detail."
       >
-        Which situation <span>sounds most like yours?</span>
+        Which situation <span>sounds like yours?</span>
       </SectionHead>
       <div class="rx-tabs rx-routes rx-reveal" data-tabs>
         <div data-tab-list aria-label="Choose your situation">
@@ -290,7 +280,7 @@ const faqs = [
         eyebrow="PLATFORMS I BUILD WITH"
         lead="WordPress, WooCommerce, Shopify and other platforms are selected around the project, not forced onto it. The goal is the right foundation for the business now and later."
       >
-        Technology comes after the <span>business need is clear.</span>
+        Technology comes <span>after the need.</span>
       </SectionHead>
       <ul class="rx-dock rx-reveal">
         {tools.map(([name, icon]) => (
@@ -306,9 +296,9 @@ const faqs = [
     <div class="rx-wrap">
       <SectionHead
         eyebrow="ALREADY KNOW YOUR PLATFORM?"
-        lead="If you already know the technology you need, these pages explain the platform specific development approach."
+        lead="Already know your platform? Go straight to the service page for it."
       >
-        Go directly to the <span>platform-specific service.</span>
+        Go straight to <span>your platform.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {platforms.map(([href, icon, name, text]) => (
@@ -332,10 +322,10 @@ const faqs = [
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead
-        eyebrow="SELECTED WORK - REAL PROJECTS"
-        lead="Explore selected website, e-commerce and redesign projects built around real business goals. Each project shows the strategy, design decisions and digital systems created to help businesses improve their online presence."
+        eyebrow="SELECTED WORK"
+        lead="Websites, stores and redesigns built around real business goals, each with a full case study."
       >
-        See how digital solutions become <span>real business results.</span>
+        Solutions that became <span>real results.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {projects.map(([image, alt, title, text, href]) => (
@@ -365,9 +355,9 @@ const faqs = [
     <div class="rx-wrap">
       <SectionHead
         eyebrow="CLIENT FEEDBACK"
-        lead="Every project is a collaboration between business goals, design decisions and technical solutions. Here are some experiences from clients I have worked with across website development, redesign and digital systems projects."
+        lead="Feedback from clients across website, redesign and systems projects."
       >
-        Trusted by businesses building their <span>next digital step.</span>
+        What clients <span>say.</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3">
         {quotes.map(([label, quote]) => (
@@ -400,7 +390,7 @@ const faqs = [
         eyebrow="HOW WE MOVE FORWARD"
         lead="A clear process keeps the project focused on the business outcome instead of getting lost in tools and features."
       >
-        From business problem to the <span>right website system.</span>
+        From problem <span>to the right system.</span>
       </SectionHead>
       <ol class="rx-steps" data-flow>
         {steps.map(([title, text, output, art], index) => (
@@ -426,7 +416,7 @@ const faqs = [
         eyebrow="COMMON DECISION QUESTIONS"
         lead="If your question is specific to your business, the quickest route is to discuss the goal before you commit to a platform or scope."
       >
-        Questions that help you choose <span>the right direction.</span>
+        Questions that help <span>you decide.</span>
       </SectionHead>
       <div class="rx-faq">
         <aside class="rx-aside">
@@ -458,32 +448,11 @@ const faqs = [
     </div>
   </section>
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <LottieArt name="rocket" />
-        <p class="rx-eyebrow">NOT SURE WHICH SOLUTION YOU NEED?</p>
-        <h2>
-          Start with the problem. We can define the <span>right system</span> from there.
-        </h2>
-        <p class="rx-lead">
-          Book a strategy call to clarify what is not working, what the business needs next and the
-          most sensible website system to build.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href={site.booking}>
-            Book a Strategy Call
-          </a>
-          <a class="rx-btn rx-btn-line" href="/contact/">
-            Start a Project
-          </a>
-        </div>
-        <ul class="rx-tags">
-          <li>CLEAR SCOPE</li>
-          <li>DIRECT COMMUNICATION</li>
-          <li>ORGANISED PROJECT WORKSPACE</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow="START WITH THE PROBLEM"
+    title="Tell me the problem,"
+    highlight="I will propose the system."
+    text="Enter your website for a free, written proposal, or book a call to talk it through."
+    id="end-cta-website"
+  />
 </article>

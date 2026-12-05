@@ -1,0 +1,41 @@
+---
+// Answer-first FAQ using native <details>, so every answer is in the HTML for search engines and
+// AI assistants. Pair with faqPage() structured data in SEO.astro for the same questions.
+import site from '../../config/site.json';
+
+interface Props {
+  faqs: [string, string][];
+  title?: string;
+  intro?: string;
+  id?: string;
+}
+const {
+  faqs,
+  title = 'Questions people ask before they start',
+  intro = 'Short, straight answers. If yours is not here, book a call and ask me directly.',
+  id = 'faq',
+} = Astro.props;
+---
+
+<div class="pm-faq">
+  <div class="pm-faq__head">
+    <p class="rx-eyebrow">FAQ</p>
+    <h2 id={`${id}-title`}>{title}</h2>
+    <p>{intro}</p>
+    <div class="rx-actions" style="margin-top:22px">
+      <a class="rx-btn rx-btn-line" href={site.booking} target="_blank" rel="noopener">
+        Ask on a free call
+      </a>
+    </div>
+  </div>
+  <div class="pm-faq__list">
+    {faqs.map(([question, answer], index) => (
+      <details open={index === 0}>
+        <summary>{question}</summary>
+        <div>
+          <p>{answer}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</div>

@@ -1,17 +1,17 @@
 ---
+import PageHero from '../../components/premium/PageHero.astro';
 import site from '../../config/site.json';
 import LottieArt from '../../components/site/LottieArt.astro';
 ---
 
 <article id="page-entry" class="rx platform-service-page">
-  <section class="rx-hero rx-hero-center">
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <LottieArt name="crm" />
-        <h1>Privacy &amp; project enquiries</h1>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="PRIVACY"
+    title="Privacy & project enquiries"
+    lead="What happens to the details you share through the contact and proposal forms, and the services involved."
+    art="shield"
+    primary={['Get a proposal', '/proposal/']}
+  />
   <section class="rx-section rx-cloud">
     <div class="rx-wrap rx-prose rx-prose-card">
       <h2>Information you share</h2>
@@ -21,9 +21,11 @@ import LottieArt from '../../components/site/LottieArt.astro';
       </p>
       <h2>Services used</h2>
       <p>
-        The website is hosted on Cloudflare. Formspree processes contact form submissions and
-        delivers them by email. Call bookings are handled by Cal.com. These services have their own
-        privacy policies.
+        The website is hosted on Cloudflare. Formspree processes contact and proposal form
+        submissions and delivers them by email. Call bookings are handled by Cal.com. When you enter
+        a website address on the proposal page, that public address is sent to WordPress.com’s
+        screenshot service (mShots) to show a preview image; nothing else you type is sent to it.
+        These services have their own privacy policies.
       </p>
       <h2>Questions and requests</h2>
       <p>

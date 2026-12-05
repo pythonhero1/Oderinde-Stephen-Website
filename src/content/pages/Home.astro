@@ -1,1019 +1,294 @@
 ---
+// Home page. Two routes in: enter a website for a tailored proposal, or book a call to start
+// something new. Every claim on this page is backed by a case study or the price list.
 import site from '../../config/site.json';
-import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
-import Accordion from '../../components/content/Accordion.astro';
-import LottieArt from '../../components/site/LottieArt.astro';
-import SectionHead from '../../components/ui/SectionHead.astro';
-import LogoMarquee from '../../components/site/LogoMarquee.astro';
-import { googleProfile } from '../../data/reviews';
-import PricingOverview from '../../components/pricing/PricingOverview.astro';
+import HeroStage from '../../components/premium/HeroStage.astro';
+import UrlForm from '../../components/premium/UrlForm.astro';
+import TopicMarquee from '../../components/premium/TopicMarquee.astro';
+import ServiceBento from '../../components/premium/ServiceBento.astro';
+import AudienceTabs from '../../components/premium/AudienceTabs.astro';
+import ProcessScroll from '../../components/premium/ProcessScroll.astro';
+import WorkGrid from '../../components/premium/WorkGrid.astro';
+import VideoSlot from '../../components/premium/VideoSlot.astro';
+import WorldReach from '../../components/premium/WorldReach.astro';
+import PriceCards from '../../components/premium/PriceCards.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
+import ClosingCta from '../../components/premium/ClosingCta.astro';
+import CoverArt from '../../components/graphics/CoverArt.astro';
+import AuthorCard from '../../components/trust/AuthorCard.astro';
+import { homeFaqs } from '../../data/faqs';
+import { projects } from '../../data/featured-work';
+import { platformGuides } from '../../data/platforms';
 
-const half = '(max-width: 900px) 90vw, 600px';
-const reviews = [
-  ['G2', '', 'g2-review-platform-icon.png'],
-  [
-    'Trustpilot',
-    'https://www.trustpilot.com/review/oderindestephen.com',
-    'trustpilot-review-platform-icon.png',
-  ],
-  ['Google', googleProfile, 'google-reviews-icon.png'],
-  ['Clutch', 'https://clutch.co/profile/oderinde-stephen', 'clutch-review-platform-icon.png'],
-];
-const platforms = ['WordPress', 'WooCommerce', 'Shopify', 'Wix Studio', 'Squarespace', 'Framer'];
-const stages = [
-  [
-    'ATTRACT',
-    'Attract the right customers',
-    'Search ready websites and content systems make your business easier to discover.',
-    'Visibility & demand',
-    'ATTRACT-Icon.svg',
-    'search',
-  ],
-  [
-    'CONVERT',
-    'Generate leads and sales',
-    'Conversion journeys, online stores and payment systems move people toward action.',
-    'Leads & revenue',
-    'CONVERT-Icon.svg',
-    'convert',
-  ],
-  [
-    'AUTOMATE',
-    'Automate repetitive work',
-    'Booking, onboarding, CRM, email and workflows reduce unnecessary manual tasks.',
-    'Less manual work',
-    'ATTRACT-Icon.svg',
-    'automation',
-  ],
-  [
-    'SCALE',
-    'Build for long-term growth',
-    'Scalable CMS platforms, analytics, maintenance and integrations support expansion.',
-    'Scalable growth',
-    'ATTRACT-Icon.svg',
-    'analytics',
-  ],
-];
-const strengths = [
-  'WordPress Developer',
-  'Certified Shopify Partner',
-  'Custom CMS + Automation',
-  'International Client Work',
-];
-const solutions = [
-  ['Lead-generation websites', '/lead-generation-systems/', 'Turns visitors into enquiries'],
-  ['WooCommerce stores', '/woocommerce-development/', 'Sells from your WordPress site'],
-  ['Shopify stores', '/shopify-development/', 'Runs your online shop'],
-  ['Booking systems', '/booking-systems/', 'Fills your calendar'],
-  ['Membership platforms', '/membership-platforms/', 'Manages private access'],
-  ['Online learning platforms', '/learning-platforms/', 'Teaches and tracks progress'],
-  ['Client portals', '/client-portals/', 'Keeps projects in one place'],
-  ['CRM integrations', '/crm-email-integrations/', 'Organises customer details'],
-  ['Workflow automation', '/workflow-automation/', 'Removes repeated tasks'],
-  ['Analytics dashboards', '/analytics-dashboards/', 'Shows what is working'],
-];
-const guideFor: Record<string, string> = {
-  WordPress: 'wordpress',
-  WooCommerce: 'woocommerce',
-  Shopify: 'shopify',
-  'Wix Studio': 'wix-studio',
-  Squarespace: 'squarespace',
-  Framer: 'framer',
-  Figma: 'figma',
-  Elementor: 'elementor',
-  Divi: 'divi',
-  n8n: 'n8n',
-};
-const tools = [
-  ['WordPress', 'website-cms-platform-icon.png'],
-  ['WooCommerce', 'woocommerce-ecommerce-platform-icon.png'],
-  ['Shopify', 'shopify-ecommerce-platform-icon.png'],
-  ['Wix Studio', 'wix-studio-platform-icon.png'],
-  ['Squarespace', 'squarespace-website-platform-icon.png'],
-  ['Framer', 'framer-website-platform-icon.png'],
-  ['Figma', 'figma-design-platform-icon.png'],
-  ['Elementor', 'elementor-website-builder-icon.png'],
-  ['Divi', 'site-website-builder-icon.png'],
-  ['Google reviews', 'google-reviews-icon.png'],
-  ['n8n', 'n8n-automation-platform-icon.png'],
-  ['Google Analytics', 'google-analytics-platform-icon.png'],
-];
-const work = [
-  {
-    short: 'Pipe Patch Pro',
-    title: 'Pipe Patch Pro WordPress Product Website Development',
-    text: 'A WordPress product website featuring three pipe-repair kits, Amazon purchase links and WooCommerce infrastructure.',
-    focus: 'Standalone product website for three pipe-repair kits.',
-    system: 'WordPress product website with WooCommerce and Amazon links.',
-    tags: ['WordPress', 'WooCommerce', 'Hostinger'],
-    outcome: 'Website launched; direct WooCommerce payments pending client onboarding.',
-    href: '/case-study/pipe-patch-pro-amazon-listing-website/',
-    image: 'pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif',
-    alt: 'Pipe Patch Pro WordPress product website showcasing emergency pipe repair kits and product information.',
-  },
-  {
-    short: 'Samuel Edmond Stone',
-    title: 'Doug Steinman building a launch-ready author website for Samuel Edmond Stone',
-    text: 'Doug needed help creating an online presence for the Samuel Edmondstone / Homeless Trilogy project. The work started around improving the website experience and later expanded into helping establish supporting social media presence.',
-    focus:
-      'Create a professional online presence for an upcoming book project with a clear structure for readers and visitors.',
-    system:
-      'A WordPress author website with a focused landing page, book presentation sections and clear calls to action.',
-    tags: ['WordPress', 'Hosting Setup', 'Responsive Design'],
-    outcome:
-      'The final Fiverr review gave 5/5 for Communication, 5/5 for Quality and 5/5 for Value. The client’s review: “I want a price to add the trilogy page and a couple more pages for the two new books into the website you made.',
-    href: '/case-study/samuel-edmond-stone-landing-page/',
-    image: 'samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif',
-    alt: 'Samuel Edmondstone Homeless Trilogy WordPress website homepage showcasing the mission-driven project, book presentation and storytelling content.',
-  },
-  {
-    short: 'Einbruchschutz Baumgaertner',
-    title:
-      'Einbruchschutz Baumgaertner modernizing an 11-page security site while protecting what already worked',
-    text: 'A larger repeat-client WordPress engagement covering visual redesign, responsive rebuilding, on-page SEO, video, manufacturer proof, Google reviews, staging and production migration for a German security business.',
-    focus: 'Modernize a live security-company website without discarding established brand equity.',
-    system:
-      'An 11-page WordPress redesign combining staging, responsive rebuild, SEO, proof integrations and controlled migration.',
-    tags: ['WordPress', 'On-page SEO', 'Trustindex'],
-    outcome:
-      'The buyer returned after Bau-Helden and commissioned a significantly larger 11-page redesign. The client explained: “I accepted your price after seeing that the work on Bau-Helden matched what I needed. I hired you for another website.”',
-    href: '/case-study/einbruchschutz-baumgaertner-modernizing-website-redesign-case-study/',
-    image: 'einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif',
-    alt: 'Einbruchschutz Baumgaertner WordPress homepage showing alarm and video surveillance services, retained red branding, service calls to action and the branded security van.',
-  },
-];
-const profiles = [
-  ['LinkedIn', site.linkedin, 'Black-and-Blue-linkedin-social-media-icon.avif'],
-  ['Upwork', site.upwork, 'upwork-profile.svg'],
-  ['Fiverr', site.fiverr, 'fiverr-profile.svg'],
-];
-const steps = [
-  [
-    'DISCOVER',
-    'Understand Your Business Goals',
-    'Identify your target audience, business objectives, project priorities and the challenges your website needs to address.',
-    'Goals · audience · Requirements',
-    'discover',
-  ],
-  [
-    'PLAN',
-    'Plan the Website Strategy',
-    'Define the website structure, platform, content organization and user journeys that support your business objectives.',
-    'Sitemap · Platform · content plan',
-    'plan',
-  ],
-  [
-    'BUILD',
-    'Design and Develop Your Website',
-    'Create a responsive, user-friendly website or e-commerce experience with the functionality and integrations your project requires.',
-    'Design · Development · Testing',
-    'builder',
-  ],
-  [
-    'LAUNCH & IMPROVE',
-    'Launch, Review and Optimize',
-    'Test and launch the website, assess its performance and identify opportunities for future improvements as your business evolves.',
-    'Launch · Performance · Improvements',
-    'launch',
-  ],
-];
-const portal = [
-  [
-    'Complete Project Onboarding',
-    'Share your requirements, business goals and essential project information in one organized place.',
-  ],
-  [
-    'Track Progress and Give Feedback',
-    'Review milestones, follow development updates and provide feedback as your project moves forward.',
-  ],
-  [
-    'Access Your Project Information',
-    'Find shared files, important decisions, project history and available support information when you need them.',
-  ],
-];
-const workspace = [
-  ['overview', 'OV', 'Project Overview', 'Status, scope and next action'],
-  ['milestones', 'MS', 'Milestones', 'Track every project stage'],
-  ['files', 'FF', 'Files & Feedback', 'Upload, review and approve'],
-  ['invoices', 'IN', 'Invoices', 'Payments and billing history'],
-  ['support', 'SU', 'Support', 'Request help and updates'],
-];
-const faqs = [
-  [
-    '1. How much does a business website cost in 2026?',
-    'Business website costs depend on the number of pages, design requirements, functionality, content needs and integrations. A straightforward informational website generally costs less than a custom website with e-commerce, booking systems or complex integrations. I provide project-specific quotations based on your requirements, so you can understand the scope and investment before development begins.',
-  ],
-  [
-    '2. How long does it take to build a business website?',
-    "The timeline depends on the project's size and complexity. A small website may take a few weeks, while larger websites involving custom features, e-commerce or integrations can require more time. The schedule also depends on content readiness, feedback and revisions. I establish a realistic timeline after reviewing the project requirements.",
-  ],
-  [
-    '3. What is the best website platform for a small business?',
-    "There isn't one platform that suits every business. WordPress is a flexible choice for content-rich and service-based websites, Shopify is designed for e-commerce, and platforms such as Wix Studio may suit other requirements. I recommend a platform based on your goals, budget, content management needs and long-term plans.",
-  ],
-  [
-    '4. What should a small business website include?',
-    'A professional small business website should clearly explain its services, establish trust and make contacting the business easy. Essential features often include responsive design, intuitive navigation, service information, clear calls to action, contact details, fast loading pages and basic SEO foundations. Additional functionality depends on the business.',
-  ],
-  [
-    '5. How do I know if my website needs a redesign?',
-    'Consider a redesign if your website is difficult to navigate, performs poorly on mobile, looks outdated, loads slowly or no longer reflects your services. Low enquiry rates and confusing user journeys can also indicate problems. Before recommending a complete redesign, I assess whether targeted improvements could address the issues.',
-  ],
-  [
-    '6. Do I still need a website if my business uses social media?',
-    'Social media can help businesses reach audiences, but a dedicated website gives you more control over your content, branding and customer experience. Your website can present detailed service information, support search visibility, collect enquiries and connect customers with your business without relying entirely on a social platform.',
-  ],
-  [
-    '7. Can a website actually help a business generate more enquiries?',
-    'Yes, a well-planned website can create more opportunities for enquiries by explaining your offer clearly, attracting relevant visitors and making it easier to contact you. Effective calls to action, helpful content, strong mobile usability and a streamlined enquiry process can improve the experience. Results depend on traffic quality, competition, your offer and ongoing optimization.',
-  ],
-];
-const stories = {
-  store: [
-    'New order',
-    'Running shoes',
-    'Card paid',
-    'Send to packing team',
-    'Order email sent',
-    'Sale added',
-  ],
-  booking: [
-    'New booking',
-    'Strategy call',
-    'Tuesday, 10:00',
-    'Add to calendar',
-    'Reminder planned',
-    'Booking added',
-  ],
-  lead: [
-    'New enquiry',
-    'Website redesign',
-    'From Google',
-    'Send to Stephen',
-    'Reply email sent',
-    'Lead added',
-  ],
-};
-// The four stages as ring segments for the interactive wheel.
-const colors = ['#2563eb', '#0d9488', '#a23ba0', '#16a34a'];
-const point = (r: number, angle: number) => {
-  const a = (angle * Math.PI) / 180;
-  return [250 + r * Math.cos(a), 250 + r * Math.sin(a)].map((n) => n.toFixed(1)).join(' ');
-};
-const wheel = colors.map((color, index) => {
-  const mid = -135 + index * 90;
-  const start = mid - 41;
-  const end = mid + 41;
-  const connector = (exit: number, endpoint: string) => {
-    const sweep = ((exit - mid + 540) % 360) - 180;
-    return `M${point(234, mid)} L${point(261, mid)} A261 261 0 0 ${sweep > 0 ? 1 : 0} ${point(261, exit)} L${endpoint}`;
-  };
-  const lower = mid > 0;
-  return {
-    color,
-    angle: mid,
-    path: `M${point(238, start)} A238 238 0 0 1 ${point(238, end)} L${point(158, end)} A158 158 0 0 0 ${point(158, start)} Z`,
-    side: connector(0, '520,250'),
-    bottom: connector(90, '250,520'),
-    anchor: point(234, mid).split(' '),
-    label: `M${point(198, lower ? end : start)} A198 198 0 0 ${lower ? 0 : 1} ${point(198, lower ? start : end)}`,
-    arrowAngle: mid + 45,
-  };
-});
+const { posts = [] } = Astro.props;
+const latest = posts.slice(0, 3);
 ---
 
-<article id="page-entry" class="rx rx-home">
-  <section class="rx-hero">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">WEBSITES • E-COMMERCE • AUTOMATION</p>
-        <h1>
-          I build digital systems that help businesses <span>attract customers</span>,{' '}
-          <span>sell</span> and <span>grow.</span>
+<div class="rx">
+  <section class="pm-hero" aria-labelledby="home-title">
+    <div class="rx-wrap pm-hero__grid">
+      <div>
+        <p class="rx-eyebrow">WEBSITE DESIGN & DEVELOPMENT · WORLDWIDE</p>
+        <h1 id="home-title">
+          Websites built to be found, <span class="pm-grad">chosen and trusted.</span>
         </h1>
-        <p class="rx-rotate" aria-hidden="true">
-          I build{' '}
-          <b data-words="websites|online stores|booking systems|client portals|automations">
-            websites
-          </b>
-        </p>
         <p class="rx-lead">
-          From high performing websites and e-commerce platforms to automation and business
-          integrations, I build connected systems that solve operational problems and turn your
-          digital presence into a working business asset.
+          I design and build fast, search-ready websites, online stores and automations for business
+          owners, creators and agencies. Enter your website for a tailored proposal, or book a call
+          to start something new.
         </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href={site.booking}>
-            Book a Strategy Call
+        <UrlForm id="hero-website" />
+        <div class="pm-url-foot">
+          <a class="pm-link" href={site.booking} target="_blank" rel="noopener">
+            No website yet? Book a free call →
           </a>
-          <a class="rx-btn rx-btn-line" href="/case-studies/">
-            Explore My Work
-          </a>
+          <span class="pm-hero__meta">
+            <span>Free proposal · no obligation</span>
+          </span>
         </div>
-      </div>
-      <div class="rx-hero-visual">
-        <div class="rx-stage" data-no-tilt>
-          <div class="rx-stage-photo">
-            <ResponsiveImage
-              source="Oderinde-Stephen-human-picture-with-google-wix-shopify-website-logo.avif"
-              alt="Oderinde Stephen presenting WordPress, Shopify and Website Development & Digital Solutions"
-              priority
-              sizes={half}
-            />
-          </div>
-          <div class="rx-float rx-float-a" aria-hidden="true">
-            <LottieArt name="chat" />
-            <span>
-              <b>New enquiry</b>
-              <small>Example</small>
-            </span>
-          </div>
-          <div class="rx-float rx-float-b" aria-hidden="true">
-            <LottieArt name="store" />
-            <span>
-              <b>Order paid</b>
-              <small>Example</small>
-            </span>
-          </div>
-          <div class="rx-float rx-float-c" aria-hidden="true">
-            <LottieArt name="analytics" />
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="rx-wrap rx-rated">
-      <p class="rx-eyebrow">RATED ON</p>
-      <div class="rx-rated-grid">
-        {reviews.map(([name, href, icon]) => {
-          const Tag = href ? 'a' : 'div';
-          return (
-            <Tag
-              class="rx-rating"
-              href={href || undefined}
-              target={href ? '_blank' : undefined}
-              rel={href ? 'noopener noreferrer' : undefined}
-              aria-label={href ? `Read Oderinde Stephen reviews on ${name}` : undefined}
-            >
-              <ResponsiveImage source={icon} sizes="96px" />
-              <span>
-                <b>{name}</b>
-                <small>
-                  <i>★★★★★</i> Rating · Reviews
-                </small>
-              </span>
-            </Tag>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <LogoMarquee items={platforms.map((name, index) => [name, tools[index][1]])} />
-
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead eyebrow="SEE IT WORK" lead="Pick an example and watch the next steps happen.">
-        One Click on Your Website. <span>Every Tool Responds.</span>
-      </SectionHead>
-      <div class="rx-demo rx-reveal" data-demo={JSON.stringify(stories)} data-no-tilt>
-        <div class="rx-demo-bar">
-          <div role="group" aria-label="Choose an example">
-            <button type="button" class="rx-seg" data-story="store" aria-pressed="true">
-              Online store
-            </button>
-            <button type="button" class="rx-seg" data-story="booking" aria-pressed="false">
-              Booking
-            </button>
-            <button type="button" class="rx-seg" data-story="lead" aria-pressed="false">
-              Enquiry
-            </button>
-          </div>
-          <span class="rx-sample">Sample data</span>
-          <button type="button" class="rx-replay" data-replay>
-            ↻ Replay
-          </button>
-        </div>
-        <div class="rx-demo-flow">
-          <div class="rx-demo-card is-live" data-demo-card>
-            <LottieArt name="website" />
-            <p class="rx-eyebrow">1 · Website</p>
-            <h3 data-cell>New order</h3>
-            <p data-cell>Running shoes</p>
-            <p class="rx-tick" data-cell>
-              Card paid
-            </p>
-          </div>
-          <LottieArt name="connector" class="rx-link-art" />
-          <div class="rx-demo-card is-live" data-demo-card>
-            <LottieArt name="automation" />
-            <p class="rx-eyebrow">2 · Automation</p>
-            <h3 data-cell>Send to packing team</h3>
-            <p class="rx-tick" data-cell>
-              Order email sent
-            </p>
-          </div>
-          <LottieArt name="connector" class="rx-link-art" />
-          <div class="rx-demo-card is-live" data-demo-card>
-            <LottieArt name="analytics" />
-            <p class="rx-eyebrow">3 · Dashboard</p>
-            <h3 data-cell>Sale added</h3>
-            <div class="rx-bars" aria-hidden="true">
-              {[38, 55, 46, 70, 60, 82, 96].map((height) => (
-                <i style={`--h:${height}%`}></i>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section rx-cloud rx-wheel-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="YOUR BUSINESS NEEDS MORE THAN A WEBSITE"
-        lead="From customer discovery to sales and automation, every solution is designed to help your business operate more efficiently and grow."
-      >
-        One Connected System to <span>Attract, Convert, Automate &amp; Scale.</span>
-      </SectionHead>
-      <div class="rx-wheel rx-reveal" data-wheel data-no-tilt>
-        <div class="rx-wheel-art">
-          <svg viewBox="-20 -20 540 540" role="group" aria-label="Explore the four stages">
-            <defs>
-              {wheel.map((segment, index) => (
-                <path id={`rx-wheel-label-${index}`} d={segment.label} />
-              ))}
-            </defs>
-            <circle class="rx-wheel-track" cx="250" cy="250" r="252" aria-hidden="true" />
-            {wheel.map((segment, index) => (
-              <g
-                class:list={['rx-wheel-seg', { 'is-on': index === 0 }]}
-                data-wheel-seg={segment.angle}
-                style={`--c:${segment.color}`}
-                role="button"
-                tabindex="0"
-                aria-label={stages[index][0]}
-                aria-controls={`rx-wheel-card-${index}`}
-                aria-pressed={index === 0 ? 'true' : 'false'}
-              >
-                <path class="rx-wheel-band" d={segment.path} fill={segment.color} />
-                <g class="rx-wheel-connection" aria-hidden="true">
-                  <path class="rx-wheel-connection-side" d={segment.side} />
-                  <path class="rx-wheel-connection-bottom" d={segment.bottom} />
-                  <circle cx={segment.anchor[0]} cy={segment.anchor[1]} r="4" />
-                </g>
-                <path
-                  class="rx-wheel-direction"
-                  d="M 496 251 L 502 257 L 508 251 M 502 257 V 243"
-                  transform={`rotate(${segment.arrowAngle} 250 250)`}
-                  aria-hidden="true"
-                />
-                <text text-anchor="middle" dominant-baseline="middle" aria-hidden="true">
-                  <textPath href={`#rx-wheel-label-${index}`} startOffset="50%">
-                    {stages[index][0]}
-                  </textPath>
-                </text>
-              </g>
-            ))}
-          </svg>
-          <div class="rx-wheel-hub">
-            <div class="rx-wheel-hand" data-wheel-hand aria-hidden="true">
-              <ResponsiveImage
-                source="Flow-Arrow.svg"
-                width="32"
-                height="18"
-                class="rx-wheel-arrow"
-              />
-            </div>
-            <b data-wheel-count>01</b>
-            <small>of 04</small>
-          </div>
-        </div>
-        <ol class="rx-wheel-list">
-          {stages.map(([tag, title, text, result, icon, art], index) => (
-            <li
-              class="rx-wheel-item"
-              id={`rx-wheel-card-${index}`}
-              data-wheel-item
-              style={`--c:${wheel[index].color}`}
-            >
-              <span class="rx-icon">
-                <ResponsiveImage source={icon} width="40" height="40" />
-              </span>
-              <p class="rx-wheel-tag">
-                {String(index + 1).padStart(2, '0')} · {tag}
-              </p>
-              <h3>{title}</h3>
-              <p class="rx-wheel-description">{text}</p>
-              <span class="rx-pill">{result}</span>
-              <LottieArt name={art} class="rx-wheel-lottie" />
-            </li>
-          ))}
-        </ol>
-      </div>
-      <ul class="rx-portal-features rx-reveal">
-        {strengths.map((name) => (
-          <li>{name}</li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="CONNECTED SOLUTIONS"
-        lead="From business websites and e-commerce stores to booking systems, CRM integrations and automation, we build the digital tools your business needs today and connect more as you grow."
-      >
-        Connected Digital Solutions <span>Built Around Your Business.</span>
-      </SectionHead>
-      <div class="rx-builder rx-reveal" data-builder data-no-tilt>
-        <div class="rx-builder-map">
-          <svg aria-hidden="true">
-            <defs>
-              <linearGradient id="rx-builder-signal" gradientUnits="userSpaceOnUse" x2="100%">
-                <stop stop-color="#2563eb" />
-                <stop offset="1" stop-color="#0891b2" />
-              </linearGradient>
-            </defs>
-          </svg>
-          <div class="rx-hub" data-hub>
-            <LottieArt name="platform" />
-            <b>Your business</b>
-          </div>
-          {solutions.map(([name, href, note], index) => (
-            <button
-              type="button"
-              class="rx-part"
-              data-part={note}
-              data-href={href}
-              aria-pressed={[0, 3, 7].includes(index) ? 'true' : 'false'}
-            >
-              <span>{name}</span>
-            </button>
-          ))}
-        </div>
-        <aside class="rx-builder-side">
-          <p class="rx-eyebrow">Build your system</p>
-          <h3>
-            <b data-builder-count>3</b> parts connected
-          </h3>
-          <p class="rx-muted">Click the parts to switch them on or off.</p>
-          <ul data-builder-list aria-live="polite">
-            <li>Lead-generation websites, Booking systems, CRM integrations</li>
-          </ul>
-          <a class="rx-btn" href="/services/">
-            Explore All Solutions
-          </a>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="FLEXIBLE TECHNOLOGY"
-        lead="From WordPress, WooCommerce and Shopify to custom CMS solutions, design platforms and automation tools, I select technologies based on your business needs, project requirements and long term growth."
-      >
-        The Right Technology for <span>Your Business Goals.</span>
-      </SectionHead>
-      <ul class="rx-dock rx-reveal">
-        {tools.map(([name, icon]) => (
-          <li data-name={name}>
-            <ResponsiveImage source={icon} alt={name} sizes="96px" />
-            {guideFor[name] && (
-              <a href={`/platforms/${guideFor[name]}/`} aria-label={`${name} platform guide`} />
-            )}
-          </li>
-        ))}
-      </ul>
-      <p class="rx-center pg-dock-more">
-        <a class="rx-link" href="/platforms/">
-          Explore the platform guides
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="SELECTED WORK"
-        lead="Explore my selected website development and redesign projects, including the business challenges, solutions delivered, and documented results."
-      >
-        Real Client Projects. <span>Practical Business Outcomes.</span>
-      </SectionHead>
-      <div class="rx-tabs rx-selected-tabs rx-reveal" data-tabs>
-        <div data-tab-list aria-label="Selected work">
-          {work.map((item) => (
-            <button type="button">{item.short}</button>
-          ))}
-        </div>
-        {work.map((item) => (
-          <article class="rx-case is-selected" data-tab-panel tabindex="0">
-            <a class="rx-case-media rx-media rx-browser" href={item.href} tabindex="-1">
-              <ResponsiveImage source={item.image} alt={item.alt} sizes={half} />
-            </a>
-            <div class="rx-selected-intro">
-              <div class="rx-selected-meta">
-                <span class="rx-pill is-plain">{item.short}</span>
-                <p class="rx-eyebrow">CASE STUDY</p>
-              </div>
-              <h3>{item.title}</h3>
-              <p class="rx-muted">{item.text}</p>
-            </div>
-            <div class="rx-selected-details">
-              <dl>
-                <div>
-                  <dt>BUSINESS FOCUS</dt>
-                  <dd>{item.focus}</dd>
-                </div>
-                <div>
-                  <dt>SYSTEM DELIVERED</dt>
-                  <dd>{item.system}</dd>
-                </div>
-              </dl>
-              <ul class="rx-tags">
-                {item.tags.map((tag) => (
-                  <li>{tag}</li>
-                ))}
-              </ul>
-              <div class="rx-selected-outcome">
-                <div class="rx-outcome">
-                  <b>PROJECT OUTCOME</b>
-                  <p>{item.outcome}</p>
-                </div>
-                <a class="rx-link" href={item.href}>
-                  View Case Study
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-      <p class="rx-center">
-        <a class="rx-btn rx-btn-line" href="/portfolio/">
-          View Full Portfolio
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <section class="rx-section rx-cloud rx-about" id="about" aria-labelledby="about-title">
-    <div class="rx-wrap rx-about-layout">
-      <div class="rx-about-photo rx-reveal" data-no-tilt>
-        <span class="rx-pill rx-about-tag">CMS DEVELOPER</span>
-        <div class="rx-media">
-          <ResponsiveImage
-            source="oderinde-stephen-cms-developer-portrait-picture.avif"
-            alt="Portrait of Stephen Oderinde"
-            sizes="(max-width: 760px) 90vw, 400px"
-          />
-        </div>
-      </div>
-      <div class="rx-about-copy">
-        <p class="rx-eyebrow">GET TO KNOW ABOUT ME</p>
-        <h2 id="about-title">
-          I'm Stephen, a Website Developer <span>Focused on Business Growth.</span>
-        </h2>
-        <p class="rx-lead">
-          I'm Stephen Oderinde, a website developer specializing in business websites, e-commerce
-          development and digital integrations. I help businesses turn their ideas into professional
-          online experiences that communicate their value, attract potential customers and support
-          measurable business goals.
+        <p class="pm-hero__note">
+          Every proposal is written by me after looking at your site. No automated score, no
+          pressure: just what to keep, what to change and a fixed price.
         </p>
-        <p class="rx-muted">
-          My approach starts with understanding your business, audience and objectives. From there,
-          I plan and develop the right website structure, user experience and supporting
-          integrations, choosing technologies that suit your requirements rather than forcing every
-          project into the same template.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/about/">
-            More About Stephen
-          </a>
-          <a class="rx-btn rx-btn-line" href="/case-studies/">
-            View Selected Work
-          </a>
-        </div>
-        <ul class="rx-about-profiles" aria-label="Stephen’s professional profiles">
-          {profiles.map(([name, href, icon]) => (
-            <li>
-              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
-                <ResponsiveImage source={icon} width="24" height="24" sizes="96px" />
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
+      <HeroStage />
     </div>
   </section>
 
-  <section class="rx-section">
+  <section class="rx-section is-tight" aria-label="Capabilities" style="padding-top:0">
+    <TopicMarquee />
+  </section>
+
+  <section class="rx-section" aria-labelledby="services-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="HOW I WORK"
-        lead="Every project follows a structured process, from understanding your business goals and planning the right solution to development, testing, launch and ongoing improvements."
-      >
-        A Clear Website Development Process, <span>From Strategy to Launch.</span>
-      </SectionHead>
-      <ol class="rx-steps" data-flow>
-        {steps.map(([tag, title, text, output, art], index) => (
-          <li class="rx-card rx-step" data-flow-step tabindex="0">
-            <div class="rx-card-top">
-              <span class="rx-num">STEP {String(index + 1).padStart(2, '0')}</span>
-              <ResponsiveImage
-                source={`website-process-step-0${index + 1}-badge.avif`}
-                sizes="96px"
-              />
-            </div>
-            <LottieArt name={art} class="rx-art" />
-            <p class="rx-eyebrow">{tag}</p>
-            <h3>{title}</h3>
-            <p>{text}</p>
-            <span class="rx-step-meta">
-              <b>KEY OUTPUT</b> {output}
-            </span>
-          </li>
-        ))}
-      </ol>
-      <div class="rx-strategy rx-reveal">
-        <p>WEBSITE STRATEGY IN ACTION</p>
-        <ul>
-          <li>BUSINESS GOALS</li>
-          <li>CONTENT STRUCTURE</li>
-          <li>CONVERSION PATH</li>
-        </ul>
+      <div class="pm-split-head">
         <div>
-          <b>Building with purpose, not just pages.</b>
-          <small>Business goal → customer journey → website system</small>
+          <p class="rx-eyebrow">WHAT I BUILD</p>
+          <h2 id="services-title">
+            One developer. <span class="pm-grad">Every part of your website.</span>
+          </h2>
+        </div>
+        <div>
+          <p>
+            Design, build, launch and care, handled by the same person. No hand-offs between teams,
+            no lost details, and one clear point of contact from first call to launch day.
+          </p>
+          <a class="pm-link" href="/services/">
+            See all services →
+          </a>
         </div>
       </div>
+      <ServiceBento />
     </div>
   </section>
 
-  <section class="rx-section rx-sky">
+  <section class="rx-section is-tight" aria-label="At a glance">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="CLIENT PORTAL · PRIVATE PROJECT WORKSPACE"
-        lead="Track project progress, review milestones, share files, provide feedback and manage important updates through a dedicated client workspace."
-      >
-        Your Website Project, <span>Organized in One Private Workspace.</span>
-      </SectionHead>
-      <div class="rx-portal">
-        <div class="rx-portal-copy rx-reveal">
-          <span class="rx-pill">INCLUDED WITH EVERY PROJECT</span>
-          <h3>
-            Your Project, <span>Clear from Start to Finish.</span>
-          </h3>
-          <p class="rx-muted">
-            Stay informed throughout your project with access to important updates, shared files,
-            feedback requests and the next steps that need your attention.
-          </p>
-          <ol>
-            {portal.map(([title, text], index) => (
-              <li>
-                <ResponsiveImage
-                  source={`website-process-step-0${index + 1}-badge.avif`}
-                  sizes="96px"
-                />
-                <div>
-                  <h4>{title}</h4>
-                  <p>{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div class="rx-actions">
-            <a class="rx-btn" href="/contact/">
-              Create Client Account
-            </a>
-            <a class="rx-btn rx-btn-line" href="https://portal.oderindestephen.com/">
-              Client Sign In
-            </a>
-          </div>
-          <small>Private access · Project-specific permissions</small>
-        </div>
-        <div class="rx-workspace os-workspace" data-no-tilt>
-          <div class="rx-workspace-bar">
-            <span>oderindestephen.com / client-workspace</span>
-            <b>LIVE PROJECT</b>
-          </div>
-          <div class="rx-workspace-body">
-            <div class="rx-workspace-nav">
-              <b>OS</b>
-              {workspace.map(([id, code]) => (
-                <button
-                  type="button"
-                  class:list={['os-nav-item', { active: id === 'files' }]}
-                  data-panel={id}
-                  aria-label={id}
-                >
-                  {code}
-                </button>
-              ))}
-              <i>?</i>
-            </div>
-            <div class="rx-workspace-main">
-              <h4>Project workspace</h4>
-              <p>Live progress, feedback and project activity</p>
-              <div class="rx-workspace-tool">
-                <span>CLIENT WORKSPACE</span>
-                <button type="button" id="osAutoScroll">
-                  AUTO SCROLL ↑
-                </button>
-              </div>
-              <div id="osWorkspaceList">
-                {workspace.map(([id, code, name, note]) => (
-                  <button
-                    type="button"
-                    class:list={['os-workspace-item', { active: id === 'files' }]}
-                    data-panel={id}
-                  >
-                    <i>{code === 'MS' ? 'MI' : code}</i>
-                    <span>
-                      <b>{name}</b>
-                      <small>{note}</small>
-                    </span>
-                    <em>→</em>
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div class="rx-workspace-side">
-              <p class="rx-eyebrow">PROJECT PULSE</p>
-              <h4>Website rebuild</h4>
-              <div class="rx-meter" aria-hidden="true"></div>
-              <p>72% complete</p>
-              <p>
-                <b>03</b> Milestones complete
-              </p>
-              <p>
-                <b>08</b> Files shared
-              </p>
-              <p>
-                <b>01</b> Review waiting
-              </p>
-              <button type="button" class="os-review-button">
-                NEXT REVIEW
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <ul class="rx-portal-features">
-        {[
-          'Onboarding',
-          'Milestones',
-          'Files & feedback',
-          'Invoices',
-          'Support',
-          'Project history',
-        ].map((name) => (
-          <li>{name}</li>
-        ))}
+      <ul class="pm-proof">
+        <li>
+          <b>{projects.length}</b>
+          <span>detailed case studies with real client feedback</span>
+        </li>
+        <li>
+          <b>{platformGuides.length}</b>
+          <span>platforms and tools I build with</span>
+        </li>
+        <li>
+          <b>DE · EN</b>
+          <span>bilingual websites already delivered</span>
+        </li>
+        <li>
+          <b>1</b>
+          <span>person from your first call to launch day</span>
+        </li>
       </ul>
     </div>
   </section>
 
-  <section class="rx-section">
-    <div class="rx-wrap rx-promo">
-      <div class="rx-promo-art rx-reveal">
-        <span class="rx-pill">FREE GUIDE</span>
-        <h3>The Business Website Growth Checklist</h3>
+  <section class="rx-section rx-cloud" aria-labelledby="audience-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">WHO I WORK WITH</p>
+          <h2 id="audience-title">
+            Built for the way <span class="pm-grad">you work.</span>
+          </h2>
+        </div>
         <p>
-          12 essential areas to review before building, redesigning or improving your business
-          website.
+          Business owners, individuals and agencies each need something different from a website
+          partner. Choose yours to see how I help.
         </p>
-        <ResponsiveImage
-          source="business-website-growth-checklist-download-icon.avif"
-          sizes="(max-width: 900px) 60vw, 300px"
-        />
       </div>
-      <div class="rx-promo-copy rx-reveal">
-        <LottieArt name="portal" />
-        <p class="rx-eyebrow">FREE WEBSITE GROWTH CHECKLIST</p>
-        <h2>
-          Discover What's Holding Your Website <span>Back from Generating Leads and Sales.</span>
-        </h2>
-        <p class="rx-lead" style="margin-top:18px">
-          Get a free 12-point website checklist to evaluate your content, user experience, calls to
-          action, SEO, performance and opportunities for business growth.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href="/website-checklist/">
-            Open the free checklist
-          </a>
-        </div>
-        <small>Then book a strategy call for a deeper review.</small>
-      </div>
+      <AudienceTabs />
     </div>
   </section>
 
-  <section class="rx-section rx-cloud">
+  <section class="rx-section" aria-labelledby="process-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="WEBSITE & E-COMMERCE HELPFULL INSIGHTS"
-        lead="Explore practical advice on business website development, e-commerce, SEO, user experience and digital tools to make smarter decisions for your business."
-      >
-        Practical Website Insights to <span>Help Your Business Grow.</span>
-      </SectionHead>
-      <div class="rx-carousel" data-carousel>
-        <div class="rx-track" data-track tabindex="0" aria-label="Case studies">
-          {work.map((item) => (
-            <article class="rx-card rx-story">
-              <ResponsiveImage source={item.image} alt={item.alt} sizes={half} />
-              <div>
-                <p class="rx-eyebrow">CASE STUDY</p>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <ul class="rx-tags">
-                  {item.tags.map((tag) => (
-                    <li>{tag}</li>
-                  ))}
-                </ul>
-                <a class="rx-link" href={item.href}>
-                  View Case Study
-                </a>
-              </div>
-            </article>
-          ))}
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">HOW A PROJECT RUNS</p>
+          <h2 id="process-title">
+            Five steps. <span class="pm-grad">No surprises.</span>
+          </h2>
         </div>
-      </div>
-      <p class="rx-center">
-        <a class="rx-btn rx-btn-line" href="/insights/">
-          Browse All Insights
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <PricingOverview />
-
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="FREQUENTLY ASKED QUESTIONS"
-        lead="Find answers about website development costs, project timelines, platform selection, redesigns and how a professional website can support your business."
-      >
-        Business Website Development <span>Frequently Asked Questions.</span>
-      </SectionHead>
-      <div class="rx-faq">
-        <aside class="rx-aside">
-          <ResponsiveImage source="neon-growth-chart-icon.avif" sizes="96px" />
-          <span class="rx-pill">NEED PROJECT GUIDANCE?</span>
-          <h3>Not sure what your project needs yet?</h3>
+        <div>
           <p>
-            That is normal. Tell me about your business goals, current challenges and what you'd
-            like to achieve. I'll help you identify a suitable website solution and the next steps.
+            You always know what happens next, what it costs and what you will receive at each step.
           </p>
-          <ul class="rx-tags">
-            <li>PLATFORMS</li>
-            <li>TIMELINES</li>
-            <li>SUPPORT</li>
-          </ul>
-          <a class="rx-btn" href="/contact/">
-            Ask a Project Question
+          <a class="pm-link" href="/how-i-work/">
+            How I work →
           </a>
-        </aside>
-        <div class="rx-faq-list">
-          {faqs.map(([question, answer]) => (
-            <Accordion>
-              <Fragment slot="title">{question}</Fragment>
-              <p>{answer}</p>
-            </Accordion>
-          ))}
+        </div>
+      </div>
+      <ProcessScroll />
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" aria-labelledby="work-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">RECENT WORK</p>
+          <h2 id="work-title">
+            Real projects. <span class="pm-grad">Real client feedback.</span>
+          </h2>
+        </div>
+        <div>
+          <p>
+            Redesigns, bilingual platforms and product sites for clients who came back for more.
+            Each case study shows the problem, the build and what the client said.
+          </p>
+          <a class="pm-link" href="/case-studies/">
+            All case studies →
+          </a>
+        </div>
+      </div>
+      <WorkGrid limit={3} />
+      <div class="pm-split-head" style="margin:clamp(40px,5vw,64px) 0 0;align-items:center">
+        <VideoSlot
+          title="Walkthrough: from first call to live website"
+          text="A short screen-recorded tour of a real project: the brief, the design review, the preview link and launch day."
+          chips={['Brief', 'Design', 'Build', 'Launch']}
+        />
+        <div>
+          <p class="rx-eyebrow">IN THEIR WORDS</p>
+          <blockquote class="pm-quote">
+            <p>
+              “I accepted your price after seeing that the work on Bau-Helden matched what I needed.
+              I hired you for another website.”
+            </p>
+            <footer>Einbruchschutz Baumgaertner · repeat client</footer>
+          </blockquote>
+          <blockquote class="pm-quote">
+            <p>“Perfekte Lieferung! Vielen Dank!”</p>
+            <footer>Agentur Ostwest · Fiverr review, 5/5</footer>
+          </blockquote>
+          <a class="pm-link" href="/testimonials/">
+            Read more client feedback →
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="rx-section">
+  <section class="rx-section" aria-label="Working worldwide">
     <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <LottieArt name="rocket" />
-        <p class="rx-eyebrow">READY TO BUILD SOMETHING THAT WORKS?</p>
-        <h2>Let’s turn your business problem into a connected digital system.</h2>
-        <p class="rx-lead">
-          Let's discuss your business goals, explore the right website or e-commerce solution, and
-          create a clear plan for your next project.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn" href={site.booking}>
-            Book a Strategy Call
-          </a>
-          <a class="rx-btn rx-btn-line" href="/contact/">
-            Start a Project
-          </a>
-        </div>
-        <ul class="rx-tags">
-          <li>CLEAR SCOPE</li>
-          <li>DIRECT COMMUNICATION</li>
-          <li>ORGANISED PROJECT WORKSPACE</li>
-        </ul>
-      </div>
+      <WorldReach />
     </div>
   </section>
-</article>
+
+  <section class="rx-section rx-cloud" aria-labelledby="price-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">CLEAR STARTING PRICES</p>
+          <h2 id="price-title">
+            Know the cost <span class="pm-grad">before you commit.</span>
+          </h2>
+        </div>
+        <div>
+          <p>
+            Starting prices for every kind of project. Your proposal turns them into one fixed price
+            for exactly what you need.
+          </p>
+          <a class="pm-link" href="/pricing/">
+            Full price list and estimator →
+          </a>
+        </div>
+      </div>
+      <PriceCards />
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="rx-section" aria-labelledby="insights-title">
+      <div class="rx-wrap">
+        <div class="tm-row-head">
+          <div class="rx-head is-left">
+            <p class="rx-eyebrow">PRACTICAL GUIDES</p>
+            <h2 id="insights-title">
+              Ideas you can <span>use today</span>
+            </h2>
+          </div>
+          <a class="tm-text-link" href="/insights/">
+            All insights →
+          </a>
+        </div>
+        <div class="rx-grid rx-cols-3">
+          {latest.map((post) => (
+            <a class="rx-card tm-cover-card" href={`/${post.path}/`}>
+              <span class="tm-cover-card__art">
+                <CoverArt seed={`/${post.path}/`} />
+                <span class="tm-cover-card__tag">
+                  {post.category} · {post.readingTime} min read
+                </span>
+              </span>
+              <h3>{post.title}</h3>
+              <span class="rx-link">Read article</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <AuthorCard cloud={false} />
+
+  <section class="rx-section rx-cloud" aria-labelledby="faq-title">
+    <div class="rx-wrap">
+      <FaqBlock faqs={homeFaqs} />
+    </div>
+  </section>
+
+  <ClosingCta />
+</div>
+
+<style is:global>
+  .pm-quote {
+    margin: 18px 0 0;
+    padding: 22px 24px;
+    border: 1px solid var(--pm-line);
+    border-radius: 22px;
+    background: var(--pm-surface);
+    box-shadow: var(--tm-card-shadow);
+  }
+  .pm-quote p {
+    margin: 0;
+    color: var(--pm-ink) !important;
+    font-family: var(--tm-display);
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+  .pm-quote footer {
+    margin-top: 10px;
+    color: var(--pm-soft);
+    font-size: 14px;
+  }
+  .pm-quote + .pm-quote {
+    margin-top: 12px;
+  }
+  .pm-quote ~ .pm-link {
+    margin-top: 18px;
+  }
+</style>

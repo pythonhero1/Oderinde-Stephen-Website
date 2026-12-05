@@ -9,7 +9,9 @@ import pages from '../pages.json';
 import AtAGlance from '../../components/trust/AtAGlance.astro';
 import ClientProof from '../../components/trust/ClientProof.astro';
 import AuthorCard from '../../components/trust/AuthorCard.astro';
-import ConsultSteps from '../../components/trust/ConsultSteps.astro';
+import PageHero from '../../components/premium/PageHero.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
+import ClosingCta from '../../components/premium/ClosingCta.astro';
 import ProjectCards from '../../components/trust/ProjectCards.astro';
 import ServicePricing from '../../components/pricing/ServicePricing.astro';
 
@@ -25,53 +27,37 @@ const art = ['website', 'plan', 'platform', 'rocket'];
 ---
 
 <article id="page-entry" class="rx platform-guide">
-  <section class="rx-hero">
-    <i class="rx-ribbon" aria-hidden="true"></i>
-    <div class="rx-wrap rx-hero-grid">
-      <div class="rx-hero-copy">
-        <p class="rx-eyebrow">PLATFORM GUIDE · {platformGroups[guide.group].toUpperCase()}</p>
-        <h1>
-          {guide.heroTitle} <span>{guide.heroAccent}</span>
-        </h1>
-        <p class="rx-lead">{guide.intro}</p>
-        <div class="rx-actions">
-          <a class="rx-btn" href={guide.service.href}>
-            {guide.service.label}
-          </a>
-          <a class="rx-btn rx-btn-line" href="/contact/">
-            Ask About {guide.name}
-          </a>
-        </div>
-      </div>
-      <div class="rx-hero-visual">
-        <div class="pg-card" data-no-tilt>
-          <div class="pg-card-top">
-            <span class="pg-logo">
-              <ResponsiveImage
-                source={guide.icon}
-                alt={`${guide.name} logo`}
-                sizes="96px"
-                priority
-              />
-            </span>
-            <div>
-              <b>{guide.name}</b>
-              <small>{guide.kind}</small>
-            </div>
+  <PageHero
+    eyebrow={`PLATFORM GUIDE · ${platformGroups[guide.group].toUpperCase()}`}
+    title={guide.heroTitle}
+    highlight={guide.heroAccent}
+    lead={guide.intro}
+    primary={[guide.service.label, guide.service.href]}
+    secondary={[`Get a ${guide.name} proposal`, '/proposal/']}
+  >
+    <div class="rx-hero-visual" slot="media">
+      <div class="pg-card" data-no-tilt>
+        <div class="pg-card-top">
+          <span class="pg-logo">
+            <ResponsiveImage source={guide.icon} alt={`${guide.name} logo`} sizes="96px" priority />
+          </span>
+          <div>
+            <b>{guide.name}</b>
+            <small>{guide.kind}</small>
           </div>
-          <p class="rx-num">A GOOD FIT FOR</p>
-          <ul class="rx-checks">
-            {guide.bestFor.slice(0, 3).map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-          <a class="rx-link" href="#how-i-help">
-            How I can help
-          </a>
         </div>
+        <p class="rx-num">A GOOD FIT FOR</p>
+        <ul class="rx-checks">
+          {guide.bestFor.slice(0, 3).map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <a class="rx-link" href="#how-i-help">
+          How I can help
+        </a>
       </div>
     </div>
-  </section>
+  </PageHero>
 
   <AtAGlance
     question={`What is ${guide.name}?`}
@@ -89,7 +75,7 @@ const art = ['website', 'plan', 'platform', 'rocket'];
       <div class="rx-reveal">
         <p class="rx-eyebrow">THE BASICS</p>
         <h2>
-          What is <span>{guide.name}?</span>
+          {guide.name}, <span>in plain words.</span>
         </h2>
         <div class="rx-prose" style="margin:18px 0 0">
           {guide.what.map((paragraph) => (
@@ -196,7 +182,7 @@ const art = ['website', 'plan', 'platform', 'rocket'];
 
   <ServicePricing
     service={guide.service.href.replace(/\//g, '')}
-    subject={`a ${guide.name} project`}
+    subject={`${guide.name} projects`}
     cloud
   />
 
@@ -229,44 +215,21 @@ const art = ['website', 'plan', 'platform', 'rocket'];
 
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
-      <SectionHead eyebrow="FREQUENTLY ASKED QUESTIONS">
-        Questions about <span>{guide.name}.</span>
-      </SectionHead>
-      <div class="rx-faq-list pg-faq">
-        {guide.faqs.map(([question, answer]) => (
-          <details class="rx-details">
-            <summary>{question}</summary>
-            <p>{answer}</p>
-          </details>
-        ))}
-      </div>
+      <FaqBlock
+        faqs={guide.faqs}
+        id="guide-faq"
+        title={`${guide.name}: common questions`}
+        intro={`Short answers about ${guide.name}: who it suits, what it costs to run and what to watch for.`}
+      />
     </div>
   </section>
 
   <AuthorCard updated={updated} cloud={false} />
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <div class="rx-cta rx-reveal">
-        <LottieArt name="rocket" />
-        <p class="rx-eyebrow">PLANNING A {guide.name.toUpperCase()} PROJECT?</p>
-        <h2>
-          Let’s find the right <span>{guide.name}</span> setup for your business.
-        </h2>
-        <p class="rx-lead">
-          Tell me what you want the website to do. I will help you decide whether {guide.name} is
-          the right fit and plan the next step.
-        </p>
-        <ConsultSteps />
-        <div class="rx-actions">
-          <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
-            Book a Strategy Call
-          </a>
-          <a class="rx-btn rx-btn-line" href="/contact/">
-            Start a Project
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow={`PLANNING A ${guide.name.toUpperCase()} PROJECT?`}
+    title={`Let’s find the right ${guide.name} setup`}
+    highlight="for your business."
+    text={`Enter your current website and I’ll tell you whether ${guide.name} is the right fit, what to build and what it will cost. Starting from scratch? Book a free call instead.`}
+  />
 </article>

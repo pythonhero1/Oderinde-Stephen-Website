@@ -1,21 +1,18 @@
 ---
+import PageHero from '../../components/premium/PageHero.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import site from '../../config/site.json';
 ---
 
 <article id="page-entry" class="rx platform-service-page">
-  <section class="rx-hero rx-hero-center">
-    <div class="rx-wrap">
-      <div class="rx-hero-copy">
-        <LottieArt name="maintenance" />
-        <p class="rx-eyebrow">COOKIE POLICY</p>
-        <h1>
-          What This Website <span>Stores</span>
-        </h1>
-        <p class="rx-lead">This website does not use advertising or analytics cookies.</p>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="COOKIE POLICY"
+    title="What this website"
+    highlight="stores."
+    lead="This website does not use advertising or analytics cookies."
+    art="shield"
+    primary={['Get a proposal', '/proposal/']}
+  />
   <section class="rx-section rx-cloud">
     <div class="rx-wrap rx-prose rx-prose-card">
       <h2>Your display choices</h2>
