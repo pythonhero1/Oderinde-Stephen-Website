@@ -1,0 +1,209 @@
+.bw-journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 0 0 clamp(28px, 3.5vw, 44px);
+  padding: 0;
+  list-style: none;
+  counter-reset: bw;
+}
+.bw-journey li {
+  position: relative;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--rx-ink, #0b1430);
+  color: #fff;
+  isolation: isolate;
+  overflow: hidden;
+}
+.bw-journey li::after {
+  content: '';
+  position: absolute;
+  inset: auto -30% -60% auto;
+  z-index: -1;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(122 92 240 / 40%), transparent 65%);
+}
+.bw-journey li:last-child::after {
+  background: radial-gradient(circle, rgb(47 194 125 / 45%), transparent 65%);
+}
+.bw-journey__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: #5ce1b6;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bw-journey__step b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.bw-journey h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 17px;
+}
+html[data-theme] #site-root .bw-journey p {
+  margin: 0;
+  color: #b8c4da !important;
+  font-size: 14.5px;
+}
+.rx .bw-journey {
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+html[data-theme] #site-root .bw-journey h3 {
+  color: #fff !important;
+}
+.bw-pages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.bw-page {
+  padding: 24px;
+  border: 1px solid var(--rx-line, #e3e8f2);
+  border-radius: 22px;
+  background: #fff;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.bw-page:hover {
+  box-shadow: 0 24px 50px -30px rgb(40 60 140 / 45%);
+  transform: translateY(-4px);
+}
+.bw-page__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: #eef2ff;
+}
+.bw-page__icon img {
+  width: 46px !important;
+  height: 46px !important;
+  max-width: none;
+}
+.bw-page h3,
+.bw-platform h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.bw-page p,
+.bw-platform p {
+  margin: 0;
+  font-size: 15px;
+}
+.bw-platforms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.bw-platform {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid var(--rx-line, #e3e8f2);
+  border-radius: 22px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.bw-platform:hover {
+  border-color: #b9c6ff;
+  box-shadow: 0 24px 50px -30px rgb(40 60 140 / 45%);
+  transform: translateY(-4px);
+}
+.bw-platform__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.bw-platform__logo {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--rx-line, #e3e8f2);
+  border-radius: 18px;
+  background: #fbfcff;
+}
+.bw-platform__logo img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.bw-platform__go {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--rx-line, #e3e8f2);
+  border-radius: 50%;
+  color: #4d6bfe;
+  transition: 0.3s;
+}
+.bw-platform:hover .bw-platform__go {
+  border-color: transparent;
+  background: #4d6bfe;
+  color: #fff;
+  transform: rotate(-45deg);
+}
+.bw-platform p {
+  flex: 1;
+}
+.bw-platform__best {
+  display: block;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--rx-line, #e3e8f2);
+  color: var(--rx-ink, #0b1430);
+  font-size: 14.5px;
+  font-weight: 650;
+}
+.bw-platform__best small {
+  display: block;
+  margin-bottom: 2px;
+  color: #8a94ab;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (max-width: 1020px) {
+  .bw-journey {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bw-pages,
+  .bw-platforms {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .bw-journey,
+  .bw-pages,
+  .bw-platforms {
+    grid-template-columns: 1fr;
+  }
+}

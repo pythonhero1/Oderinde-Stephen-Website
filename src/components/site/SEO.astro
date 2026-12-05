@@ -5,6 +5,9 @@
 // details and FAQs. Facts come from site.json and the page data; nothing here is invented.
 import site from '../../config/site.json';
 import { servicePages } from '../../data/service-pages';
+import { faqsFor, serviceSeo } from '../../data/service-seo';
+import { contactFaqs } from '../../data/contact';
+import { solutionFaqs } from '../../data/solutions';
 import { platformGuides } from '../../data/platforms';
 import { sameAs } from '../../data/reviews';
 import { locations, locationPath } from '../../data/locations';
@@ -164,6 +167,8 @@ const offerFor = (key: string) => {
 if (page.path === '') extra.push(faqPage(homeFaqs));
 if (page.path === 'faq') extra.push(faqPage(faqGroups.flatMap(([, faqs]) => faqs)));
 if (page.path === 'white-label-website-development') extra.push(faqPage(agencyFaqs));
+if (page.path === 'contact') extra.push(faqPage(contactFaqs));
+if (page.path === 'business-website-solutions') extra.push(faqPage(solutionFaqs));
 const serviceData = page.type === 'service' ? servicePages[page.path] : undefined;
 if (serviceData) {
   extra.push({
@@ -171,14 +176,14 @@ if (serviceData) {
     '@id': `${canonical}#service`,
     name: page.title,
     serviceType: serviceData.serviceType,
-    description: description,
+    description: serviceSeo[page.path]?.answer ?? description,
     url: canonical,
     provider: { '@id': id.business },
     areaServed,
     ...offerFor(page.path),
     mainEntityOfPage: { '@id': id.page },
   });
-  extra.push(faqPage(serviceData.faqs.map((faq) => [faq.question, faq.answer])));
+  extra.push(faqPage(faqsFor(page.path)));
 } else if (page.type === 'location') {
   const location = locations.find((item) => locationPath(item) === page.path);
   if (location)

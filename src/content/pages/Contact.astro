@@ -1,12 +1,11 @@
 ---
 import ClosingCta from '../../components/premium/ClosingCta.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
 import site from '../../config/site.json';
-import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import ContactForm from '../../components/site/ContactForm.astro';
-import Accordion from '../../components/content/Accordion.astro';
-import LottieArt from '../../components/site/LottieArt.astro';
-import SectionHead from '../../components/ui/SectionHead.astro';
 import PageHero from '../../components/premium/PageHero.astro';
+import { contactFaqs } from '../../data/contact';
+import contactCss from '../../styles/sections/contact.css?url';
 
 const googleProfile =
   'https://www.google.com/search?kgmid=/g/11zzmz2_dk&hl=en-GB&q=Oderinde+Stephen+Web+%26+Digital+Solutions';
@@ -16,54 +15,111 @@ const benefits = [
   'Clear project communication',
   'Built around your goals',
 ];
-const steps = [
+const ways: [string, string, string, string, string][] = [
   [
-    '01 · SHARE',
-    'Share Your Project',
-    'Tell me about your business, project goals, required features and any existing website.',
-    'chat',
+    '01',
+    'Have a website?',
+    'Enter it above for a free, written proposal with a fixed price.',
+    '/proposal/',
+    'Get a proposal',
   ],
   [
-    '02 · DISCUSS',
-    'Review & Discuss',
-    "I'll review your requirements and clarify the scope, priorities and possible solutions.",
-    'plan',
+    '02',
+    'Starting from scratch?',
+    'Book a free call and talk the idea through, with no obligation.',
+    site.booking,
+    'Book a free call',
   ],
   [
-    '03 · PLAN',
-    'Agree on Next Steps',
-    "We'll discuss the proposed approach, deliverables and timeline before moving forward.",
-    'launch',
+    '03',
+    'Prefer to write?',
+    'Use the project form below and I will reply by email.',
+    '#project-form',
+    'Open the form',
   ],
 ];
-const faqs = [
+const steps = [
   [
-    '1. Can I contact you before I have a full project brief?',
-    'Yes. A summary of your business, goals and current challenges is enough to begin a conversation.',
+    'Share',
+    'Share your project',
+    'Tell me about your business, project goals, required features and any existing website.',
   ],
   [
-    '2. Do you work with businesses outside your country?',
-    'Yes. I work with remote clients and can discuss requirements online across different markets.',
+    'Discuss',
+    'Review and discuss',
+    "I'll review your requirements and clarify the scope, priorities and possible solutions.",
   ],
   [
-    '3. Can you improve an existing website instead of building a new one?',
-    'Depending on the existing website and your goals, a redesign or targeted improvements may be more suitable than a full rebuild.',
+    'Plan',
+    'Agree on next steps',
+    "We'll discuss the proposed approach, deliverables and timeline before moving forward.",
+  ],
+];
+const icon = {
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  phone:
+    'M6.6 3h3l1.5 4.2-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.2 1.5v3A2 2 0 0 1 19 19.5 16.5 16.5 0 0 1 4.5 5 2 2 0 0 1 6.6 3z',
+  call: 'M4 6h16v14H4zM4 10h16M9 3v5M15 3v5',
+  profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
+  bag: 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',
+};
+const routes: [keyof typeof icon, string, string, string, string, boolean][] = [
+  [
+    'mail',
+    'Email your project brief',
+    'Share your goals, current website and the features you need. Email is ideal for a detailed brief.',
+    `mailto:${site.email}`,
+    site.email,
+    false,
   ],
   [
-    '4. What should I include in my initial enquiry?',
-    'Tell me the type of website or solution you need, your key goals, useful reference links, and any timeline or budget considerations.',
+    'phone',
+    'Call or contact directly',
+    'Prefer to discuss the next step directly? Use the business contact number.',
+    `tel:${site.phone}`,
+    site.phoneDisplay,
+    false,
   ],
   [
-    '5. How much does a professional website or digital project cost?',
-    'Project costs depend on the number of pages, design requirements, features, integrations and technical complexity. After reviewing your project details, I can provide a quotation based on the agreed scope and deliverables.',
+    'call',
+    'Book a strategy call',
+    'Arrange a project conversation using the online calendar.',
+    site.booking,
+    'Open the calendar',
+    true,
   ],
   [
-    '6. How long does it take to develop a website?',
-    "Development timelines vary depending on the project size, functionality, content readiness and revision requirements. A straightforward business website generally takes less time than a complex e-commerce store or custom digital system. I'll discuss a realistic timeline after reviewing your requirements.",
+    'profile',
+    'LinkedIn',
+    'Connect with Stephen and review professional insights.',
+    site.linkedin,
+    'Open LinkedIn',
+    true,
   ],
   [
-    '7. Which website platforms and technologies do you work with?',
-    'I work with WordPress, Elementor, Divi, WooCommerce, Shopify, Wix Studio and other suitable website platforms and tools. The recommended technology depends on your business goals, content management needs, required features and long-term plans.',
+    'star',
+    'Google Business Profile',
+    'Find Oderinde Stephen Web & Digital Solutions on Google, including business information and reviews.',
+    googleProfile,
+    'Open Google Business Profile',
+    true,
+  ],
+  [
+    'bag',
+    'Upwork profile',
+    'Explore my freelance services, project experience and professional profile on Upwork.',
+    site.upwork,
+    'Start a conversation on Upwork',
+    true,
+  ],
+  [
+    'bag',
+    'Fiverr profile',
+    'Explore my website development services, client feedback and available packages on Fiverr.',
+    site.fiverr,
+    'Start a conversation on Fiverr',
+    true,
   ],
 ];
 const explore = [
@@ -71,46 +127,32 @@ const explore = [
     'Homepage',
     'Explore the wider web development, e-commerce and digital automation offering.',
     '/',
-    'Explore Homepage',
-    'website',
   ],
   [
-    'Business Website Solutions',
+    'Business website solutions',
     'Compare approaches to improving a business website and digital presence.',
     '/business-website-solutions/',
-    'Explore Business Website Solutions',
-    'platform',
   ],
   [
-    'Business Website Development',
+    'Business website development',
     'Understand professional business website planning, design and development.',
     '/business-website-development/',
-    'Explore Business Website Development',
-    'builder',
   ],
   [
-    'E-commerce Development',
+    'E-commerce development',
     'Explore online store design, product experiences and commerce functionality.',
     '/ecommerce-development/',
-    'Explore E-commerce Development',
-    'store',
   ],
   [
-    'Case Studies',
+    'Case studies',
     'Read documented website and digital solution project stories.',
     '/case-studies/',
-    'Explore Case Studies',
-    'analytics',
   ],
-  [
-    'Portfolio',
-    'Browse completed websites and visit live examples.',
-    '/portfolio/',
-    'Explore Portfolio',
-    'design',
-  ],
+  ['Portfolio', 'Browse completed websites and visit live examples.', '/portfolio/'],
 ];
 ---
+
+<link rel="stylesheet" href={contactCss} />
 
 <article id="page-entry" class="rx contact-page">
   <PageHero
@@ -118,7 +160,6 @@ const explore = [
     title="Three ways to start,"
     highlight="pick the one that suits you."
     lead="Already have a website? Enter it for a free, written proposal. Starting from scratch? Book a free call. Prefer to write? Use the project form below and I will reply by email."
-    art="chat"
     form
     secondary={['Starting from scratch? Book a free call', site.booking]}
   >
@@ -127,269 +168,181 @@ const explore = [
         <li>{benefit}</li>
       ))}
     </ul>
+    <div class="ct-ways pm-dark" slot="media" data-theme-artwork>
+      <span class="ct-ways__glow" aria-hidden="true"></span>
+      <p class="ct-ways__label">
+        <span class="ct-live" aria-hidden="true"></span>
+        Open to new projects worldwide
+      </p>
+      <ol>
+        {ways.map(([no, title, text, href, link], index) => (
+          <li style={`--d:${index}`}>
+            <b class="ct-ways__no">{no}</b>
+            <div>
+              <h2>{title}</h2>
+              <p>{text}</p>
+              <a
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                {link} →
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </PageHero>
 
-  <section class="rx-section" id="project-form">
-    <div class="rx-wrap rx-split is-top">
-      <div class="rx-card rx-form-card rx-reveal" data-no-tilt>
-        <p class="rx-eyebrow">PROJECT DETAILS</p>
-        <ContactForm />
-      </div>
-      <div class="rx-form-side rx-reveal">
-        <p class="rx-eyebrow">PROJECT ENQUIRY</p>
-        <h2>
-          Tell me about <span>your project.</span>
-        </h2>
+  <section
+    class="rx-section rx-cloud ct-form-section"
+    id="project-form"
+    aria-labelledby="ct-form-title"
+  >
+    <div class="rx-wrap">
+      <div class="ct-form-head">
+        <div>
+          <p class="rx-eyebrow">PROJECT ENQUIRY</p>
+          <h2 id="ct-form-title">
+            Tell me about <span>your project.</span>
+          </h2>
+        </div>
         <p class="rx-lead">
           Share a few details about your website or digital project, including the services you
           need, your goals and any preferred timeline. I'll review your enquiry and discuss the most
-          suitable next steps with you.
+          suitable next steps with you. It takes about two minutes.
         </p>
-        <p class="rx-note">
-          Please avoid including passwords, private access links, or sensitive customer information
-          in this form.
-        </p>
-        <p class="rx-muted">
-          You can also book a call if you would rather discuss the project live.
-        </p>
-        <div class="rx-actions">
-          <a class="rx-btn rx-btn-line" href={site.booking}>
-            Book a Strategy Call
-          </a>
-        </div>
-        <LottieArt name="chat" class="rx-form-art" />
       </div>
+      <ContactForm />
     </div>
   </section>
 
-  <section class="rx-section rx-cloud">
+  <section class="rx-section" aria-labelledby="ct-routes-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="OTHER WAYS TO REACH ME"
-        lead="Email, phone, a booked call or my professional profiles: use whichever suits you."
-      >
-        Choose how <span>to connect.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3 rx-connect">
-        <div class="rx-card rx-reveal">
-          <span class="rx-icon is-big">
-            <LottieArt name="chat" />
-          </span>
-          <h3>Email your project brief</h3>
-          <p>
-            Share your goals, current website and the features you need. Email is ideal for a
-            detailed brief.
-          </p>
-          <a class="rx-link" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
-        </div>
-        <div class="rx-card rx-reveal">
-          <span class="rx-icon is-big">
-            <LottieArt name="plan" />
-          </span>
-          <h3>Call or Contact Directly</h3>
-          <p>Prefer to discuss the next step directly? Use the business contact number.</p>
-          <a class="rx-link" href={`tel:${site.phone}`}>
-            {site.phoneDisplay}
-          </a>
-        </div>
-        <div class="rx-card rx-reveal">
-          <span class="rx-icon is-big">
-            <LottieArt name="booking" />
-          </span>
-          <h3>Book a Strategy Call</h3>
-          <p>Arrange a project conversation using the online calendar.</p>
-          <a class="rx-link" href={site.booking}>
-            Open Book a Strategy Call
-          </a>
-        </div>
-        <div class="rx-card rx-reveal">
-          <h3>LinkedIn</h3>
-          <p>Connect with Stephen and review professional insights.</p>
-          <a class="rx-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">
-            Open LinkedIn
-          </a>
-        </div>
-        <div class="rx-card rx-reveal">
-          <h3>Google Business Profile</h3>
-          <p>
-            Find Oderinde Stephen Web & Digital Solutions on Google, including business information
-            and reviews.
-          </p>
-          <a class="rx-link" href={googleProfile} target="_blank" rel="noopener noreferrer">
-            Open Google Business Profile
-          </a>
-        </div>
-        <div class="rx-card rx-reveal">
-          <h3>
-            <a href={site.upwork} target="_blank" rel="noopener noreferrer">
-              Upwork Profile
-            </a>
-          </h3>
-          <p>
-            Explore my freelance services, project experience and professional profile on Upwork
-          </p>
-          <a class="rx-link" href={site.upwork} target="_blank" rel="noopener noreferrer">
-            Start a Conversation on Upwork
-          </a>
-        </div>
-        <div class="rx-card rx-reveal">
-          <h3>
-            <a href={site.fiverr} target="_blank" rel="noopener noreferrer">
-              Fiverr Profile
-            </a>
-          </h3>
-          <p>
-            Explore my website development services, client feedback and available packages on
-            Fiverr.
-          </p>
-          <a class="rx-link" href={site.fiverr} target="_blank" rel="noopener noreferrer">
-            Start a Conversation on Fiverr
-          </a>
-        </div>
+      <div class="ct-head">
+        <p class="rx-eyebrow">OTHER WAYS TO REACH ME</p>
+        <h2 id="ct-routes-title">
+          Choose how <span>to connect.</span>
+        </h2>
+        <p class="rx-lead">
+          Email, phone, a booked call or my professional profiles: use whichever suits you.
+        </p>
       </div>
-    </div>
-  </section>
-
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="AFTER YOU GET IN TOUCH"
-        lead="What happens once your message or proposal request arrives."
-      >
-        What happens <span>next.</span>
-      </SectionHead>
-      <ol class="rx-steps" data-flow style="--n:3">
-        {steps.map(([tag, title, text, art], index) => (
-          <li class="rx-card rx-step" data-flow-step tabindex="0">
-            <div class="rx-card-top">
-              <b class="rx-step-dot">{index + 1}</b>
-            </div>
-            <LottieArt name={art} class="rx-art" />
-            <p class="rx-eyebrow">{tag}</p>
+      <div class="ct-routes">
+        {routes.map(([kind, title, text, href, link, external], index) => (
+          <a
+            class:list={['ct-route rx-reveal', { 'is-main': index < 3 }]}
+            href={href}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+          >
+            <span class="ct-route__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={icon[kind]}></path>
+              </svg>
+            </span>
             <h3>{title}</h3>
             <p>{text}</p>
+            <span class="ct-route__link">
+              {link}
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M6 14L14 6M7 6h7v7"></path>
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" aria-labelledby="ct-next-title">
+    <div class="rx-wrap ct-next">
+      <div class="ct-head is-left">
+        <p class="rx-eyebrow">AFTER YOU GET IN TOUCH</p>
+        <h2 id="ct-next-title">
+          What happens <span>next.</span>
+        </h2>
+        <p class="rx-lead">What happens once your message or proposal request arrives.</p>
+        <a class="rx-btn" href="#project-form">
+          Start your enquiry
+        </a>
+      </div>
+      <ol class="ct-next__list">
+        {steps.map(([tag, title, text], index) => (
+          <li class="rx-reveal">
+            <span class="ct-next__dot">{index + 1}</span>
+            <div>
+              <p class="ct-next__tag">{tag}</p>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="rx-section rx-cloud">
+  <section class="rx-section" id="contact-faq" aria-labelledby="contact-faq-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="QUESTIONS"
-        lead="About enquiries, timelines and working together online."
-      >
-        Questions before <span>you start?</span>
-      </SectionHead>
-      <div class="rx-faq">
-        <aside class="rx-aside">
-          <ResponsiveImage source="neon-growth-chart-icon.avif" sizes="96px" />
-          <span class="rx-pill">PROJECT GUIDANCE</span>
-          <h3>Not sure what your project needs yet?</h3>
-          <p>
-            You don't need a complete project brief to get started. Whether you're planning a
-            business website, an online store or a custom digital solution, I can help you clarify
-            the requirements and identify a suitable next step.
-          </p>
-          <ul class="rx-tags">
-            <li>PLATFORMS</li>
-            <li>TIMELINES</li>
-            <li>SUPPORT</li>
-          </ul>
-          <a class="rx-btn" href="/contact/">
-            Ask a Project Question
-          </a>
-        </aside>
-        <div class="rx-faq-list">
-          {faqs.map(([question, answer]) => (
-            <Accordion>
-              <Fragment slot="title">{question}</Fragment>
-              <p>{answer}</p>
-            </Accordion>
-          ))}
-        </div>
-      </div>
+      <FaqBlock
+        faqs={contactFaqs.slice(0, 7)}
+        id="contact-faq"
+        title="Questions before you start?"
+        intro="You don't need a complete project brief to get started. Whether you're planning a business website, an online store or a custom digital solution, I can help you clarify the requirements and identify a suitable next step."
+      />
     </div>
   </section>
 
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="SERVICES"
-        lead="An overview of what I build, to help you describe what you need."
-      >
-        Find the right <span>solution.</span>
-      </SectionHead>
-      <div class="rx-center" style="margin-top:0">
-        <a class="rx-btn rx-btn-line" href="/business-website-solutions/">
-          Business Website Solutions
-        </a>
-        <a class="rx-btn rx-btn-line" href="/business-website-development/">
-          Business Website Development
-        </a>
-        <a class="rx-btn rx-btn-line" href="/ecommerce-development/">
-          E-commerce Development
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section rx-sky">
-    <div class="rx-wrap rx-split is-top">
+  <section class="rx-section rx-sky" aria-labelledby="ct-world-title">
+    <div class="rx-wrap ct-world">
       <div class="rx-reveal">
         <p class="rx-eyebrow">WORKING WITH CLIENTS WORLDWIDE</p>
-        <h2>
+        <h2 id="ct-world-title">
           Website development for <span>clients worldwide.</span>
         </h2>
-        <p class="rx-lead" style="margin-top:18px">
+        <p class="rx-lead">
           Oderinde Stephen Web & Digital Solutions provides website development, e-commerce
           solutions, website redesigns, white-label builds and digital services for business owners,
           individuals and agencies in any country. Every project is planned, built and delivered
           online, with calls arranged around your time zone.
         </p>
+        <div class="ct-services">
+          <a href="/business-website-solutions/">Business Website Solutions</a>
+          <a href="/business-website-development/">Business Website Development</a>
+          <a href="/ecommerce-development/">E-commerce Development</a>
+        </div>
       </div>
-      <div class="rx-grid">
-        <div class="rx-card rx-reveal">
-          <h3>How can I contact Oderinde Stephen Web & Digital Solutions?</h3>
-          <p>
-            Email {site.email}, phone {site.phoneDisplay}, submit the website project enquiry form,
-            or book a strategy call at cal.com/oderinde/free.
-          </p>
-        </div>
-        <div class="rx-card rx-reveal">
-          <h3>Do you support international and remote website projects?</h3>
-          <p>
-            Yes. Project discussions and collaboration can take place remotely. The agreed
-            communication methods, milestones and delivery dates depend on the individual project.
-          </p>
-        </div>
+      <div class="ct-world__qa">
+        {contactFaqs.slice(7).map(([question, answer]) => (
+          <div class="ct-qa rx-reveal">
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="rx-section">
+  <section class="rx-section" aria-labelledby="ct-explore-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="BEFORE YOU ENQUIRE"
-        lead="See the services and real projects before you send your message."
-      >
-        See the work <span>before you write.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
-        {explore.map(([title, text, href, link, art]) => (
-          <div class="rx-card rx-reveal">
-            <span class="rx-icon is-big">
-              <LottieArt name={art} />
-            </span>
+      <div class="ct-head">
+        <p class="rx-eyebrow">BEFORE YOU ENQUIRE</p>
+        <h2 id="ct-explore-title">
+          See the work <span>before you write.</span>
+        </h2>
+        <p class="rx-lead">See the services and real projects before you send your message.</p>
+      </div>
+      <div class="ct-explore">
+        {explore.map(([title, text, href], index) => (
+          <a class="ct-explore__card rx-reveal" href={href}>
+            <span class="ct-explore__no">{String(index + 1).padStart(2, '0')}</span>
             <h3>{title}</h3>
             <p>{text}</p>
-            <a class="rx-link" href={href}>
-              {link}
-            </a>
-          </div>
+            <span class="ct-explore__go" aria-hidden="true">
+              →
+            </span>
+          </a>
         ))}
       </div>
     </div>

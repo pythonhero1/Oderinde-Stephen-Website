@@ -264,7 +264,8 @@ html[data-theme='dark'] {
   margin-top: 28px;
 }
 @media (max-width: 1020px) {
-  .pm-hero__grid {
+  .pm-hero__grid,
+  .pm-hero.is-page .pm-hero__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
