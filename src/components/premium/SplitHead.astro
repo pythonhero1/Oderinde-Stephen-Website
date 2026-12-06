@@ -1,0 +1,20 @@
+---
+// Two-column section heading used across the premium pages: eyebrow and title on the left,
+// the intro on the right. Put the highlighted phrase in <span class="pm-grad">.
+interface Props {
+  eyebrow: string;
+  lead?: string;
+  id?: string;
+}
+const { eyebrow, lead, id } = Astro.props;
+---
+
+<div class="pm-split-head rx-reveal">
+  <div>
+    <p class="rx-eyebrow">{eyebrow}</p>
+    <h2 id={id}>
+      <slot />
+    </h2>
+  </div>
+  {lead && <p>{lead}</p>}
+</div>

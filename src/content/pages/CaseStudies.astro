@@ -4,9 +4,9 @@ import PageHero from '../../components/premium/PageHero.astro';
 import ProjectCount from '../../components/site/ProjectCount.astro';
 import site from '../../config/site.json';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
-import Accordion from '../../components/content/Accordion.astro';
-import LottieArt from '../../components/site/LottieArt.astro';
-import SectionHead from '../../components/ui/SectionHead.astro';
+import SplitHead from '../../components/premium/SplitHead.astro';
+import howCss from '../../styles/sections/how-i-work.css?url';
+import pageCss from '../../styles/sections/page-modern.css?url';
 import pipePatchPreview from '../../assets/images/pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif';
 import samuelEdmondPreview from '../../assets/images/samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif';
 import baumgaertnerPreview from '../../assets/images/einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif';
@@ -126,30 +126,24 @@ const quotes = [
     'Stephen combined design and development in a way that made the website easier to manage and ready for future improvements. The communication was excellent throughout the project.',
   ],
 ];
-const reviews = [
-  ['G2', 'g2-review-platform-icon.png'],
-  ['Trustpilot', 'trustpilot-review-platform-icon.png'],
-  ['Google', 'google-reviews-icon.png'],
-  ['Clutch', 'clutch-review-platform-icon.png'],
-];
 const approach = [
   [
     '01 · DISCOVER',
     'Understand the Challenge',
     "Explore the client's business, target audience, existing digital presence, priorities and project constraints.",
-    'discover',
+    'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
   ],
   [
     '02 · BUILD',
     'Plan & Develop the Solution',
     'Define the website structure, user experience, platform and required functionality before implementing the agreed solution.',
-    'builder',
+    'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14',
   ],
   [
     '03 · DELIVER',
     'Test, Launch & Handover',
     'Review responsive layouts, navigation and agreed functionality, then prepare the project for launch and provide the appropriate handover.',
-    'launch',
+    'M12 3c3 2.5 4.6 6.4 4 11H8C7.4 9.4 9 5.5 12 3zM8 14l-3 3v3l3.5-2M16 14l3 3v3l-3.5-2M12 9.5h.01',
   ],
 ];
 const explore = [
@@ -186,11 +180,14 @@ const explore = [
   [
     'Discuss a Project',
     'Share your requirements, ask a question or book a strategy call to explore the next steps.',
-    '/portfolio/',
-    'Explore Portfolio',
+    '/contact/',
+    'Contact Me',
   ],
 ];
 ---
+
+<link rel="stylesheet" href={howCss} />
+<link rel="stylesheet" href={pageCss} />
 
 <article id="page-entry" class="rx case-studies-page">
   <PageHero
@@ -224,23 +221,28 @@ const explore = [
 
   <section class="rx-section" id="case-library">
     <div class="rx-wrap">
-      <SectionHead
+      <SplitHead
         eyebrow="THE LIBRARY"
         lead="Each case study covers the goal, the challenge, the platform chosen, how it was built and what changed."
       >
-        Every project, <span>told in full.</span>
-      </SectionHead>
-      <div class="rx-cases">
+        Every project, <span class="pm-grad">told in full.</span>
+      </SplitHead>
+      <div class="md-cases">
         {cases.map((item) => (
-          <article class="rx-case rx-reveal">
-            <a class="rx-case-media rx-media rx-browser" href={item.href} tabindex="-1">
+          <article class="pm-card md-case rx-reveal">
+            <a class="md-case__media" href={item.href} tabindex="-1">
+              <span class="md-bar" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
               <ResponsiveImage source={item.image} alt={item.alt} sizes={half} />
             </a>
-            <div class="rx-case-body">
-              <p class="rx-eyebrow">CASE STUDY</p>
+            <div class="md-case__body">
+              <span class="pm-chip">CASE STUDY</span>
               <h3>{item.title}</h3>
-              <p class="rx-muted">{item.text}</p>
-              <dl>
+              <p>{item.text}</p>
+              <dl class="md-case__facts">
                 <div>
                   <dt>BUSINESS FOCUS</dt>
                   <dd>{item.focus}</dd>
@@ -250,16 +252,16 @@ const explore = [
                   <dd>{item.system}</dd>
                 </div>
               </dl>
-              <ul class="rx-tags">
+              <ul class="pm-chip-row" aria-label="Built with">
                 {item.tags.map((tag) => (
                   <li>{tag}</li>
                 ))}
               </ul>
-              <div class="rx-outcome">
+              <div class="md-case__outcome">
                 <p>{item.outcome}</p>
               </div>
-              <a class="rx-link" href={item.href}>
-                View Case Study
+              <a class="pm-link" href={item.href}>
+                View Case Study →
               </a>
             </div>
           </article>
@@ -270,31 +272,31 @@ const explore = [
 
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
-      <SectionHead
+      <SplitHead
         eyebrow="MORE WORK"
         lead="Business, product and redesign projects. Preview the designs or visit the live websites."
       >
-        More websites <span>to explore.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
+        More websites <span class="pm-grad">to explore.</span>
+      </SplitHead>
+      <div class="md-folios">
         {previews.map((item, index) => (
-          <article class="rx-card rx-story rx-folio rx-reveal">
-            <span class="rx-story-number" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <div class="rx-story-media">
-              <div class="rx-scene-bar" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
+          <article class="pm-card md-folio rx-reveal">
+            <div class="md-folio__media">
+              <span class="md-bar" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
                 <small>{item.domain}</small>
-              </div>
+              </span>
               <ResponsiveImage source={item.case.image} alt={item.case.alt} sizes={half} />
+              <span class="md-folio__no" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
             </div>
-            <div>
+            <div class="md-folio__body">
               <h3>{item.case.title}</h3>
               <button
-                class="portfolio-preview-trigger rx-link"
+                class="portfolio-preview-trigger pm-link"
                 type="button"
                 data-preview-url={item.url}
                 data-preview-title={item.previewTitle}
@@ -366,9 +368,11 @@ const explore = [
           </div>
         </section>
       </div>
-      <div class="rx-note rx-inline-cta">
-        <p>Want to explore more completed website projects?</p>
-        <a class="rx-link" href="/portfolio/">
+      <div class="pm-card md-banner rx-reveal">
+        <div>
+          <p>Want to explore more completed website projects?</p>
+        </div>
+        <a class="rx-btn rx-btn-line" href="/portfolio/">
           Explore Full Portfolio
         </a>
       </div>
@@ -377,71 +381,66 @@ const explore = [
 
   <section class="rx-section">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="CLIENT FEEDBACK"
-        lead="Real words from real projects. Each quote links to the case study behind it."
-      >
-        What clients <span>say.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
-        {quotes.map(([label, quote]) => (
-          <div class="rx-card st-quote rx-reveal">
-            <span class="rx-pill is-plain">{label}</span>
-            <h3 class="rx-quote-mark" aria-hidden="true">
+      <SplitHead eyebrow="CLIENT FEEDBACK" lead="Real words from real website projects.">
+        What clients <span class="pm-grad">say.</span>
+      </SplitHead>
+      <div class="md-quotes">
+        {quotes.map(([label, quote], index) => (
+          <figure
+            class:list={['md-quote rx-reveal', index === 0 ? 'pm-dark' : 'pm-card']}
+            data-theme-artwork={index === 0 ? '' : undefined}
+          >
+            <span class="md-quote__mark" aria-hidden="true">
               “
-            </h3>
-            <blockquote>{quote}</blockquote>
-          </div>
-        ))}
-      </div>
-      <div class="rx-rated-grid" style="margin-top:20px">
-        {reviews.map(([name, icon]) => (
-          <div class="rx-rating">
-            <ResponsiveImage source={icon} sizes="96px" />
-            <span>
-              <b>{name}</b>
-              <small>Profile link pending</small>
             </span>
-          </div>
+            <blockquote>{quote}</blockquote>
+            <figcaption>
+              <span class="pm-chip">{label}</span>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="rx-section rx-sky">
+  <section class="rx-section rx-cloud">
     <div class="rx-wrap">
-      <SectionHead
+      <SplitHead
         eyebrow="HOW I APPROACH PROJECTS"
         lead="Every project starts with the business, its customers and the problem to solve. The platform and design follow from there."
       >
-        From the challenge <span>to the solution.</span>
-      </SectionHead>
-      <ol class="rx-steps" data-flow style="--n:3">
-        {approach.map(([tag, title, text, art], index) => (
-          <li class="rx-card rx-step" data-flow-step tabindex="0">
-            <div class="rx-card-top">
-              <b class="rx-step-dot">{index + 1}</b>
-            </div>
-            <LottieArt name={art} class="rx-art" />
-            <p class="rx-eyebrow">{tag}</p>
+        From the challenge <span class="pm-grad">to the solution.</span>
+      </SplitHead>
+      <ol class="hw-promises md-steps">
+        {approach.map(([tag, title, text, icon], index) => (
+          <li
+            class:list={['hw-promise md-card rx-reveal', { 'pm-dark': index === 0 }]}
+            data-theme-artwork={index === 0 ? '' : undefined}
+          >
+            <span class="hw-promise__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={icon}></path>
+              </svg>
+            </span>
+            <p class="md-label">{tag}</p>
             <h3>{title}</h3>
             <p>{text}</p>
           </li>
         ))}
       </ol>
-      <div class="rx-note rx-inline-cta">
+      <div class="pm-card md-banner rx-reveal">
         <div>
-          <p class="rx-num">EXPLORE RELATED SERVICES</p>
+          <p class="md-label">EXPLORE RELATED SERVICES</p>
           <p>
             Need help choosing a direction? Explore my website solutions and development services to
             understand how I can help with your business goals.
           </p>
         </div>
-        <div class="rx-story-links">
-          <a class="rx-link" href="/business-website-solutions/">
+        <div class="md-banner__links">
+          <a class="pm-link" href="/business-website-solutions/">
             Explore Business Website Solutions
           </a>
-          <a class="rx-link" href="/business-website-development/">
+          <a class="pm-link" href="/business-website-development/">
             Business Website Development
           </a>
         </div>
@@ -449,124 +448,129 @@ const explore = [
     </div>
   </section>
 
-  <section class="rx-section rx-cloud">
+  <section class="rx-section">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="FAQ"
-        lead="About the case studies, the evidence behind them and how to ask for something similar."
-      >
-        Questions about <span>the projects.</span>
-      </SectionHead>
-      <div class="rx-faq">
-        <aside class="rx-aside">
-          <ResponsiveImage source="neon-growth-chart-icon.avif" sizes="96px" />
-          <span class="rx-pill">PROJECT GUIDANCE</span>
-          <h3>Not sure what your project needs yet?</h3>
+      <div class="pm-faq">
+        <div class="pm-faq__head">
+          <p class="rx-eyebrow">FAQ</p>
+          <h2 id="cs-faq-title">
+            Questions about <span class="pm-grad">the projects.</span>
+          </h2>
           <p>
-            You don't need to have every technical detail figured out. Whether you've seen a project
-            similar to your idea or need a different solution, I can help you clarify your goals,
-            requirements and the most suitable next step.
+            About the case studies, the evidence behind them and how to ask for something similar.
           </p>
-          <ul class="rx-tags">
-            <li>PLATFORMS</li>
-            <li>TIMELINES</li>
-            <li>SUPPORT</li>
-          </ul>
-          <a class="rx-btn" href="/contact/">
-            Ask a Project Question
-          </a>
-        </aside>
-        <div class="rx-faq-list">
-          <Accordion>
-            <Fragment slot="title">What is a website development case study?</Fragment>
+          <aside class="pm-card md-guide">
+            <p class="md-label">PROJECT GUIDANCE</p>
+            <h3>Not sure what your project needs yet?</h3>
             <p>
-              A website development case study explains a completed project's context, the client's
-              challenge, the solution developed, the technologies used and the documented outcomes.
-              It helps you understand the decisions behind the finished website, rather than only
-              seeing screenshots.
+              You don't need to have every technical detail figured out. Whether you've seen a
+              project similar to your idea or need a different solution, I can help you clarify your
+              goals, requirements and the most suitable next step.
             </p>
-          </Accordion>
-          <Accordion>
-            <Fragment slot="title">
-              2. What is the difference between Case Studies and Portfolio?
-            </Fragment>
-            <p>
-              The Case Studies page provides detailed project explanations, including requirements,
-              development approaches and results that can be verified. The{' '}
-              <a class="rx-inline-link" href="/portfolio/">
-                Portfolio page
-              </a>{' '}
-              offers a quicker visual overview of completed websites, with links to available live
-              projects.
-            </p>
-          </Accordion>
-          <Accordion>
-            <Fragment slot="title">3. What types of projects are covered?</Fragment>
-            <p>
-              The featured work includes business website development, WordPress websites, website
-              redesigns, product websites and other digital solutions. Individual case studies
-              explain the specific services and functionality involved in each project.
-            </p>
-          </Accordion>
-          <Accordion>
-            <Fragment slot="title">4. Can you build a website similar to one shown here?</Fragment>
-            <p>
-              Yes, we can discuss a project with similar features or business objectives. Rather
-              than copying another website exactly, I would recommend a solution tailored to your
-              brand, target audience, content and required functionality.
-            </p>
-          </Accordion>
-          <Accordion>
-            <Fragment slot="title">5. Do all projects include measurable results?</Fragment>
-            <p>
-              Not always. Some projects have verifiable performance measurements, while others
-              document completed deliverables, implemented features and improvements to the website
-              structure or experience. I distinguish confirmed outcomes from objectives and avoid
-              presenting estimates as proven results.
-            </p>
-          </Accordion>
-          <Accordion>
-            <Fragment slot="title">6. How do I discuss my own website project?</Fragment>
-            <p>
-              The technologies vary by project and may include WordPress, Divi, Elementor,
-              WooCommerce, Shopify or other appropriate tools. Each detailed case study should
-              identify the platforms and functionality actually used in that project.
-            </p>
-          </Accordion>
-          <Accordion>
-            <Fragment slot="title">
-              7. How can I discuss a website project similar to these examples?
-            </Fragment>
-            <p>
-              You can use the{' '}
-              <a class="rx-inline-link" href="/contact/">
-                Contact page
-              </a>{' '}
-              to share your business goals, existing website, required features and preferred
-              timeline, or book a strategy call. I'll review the information and discuss possible
-              next steps.
-            </p>
-          </Accordion>
+            <ul class="pm-chip-row">
+              <li>PLATFORMS</li>
+              <li>TIMELINES</li>
+              <li>SUPPORT</li>
+            </ul>
+            <a class="rx-btn" href="/contact/">
+              Ask a Project Question
+            </a>
+          </aside>
+        </div>
+        <div class="pm-faq__list">
+          <details open>
+            <summary>What is a website development case study?</summary>
+            <div>
+              <p>
+                A website development case study explains a completed project's context, the
+                client's challenge, the solution developed, the technologies used and the documented
+                outcomes. It helps you understand the decisions behind the finished website, rather
+                than only seeing screenshots.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>What is the difference between Case Studies and Portfolio?</summary>
+            <div>
+              <p>
+                The Case Studies page provides detailed project explanations, including
+                requirements, development approaches and results that can be verified. The{' '}
+                <a href="/portfolio/">Portfolio page</a> offers a quicker visual overview of
+                completed websites, with links to available live projects.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>What types of projects are covered?</summary>
+            <div>
+              <p>
+                The featured work includes business website development, WordPress websites, website
+                redesigns, product websites and other digital solutions. Individual case studies
+                explain the specific services and functionality involved in each project.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Can you build a website similar to one shown here?</summary>
+            <div>
+              <p>
+                Yes, we can discuss a project with similar features or business objectives. Rather
+                than copying another website exactly, I would recommend a solution tailored to your
+                brand, target audience, content and required functionality.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Do all projects include measurable results?</summary>
+            <div>
+              <p>
+                Not always. Some projects have verifiable performance measurements, while others
+                document completed deliverables, implemented features and improvements to the
+                website structure or experience. I distinguish confirmed outcomes from objectives
+                and avoid presenting estimates as proven results.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Which technologies are used in these projects?</summary>
+            <div>
+              <p>
+                The technologies vary by project and may include WordPress, Divi, Elementor,
+                WooCommerce, Shopify or other appropriate tools. Each detailed case study should
+                identify the platforms and functionality actually used in that project.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>How can I discuss a website project similar to these examples?</summary>
+            <div>
+              <p>
+                You can use the <a href="/contact/">Contact page</a> to share your business goals,
+                existing website, required features and preferred timeline, or book a strategy call.
+                I'll review the information and discuss possible next steps.
+              </p>
+            </div>
+          </details>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="rx-section">
+  <section class="rx-section rx-cloud">
     <div class="rx-wrap">
-      <SectionHead
+      <SplitHead
         eyebrow="KEEP EXPLORING"
         lead="Related services, more projects, or a free proposal for your own website."
       >
-        Where to <span>go next.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
+        Where to <span class="pm-grad">go next.</span>
+      </SplitHead>
+      <div class="md-links">
         {explore.map(([title, text, href, link]) => (
-          <div class="rx-card rx-reveal">
+          <div class="pm-card rx-reveal">
             <h3>{title}</h3>
             <p>{text}</p>
-            <a class="rx-link" href={href}>
-              {link}
+            <a class="pm-link" href={href}>
+              {link}&nbsp;→
             </a>
           </div>
         ))}
