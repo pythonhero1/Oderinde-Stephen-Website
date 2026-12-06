@@ -4,8 +4,8 @@ slug: hotel-direct-booking-website-handoff
 description: Test whether selected dates, occupancy, room and rate survive the handoff. Check a sold-out weekend, an alternate property and the reservation confirmation.
 category: 'Industry Websites'
 readingTime: 3
-image: hotel-direct-booking-website-handoff-cover.webp
-imageAlt: 'What must survive a booking handoff?. Dates: 14–16 March. Party: Two adults. Booking engine: Same room and rate.'
+image: hotel-direct-booking-website-handoff-editorial.webp
+imageAlt: "Editorial illustration for How to Improve Direct Hotel Bookings Across Your Website and Booking Engine"
 draft: false
 ---
 

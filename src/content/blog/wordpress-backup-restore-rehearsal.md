@@ -4,8 +4,8 @@ slug: 'wordpress-backup-restore-rehearsal'
 description: 'Rehearse restoring files and the database in a test environment, then verify logins, pages and a representative business task.'
 category: 'Website Maintenance'
 readingTime: 3
-image: 'wordpress-backup-restore-rehearsal-cover.webp'
-imageAlt: 'Choose restore point → Restore in isolation → Verify a real task'
+image: wordpress-backup-restore-rehearsal-editorial.webp
+imageAlt: "Editorial illustration for How Do I Know My WordPress Backup Can Actually Be Restored?"
 updated: '2026-12-06'
 draft: false
 ---

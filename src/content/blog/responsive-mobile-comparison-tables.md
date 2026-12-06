@@ -4,8 +4,8 @@ slug: responsive-mobile-comparison-tables
 description: Preserve row and column meaning, choose when horizontal scrolling is appropriate, and test a pricing comparison with keyboard, zoom and screen reader.
 category: 'Design and Development'
 readingTime: 3
-image: responsive-mobile-comparison-tables-cover.webp
-imageAlt: 'Compare one feature across plans. Essentials: No weekend cover. Extended: Weekend cover as an add-on. Enterprise: Weekend cover included.'
+image: responsive-mobile-comparison-tables-editorial.webp
+imageAlt: "Editorial illustration for How to Design Comparison Tables That Still Work on Mobile"
 draft: false
 ---
 

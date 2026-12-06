@@ -4,8 +4,8 @@ slug: how-to-test-navigation-labels-before-designing-menus
 description: Test navigation labels by asking people where they would go to complete a task in a simple text-based menu. Test first choices with plain labels before styling.
 category: 'Design and Development'
 readingTime: 1
-image: how-to-test-navigation-labels-before-designing-menus-cover.webp
-imageAlt: 'Process diagram: review the current journey, test first choices with plain labels before styling, then verify the result.'
+image: how-to-test-navigation-labels-before-designing-menus-editorial.webp
+imageAlt: "Editorial illustration for How to Test Navigation Labels Before Designing Menus"
 draft: false
 ---
 

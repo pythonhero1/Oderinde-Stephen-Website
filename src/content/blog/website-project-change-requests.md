@@ -4,8 +4,8 @@ slug: website-project-change-requests
 description: Separate a defect from a new feature, document the effect on delivery and give the client clear choices. Includes a product showcase to checkout example.
 category: 'Agency and Freelance'
 readingTime: 3
-image: website-project-change-requests-cover.webp
-imageAlt: 'From feature request to a scope decision. Baseline: Product catalogue. Request: Direct checkout. Decision: Price, phase or defer.'
+image: website-project-change-requests-editorial.webp
+imageAlt: "Editorial illustration for How to Handle a Website Change Request Without Losing Scope or Trust"
 draft: false
 ---
 

@@ -4,8 +4,8 @@ slug: 'how-to-plan-a-business-website-that-generates-qualified-leads'
 description: 'A practical framework for planning a business website that attracts the right visitors, builds trust and turns interest into qualified enquiries.'
 category: 'Website Strategy'
 readingTime: 10
-image: 'business-professionals-working-at-modern-office-work-scaled.avif'
-imageAlt: 'Business professionals planning a website strategy together in a modern office'
+image: how-to-plan-a-business-website-that-generates-qualified-leads-editorial.webp
+imageAlt: "Editorial illustration for How to Plan a Business Website That Generates Qualified Leads"
 updated: '2026-11-17'
 draft: false
 ---

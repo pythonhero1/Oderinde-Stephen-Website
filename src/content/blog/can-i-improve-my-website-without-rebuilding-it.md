@@ -4,8 +4,8 @@ slug: can-i-improve-my-website-without-rebuilding-it
 description: A focused improvement makes sense when the current platform can still serve the business and the problem is confined to a page or journey. Choose one customer journey and measure a focused repair.
 category: 'Website Planning'
 readingTime: 1
-image: can-i-improve-my-website-without-rebuilding-it-cover.webp
-imageAlt: 'Process diagram: review the current journey, choose one customer journey and measure a focused repair, then verify the result.'
+image: can-i-improve-my-website-without-rebuilding-it-editorial.webp
+imageAlt: "Editorial illustration for Can I Improve My Website Without Rebuilding It?"
 draft: false
 ---
 

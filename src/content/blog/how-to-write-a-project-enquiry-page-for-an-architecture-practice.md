@@ -4,8 +4,8 @@ slug: how-to-write-a-project-enquiry-page-for-an-architecture-practice
 description: A useful architecture enquiry helps the practice determine whether it can help and who should respond. Collect the project stage and next decision.
 category: 'Industry Websites'
 readingTime: 1
-image: how-to-write-a-project-enquiry-page-for-an-architecture-practice-cover.webp
-imageAlt: 'Process diagram: review the current journey, collect the project stage and next decision, then verify the result.'
+image: how-to-write-a-project-enquiry-page-for-an-architecture-practice-editorial.webp
+imageAlt: "Editorial illustration for How to Write a Project Enquiry Page for an Architecture Practice"
 draft: false
 ---
 

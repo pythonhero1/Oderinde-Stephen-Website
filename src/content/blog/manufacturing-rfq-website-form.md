@@ -4,8 +4,8 @@ slug: manufacturing-rfq-website-form
 description: Plan a manufacturing request-for-quotation page around revision, quantity, materials, uploads and delivery. Follow a worked enclosure enquiry through review.
 category: 'Industry Websites'
 readingTime: 4
-image: manufacturing-rfq-website-form-cover.webp
-imageAlt: 'What an estimator needs first. Part: Identifier and revision. Production: Material and quantity. Delivery: Location and target date.'
+image: manufacturing-rfq-website-form-editorial.webp
+imageAlt: "Editorial illustration for How to Build a Manufacturing RFQ Page Buyers and Estimators Can Use"
 draft: false
 ---
 

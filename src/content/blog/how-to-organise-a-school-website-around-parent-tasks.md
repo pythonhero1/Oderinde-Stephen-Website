@@ -4,8 +4,8 @@ slug: how-to-organise-a-school-website-around-parent-tasks
 description: Organise the main navigation around what families come to do. Separate day-to-day parent tasks from admissions research.
 category: 'Industry Websites'
 readingTime: 1
-image: how-to-organise-a-school-website-around-parent-tasks-cover.webp
-imageAlt: 'Process diagram: review the current journey, separate day-to-day parent tasks from admissions research, then verify the result.'
+image: how-to-organise-a-school-website-around-parent-tasks-editorial.webp
+imageAlt: "Editorial illustration for How to Organise a School Website Around Parent Tasks"
 draft: false
 ---
 

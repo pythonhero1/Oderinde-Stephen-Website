@@ -4,8 +4,8 @@ slug: nonprofit-recurring-donation-page
 description: Help donors check the amount, frequency and receipt. Map the recurring gift journey and test declines, confirmation and donor self-service.
 category: 'Industry Websites'
 readingTime: 3
-image: nonprofit-recurring-donation-page-cover.webp
-imageAlt: 'Three checks for a recurring gift. Selection: Give monthly. Confirmation: Donate £20 monthly. Receipt: Frequency and support route.'
+image: nonprofit-recurring-donation-page-editorial.webp
+imageAlt: "Editorial illustration for How to Design a Donation Page for One-Time and Monthly Giving"
 draft: false
 ---
 

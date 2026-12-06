@@ -4,8 +4,8 @@ slug: shopify-checkout-abandonment-audit
 description: Find where Shopify shoppers leave, test delivery and payment issues on mobile, and measure whether a checkout change helped customers complete an order.
 category: 'E-commerce'
 readingTime: 6
-image: shopify-checkout-abandonment-audit-cover.webp
-imageAlt: Illustrative Shopify funnel with 400 cart sessions, 240 checkout sessions and 144 purchases.
+image: shopify-checkout-abandonment-audit-editorial.webp
+imageAlt: "Editorial illustration for Shopify Checkout Abandonment: How to Find the Drop-Off"
 draft: false
 ---
 

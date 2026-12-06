@@ -4,8 +4,8 @@ slug: 'why-search-console-impressions-up-clicks-down'
 description: 'Use Search Console page, query and device breakdowns to diagnose falling clicks and choose a change backed by evidence.'
 category: 'SEO and Analytics'
 readingTime: 2
-image: 'why-search-console-impressions-up-clicks-down-cover.webp'
-imageAlt: 'Compare periods → Split query groups → Investigate the loss'
+image: why-search-console-impressions-up-clicks-down-editorial.webp
+imageAlt: "Editorial illustration for Why Are Google Search Impressions Up but Clicks Down?"
 updated: '2026-12-06'
 draft: false
 ---

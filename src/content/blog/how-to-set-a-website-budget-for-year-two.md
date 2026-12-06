@@ -4,8 +4,8 @@ slug: how-to-set-a-website-budget-for-year-two
 description: A website budget gets easier to manage once you distinguish keeping the site usable from improving it. List each renewal by owner, date, cost and consequence.
 category: 'Website Planning'
 readingTime: 1
-image: how-to-set-a-website-budget-for-year-two-cover.webp
-imageAlt: 'Process diagram: review the current journey, list each renewal by owner, date, cost and consequence, then verify the result.'
+image: how-to-set-a-website-budget-for-year-two-editorial.webp
+imageAlt: "Editorial illustration for How to Set a Website Budget for Year Two"
 draft: false
 ---
 

@@ -4,8 +4,8 @@ slug: landing-page-or-full-website
 description: Decide whether a single campaign page, a small business website or a store fits your offer. Follow a florist and a distributor through the decision.
 category: 'Website Planning'
 readingTime: 3
-image: landing-page-or-full-website-cover.webp
-imageAlt: 'One offer or several journeys?. Landing page: One offer and booking action. Business website: Services, proof and contact.'
+image: landing-page-or-full-website-editorial.webp
+imageAlt: "Editorial illustration for Do I Need a Landing Page or a Full Business Website?"
 draft: false
 ---
 

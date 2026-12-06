@@ -4,8 +4,8 @@ slug: how-to-design-useful-empty-and-loading-states
 description: Design the state a visitor reaches when there is no result, data is loading or the operation failed. Show what the application knows and what the user can do.
 category: 'Design and Development'
 readingTime: 1
-image: how-to-design-useful-empty-and-loading-states-cover.webp
-imageAlt: 'Process diagram: review the current journey, show what the application knows and what the user can do, then verify the result.'
+image: how-to-design-useful-empty-and-loading-states-editorial.webp
+imageAlt: "Editorial illustration for How to Design Useful Empty and Loading States"
 draft: false
 ---
 

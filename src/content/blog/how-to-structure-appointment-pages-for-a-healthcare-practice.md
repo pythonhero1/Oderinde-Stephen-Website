@@ -4,8 +4,8 @@ slug: how-to-structure-appointment-pages-for-a-healthcare-practice
 description: An appointment page should tell a patient whom they are contacting, which request can be made online and what happens after submitting it. Use practice-approved labels to route routine requests.
 category: 'Industry Websites'
 readingTime: 1
-image: how-to-structure-appointment-pages-for-a-healthcare-practice-cover.webp
-imageAlt: 'Process diagram: review the current journey, use practice-approved labels to route routine requests, then verify the result.'
+image: how-to-structure-appointment-pages-for-a-healthcare-practice-editorial.webp
+imageAlt: "Editorial illustration for How to Structure Appointment Pages for a Healthcare Practice"
 draft: false
 ---
 

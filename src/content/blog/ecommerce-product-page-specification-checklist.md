@@ -4,8 +4,8 @@ slug: 'ecommerce-product-page-specification-checklist'
 description: 'Organise product specifications, variants, availability and delivery around the buyer’s decision and check that visible data matches markup.'
 category: 'E-commerce'
 readingTime: 3
-image: 'ecommerce-product-page-specification-checklist-cover.webp'
-imageAlt: 'Check compatibility → Select pack size → Verify order details'
+image: ecommerce-product-page-specification-checklist-editorial.webp
+imageAlt: "Editorial illustration for What Information Should an Ecommerce Product Page Include?"
 updated: '2026-12-06'
 draft: false
 ---

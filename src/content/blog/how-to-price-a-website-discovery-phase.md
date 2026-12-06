@@ -4,8 +4,8 @@ slug: how-to-price-a-website-discovery-phase
 description: Price discovery around a clear decision, the investigation needed and the documents the buyer will receive. Price investigation around the decision it must support.
 category: 'Agency and Freelance'
 readingTime: 1
-image: how-to-price-a-website-discovery-phase-cover.webp
-imageAlt: 'Process diagram: review the current journey, price investigation around the decision it must support, then verify the result.'
+image: how-to-price-a-website-discovery-phase-editorial.webp
+imageAlt: "Editorial illustration for How to Price a Website Discovery Phase"
 draft: false
 ---
 

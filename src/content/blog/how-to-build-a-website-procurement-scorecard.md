@@ -4,8 +4,8 @@ slug: how-to-build-a-website-procurement-scorecard
 description: Define the decision before asking suppliers to compete. Agree the grading rules before opening supplier quotes.
 category: 'Business Systems'
 readingTime: 1
-image: how-to-build-a-website-procurement-scorecard-cover.webp
-imageAlt: 'Process diagram: review the current journey, agree the grading rules before opening supplier quotes, then verify the result.'
+image: how-to-build-a-website-procurement-scorecard-editorial.webp
+imageAlt: "Editorial illustration for How to Build a Website Procurement Scorecard"
 draft: false
 ---
 

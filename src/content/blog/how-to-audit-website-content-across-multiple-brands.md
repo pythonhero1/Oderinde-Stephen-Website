@@ -4,8 +4,8 @@ slug: how-to-audit-website-content-across-multiple-brands
 description: Inventory pages around content families, such as service details, branch facts and policies. Record who owns each fact and where it appears.
 category: 'Business Systems'
 readingTime: 1
-image: how-to-audit-website-content-across-multiple-brands-cover.webp
-imageAlt: 'Process diagram: review the current journey, record who owns each fact and where it appears, then verify the result.'
+image: how-to-audit-website-content-across-multiple-brands-editorial.webp
+imageAlt: "Editorial illustration for How to Audit Website Content Across Multiple Brands"
 draft: false
 ---
 

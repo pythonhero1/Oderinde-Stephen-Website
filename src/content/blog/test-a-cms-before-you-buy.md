@@ -4,8 +4,8 @@ slug: test-a-cms-before-you-buy
 description: Run a fair CMS trial with your own editors. Compare publishing a change, recovering a mistake and routing a draft for approval across platforms.
 category: 'Website Planning'
 readingTime: 3
-image: test-a-cms-before-you-buy-cover.webp
-imageAlt: 'Put a CMS demo to work. Routine edit: Change Saturday hours. High-impact edit: Update service pricing. Recovery: Restore a safe test edit.'
+image: test-a-cms-before-you-buy-editorial.webp
+imageAlt: "Editorial illustration for How Can My Team Test a CMS Before Choosing a Website Platform?"
 draft: false
 ---
 

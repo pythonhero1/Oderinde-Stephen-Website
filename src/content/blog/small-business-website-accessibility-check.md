@@ -4,8 +4,8 @@ slug: 'small-business-website-accessibility-check'
 description: 'Use a short keyboard and mobile walkthrough to find barriers in navigation, headings, forms and content before commissioning a fuller review.'
 category: 'Design and Development'
 readingTime: 2
-image: 'small-business-website-accessibility-check-cover.webp'
-imageAlt: 'Keyboard journey → Record the barrier → Retest the fix'
+image: small-business-website-accessibility-check-editorial.webp
+imageAlt: "Editorial illustration for How Can I Run a First Accessibility Check on My Business Website?"
 updated: '2026-12-06'
 draft: false
 ---

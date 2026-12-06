@@ -4,8 +4,8 @@ slug: bilingual-website-language-switcher-hreflang
 description: Pair English and German pages, plan missing translations and test a language switch from service page to enquiry. Includes a worked pairing sheet.
 category: 'Business Systems'
 readingTime: 3
-image: bilingual-website-language-switcher-hreflang-cover.webp
-imageAlt: 'Keep the visitor on the same service. English service: English enquiry route. German service: German enquiry route.'
+image: bilingual-website-language-switcher-hreflang-editorial.webp
+imageAlt: "Editorial illustration for How Should English and German Pages Connect on a Bilingual Website?"
 draft: false
 ---
 

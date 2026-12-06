@@ -4,8 +4,8 @@ slug: prepare-website-content-before-design
 description: Turn sales questions, service records and customer examples into a page register with owners, approval tests and realistic content for design.
 category: 'Website Planning'
 readingTime: 3
-image: prepare-website-content-before-design-cover.webp
-imageAlt: 'From sales question to approved copy. Question: Do you clean after 7pm?. Source: Operations schedule. Approval: Verified service hours.'
+image: prepare-website-content-before-design-editorial.webp
+imageAlt: "Editorial illustration for How to Prepare Website Content When Nobody Has Written the Copy"
 draft: false
 ---
 

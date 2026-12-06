@@ -4,8 +4,8 @@ slug: how-to-prioritise-the-first-five-pages-of-a-new-website
 description: Choose the first pages by the decisions a visitor needs to make. Rank each page by customer need, proof and readiness.
 category: 'Website Planning'
 readingTime: 1
-image: how-to-prioritise-the-first-five-pages-of-a-new-website-cover.webp
-imageAlt: 'Process diagram: review the current journey, rank each page by customer need, proof and readiness, then verify the result.'
+image: how-to-prioritise-the-first-five-pages-of-a-new-website-editorial.webp
+imageAlt: "Editorial illustration for How to Prioritise the First Five Pages of a New Website"
 draft: false
 ---
 

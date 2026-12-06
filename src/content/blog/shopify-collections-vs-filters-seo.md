@@ -4,8 +4,8 @@ slug: shopify-collections-vs-filters-seo
 description: Decide when a Shopify collection deserves a search landing page, when a filter is enough, and how to test catalogue navigation with a real shopping task.
 category: 'E-commerce SEO'
 readingTime: 6
-image: shopify-collections-vs-filters-seo-cover.webp
-imageAlt: A catalogue tree separates the desk lamps collection from its brass finish and in-stock filters.
+image: shopify-collections-vs-filters-seo-editorial.webp
+imageAlt: "Editorial illustration for Shopify Collections vs Filters: Which Pages Should Rank?"
 draft: false
 ---
 

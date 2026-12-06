@@ -4,8 +4,8 @@ slug: 'how-much-does-a-professional-business-website-cost-in-2026'
 description: 'Learn what shapes professional website pricing in 2026, which costs are often overlooked and how to compare proposals by scope and business value.'
 category: 'Website Planning'
 readingTime: 10
-image: 'A-premium-modern-business-website-presented-across-desktop-and-mobile-devices-demonstrating-clarity-professionalism-and-responsive-design-scaled.avif'
-imageAlt: 'Premium business website displayed across desktop and mobile devices'
+image: how-much-does-a-professional-business-website-cost-in-2026-editorial.webp
+imageAlt: "Editorial illustration for How Much Does a Professional Business Website Cost in 2026?"
 updated: '2026-11-13'
 draft: false
 ---

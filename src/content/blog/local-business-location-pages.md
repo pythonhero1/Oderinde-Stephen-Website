@@ -4,8 +4,8 @@ slug: local-business-location-pages
 description: Decide when a branch deserves its own page, what local facts to verify and how to keep branch booking, opening hours and Google Business Profile aligned.
 category: 'Business Systems'
 readingTime: 3
-image: local-business-location-pages-cover.webp
-imageAlt: 'The useful facts on a branch page. Arrival: Entrance and directions. Availability: Hours and local services. Action: Correct booking destination.'
+image: local-business-location-pages-editorial.webp
+imageAlt: A miniature city block with three storefronts and a blue map pin marking one entrance.
 draft: false
 ---
 

@@ -4,8 +4,8 @@ slug: who-should-own-your-website-accounts
 description: The business should have authorised control of the accounts it depends on. Map who pays for, administers and recovers each account.
 category: 'Website Planning'
 readingTime: 1
-image: who-should-own-your-website-accounts-cover.webp
-imageAlt: 'Process diagram: review the current journey, map who pays for, administers and recovers each account, then verify the result.'
+image: who-should-own-your-website-accounts-editorial.webp
+imageAlt: "Editorial illustration for Who Should Own Your Website Accounts?"
 draft: false
 ---
 

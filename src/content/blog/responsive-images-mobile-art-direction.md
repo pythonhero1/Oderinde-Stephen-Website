@@ -4,8 +4,8 @@ slug: responsive-images-mobile-art-direction
 description: Choose between resolution switching and art direction. Includes a responsive picture example and a test for the image a browser actually downloads.
 category: 'Design and Development'
 readingTime: 3
-image: responsive-images-mobile-art-direction-cover.webp
-imageAlt: 'Resize the image or change the crop?. Resolution switch: Same composition, fewer pixels. Art direction: New crop for a narrow viewport.'
+image: responsive-images-mobile-art-direction-editorial.webp
+imageAlt: "Editorial illustration for How to Choose Mobile Image Crops Using Picture, Srcset and Sizes"
 draft: false
 ---
 
