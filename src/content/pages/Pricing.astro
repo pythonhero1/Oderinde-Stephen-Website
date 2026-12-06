@@ -3,9 +3,9 @@ import ClosingCta from '../../components/premium/ClosingCta.astro';
 import PageHero from '../../components/premium/PageHero.astro';
 import site from '../../config/site.json';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
-import Accordion from '../../components/content/Accordion.astro';
-import LottieArt from '../../components/site/LottieArt.astro';
-import SectionHead from '../../components/ui/SectionHead.astro';
+import SplitHead from '../../components/premium/SplitHead.astro';
+import howCss from '../../styles/sections/how-i-work.css?url';
+import pageCss from '../../styles/sections/page-modern.css?url';
 import PriceEstimator from '../../components/pricing/PriceEstimator.astro';
 import PriceList from '../../components/pricing/PriceList.astro';
 import RelatedGuides from '../../components/insights/RelatedGuides.astro';
@@ -22,7 +22,7 @@ const packages = [
     title: 'Business Website Development',
     text: 'For service businesses seeking a professional website that clearly presents their offer and encourages enquiries.',
     price: '£450',
-    art: 'website',
+    icon: 'M3 4h18v12H3zM8 20h8M12 16v4',
     scope: [
       'Site structure and design direction',
       'Responsive page experience',
@@ -35,7 +35,7 @@ const packages = [
     title: 'E-commerce Development',
     text: 'For Shopify or WooCommerce projects requiring a practical, customer-focused store experience.',
     price: '£250',
-    art: 'store',
+    icon: 'M5 8h14l-1.2 12H6.2zM9 8a3 3 0 0 1 6 0',
     scope: [
       'Shopify or WooCommerce requirements',
       'Product and collection presentation',
@@ -48,7 +48,7 @@ const packages = [
     title: 'Website Redesign',
     text: 'For established websites that need a more polished design and clearer visitor journeys.',
     price: '£400',
-    art: 'redesign',
+    icon: 'M20 11A8 8 0 0 0 6 6L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4',
     scope: [
       'Existing website review',
       'Visual and responsive improvements',
@@ -61,7 +61,7 @@ const packages = [
     title: 'Digital Solutions & Automation',
     text: 'For tailored integrations and workflows that reduce manual tasks and support business operations.',
     price: '£700',
-    art: 'automation',
+    icon: 'M13 2 4 14h7l-1 8 9-12h-7z',
     scope: [
       'Workflow and requirements review',
       'Integration and automation planning',
@@ -72,45 +72,45 @@ const packages = [
 ];
 const deliverables = [
   [
-    'DEFINED-DELIVERABLES-—-Icon.svg',
+    'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
     'Defined Project Deliverables',
     'Clearly identify the pages, features, integrations and other agreed components included in your project quotation.',
   ],
   [
-    'MILESTONES-TIMELINES-—-Icon.svg',
+    'M5 21V4h11l-2 4 2 4H5',
     'Clear Milestones & Timelines',
     "Establish realistic delivery stages, review points and dependencies based on your project's requirements.",
   ],
   [
-    'TESTING-HANDOVER-—-Icon.svg',
+    'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5',
     'Testing & Project Handover',
     'Confirm the applicable responsive checks, functionality testing, final deliverables and handover arrangements.',
   ],
 ];
 const fits = [
   [
-    'BUSINESS-WEBSITE-—-Icon.svg',
+    'M3 4h18v12H3zM8 20h8M12 16v4',
     'Launching a Business Website',
     'Build a professional website that introduces your services, establishes credibility and makes it easy for potential customers to contact you.',
     'Explore Website Development',
     '/business-website-development/',
   ],
   [
-    'ONLINE-STORE-—-Icon.svg',
+    'M5 8h14l-1.2 12H6.2zM9 8a3 3 0 0 1 6 0',
     'Selling Products Online',
     'Create or improve a Shopify or WooCommerce store with clear product presentation, intuitive navigation and a practical checkout experience.',
     'Explore E-commerce Development',
     '/ecommerce-development/',
   ],
   [
-    'WEBSITE-REDESIGN-—-Icon.svg',
+    'M20 11A8 8 0 0 0 6 6L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4',
     'Improving an Existing Website',
     "Refresh your website's design, structure and usability while considering the content and functionality that should be preserved.",
     'Discuss a Website Redesign',
     '/website-redesign/',
   ],
   [
-    'AUTOMATION-—-Icon.svg',
+    'M13 2 4 14h7l-1 8 9-12h-7z',
     'Connecting Tools and Processes',
     'Simplify business operations through tailored integrations, automated workflows and practical digital functionality.',
     'Discuss a Digital Solution',
@@ -121,74 +121,71 @@ const steps = [
   [
     'Share your goals',
     'Tell me about your business, the website or digital solution you need, your main objectives and any existing platforms or references.',
-    'chat',
   ],
   [
     'Review the requirements',
     "I'll assess the relevant pages, features, integrations, content and project dependencies to establish a suitable scope.",
-    'search',
   ],
   [
     'Receive a proposal',
     'You will receive a tailored quotation outlining the proposed deliverables, estimated timeline, pricing and next steps.',
-    'plan',
   ],
 ];
 const factors = [
   [
     'Scale and complexity',
     'The number of pages, product categories, content structures and custom requirements involved in your project.',
-    'analytics',
+    'M4 20V10M10 20V4M16 20v-7M22 20H2',
   ],
   [
     'Platform and integrations',
     'Your CMS or e-commerce platform, payment systems, third-party services and required integrations.',
-    'platform',
+    'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
   ],
   [
     'Design and content',
     'Custom design requirements, branding assets, copywriting, imagery and the availability of existing content.',
-    'design',
+    'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-2 0-3h3a4 4 0 0 0 4-4c0-5-4-9-9-9zM7.5 11h.01M12 7h.01M16.5 11h.01',
   ],
   [
     'Existing website condition',
     "The current website's structure, technical issues, legacy plugins, migration requirements and data cleanup.",
-    'maintenance',
+    'M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.5-8.5a4 4 0 0 0-2-2z',
   ],
   [
     'Functional requirements',
     'Booking systems, user accounts, checkout processes, automation, permissions and tailored workflows.',
-    'booking',
+    'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4',
   ],
   [
     'Delivery requirements',
     'Project dependencies, testing needs, review stages, approvals and agreed handover arrangements.',
-    'launch',
+    'M12 3c3 2.5 4.6 6.4 4 11H8C7.4 9.4 9 5.5 12 3zM8 14l-3 3v3l3.5-2M16 14l3 3v3l-3.5-2M12 9.5h.01',
   ],
 ];
 const faqs = [
   [
-    '1. Are the displayed prices fixed?',
+    'Are the displayed prices fixed?',
     'No. The displayed prices are starting estimates rather than fixed project quotations. Business Website Development starts from £450, E-commerce Development from £250, Website Redesign from £400, and Custom Digital Solutions & Automation from £700. Final pricing depends on the agreed project scope, functionality and requirements.',
   ],
   [
-    '2. What is included in the starting price?',
+    'What is included in the starting price?',
     'The starting price indicates the minimum entry point for a service, not a guaranteed list of features. Your quotation will explain the specific pages, design work, functionality, integrations and deliverables included, based on your project requirements.',
   ],
   [
-    '3. Can I combine services?',
+    'Can I combine services?',
     'Yes. A project may involve multiple services, such as website development, e-commerce functionality, redesign or automation. The requirements can be reviewed together to create a coordinated project scope and quotation.',
   ],
   [
-    '4. Can you work with my existing website?',
+    'Can you work with my existing website?',
     'Yes. Existing websites can be reviewed for redesign, technical improvements, new functionality or integrations. The recommended approach depends on your current platform, website condition and project goals.',
   ],
   [
-    '5. Are hosting, domains and third-party fees included?',
+    'Are hosting, domains and third-party fees included?',
     'Hosting, domain registration, premium plugins, paid integrations and other third-party subscriptions are considered separately unless your written quotation explicitly includes them. Any applicable costs should be identified before work begins.',
   ],
   [
-    '6. How do I get an accurate quote?',
+    'How do I get an accurate quote?',
     'Visit the Contact page and share your project goals, preferred platform, required features and any existing website or reference links. Your requirements can then be reviewed to prepare a scope-based quotation outlining the proposed work and next steps.',
   ],
 ];
@@ -213,6 +210,9 @@ const more = [
   ],
 ];
 ---
+
+<link rel="stylesheet" href={howCss} />
+<link rel="stylesheet" href={pageCss} />
 
 <article id="page-entry" class="rx pricing-page">
   <PageHero
@@ -248,83 +248,89 @@ const more = [
 
   <section class="rx-section">
     <div class="rx-wrap">
-      <SectionHead
+      <SplitHead
         eyebrow="PACKAGES"
         id="packages"
         lead="Four service types with clear starting prices. Your written quote sets the final price for your scope."
       >
-        Starting prices <span>by service.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-4 rx-prices">
-        {packages.map((item) => (
-          <article class="rx-card rx-plan rx-reveal">
-            <span class="rx-icon is-big">
-              <LottieArt name={item.art} />
+        Starting prices <span class="pm-grad">by service.</span>
+      </SplitHead>
+      <div class="md-plans">
+        {packages.map((item, index) => (
+          <article
+            class:list={['md-plan rx-reveal', index === 0 ? 'pm-dark' : 'pm-card']}
+            data-theme-artwork={index === 0 ? '' : undefined}
+          >
+            <span class="hw-promise__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={item.icon}></path>
+              </svg>
             </span>
-            <p class="rx-eyebrow">{item.tag}</p>
+            <p class="md-label">{item.tag}</p>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
-            <div class="rx-plan-price">
+            <div class="md-plan__price">
               <small>STARTING FROM</small>
-              <h3>{item.price}</h3>
+              <b>{item.price}</b>
             </div>
-            <a class="rx-btn rx-btn-block" href="/contact/">
+            <a class="rx-btn" href="/contact/">
               Discuss Your Project
             </a>
-            <p class="rx-num">SCOPE CONSIDERATIONS</p>
-            <ul class="rx-checks">
+            <p class="md-label">SCOPE CONSIDERATIONS</p>
+            <ul class="md-checks">
               {item.scope.map((point) => (
                 <li>{point}</li>
               ))}
             </ul>
-            <p class="rx-plan-note">
-              Typical parts of this service. Your written quote confirms what is included at your
-              price.
-            </p>
           </article>
         ))}
       </div>
-      <div class="rx-grid rx-cols-2" style="margin-top:20px">
-        <div class="rx-card is-soft rx-reveal">
-          <p class="rx-eyebrow">NOT SURE WHICH SERVICE FITS?</p>
+      <p class="md-note">
+        Typical parts of each service. Your written quote confirms what is included at your price.
+      </p>
+      <div class="md-duo">
+        <div class="pm-card rx-reveal">
+          <p class="md-label">NOT SURE WHICH SERVICE FITS?</p>
           <h3>Let’s find the right approach.</h3>
           <p>
             Tell me what you want to build, your current challenges and your priorities. I’ll help
             define a suitable scope before providing a quote.
           </p>
-          <a class="rx-link" href="/contact/">
-            Request a Quote
+          <a class="pm-link" href="/contact/">
+            Request a Quote →
           </a>
         </div>
-        <div class="rx-card is-soft rx-reveal">
-          <p class="rx-eyebrow">NEED SOMETHING DIFFERENT?</p>
+        <div class="pm-card rx-reveal">
+          <p class="md-label">NEED SOMETHING DIFFERENT?</p>
           <h3>Additional services</h3>
           <p>
             Website maintenance, integrations, technical improvements and other project requirements
             can be discussed separately.
           </p>
-          <a class="rx-link" href={site.booking}>
-            Book a Strategy Call
+          <a class="pm-link" href={site.booking}>
+            Book a Strategy Call →
           </a>
         </div>
       </div>
-      <p class="rx-center rx-muted">
+      <p class="md-note">
         All amounts shown in GBP (£). Starting prices are indicative. Final pricing, deliverables
         and timelines are confirmed in a written project quotation.
       </p>
-      <RelatedGuides path="pricing" />
+      <div class="md-after">
+        <RelatedGuides path="pricing" />
+      </div>
     </div>
   </section>
 
-  <section class="rx-section" id="calculator" aria-labelledby="calculator-title">
+  <section class="rx-section rx-cloud" id="calculator" aria-labelledby="calculator-title">
     <div class="rx-wrap">
-      <SectionHead
+      <SplitHead
         eyebrow="INSTANT ESTIMATE"
         id="calculator-title"
         lead="Choose a service, set the number of pages or products and add any extras. The estimate updates as you go, and the full price list below shows every service."
       >
-        Estimate your project <span>in seconds.</span>
-      </SectionHead>
+        Estimate your project <span class="pm-grad">in seconds.</span>
+      </SplitHead>
       <div class="sp-grid is-wide">
         <PriceEstimator id="pricing-estimator" />
       </div>
@@ -332,168 +338,171 @@ const more = [
     </div>
   </section>
 
-  <section class="rx-section rx-sky">
+  <section class="rx-section">
     <div class="rx-wrap">
-      <SectionHead
+      <SplitHead
         eyebrow="SCOPE FIRST"
         lead="Your proposal sets out scope, deliverables, milestones and anything that would need a separate quote, before work starts."
       >
-        Know what is included <span>before you commit.</span>
-      </SectionHead>
-      <div class="rx-chain" data-flow>
+        Know what is included <span class="pm-grad">before you commit.</span>
+      </SplitHead>
+      <ol class="hw-promises md-steps">
         {deliverables.map(([icon, title, text], index) => (
-          <>
-            {index > 0 && (
-              <span class="rx-chain-arrow" aria-hidden="true">
-                <ResponsiveImage source="Flow-Arrow.svg" width="32" height="18" />
-              </span>
-            )}
-            <div class="rx-card rx-chain-step" data-flow-step tabindex="0">
-              <div class="rx-card-top">
-                <ResponsiveImage source={icon} width="84" height="84" sizes="96px" />
-                <b class="rx-step-dot">{String(index + 1).padStart(2, '0')}</b>
-              </div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          </>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="FIND YOUR FIT"
-        lead="Not sure which service fits? Start from the goal, or send your website for a proposal."
-      >
-        Which service <span>fits your goal?</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-4">
-        {fits.map(([icon, title, text, link, href]) => (
-          <a class="rx-card rx-reveal" href={href}>
-            <ResponsiveImage
-              source={icon}
-              width="84"
-              height="84"
-              sizes="96px"
-              class="rx-fit-icon"
-            />
-            <h3>{title}</h3>
-            <p>{text}</p>
-            <span class="rx-link">{link}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="rx-section rx-cloud">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="HOW IT WORKS"
-        lead="A short discovery, an agreed scope and a written quote."
-      >
-        From enquiry <span>to a clear quote.</span>
-      </SectionHead>
-      <ol class="rx-steps" data-flow style="--n:3">
-        {steps.map(([title, text, art], index) => (
-          <li class="rx-card rx-step" data-flow-step tabindex="0">
-            <div class="rx-card-top">
-              <b class="rx-step-dot">{index + 1}</b>
-            </div>
-            <LottieArt name={art} class="rx-art" />
-            <p class="rx-eyebrow">{String(index + 1).padStart(2, '0')} · STEP</p>
+          <li
+            class:list={['hw-promise md-card rx-reveal', { 'pm-dark': index === 0 }]}
+            data-theme-artwork={index === 0 ? '' : undefined}
+          >
+            <span class="md-card__no" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span class="hw-promise__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={icon}></path>
+              </svg>
+            </span>
             <h3>{title}</h3>
             <p>{text}</p>
           </li>
         ))}
       </ol>
-      <p class="rx-center">
-        <a class="rx-btn" href="/contact/">
-          Request Your Quote
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <section class="rx-section">
-    <div class="rx-wrap">
-      <SectionHead
-        eyebrow="PRICE FACTORS"
-        lead="Your final price reflects scope, platform, features, content and timing, not a fixed package."
-      >
-        What affects <span>the price?</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
-        {factors.map(([title, text, art]) => (
-          <div class="rx-card rx-reveal">
-            <span class="rx-icon is-big">
-              <LottieArt name={art} />
-            </span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </div>
-        ))}
-      </div>
     </div>
   </section>
 
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="PRICING FAQ"
-        lead="Answers to common questions about estimates, deliverables and project quotations."
+      <SplitHead
+        eyebrow="FIND YOUR FIT"
+        lead="Not sure which service fits? Start from the goal, or send your website for a proposal."
       >
-        Frequently asked <span>pricing questions.</span>
-      </SectionHead>
-      <div class="rx-faq">
-        <aside class="rx-aside">
-          <ResponsiveImage source="neon-growth-chart-icon.avif" sizes="96px" />
-          <span class="rx-pill">PROJECT GUIDANCE</span>
-          <h3>Not sure what your project needs yet?</h3>
-          <p>
-            You don't need a complete project brief to get started. Whether you're planning a
-            business website, an online store or a custom digital solution, I can help you clarify
-            the requirements and identify a suitable next step.
-          </p>
-          <ul class="rx-tags">
-            <li>PLATFORMS</li>
-            <li>TIMELINES</li>
-            <li>SUPPORT</li>
-          </ul>
-          <a class="rx-btn" href="/contact/">
-            Ask a Project Question
+        Which service <span class="pm-grad">fits your goal?</span>
+      </SplitHead>
+      <div class="hw-promises md-cols-4">
+        {fits.map(([icon, title, text, link, href]) => (
+          <a class="hw-promise md-card rx-reveal" href={href}>
+            <span class="hw-promise__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={icon}></path>
+              </svg>
+            </span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <span class="pm-link">{link}&nbsp;→</span>
           </a>
-        </aside>
-        <div class="rx-faq-list">
-          {faqs.map(([question, answer]) => (
-            <Accordion>
-              <Fragment slot="title">{question}</Fragment>
-              <p>{answer}</p>
-            </Accordion>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section">
+    <div class="rx-wrap hw-needs">
+      <div>
+        <p class="rx-eyebrow">HOW IT WORKS</p>
+        <h2>
+          From enquiry <span class="pm-grad">to a clear quote.</span>
+        </h2>
+        <p class="rx-lead">A short discovery, an agreed scope and a written quote.</p>
+        <a class="rx-btn" href="/contact/">
+          Request Your Quote
+        </a>
+      </div>
+      <ol class="hw-needs__list">
+        {steps.map(([title, text], index) => (
+          <li class="rx-reveal">
+            <b>{index + 1}</b>
+            <span>
+              <small class="md-label">{String(index + 1).padStart(2, '0')} · STEP</small>
+              <strong>{title}</strong>
+              {text}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap">
+      <SplitHead
+        eyebrow="PRICE FACTORS"
+        lead="Your final price reflects scope, platform, features, content and timing, not a fixed package."
+      >
+        What affects <span class="pm-grad">the price?</span>
+      </SplitHead>
+      <div class="hw-promises">
+        {factors.map(([title, text, icon], index) => (
+          <article
+            class:list={['hw-promise md-card rx-reveal', { 'pm-dark': index === 0 }]}
+            data-theme-artwork={index === 0 ? '' : undefined}
+          >
+            <span class="hw-promise__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={icon}></path>
+              </svg>
+            </span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <div class="pm-faq">
+        <div class="pm-faq__head">
+          <p class="rx-eyebrow">PRICING FAQ</p>
+          <h2 id="pricing-faq-title">
+            Frequently asked <span class="pm-grad">pricing questions.</span>
+          </h2>
+          <p>Answers to common questions about estimates, deliverables and project quotations.</p>
+          <aside class="pm-card md-guide">
+            <p class="md-label">PROJECT GUIDANCE</p>
+            <h3>Not sure what your project needs yet?</h3>
+            <p>
+              You don't need a complete project brief to get started. Whether you're planning a
+              business website, an online store or a custom digital solution, I can help you clarify
+              the requirements and identify a suitable next step.
+            </p>
+            <ul class="pm-chip-row">
+              <li>PLATFORMS</li>
+              <li>TIMELINES</li>
+              <li>SUPPORT</li>
+            </ul>
+            <a class="rx-btn" href="/contact/">
+              Ask a Project Question
+            </a>
+          </aside>
+        </div>
+        <div class="pm-faq__list">
+          {faqs.map(([question, answer], index) => (
+            <details open={index === 0}>
+              <summary>{question}</summary>
+              <div>
+                <p>{answer}</p>
+              </div>
+            </details>
           ))}
         </div>
       </div>
     </div>
   </section>
 
-  <section class="rx-section">
+  <section class="rx-section rx-cloud">
     <div class="rx-wrap">
-      <SectionHead
+      <SplitHead
         eyebrow="KEEP EXPLORING"
         lead="Look at the services and real projects before you ask for a quote."
       >
-        Services <span>and selected work.</span>
-      </SectionHead>
-      <div class="rx-grid rx-cols-3">
+        Services <span class="pm-grad">and selected work.</span>
+      </SplitHead>
+      <div class="md-links">
         {more.map(([title, text, href, link]) => (
-          <div class="rx-card rx-reveal">
+          <div class="pm-card rx-reveal">
             <h3>{title}</h3>
             <p>{text}</p>
-            <a class="rx-link" href={href}>
-              {link}
+            <a class="pm-link" href={href}>
+              {link}&nbsp;→
             </a>
           </div>
         ))}
