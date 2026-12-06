@@ -775,6 +775,11 @@ html[data-theme='dark'] {
 .pm-marquee__row li svg {
   color: var(--tm-electric-ink);
 }
+.pm-marquee__logo {
+  width: 24px;
+  height: 24px;
+  margin: -5px -2px -5px -6px;
+}
 .pm-marquee__row li:has(a) {
   padding: 0;
   transition:
@@ -1781,6 +1786,7 @@ html[data-theme] #site-root .rx-nodes li.is-on {
 }
 .nx-mega-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 14px;
   padding: 16px 18px 12px 8px;
@@ -1836,20 +1842,22 @@ html[data-theme] #site-root .rx-nodes li.is-on {
   margin: 0;
   padding: 0;
 }
-.nx-mega-chips ul {
+.nx-mega-chips .pm-marquee {
+  width: 100%;
+}
+.nx-mega-chips .pm-marquee__row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  gap: 14px;
 }
-.nx-mega-chips ul a {
-  padding: 6px 12px;
-  border: 1px solid rgb(25 37 58 / 9%);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 13px;
+.nx-mega-chips .pm-marquee__row a {
+  display: inline-flex;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 560;
+  line-height: normal;
 }
-.nx-mega-chips ul a:hover {
-  border-color: #2556cc;
+.nx-mega-chips .pm-marquee__row a:hover {
+  background: none;
 }
 .nx-mega-more {
   margin-left: auto;
