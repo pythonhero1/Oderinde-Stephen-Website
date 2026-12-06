@@ -1,0 +1,126 @@
+.pf {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 2fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.pf-head h2 {
+  margin: 0 0 12px;
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-card a {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  height: 100%;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--pm-line);
+  border-radius: 22px;
+  background: var(--pm-surface);
+  box-shadow: var(--tm-card-shadow);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.pf-card a::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #4d6bfe, #7a5cf0, #2fc27d);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s;
+}
+.pf-card a:hover,
+.pf-card a:focus-visible {
+  border-color: #b9c6ff;
+  box-shadow: 0 26px 50px -30px rgb(40 60 140 / 50%);
+  transform: translateY(-4px);
+}
+.pf-card a:hover::before,
+.pf-card a:focus-visible::before {
+  transform: none;
+}
+.pf-icon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: #eef2ff;
+  transition: background 0.3s;
+}
+.pf-icon svg {
+  width: 24px;
+  fill: none;
+  stroke: #4d6bfe;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+.pf-card a:hover .pf-icon {
+  background: linear-gradient(135deg, #4d6bfe, #7a5cf0);
+}
+.pf-card a:hover .pf-icon svg {
+  stroke: #fff;
+}
+.pf-value {
+  color: var(--pm-ink);
+  font-family: var(--tm-display);
+  font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem);
+  line-height: 1;
+}
+.pf-label {
+  color: var(--pm-ink);
+  font-weight: 650;
+}
+.pf-meaning,
+.pf-link {
+  grid-column: 1 / -1;
+}
+.pf-meaning {
+  margin-top: 12px;
+  color: var(--pm-soft);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.pf-link {
+  display: flex;
+  gap: 6px;
+  align-self: end;
+  margin-top: 14px;
+  color: var(--tm-electric-ink, #3b55d9);
+  font-size: 14.5px;
+  font-weight: 650;
+}
+.pf-link i {
+  font-style: normal;
+  transition: transform 0.3s;
+}
+.pf-card a:hover .pf-link i {
+  transform: translateX(4px);
+}
+@media (max-width: 1020px) {
+  .pf {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .pf-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -273,6 +273,42 @@
     "seoDescription": "Website speed optimisation: Core Web Vitals audit, image and script fixes, caching and loading improvements, measured before and after. From £150."
   },
   {
+    "path": "seo-ready-websites",
+    "title": "SEO-ready website structure",
+    "description": "Pages, headings, URLs and links that search engines can read. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-06",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "SEO-Ready Website Structure | Oderinde Stephen",
+    "seoDescription": "SEO-ready website structure: page and keyword plan, headings, clean URLs, internal links, titles and technical basics built into your site. No ranking promises, just solid foundations."
+  },
+  {
+    "path": "answer-ready-content",
+    "title": "Answer-ready content",
+    "description": "Clear answers that search results and AI assistants can quote. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-06",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Answer-Ready Content for Search & AI | Oderinde Stephen",
+    "seoDescription": "Answer-ready content for search and AI assistants: question research, answer-first service pages, useful FAQs and matching structured data. Clear writing, no guarantees about AI results."
+  },
+  {
+    "path": "structured-data",
+    "title": "Structured data (schema markup)",
+    "description": "Schema markup that describes your business, services and FAQs. Explore what is included, how it works and how to start.",
+    "type": "service",
+    "updated": "2026-12-06",
+    "component": "PlatformServicePage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Structured Data & Schema Markup | Oderinde Stephen",
+    "seoDescription": "Structured data and schema markup: JSON-LD for your business, services, FAQs, articles and products, tested and matched to your pages. Rich results are never guaranteed."
+  },
+  {
     "path": "website-migration",
     "title": "Website migration",
     "description": "Move your site, content or host with a checked plan. Explore what is included, how it works and how to start.",

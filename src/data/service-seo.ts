@@ -521,6 +521,66 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
     meta: 'Elementor and Divi website development and repairs: global styles, reusable templates, responsive settings and speed fixes for WordPress page-builder sites. From £400.',
   },
+  'seo-ready-websites': {
+    keyword: 'SEO-ready website structure',
+    noun: 'an SEO-ready website structure',
+    answer:
+      'An SEO-ready website structure is a site built so search engines can read and understand every page: one clear topic per page, a logical heading order, short descriptive URLs, internal links between related pages, unique titles and descriptions, an XML sitemap and correct canonical tags. It is the foundation that content and SEO work build on.',
+    get: [
+      'A page plan mapped to the searches your customers make',
+      'One H1 and a clear heading order on every page',
+      'Short, descriptive URLs with redirects for changed ones',
+      'Internal links between related services, case studies and articles',
+      'Unique titles and meta descriptions',
+      'Sitemap, robots, canonical and image alt text checks',
+    ],
+    forWho: [
+      [owners, 'A new or growing site that should be easy to find.'],
+      [creators, 'Portfolios and blogs that deserve more visitors.'],
+      [agencies, 'Clean, search-ready builds delivered under your brand.'],
+    ],
+    meta: 'SEO-ready website structure: page and keyword plan, headings, clean URLs, internal links, titles and technical basics built into your site. No ranking promises, just solid foundations.',
+  },
+  'answer-ready-content': {
+    keyword: 'Answer-ready content',
+    noun: 'answer-ready content',
+    answer:
+      'Answer-ready content is website content written so a real customer question gets a short, direct answer first and the detail after it. It uses question research, answer-first sections, specific FAQs, plain definitions and matching structured data, which makes pages easier for visitors, search results and AI assistants to understand and quote.',
+    get: [
+      'Research into the questions your customers really ask',
+      'Answer-first sections on your key service pages',
+      'Specific FAQs with honest answers on cost, time and fit',
+      'Plain-language definitions and comparisons',
+      'FAQ and service structured data that matches the page',
+      'Author, review and update dates shown on each page',
+    ],
+    forWho: [
+      [owners, 'Service pages that answer customer questions directly.'],
+      [creators, 'Guides and articles that are easy to quote.'],
+      [agencies, 'Answer-first content structure for client sites.'],
+    ],
+    meta: 'Answer-ready content for search and AI assistants: question research, answer-first service pages, useful FAQs and matching structured data. Clear writing, no guarantees about AI results.',
+  },
+  'structured-data': {
+    keyword: 'Structured data and schema markup',
+    noun: 'structured data',
+    answer:
+      'Structured data, also called schema markup, is code in a standard format, usually JSON-LD, that describes a page to search engines: the business behind it, its services and prices, FAQs, articles, products and breadcrumbs. Accurate markup that matches the visible page helps search engines understand the content and can make it eligible for richer search results.',
+    get: [
+      'An audit of current markup, errors and duplicates',
+      'Organization or LocalBusiness and WebSite schema',
+      'Service and offer markup for your services',
+      'FAQ, article and breadcrumb markup where the content exists',
+      'Product markup for online stores',
+      'Validation with Google’s tools and Search Console checks',
+    ],
+    forWho: [
+      [owners, 'Your business, services and FAQs described accurately.'],
+      [creators, 'Article and author markup for blogs and guides.'],
+      [agencies, 'Clean JSON-LD for client sites, under your brand.'],
+    ],
+    meta: 'Structured data and schema markup: JSON-LD for your business, services, FAQs, articles and products, tested and matched to your pages. Rich results are never guaranteed.',
+  },
 };
 
 /**

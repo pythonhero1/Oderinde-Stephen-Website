@@ -1,6 +1,7 @@
 ---
-// Two rows of capability chips drifting in opposite directions. The second copy of each row is
-// hidden from assistive technology so every item is read once.
+// Two rows of capability chips drifting in opposite directions. Each chip links to the page that
+// covers it. The second copy of each row is hidden from assistive technology and the keyboard, so
+// every item is read and focused once.
 interface Props {
   rows?: string[][];
   label?: string;
@@ -30,6 +31,37 @@ const {
   ],
   label = 'What I work on',
 } = Astro.props;
+const links: Record<string, string> = {
+  'Business websites': '/business-website-development/',
+  'Online stores': '/ecommerce-development/',
+  'Website redesign': '/website-redesign/',
+  'Landing pages': '/landing-page-design/',
+  'Platform migration': '/website-migration/',
+  'White-label development': '/white-label-website-development/',
+  'Booking systems': '/booking-systems/',
+  'Membership sites': '/membership-platforms/',
+  'SEO-ready structure': '/seo-ready-websites/',
+  'Answer-ready content': '/answer-ready-content/',
+  'Core Web Vitals': '/website-performance/',
+  'Structured data': '/structured-data/',
+  'CRM integrations': '/crm-email-integrations/',
+  'Workflow automation': '/workflow-automation/',
+  'Analytics dashboards': '/analytics-dashboards/',
+  'Website care plans': '/website-maintenance/',
+  WordPress: '/platforms/wordpress/',
+  WooCommerce: '/platforms/woocommerce/',
+  Shopify: '/platforms/shopify/',
+  'Wix Studio': '/platforms/wix-studio/',
+  Squarespace: '/platforms/squarespace/',
+  Framer: '/platforms/framer/',
+  Elementor: '/platforms/elementor/',
+  Divi: '/platforms/divi/',
+  'Figma to website': '/figma-website-design/',
+  'Store setup': '/ecommerce-development/',
+  Migrations: '/website-migration/',
+  'Speed fixes': '/website-performance/',
+  'Care plans': '/website-maintenance/',
+};
 const icons = [
   'M3 8h10M8 3v10',
   'M3 11 6.5 7.5 9 10l4-5',
@@ -43,17 +75,35 @@ const icons = [
     <ul class:list={['pm-marquee__row', { 'is-reverse': rowIndex % 2 }]}>
       {[...row, ...row].map((item, index) => (
         <li aria-hidden={index >= row.length ? 'true' : undefined}>
-          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-            <path
-              d={icons[(index + rowIndex) % icons.length]}
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          {item}
+          {links[item] ? (
+            <a href={links[item]} tabindex={index >= row.length ? -1 : undefined}>
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d={icons[(index + rowIndex) % icons.length]}
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              {item}
+            </a>
+          ) : (
+            <>
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d={icons[(index + rowIndex) % icons.length]}
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              {item}
+            </>
+          )}
         </li>
       ))}
     </ul>

@@ -7,7 +7,8 @@ import UrlForm from '../../components/premium/UrlForm.astro';
 import TopicMarquee from '../../components/premium/TopicMarquee.astro';
 import ServiceBento from '../../components/premium/ServiceBento.astro';
 import AudienceTabs from '../../components/premium/AudienceTabs.astro';
-import ProcessScroll from '../../components/premium/ProcessScroll.astro';
+import ProcessFlywheel from '../../components/premium/ProcessFlywheel.astro';
+import ProofStrip from '../../components/premium/ProofStrip.astro';
 import WorkGrid from '../../components/premium/WorkGrid.astro';
 import VideoSlot from '../../components/premium/VideoSlot.astro';
 import WorldReach from '../../components/premium/WorldReach.astro';
@@ -17,8 +18,6 @@ import ClosingCta from '../../components/premium/ClosingCta.astro';
 import CoverArt from '../../components/graphics/CoverArt.astro';
 import AuthorCard from '../../components/trust/AuthorCard.astro';
 import { homeFaqs } from '../../data/faqs';
-import { projects } from '../../data/featured-work';
-import { platformGuides } from '../../data/platforms';
 
 const { posts = [] } = Astro.props;
 const latest = posts.slice(0, 3);
@@ -82,26 +81,9 @@ const latest = posts.slice(0, 3);
     </div>
   </section>
 
-  <section class="rx-section is-tight" aria-label="At a glance">
+  <section class="rx-section is-tight" aria-labelledby="proof-title">
     <div class="rx-wrap">
-      <ul class="pm-proof">
-        <li>
-          <b>{projects.length}</b>
-          <span>detailed case studies with real client feedback</span>
-        </li>
-        <li>
-          <b>{platformGuides.length}</b>
-          <span>platforms and tools I build with</span>
-        </li>
-        <li>
-          <b>DE · EN</b>
-          <span>bilingual websites already delivered</span>
-        </li>
-        <li>
-          <b>1</b>
-          <span>person from your first call to launch day</span>
-        </li>
-      </ul>
+      <ProofStrip />
     </div>
   </section>
 
@@ -135,13 +117,14 @@ const latest = posts.slice(0, 3);
         <div>
           <p>
             You always know what happens next, what it costs and what you will receive at each step.
+            Pick a step on the wheel to see it.
           </p>
           <a class="pm-link" href="/how-i-work/">
             How I work →
           </a>
         </div>
       </div>
-      <ProcessScroll />
+      <ProcessFlywheel />
     </div>
   </section>
 
@@ -165,7 +148,11 @@ const latest = posts.slice(0, 3);
         </div>
       </div>
       <WorkGrid limit={3} />
-      <div class="pm-split-head" style="margin:clamp(40px,5vw,64px) 0 0;align-items:center">
+      <div
+        class="pm-split-head"
+        id="walkthrough"
+        style="margin:clamp(40px,5vw,64px) 0 0;align-items:center;scroll-margin-top:120px"
+      >
         <VideoSlot
           title="Walkthrough: from first call to live website"
           text="A short screen-recorded tour of a real project: the brief, the design review, the preview link and launch day."

@@ -1,0 +1,333 @@
+.fw {
+  display: grid;
+  gap: 18px;
+}
+.fw-stage {
+  position: relative;
+  aspect-ratio: 800 / 400;
+}
+.fw-lines,
+.fw-wheel {
+  position: absolute;
+  overflow: visible;
+}
+.fw-lines {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fw-wheel {
+  top: 2%;
+  left: 26%;
+  width: 48%;
+}
+.fw-line path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 74;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.fw-line circle:last-child {
+  fill: var(--c);
+}
+.fw-glow {
+  fill: var(--c);
+  opacity: 0;
+  filter: blur(40px);
+  transition: opacity 0.6s;
+}
+.fw-line.is-on path {
+  stroke-dashoffset: 0;
+}
+.fw-line.is-on .fw-glow {
+  opacity: 0.16;
+}
+.fw-orbit {
+  fill: none;
+  stroke: #9fb3ff;
+  stroke-dasharray: 2 8;
+  transform-origin: 400px 270px;
+  animation: pm-spin 50s linear infinite;
+}
+.fw-q,
+.fw-hub {
+  cursor: pointer;
+}
+.fw-q > path:first-child {
+  fill: var(--c);
+  stroke: var(--c);
+  stroke-width: 12;
+  stroke-linejoin: round;
+  opacity: 0.78;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.4s,
+    filter 0.4s;
+}
+.fw-q:hover > path:first-child {
+  opacity: 0.92;
+}
+.fw-q.is-on > path:first-child {
+  opacity: 1;
+  filter: drop-shadow(0 14px 22px rgb(20 30 80 / 28%));
+  transform: translate(var(--dx), var(--dy));
+}
+.fw-arrow {
+  fill: #fff;
+  animation: fw-pulse 2.4s ease-in-out infinite;
+}
+@keyframes fw-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+.fw-q text {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+.fw-hub circle {
+  fill: #f6f8ff;
+  stroke: #d6e0ff;
+  stroke-width: 2;
+  transition: 0.4s;
+}
+.fw-hub.is-on circle {
+  fill: #0b1430;
+  stroke: #0b1430;
+}
+.fw-wheel svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.fw-track {
+  fill: none;
+  stroke: #dfe6ff;
+  stroke-width: 3;
+  stroke-dasharray: 2 6;
+}
+.fw-timer {
+  transform: rotate(var(--turn));
+  transform-origin: 400px 270px;
+}
+.fw-tail {
+  fill: none;
+  stroke: #4d6bfe;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 4 6 4 60 0;
+  opacity: 0.85;
+}
+.fw-tip {
+  fill: #4d6bfe;
+}
+.fw-hub.is-on .fw-track {
+  stroke: rgb(255 255 255 / 15%);
+}
+.fw-hub.is-on .fw-tail,
+.fw-hub.is-on .fw-tip {
+  stroke: #5ce1b6;
+  fill: #5ce1b6;
+}
+.fw-hub.is-on .fw-tail {
+  fill: none;
+}
+.fw-hub text {
+  paint-order: stroke;
+  stroke: #f6f8ff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.fw-hub.is-on text {
+  stroke: #0b1430;
+}
+.fw-play {
+  position: absolute;
+  top: 48.96%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4d6bfe, #7a5cf0);
+  box-shadow: 0 12px 26px -10px rgb(77 107 254 / 70%);
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s;
+}
+.fw-play::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px solid rgb(77 107 254 / 45%);
+  border-radius: 50%;
+  animation: fw-ping 2s ease-out infinite;
+}
+@keyframes fw-ping {
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+.fw-play svg {
+  width: 42%;
+  fill: #fff;
+}
+.fw-play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+.fw-hub text {
+  text-anchor: middle;
+}
+.fw-hub__tag {
+  fill: #2fb36f;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.fw-hub__title {
+  fill: #0b1430;
+  font-size: 15px;
+  font-weight: 800;
+}
+.fw-hub__sub {
+  fill: #5b6780;
+  font-size: 11.5px;
+}
+.fw-hub.is-on .fw-hub__title {
+  fill: #fff;
+}
+.fw-hub.is-on .fw-hub__sub {
+  fill: #b8c4da;
+}
+.fw-call {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--pm-line);
+  border-radius: 20px;
+  background: var(--pm-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s,
+    transform 0.35s;
+}
+.fw-stage .fw-call {
+  position: absolute;
+  top: var(--y);
+  width: 24.5%;
+  transform: translateY(-50%);
+}
+.fw-call.is-left {
+  left: 0;
+}
+.fw-call.is-right {
+  left: 75.5%;
+}
+.fw-call__no {
+  color: var(--c);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fw-call__name {
+  color: var(--pm-ink);
+  font-size: 19px;
+  font-weight: 750;
+}
+.fw-call__text {
+  color: var(--pm-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.fw-call__out {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eafaf2;
+  color: #145c3a;
+  font-size: 13px;
+  font-weight: 650;
+}
+.fw-call:hover {
+  border-color: var(--c);
+}
+.fw-call.is-on {
+  border-color: var(--c);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--c) 16%, transparent),
+    0 24px 46px -30px var(--c);
+}
+.fw-call.is-grow {
+  justify-self: center;
+  width: min(100%, 620px);
+  text-align: center;
+}
+.fw-call.is-grow .fw-call__out {
+  justify-self: center;
+}
+.fw-call.is-grow.is-on {
+  background: #0b1430;
+}
+.fw-call.is-grow.is-on .fw-call__name {
+  color: #fff;
+}
+.fw-call.is-grow.is-on .fw-call__text {
+  color: #b8c4da;
+}
+@media (max-width: 1080px) {
+  .fw-stage {
+    display: grid;
+    gap: 12px;
+    aspect-ratio: auto;
+  }
+  .fw-lines {
+    display: none;
+  }
+  .fw-wheel {
+    position: relative;
+    inset: auto;
+    width: min(100%, 420px);
+    margin: 0 auto 10px;
+  }
+  .fw-stage .fw-call {
+    position: static;
+    width: auto;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-orbit,
+  .fw-arrow,
+  .fw-play::before {
+    animation: none;
+  }
+}
+html.motion-off .fw-orbit,
+html.motion-off .fw-arrow,
+html.motion-off .fw-play::before {
+  animation: none;
+}
+html[data-theme='dark'] .fw-hub:not(.is-on) circle {
+  fill: rgb(255 255 255 / 6%);
+  stroke: rgb(255 255 255 / 12%);
+}
+html[data-theme='dark'] .fw-hub__title {
+  fill: #fff;
+}
+.fw-call.is-grow.is-on .fw-call__no {
+  color: #5ce1b6;
+}

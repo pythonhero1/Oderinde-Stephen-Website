@@ -43,6 +43,9 @@ const scenes: Record<string, string> = {
   'landing-page-design': 'landing',
   'website-maintenance': 'maintenance',
   'website-performance': 'speed',
+  'seo-ready-websites': 'search',
+  'answer-ready-content': 'chat',
+  'structured-data': 'analytics',
   'website-migration': 'migration',
   'lead-generation-systems': 'leads',
   'booking-systems': 'booking',
@@ -72,6 +75,43 @@ const audienceIcons = [
   'M3 7h18v12H3zM8 7V5h8v2M3 12h18',
 ];
 const [ctaLead, ctaAccent] = head(data.ctaTitle);
+// Contextual internal links: topics that strengthen this service, shown under the short answer.
+const topic = {
+  seo: ['SEO-ready website structure', '/seo-ready-websites/'],
+  answers: ['answer-ready content', '/answer-ready-content/'],
+  schema: ['structured data', '/structured-data/'],
+  speed: ['Core Web Vitals and speed', '/website-performance/'],
+  migration: ['safe website migration', '/website-migration/'],
+  care: ['ongoing website care', '/website-maintenance/'],
+  leads: ['lead generation', '/lead-generation-systems/'],
+  redesign: ['website redesign', '/website-redesign/'],
+  landing: ['landing pages', '/landing-page-design/'],
+} as const;
+type Topic = keyof typeof topic;
+const topicMap: Record<string, Topic[]> = {
+  'business-website-development': ['seo', 'answers', 'schema', 'speed'],
+  'wordpress-development': ['seo', 'schema', 'speed'],
+  'shopify-development': ['schema', 'speed', 'seo'],
+  'wix-website-development': ['seo', 'schema', 'speed'],
+  'wix-to-wordpress-migration': ['seo', 'migration', 'schema'],
+  'woocommerce-shopify-migration': ['seo', 'migration', 'schema'],
+  'website-redesign': ['seo', 'answers', 'speed'],
+  'ecommerce-development': ['schema', 'seo', 'speed'],
+  'landing-page-design': ['answers', 'speed', 'leads'],
+  'website-maintenance': ['speed', 'schema', 'seo'],
+  'website-performance': ['seo', 'schema', 'care'],
+  'website-migration': ['seo', 'schema', 'speed'],
+  'lead-generation-systems': ['answers', 'landing', 'seo'],
+  'woocommerce-development': ['schema', 'speed', 'seo'],
+  'squarespace-development': ['seo', 'answers', 'schema'],
+  'framer-development': ['seo', 'schema', 'speed'],
+  'figma-website-design': ['seo', 'answers'],
+  'elementor-divi-development': ['speed', 'seo', 'schema'],
+  'seo-ready-websites': ['answers', 'schema', 'speed', 'redesign'],
+  'answer-ready-content': ['schema', 'seo', 'landing'],
+  'structured-data': ['seo', 'answers', 'migration'],
+};
+const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
 ---
 
 <link rel="stylesheet" href={serviceCss} />
@@ -137,6 +177,14 @@ const [ctaLead, ctaAccent] = head(data.ctaTitle);
           What is <span class="pm-grad">{seo.noun}?</span>
         </h2>
         <p class="sv-answer__lead">{seo.answer}</p>
+        {topics.length > 0 && (
+          <p class="sv-topics">
+            <span>Works best with</span>
+            {topics.map(([label, href]) => (
+              <a href={href}>{label}</a>
+            ))}
+          </p>
+        )}
         <p class="sv-answer__by">
           Answer by <a href="/about/">Oderinde Stephen</a>, website designer &amp; developer
           {updated && (
@@ -355,7 +403,7 @@ const [ctaLead, ctaAccent] = head(data.ctaTitle);
     </div>
   </section>
 
-  <ServicePricing service={data.path} subject={data.serviceType} cloud />
+  {price && <ServicePricing service={data.path} subject={data.serviceType} cloud />}
 
   <section class="rx-section" id="selected-work" aria-labelledby="sv-work-title">
     <div class="rx-wrap">

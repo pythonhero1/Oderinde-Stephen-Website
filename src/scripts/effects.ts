@@ -139,7 +139,7 @@ if (!reduced) {
   // Premium illustrations below the screen wait, then play their entrance when scrolled to.
   {
     const scenes = main.querySelectorAll<HTMLElement>(
-      '.pm-tile, .pm-cta__art, .pm-process__art, .pm-tabs__art, .pm-globe, .pm-page-art, .pm-video',
+      '.pm-tile, .pm-cta__art, .pm-tabs__art, .pm-globe, .pm-page-art, .pm-video',
     );
     const observer = new IntersectionObserver(
       (entries) => {

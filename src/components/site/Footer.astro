@@ -6,6 +6,7 @@ import {
   websiteLinks,
   systemLinks,
   platformLinks,
+  searchLinks,
   workLinks,
   aboutLinks,
   insightLinks,
@@ -15,7 +16,7 @@ import { platformGuideLinks } from '../../data/platforms';
 import { locationLinks } from '../../data/locations';
 
 const groups = [
-  { title: 'Website services', links: websiteLinks },
+  { title: 'Website services', links: [...websiteLinks, ...searchLinks] },
   { title: 'Business systems', links: systemLinks },
   { title: 'Platforms', links: platformLinks },
   {
