@@ -5,7 +5,7 @@ description: A client can maintain a website when staff can complete their ordin
 category: 'Agency and Freelance'
 readingTime: 1
 image: how-to-give-a-client-a-website-they-can-maintain-editorial.webp
-imageAlt: "Editorial illustration for How to Give a Client a Website They Can Maintain"
+imageAlt: 'Editorial illustration for How to Give a Client a Website They Can Maintain'
 draft: false
 ---
 

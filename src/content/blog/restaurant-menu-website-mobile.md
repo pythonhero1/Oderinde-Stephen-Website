@@ -5,7 +5,7 @@ description: Plan a readable restaurant menu with clear prices, venue, service t
 category: 'Industry Websites'
 readingTime: 3
 image: restaurant-menu-website-mobile-editorial.webp
-imageAlt: "Editorial illustration for How to Put a Restaurant Menu Online So Guests Can Read It on a Phone"
+imageAlt: 'Editorial illustration for How to Put a Restaurant Menu Online So Guests Can Read It on a Phone'
 draft: false
 ---
 
@@ -28,7 +28,7 @@ For a small menu, three anchored sections may be easier than multiple pages. For
 
 <figure class="insight-example">
   <img src="/images/insight-examples/restaurant-menu-website-mobile.avif" alt="A mobile menu example puts serving times, prices and dietary information in readable page content." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. A mobile menu example puts serving times, prices and dietary information in readable page content.</figcaption>
+  <figcaption>A mobile menu example puts serving times, prices and dietary information in readable page content.</figcaption>
 </figure>
 
 ## Design for the table and the pavement

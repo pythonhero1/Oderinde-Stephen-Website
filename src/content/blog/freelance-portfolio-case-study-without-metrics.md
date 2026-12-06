@@ -5,7 +5,7 @@ description: Use approved screenshots, workflow evidence and a clear account of 
 category: 'Agency and Freelance'
 readingTime: 3
 image: freelance-portfolio-case-study-without-metrics-editorial.webp
-imageAlt: "Editorial illustration for How to Write a Freelance Case Study Without Revenue or Analytics Data"
+imageAlt: 'Editorial illustration for How to Write a Freelance Case Study Without Revenue or Analytics Data'
 draft: false
 ---
 

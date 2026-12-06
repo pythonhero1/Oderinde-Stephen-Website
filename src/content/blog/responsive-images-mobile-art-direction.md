@@ -5,7 +5,7 @@ description: Choose between resolution switching and art direction. Includes a r
 category: 'Design and Development'
 readingTime: 3
 image: responsive-images-mobile-art-direction-editorial.webp
-imageAlt: "Editorial illustration for How to Choose Mobile Image Crops Using Picture, Srcset and Sizes"
+imageAlt: 'Editorial illustration for How to Choose Mobile Image Crops Using Picture, Srcset and Sizes'
 draft: false
 ---
 

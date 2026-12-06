@@ -5,7 +5,7 @@ description: Decide whether a single campaign page, a small business website or 
 category: 'Website Planning'
 readingTime: 3
 image: landing-page-or-full-website-editorial.webp
-imageAlt: "Editorial illustration for Do I Need a Landing Page or a Full Business Website?"
+imageAlt: 'Editorial illustration for Do I Need a Landing Page or a Full Business Website?'
 draft: false
 ---
 

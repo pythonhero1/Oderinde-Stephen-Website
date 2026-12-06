@@ -5,7 +5,7 @@ description: A website budget gets easier to manage once you distinguish keeping
 category: 'Website Planning'
 readingTime: 1
 image: how-to-set-a-website-budget-for-year-two-editorial.webp
-imageAlt: "Editorial illustration for How to Set a Website Budget for Year Two"
+imageAlt: 'Editorial illustration for How to Set a Website Budget for Year Two'
 draft: false
 ---
 

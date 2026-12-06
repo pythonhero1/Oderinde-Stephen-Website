@@ -5,7 +5,7 @@ description: Find where Shopify shoppers leave, test delivery and payment issues
 category: 'E-commerce'
 readingTime: 6
 image: shopify-checkout-abandonment-audit-editorial.webp
-imageAlt: "Editorial illustration for Shopify Checkout Abandonment: How to Find the Drop-Off"
+imageAlt: 'Editorial illustration for Shopify Checkout Abandonment: How to Find the Drop-Off'
 draft: false
 ---
 

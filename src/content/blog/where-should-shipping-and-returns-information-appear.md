@@ -5,7 +5,7 @@ description: Put the shortest accurate delivery and returns information beside t
 category: 'E-commerce'
 readingTime: 1
 image: where-should-shipping-and-returns-information-appear-editorial.webp
-imageAlt: "Editorial illustration for Where Should Shipping and Returns Information Appear?"
+imageAlt: 'Editorial illustration for Where Should Shipping and Returns Information Appear?'
 draft: false
 ---
 

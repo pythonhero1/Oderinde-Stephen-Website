@@ -5,7 +5,7 @@ description: Assign owners for branch hours, prices, case studies and campaign u
 category: 'Agency and Freelance'
 readingTime: 3
 image: enterprise-website-content-approval-workflow-editorial.webp
-imageAlt: "Editorial illustration for How to Set Up Website Content Ownership and Approvals Across Teams"
+imageAlt: 'Editorial illustration for How to Set Up Website Content Ownership and Approvals Across Teams'
 draft: false
 ---
 

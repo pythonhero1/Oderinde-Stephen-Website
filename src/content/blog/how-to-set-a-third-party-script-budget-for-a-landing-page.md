@@ -5,7 +5,7 @@ description: Start a script budget by listing the services a landing page loads 
 category: 'Design and Development'
 readingTime: 1
 image: how-to-set-a-third-party-script-budget-for-a-landing-page-editorial.webp
-imageAlt: "Editorial illustration for How to Set a Third-Party Script Budget for a Landing Page"
+imageAlt: 'Editorial illustration for How to Set a Third-Party Script Budget for a Landing Page'
 draft: false
 ---
 

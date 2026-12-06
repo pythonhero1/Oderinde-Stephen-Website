@@ -5,7 +5,7 @@ description: Define the decision before asking suppliers to compete. Agree the g
 category: 'Business Systems'
 readingTime: 1
 image: how-to-build-a-website-procurement-scorecard-editorial.webp
-imageAlt: "Editorial illustration for How to Build a Website Procurement Scorecard"
+imageAlt: 'Editorial illustration for How to Build a Website Procurement Scorecard'
 draft: false
 ---
 

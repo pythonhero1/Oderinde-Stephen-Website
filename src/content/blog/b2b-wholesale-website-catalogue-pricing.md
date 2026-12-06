@@ -5,7 +5,7 @@ description: Map trade accounts, location-specific catalogues, carton quantities
 category: 'Business Systems'
 readingTime: 3
 image: b2b-wholesale-website-catalogue-pricing-editorial.webp
-imageAlt: "Editorial illustration for How to Set Up a B2B Website for Trade Pricing and Wholesale Orders"
+imageAlt: 'Editorial illustration for How to Set Up a B2B Website for Trade Pricing and Wholesale Orders'
 draft: false
 ---
 
@@ -34,7 +34,7 @@ Agree how mixed baskets, volume breaks, back orders and taxes are represented fo
 
 <figure class="insight-example">
   <img src="/images/insight-examples/b2b-wholesale-website-catalogue-pricing.avif" alt="A wholesale product example shows price basis, pack size and minimum order together." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. A wholesale product example shows price basis, pack size and minimum order together.</figcaption>
+  <figcaption>A wholesale product example shows price basis, pack size and minimum order together.</figcaption>
 </figure>
 
 ## Decide whether to share a storefront

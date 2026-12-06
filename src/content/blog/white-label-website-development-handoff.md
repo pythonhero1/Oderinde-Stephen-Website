@@ -5,7 +5,7 @@ description: Define client communication, design authority, tests, staging acces
 category: 'Agency and Freelance'
 readingTime: 3
 image: white-label-website-development-handoff-editorial.webp
-imageAlt: "Editorial illustration for How to Hand Off a White-Label Website Build Without Losing Client Context"
+imageAlt: 'Editorial illustration for How to Hand Off a White-Label Website Build Without Losing Client Context'
 draft: false
 ---
 

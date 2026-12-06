@@ -376,7 +376,6 @@ export const page = {
               .join('') +
             slab(122, 182, 302, 152, 12, { paint: 'f', d: 3, shadow: 's2' }) +
             text(136, 204, 11, 'Enquiries over time', { w: 700 }) +
-            pill(340, 192, 'Illustrative', { bg: '#fff6dd', c: '#9a6400', size: 8.5 }) +
             chart(138, 218, 270, 100, [0.15, 0.22, 0.2, 0.36, 0.34, 0.52, 0.6, 0.72, 0.86], {
               delay: 't3',
             }),

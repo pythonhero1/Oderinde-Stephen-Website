@@ -5,7 +5,7 @@ description: Pair English and German pages, plan missing translations and test a
 category: 'Business Systems'
 readingTime: 3
 image: bilingual-website-language-switcher-hreflang-editorial.webp
-imageAlt: "Editorial illustration for How Should English and German Pages Connect on a Bilingual Website?"
+imageAlt: 'Editorial illustration for How Should English and German Pages Connect on a Bilingual Website?'
 draft: false
 ---
 

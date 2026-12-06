@@ -5,7 +5,7 @@ description: 'Use this website redesign checklist to identify problems with mobi
 category: 'Website Redesign'
 readingTime: 9
 image: website-redesign-checklist-signs-your-business-site-needs-an-update-editorial.webp
-imageAlt: "Editorial illustration for Website Redesign Checklist: 12 Signs Your Business Site Needs an Update"
+imageAlt: 'Editorial illustration for Website Redesign Checklist: 12 Signs Your Business Site Needs an Update'
 updated: '2026-11-15'
 draft: false
 ---

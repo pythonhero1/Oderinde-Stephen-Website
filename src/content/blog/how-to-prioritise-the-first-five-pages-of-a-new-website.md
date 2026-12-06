@@ -5,7 +5,7 @@ description: Choose the first pages by the decisions a visitor needs to make. Ra
 category: 'Website Planning'
 readingTime: 1
 image: how-to-prioritise-the-first-five-pages-of-a-new-website-editorial.webp
-imageAlt: "Editorial illustration for How to Prioritise the First Five Pages of a New Website"
+imageAlt: 'Editorial illustration for How to Prioritise the First Five Pages of a New Website'
 draft: false
 ---
 

@@ -5,7 +5,7 @@ description: Run a fair CMS trial with your own editors. Compare publishing a ch
 category: 'Website Planning'
 readingTime: 3
 image: test-a-cms-before-you-buy-editorial.webp
-imageAlt: "Editorial illustration for How Can My Team Test a CMS Before Choosing a Website Platform?"
+imageAlt: 'Editorial illustration for How Can My Team Test a CMS Before Choosing a Website Platform?'
 draft: false
 ---
 

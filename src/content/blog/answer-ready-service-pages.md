@@ -5,7 +5,7 @@ description: Turn a real buyer question into a clear service-page answer with sc
 category: 'SEO and AI Search'
 readingTime: 6
 image: answer-ready-service-pages-editorial.webp
-imageAlt: "Editorial illustration for How to Write a Service Page That Answers Buyer Questions"
+imageAlt: 'Editorial illustration for How to Write a Service Page That Answers Buyer Questions'
 draft: false
 ---
 

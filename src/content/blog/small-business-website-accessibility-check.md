@@ -5,7 +5,7 @@ description: 'Use a short keyboard and mobile walkthrough to find barriers in na
 category: 'Design and Development'
 readingTime: 2
 image: small-business-website-accessibility-check-editorial.webp
-imageAlt: "Editorial illustration for How Can I Run a First Accessibility Check on My Business Website?"
+imageAlt: 'Editorial illustration for How Can I Run a First Accessibility Check on My Business Website?'
 updated: '2026-12-06'
 draft: false
 ---
@@ -25,7 +25,7 @@ Choose a page where an important task begins. Use the keyboard to reach the main
 | Form recovery       | Can an invalid entry be found and fixed?                      |
 
 <div class="ia-tool ia-issue" role="group" aria-labelledby="ia-issue-title">
-<p class="ia-tool__title" id="ia-issue-title">Sample issue report (fictional)</p>
+<p class="ia-tool__title" id="ia-issue-title">Sample issue report</p>
 <ol class="ia-issue__track" aria-label="Status"><li class="is-done">Reported</li><li class="is-done">Fixed</li><li class="is-done">Retested</li></ol>
 <dl class="ia-issue__fields">
 <div><dt>Page</dt><dd>Mobile menu, Services submenu</dd></div>

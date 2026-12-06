@@ -5,7 +5,7 @@ description: Inventory pages around content families, such as service details, b
 category: 'Business Systems'
 readingTime: 1
 image: how-to-audit-website-content-across-multiple-brands-editorial.webp
-imageAlt: "Editorial illustration for How to Audit Website Content Across Multiple Brands"
+imageAlt: 'Editorial illustration for How to Audit Website Content Across Multiple Brands'
 draft: false
 ---
 

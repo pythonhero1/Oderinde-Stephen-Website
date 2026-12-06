@@ -391,7 +391,6 @@ export const hero = {
           'd1 up t4',
           slab(26, 204, 180, 146, 16, { paint: 'f', d: 5 }) +
             text(42, 226, 10.5, 'Enquiries', { w: 750 }) +
-            pill(132, 214, 'Illustrative', { bg: '#fff6dd', c: '#9a6400', size: 7.5 }) +
             chart(42, 248, 148, 80, [0.1, 0.2, 0.18, 0.4, 0.5, 0.48, 0.75, 0.9], { delay: 't5' }),
         ) +
         g(

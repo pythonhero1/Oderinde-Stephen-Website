@@ -5,7 +5,7 @@ description: 'Rehearse restoring files and the database in a test environment, t
 category: 'Website Maintenance'
 readingTime: 3
 image: wordpress-backup-restore-rehearsal-editorial.webp
-imageAlt: "Editorial illustration for How Do I Know My WordPress Backup Can Actually Be Restored?"
+imageAlt: 'Editorial illustration for How Do I Know My WordPress Backup Can Actually Be Restored?'
 updated: '2026-12-06'
 draft: false
 ---

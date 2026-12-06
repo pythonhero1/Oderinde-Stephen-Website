@@ -5,7 +5,7 @@ description: Model a colour appointment, processing time and chair use. Test the
 category: 'Industry Websites'
 readingTime: 3
 image: salon-online-booking-processing-time-editorial.webp
-imageAlt: "Editorial illustration for How to Set Up Salon Booking Around Staff, Chairs and Processing Time"
+imageAlt: 'Editorial illustration for How to Set Up Salon Booking Around Staff, Chairs and Processing Time'
 draft: false
 ---
 
@@ -28,7 +28,7 @@ Square documents processing time as a distinct appointment feature. Other system
 
 <figure class="insight-example">
   <img src="/images/insight-examples/salon-online-booking-processing-time.avif" alt="A booking calendar example distinguishes processing time from the time the stylist and chair are occupied." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. A booking calendar example distinguishes processing time from the time the stylist and chair are occupied.</figcaption>
+  <figcaption>A booking calendar example distinguishes processing time from the time the stylist and chair are occupied.</figcaption>
 </figure>
 
 ## Write the service choices for a new client

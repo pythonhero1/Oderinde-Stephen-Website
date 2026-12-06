@@ -5,7 +5,7 @@ description: A focused improvement makes sense when the current platform can sti
 category: 'Website Planning'
 readingTime: 1
 image: can-i-improve-my-website-without-rebuilding-it-editorial.webp
-imageAlt: "Editorial illustration for Can I Improve My Website Without Rebuilding It?"
+imageAlt: 'Editorial illustration for Can I Improve My Website Without Rebuilding It?'
 draft: false
 ---
 

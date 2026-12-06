@@ -5,7 +5,7 @@ description: Test navigation labels by asking people where they would go to comp
 category: 'Design and Development'
 readingTime: 1
 image: how-to-test-navigation-labels-before-designing-menus-editorial.webp
-imageAlt: "Editorial illustration for How to Test Navigation Labels Before Designing Menus"
+imageAlt: 'Editorial illustration for How to Test Navigation Labels Before Designing Menus'
 draft: false
 ---
 

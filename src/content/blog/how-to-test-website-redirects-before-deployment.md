@@ -5,7 +5,7 @@ description: Automate a small set of representative redirect checks so a theme o
 category: 'Design and Development'
 readingTime: 1
 image: how-to-test-website-redirects-before-deployment-editorial.webp
-imageAlt: "Editorial illustration for How to Test Website Redirects Before Deployment"
+imageAlt: 'Editorial illustration for How to Test Website Redirects Before Deployment'
 draft: false
 ---
 

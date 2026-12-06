@@ -5,7 +5,7 @@ description: Replace vague staging feedback with a task, observation, decision o
 category: 'Agency and Freelance'
 readingTime: 3
 image: collect-actionable-website-design-feedback-editorial.webp
-imageAlt: "Editorial illustration for How to Collect Website Design Feedback a Developer Can Act On"
+imageAlt: 'Editorial illustration for How to Collect Website Design Feedback a Developer Can Act On'
 draft: false
 ---
 

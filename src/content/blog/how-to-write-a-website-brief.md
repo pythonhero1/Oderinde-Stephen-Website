@@ -5,7 +5,7 @@ description: Use a worked brief for an accounting firm to define the audience, s
 category: 'Website Planning'
 readingTime: 3
 image: how-to-write-a-website-brief-editorial.webp
-imageAlt: "Editorial illustration for How to Write a Website Brief That Gets Comparable Quotes"
+imageAlt: 'Editorial illustration for How to Write a Website Brief That Gets Comparable Quotes'
 draft: false
 ---
 

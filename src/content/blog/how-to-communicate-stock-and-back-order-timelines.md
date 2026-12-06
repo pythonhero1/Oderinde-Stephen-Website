@@ -5,7 +5,7 @@ description: Stock messages should describe what a customer can do now and what 
 category: 'E-commerce'
 readingTime: 1
 image: how-to-communicate-stock-and-back-order-timelines-editorial.webp
-imageAlt: "Editorial illustration for How to Communicate Stock and Back-Order Timelines"
+imageAlt: 'Editorial illustration for How to Communicate Stock and Back-Order Timelines'
 draft: false
 ---
 
@@ -17,7 +17,7 @@ For an illustrative shop, an in-stock lamp can ship following the normal schedul
 
 <figure class="insight-example">
   <img src="/images/insight-examples/how-to-communicate-stock-and-back-order-timelines.avif" alt="Each lamp variant has its own fulfilment status, so the buyer can see the consequence of selecting a different finish." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. Each lamp variant has its own fulfilment status, so the buyer can see the consequence of selecting a different finish.</figcaption>
+  <figcaption>Each lamp variant has its own fulfilment status, so the buyer can see the consequence of selecting a different finish.</figcaption>
 </figure>
 
 ## Test the customer promise end to end

@@ -5,7 +5,7 @@ description: Property filters should help someone explain why a listing matches.
 category: 'Industry Websites'
 readingTime: 1
 image: how-to-design-property-filters-buyers-can-understand-editorial.webp
-imageAlt: "Editorial illustration for How to Design Property Filters Buyers Can Understand"
+imageAlt: 'Editorial illustration for How to Design Property Filters Buyers Can Understand'
 draft: false
 ---
 
@@ -21,7 +21,7 @@ Show selected criteria and let people remove one without losing the rest. When s
 
 <figure class="insight-example">
   <img src="/images/insight-examples/how-to-design-property-filters-buyers-can-understand.avif" alt="A property-search example keeps the selected district, floor area and pricing basis visible together." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. A property-search example keeps the selected district, floor area and pricing basis visible together.</figcaption>
+  <figcaption>A property-search example keeps the selected district, floor area and pricing basis visible together.</figcaption>
 </figure>
 
 ## Should every data field become a filter?
