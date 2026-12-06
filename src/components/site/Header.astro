@@ -2,6 +2,7 @@
 import site from '../../config/site.json';
 import ResponsiveImage from '../content/ResponsiveImage.astro';
 import SitePreferences from './SitePreferences.astro';
+import TopicMarquee from '../premium/TopicMarquee.astro';
 import { mainMenu } from '../../data/navigation';
 
 const path = Astro.url.pathname;
@@ -103,18 +104,10 @@ const isActive = (item: (typeof mainMenu)[number]) =>
                       {item.chips && (
                         <div class="nx-mega-chips">
                           <p class="nx-panel-title">{item.chips.title}</p>
-                          <ul>
-                            {item.chips.links.map((link) => (
-                              <li>
-                                <a
-                                  href={link.href}
-                                  aria-current={isCurrent(link.href) ? 'page' : undefined}
-                                >
-                                  {link.label}
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
+                          <TopicMarquee
+                            rows={[item.chips.links.map((link) => link.label)]}
+                            label={item.chips.title}
+                          />
                           <a class="nx-mega-more" href={item.chips.href}>
                             All platform guides →
                           </a>

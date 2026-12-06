@@ -1,7 +1,11 @@
 ---
-// Two rows of capability chips drifting in opposite directions. Each chip links to the page that
-// covers it. The second copy of each row is hidden from assistive technology and the keyboard, so
+// Rows of capability chips drifting in alternating directions: services, search and systems, then
+// the platform guides. Each chip links to the page that covers it. The second copy of each row is hidden from assistive technology and the keyboard, so
 // every item is read and focused once.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { platformGuideLinks, platformGuides } from '../../data/platforms';
+
 interface Props {
   rows?: string[][];
   label?: string;
@@ -28,6 +32,7 @@ const {
       'Analytics dashboards',
       'Website care plans',
     ],
+    platformGuideLinks.map((link) => link.label),
   ],
   label = 'What I work on',
 } = Astro.props;
@@ -61,7 +66,27 @@ const links: Record<string, string> = {
   Migrations: '/website-migration/',
   'Speed fixes': '/website-performance/',
   'Care plans': '/website-maintenance/',
+  ...Object.fromEntries(platformGuideLinks.map((link) => [link.label, link.href])),
 };
+// Platform chips show the platform's logo, served small so the chip keeps its size.
+const images = import.meta.glob<ImageMetadata>('../../assets/images/*', {
+  eager: true,
+  import: 'default',
+});
+const logos: Record<string, string> = Object.fromEntries(
+  await Promise.all(
+    platformGuides.map(async (guide) => [
+      guide.name,
+      (
+        await getImage({
+          src: images[`../../assets/images/${guide.icon}`],
+          width: 48,
+          format: 'webp',
+        })
+      ).src,
+    ]),
+  ),
+);
 const icons = [
   'M3 8h10M8 3v10',
   'M3 11 6.5 7.5 9 10l4-5',
@@ -77,16 +102,28 @@ const icons = [
         <li aria-hidden={index >= row.length ? 'true' : undefined}>
           {links[item] ? (
             <a href={links[item]} tabindex={index >= row.length ? -1 : undefined}>
-              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                <path
-                  d={icons[(index + rowIndex) % icons.length]}
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+              {logos[item] ? (
+                <img
+                  class="pm-marquee__logo"
+                  src={logos[item]}
+                  alt=""
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                  decoding="async"
                 />
-              </svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d={icons[(index + rowIndex) % icons.length]}
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              )}
               {item}
             </a>
           ) : (
