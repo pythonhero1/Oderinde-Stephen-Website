@@ -2,6 +2,7 @@
 // Stephen's portrait card. The photo is a transparent cut-out (prepared by scripts/portrait.mjs),
 // so the frame draws its own light studio set: a soft backdrop and grid, a brand disc behind the
 // shoulders that the head rises over, and a floor the lower body fades into.
+import site from '../../config/site.json';
 import ResponsiveImage from '../content/ResponsiveImage.astro';
 
 interface Props {
@@ -14,6 +15,22 @@ const {
   priority = false,
   compact = false,
 } = Astro.props;
+// Profiles, each as a small brand-coloured button: [name, link, colour, icon].
+const profiles = [
+  [
+    'LinkedIn',
+    site.linkedin,
+    '#0a66c2',
+    'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56z',
+  ],
+  [
+    'Upwork',
+    site.upwork,
+    '#14a800',
+    'M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z',
+  ],
+  ['Fiverr', site.fiverr, '#1dbf73', ''],
+];
 ---
 
 <figure class:list={['pm-portrait', { 'is-compact': compact }]}>
@@ -28,8 +45,32 @@ const {
     />
   </div>
   <figcaption class="pm-portrait__plate">
-    <b>Oderinde Stephen</b>
-    <span>Website designer &amp; developer</span>
+    <span class="pm-portrait__who">
+      <b>Oderinde Stephen</b>
+      <span>Websites and systems built to bring in enquiries</span>
+    </span>
+    <span class="pm-portrait__links">
+      {profiles.map(([name, href, colour, icon]) => (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener me"
+          aria-label={`Oderinde Stephen on ${name} (opens in a new tab)`}
+          title={name}
+          style={`--c:${colour}`}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {icon ? (
+              <path d={icon} />
+            ) : (
+              <text x="12" y="17.5" text-anchor="middle" font-size="16" font-weight="800">
+                fi
+              </text>
+            )}
+          </svg>
+        </a>
+      ))}
+    </span>
   </figcaption>
   {!compact && (
     <ul class="pm-portrait__chips" aria-label="At a glance">
