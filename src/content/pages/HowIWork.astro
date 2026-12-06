@@ -1,9 +1,14 @@
 ---
-// How a project runs: the five-step scroll story plus what the client brings and receives.
+// How a project runs: the interactive flywheel, a step-by-step breakdown of what happens, what you
+// do and what you receive, the working promises, what I need from you, the walkthrough video and
+// process questions (also published as FAQPage data).
 import PageHero from '../../components/premium/PageHero.astro';
-import ProcessScroll from '../../components/premium/ProcessScroll.astro';
+import ProcessFlywheel from '../../components/premium/ProcessFlywheel.astro';
 import VideoSlot from '../../components/premium/VideoSlot.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
+import { processFaqs, processSteps } from '../../data/how-i-work';
+import howCss from '../../styles/sections/how-i-work.css?url';
 
 const needs = [
   [
@@ -17,21 +22,67 @@ const needs = [
   ['Your feedback', 'Clear, timely feedback at each review keeps the project on schedule.'],
 ];
 const promises = [
-  ['A written quote', 'Scope, price and schedule agreed before any work begins.'],
-  ['A private preview link', 'Watch the website grow and comment before anything goes live.'],
-  ['Direct contact', 'You speak with the person doing the work, never a hand-off.'],
-  ['Handover & training', 'Notes and a walkthrough so you can update the site yourself.'],
+  [
+    'A written quote',
+    'Scope, price and schedule agreed before any work begins.',
+    'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
+  ],
+  [
+    'A private preview link',
+    'Watch the website grow and comment before anything goes live.',
+    'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  ],
+  [
+    'Direct contact',
+    'You speak with the person doing the work, never a hand-off.',
+    'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  ],
+  [
+    'Handover & training',
+    'Notes and a walkthrough so you can update the site yourself.',
+    'M4 5h11v14H4zM15 9l5-3v12l-5-3',
+  ],
+  [
+    'Calls around your time zone',
+    'Video calls are arranged at a time that works where you are.',
+    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+  ],
+  [
+    'Written updates',
+    'Progress, decisions and next steps are confirmed in writing, so nothing gets lost.',
+    'M3 6h18v12H3zM3 7l9 6 9-6',
+  ],
 ];
 ---
 
-<div class="rx">
+<link rel="stylesheet" href={howCss} />
+
+<div class="rx how-page">
   <PageHero
     eyebrow="HOW I WORK"
     title="A clear path from idea"
     highlight="to a live website."
     lead="Five steps, each with something you can see and approve. You always know what is happening, what comes next and what you will receive."
-    art="growth"
-  />
+  >
+    <div class="hw-tracker pm-dark" slot="media" data-theme-artwork aria-hidden="true">
+      <span class="hw-tracker__glow"></span>
+      <p class="hw-tracker__label">Your project</p>
+      <div class="hw-tracker__bar">
+        <i></i>
+      </div>
+      <ol>
+        {processSteps.map((step, index) => (
+          <li class:list={{ 'is-done': index < 2, 'is-now': index === 2 }} style={`--d:${index}`}>
+            <b>{index < 2 ? '✓' : index + 1}</b>
+            <span>
+              {step.name}
+              <small>{index === 2 ? 'Preview link ready' : step.receive}</small>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </PageHero>
 
   <section class="rx-section rx-cloud" aria-labelledby="steps-title">
     <div class="rx-wrap">
@@ -42,13 +93,64 @@ const promises = [
             Discover, plan, build, <span class="pm-grad">launch and grow.</span>
           </h2>
         </div>
-        <p>Scroll through each step to see what happens and what you receive at the end of it.</p>
+        <p>
+          The wheel turns through each step. Pick one to see what happens and what you receive, or
+          press play for a walkthrough.
+        </p>
       </div>
-      <ProcessScroll />
+      <ProcessFlywheel />
     </div>
   </section>
 
-  <section class="rx-section" aria-labelledby="promise-title">
+  <section class="rx-section" aria-labelledby="detail-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">STEP BY STEP</p>
+          <h2 id="detail-title">
+            Each step, <span class="pm-grad">in detail.</span>
+          </h2>
+        </div>
+        <p>What happens, what I need from you, and exactly what you receive before moving on.</p>
+      </div>
+      <ol class="hw-steps">
+        {processSteps.map((step, index) => (
+          <li class="hw-step rx-reveal" id={`step-${index + 1}`}>
+            <span class="hw-step__no">{String(index + 1).padStart(2, '0')}</span>
+            <div class="hw-step__body">
+              <h3>{step.name}</h3>
+              <p class="hw-step__summary">{step.summary}</p>
+              <div class="hw-step__cols">
+                <div>
+                  <p class="hw-step__head">What happens</p>
+                  <ul>
+                    {step.happens.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p class="hw-step__head">What you do</p>
+                  <ul>
+                    {step.you.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="hw-step__get">
+                  <p class="hw-step__head">You receive</p>
+                  <p>{step.receive}</p>
+                  {step.link && <a href={step.link[1]}>{step.link[0]} →</a>}
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" aria-labelledby="promise-title">
     <div class="rx-wrap">
       <div class="pm-split-head">
         <div>
@@ -59,13 +161,17 @@ const promises = [
         </div>
         <p>The same working basics, whether it is a one-page site or a full online store.</p>
       </div>
-      <div class="pm-bento">
-        {promises.map(([title, text], index) => (
+      <div class="hw-promises">
+        {promises.map(([title, text, icon], index) => (
           <article
-            class:list={['pm-tile is-6', index === 0 ? 'pm-dark' : 'pm-card']}
+            class:list={['hw-promise rx-reveal', { 'pm-dark': index === 0 }]}
             data-theme-artwork={index === 0 ? '' : undefined}
           >
-            <span class="pm-num">{String(index + 1).padStart(2, '0')}</span>
+            <span class="hw-promise__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={icon}></path>
+              </svg>
+            </span>
             <h3>{title}</h3>
             <p>{text}</p>
           </article>
@@ -74,35 +180,54 @@ const promises = [
     </div>
   </section>
 
-  <section class="rx-section rx-cloud" aria-labelledby="needs-title">
-    <div class="rx-wrap">
-      <div class="pm-split-head">
-        <div>
-          <p class="rx-eyebrow">WHAT I NEED FROM YOU</p>
-          <h2 id="needs-title">
-            Good projects are <span class="pm-grad">teamwork.</span>
-          </h2>
-        </div>
-        <p>Three things from your side keep everything moving.</p>
+  <section class="rx-section" aria-labelledby="needs-title">
+    <div class="rx-wrap hw-needs">
+      <div>
+        <p class="rx-eyebrow">WHAT I NEED FROM YOU</p>
+        <h2 id="needs-title">
+          Good projects are <span class="pm-grad">teamwork.</span>
+        </h2>
+        <p class="rx-lead">Three things from your side keep everything moving.</p>
+        <a class="rx-btn" href="/website-checklist/">
+          Check your website first
+        </a>
       </div>
-      <ol class="pm-proof" style="list-style:none">
+      <ol class="hw-needs__list">
         {needs.map(([title, text], index) => (
-          <li>
-            <span class="pm-num">{String(index + 1).padStart(2, '0')}</span>
-            <b style="font-size:1.35rem;margin-top:8px">{title}</b>
-            <span>{text}</span>
+          <li class="rx-reveal">
+            <b>{index + 1}</b>
+            <span>
+              <strong>{title}</strong>
+              {text}
+            </span>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="rx-section" aria-label="Project walkthrough video">
+  <section
+    class="rx-section rx-cloud"
+    id="walkthrough"
+    aria-label="Project walkthrough video"
+    style="scroll-margin-top:100px"
+  >
     <div class="rx-wrap">
       <VideoSlot
         title="Walkthrough: from first call to live website"
         text="A short screen-recorded tour of a real project, from the brief to launch day."
         chips={['Brief', 'Design', 'Build', 'Launch']}
+      />
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="how-faq-title">
+    <div class="rx-wrap">
+      <FaqBlock
+        faqs={processFaqs}
+        id="how-faq"
+        title="Questions about the process."
+        intro="Timelines, content, changes, ownership and what happens after launch."
       />
     </div>
   </section>

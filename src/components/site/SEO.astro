@@ -8,6 +8,7 @@ import { servicePages } from '../../data/service-pages';
 import { faqsFor, serviceSeo } from '../../data/service-seo';
 import { contactFaqs } from '../../data/contact';
 import { solutionFaqs } from '../../data/solutions';
+import { processFaqs } from '../../data/how-i-work';
 import { platformGuides } from '../../data/platforms';
 import { sameAs } from '../../data/reviews';
 import { locations, locationPath } from '../../data/locations';
@@ -169,6 +170,7 @@ if (page.path === 'faq') extra.push(faqPage(faqGroups.flatMap(([, faqs]) => faqs
 if (page.path === 'white-label-website-development') extra.push(faqPage(agencyFaqs));
 if (page.path === 'contact') extra.push(faqPage(contactFaqs));
 if (page.path === 'business-website-solutions') extra.push(faqPage(solutionFaqs));
+if (page.path === 'how-i-work') extra.push(faqPage(processFaqs));
 const serviceData = page.type === 'service' ? servicePages[page.path] : undefined;
 if (serviceData) {
   extra.push({

@@ -1758,6 +1758,291 @@ export const compactServices: CompactService[] = [
     cta: 'Need a Better Elementor or Divi Website?',
     projects: ['baumgaertner', 'bauhelden', 'agentur', 'born'],
   },
+  {
+    path: 'seo-ready-websites',
+    label: 'SEO-ready website structure',
+    short: 'Pages, headings, URLs and links that search engines can read.',
+    group: 'websites',
+    title: 'Websites Built So Search Engines',
+    accent: 'Understand Every Page.',
+    intro:
+      'Search engines can only show what they understand. I plan and build your site with one clear topic per page, logical headings, clean URLs, internal links and the technical basics in place, so your content has a fair chance to be found.',
+    nodes: ['Plan', 'Structure', 'Build', 'Check'],
+    benefits: [
+      'One clear topic per page',
+      'Logical headings and URLs',
+      'Helpful internal links',
+      'Technical basics checked',
+    ],
+    problem: 'Good Services Stay Hidden When the Site Is Hard to Read.',
+    pains: [
+      [
+        'Every service sits on one long page',
+        'When one page tries to cover everything, it is hard for search engines to know what it is about.',
+      ],
+      [
+        'Pages compete with each other',
+        'Similar titles and repeated content make your own pages fight for the same searches.',
+      ],
+      [
+        'Important pages are hard to reach',
+        'Pages with no internal links pointing to them are easy for visitors and crawlers to miss.',
+      ],
+    ],
+    scope: [
+      [
+        'Page and keyword plan',
+        'Map the searches your customers make to the pages that should answer them.',
+        'A page for every important search',
+      ],
+      [
+        'Headings and page structure',
+        'One H1 per page and a clear heading order that matches what the page covers.',
+        'Pages that read clearly',
+      ],
+      [
+        'Clean URLs and redirects',
+        'Short, descriptive addresses, with redirects when old URLs change.',
+        'No lost links',
+      ],
+      [
+        'Internal linking',
+        'Link related services, case studies and articles so visitors and crawlers find them.',
+        'Important pages are easy to reach',
+      ],
+      [
+        'Titles and meta descriptions',
+        'A unique, accurate title and description written for each page.',
+        'Better-looking search results',
+      ],
+      [
+        'Technical basics',
+        'Sitemap, robots rules, canonical tags, image alt text and mobile checks.',
+        'A site crawlers can read',
+      ],
+    ],
+    fitTitle: 'A Strong Structure Comes Before Any SEO Campaign.',
+    fitCopy: [
+      'Content, links and reputation all matter for search, but they work best on a site that is already easy to read. Structure is the part that is built into the website itself.',
+      'No one can promise rankings. What I can promise is a site that gives your content a fair chance.',
+    ],
+    fit: [
+      'You are planning a new website',
+      'Your services are not showing in search',
+      'Your site has grown without a plan',
+      'You want to start SEO or content work',
+    ],
+    faqs: [
+      [
+        'Will this get me to the top of Google?',
+        'No one can honestly promise that. Rankings depend on competition, content and reputation too. A clear structure removes the technical reasons a page might be overlooked.',
+      ],
+      [
+        'Is this the same as an SEO campaign?',
+        'No. This is the foundation built into the site. Ongoing content, link building and reporting are separate work, which you can do yourself or with a specialist.',
+      ],
+      [
+        'Can you fix the structure of my current site?',
+        'Yes. I review the existing pages, headings, URLs and links, then fix the issues that matter most, with redirects where addresses change.',
+      ],
+      [
+        'Does this work on WordPress, Shopify and Wix?',
+        'Yes. Each platform handles some settings differently, but the same principles apply.',
+      ],
+    ],
+    cta: 'Want a Website Search Engines Can Understand?',
+    projects: ['baumgaertner', 'born', 'bauhelden'],
+  },
+  {
+    path: 'answer-ready-content',
+    label: 'Answer-ready content',
+    short: 'Clear answers that search results and AI assistants can quote.',
+    group: 'websites',
+    title: 'Content That Answers Questions',
+    accent: 'Clearly and Directly.',
+    intro:
+      'People now ask questions in search engines and AI assistants and expect a direct answer. I write and structure your service pages and FAQs so each question gets a short, clear answer first, followed by the detail.',
+    nodes: ['Questions', 'Answers', 'Structure', 'Review'],
+    benefits: [
+      'Answer first, detail after',
+      'Real customer questions',
+      'FAQ sections that help',
+      'Plain, quotable wording',
+    ],
+    problem: 'Long Pages Can Still Leave the Real Question Unanswered.',
+    pains: [
+      [
+        'The answer is buried',
+        'Visitors and assistants have to read several paragraphs before finding what they asked.',
+      ],
+      [
+        'Pages talk about you, not their question',
+        'Content that only describes the business misses the questions people actually type.',
+      ],
+      [
+        'FAQs are vague or missing',
+        'Short, generic answers do not help customers decide, and give search tools nothing to use.',
+      ],
+    ],
+    scope: [
+      [
+        'Question research',
+        'Collect the questions customers ask you, your competitors and search engines.',
+        'A list of real questions',
+      ],
+      [
+        'Answer-first sections',
+        'Start each section with a direct one or two sentence answer, then explain.',
+        'Answers people find quickly',
+      ],
+      [
+        'Useful FAQs',
+        'Write specific FAQs for each service, with honest answers about cost, time and fit.',
+        'Fewer repeated questions',
+      ],
+      [
+        'Definitions and comparisons',
+        'Explain key terms and compare options in plain language.',
+        'Content people can quote',
+      ],
+      [
+        'Matching structured data',
+        'Mark up FAQs and services so the page and its data say the same thing.',
+        'Machine-readable answers',
+      ],
+      [
+        'Author and date signals',
+        'Show who wrote and reviewed each page and when it was updated.',
+        'More trustworthy content',
+      ],
+    ],
+    fitTitle: 'Write for the Question, Not the Algorithm.',
+    fitCopy: [
+      'Clear answers help human visitors first. The same clarity makes your pages easier for search engines and AI assistants to understand and quote.',
+      'No one controls what an assistant shows, so I focus on what you can control: accurate, well-structured, helpful content.',
+    ],
+    fit: [
+      'Customers ask you the same questions',
+      'Your service pages feel vague',
+      'You want to appear in AI answers',
+      'Your FAQ page needs a rewrite',
+    ],
+    faqs: [
+      [
+        'What is answer-ready content?',
+        'Content that puts a direct, accurate answer to a real question at the start of a section, with supporting detail after it. It helps visitors, search results and AI assistants alike.',
+      ],
+      [
+        'Can you guarantee my site appears in AI answers?',
+        'No. No one controls which sources an assistant uses. Clear, accurate and well-structured content gives your pages the best chance.',
+      ],
+      [
+        'Do you write the content or do I?',
+        'Either. I can write it from your input, or edit and structure the content you provide.',
+      ],
+      [
+        'Is this different from normal copywriting?',
+        'It shares the same goal, clear writing, but adds question research, answer-first structure and matching structured data.',
+      ],
+    ],
+    cta: 'Ready to Answer Your Customers’ Questions Clearly?',
+    projects: ['born', 'baumgaertner', 'samuel'],
+  },
+  {
+    path: 'structured-data',
+    label: 'Structured data (schema markup)',
+    short: 'Schema markup that describes your business, services and FAQs.',
+    group: 'websites',
+    title: 'Structured Data That Describes',
+    accent: 'Your Business Accurately.',
+    intro:
+      'Structured data is a small block of code that tells search engines exactly what a page is about: your business, services, prices, FAQs, articles or products. I add schema markup that matches what is on the page and test it, so it stays valid.',
+    nodes: ['Audit', 'Map', 'Add', 'Test'],
+    benefits: [
+      'JSON-LD schema markup',
+      'Matches visible content',
+      'Tested and valid',
+      'Business, service and FAQ types',
+    ],
+    problem: 'Search Engines Guess When a Page Does Not Describe Itself.',
+    pains: [
+      [
+        'There is no structured data',
+        'Without it, search engines have to work out your business details and services on their own.',
+      ],
+      [
+        'Plugins added conflicting markup',
+        'Several tools adding their own schema can create duplicates and errors.',
+      ],
+      [
+        'The markup does not match the page',
+        'Schema that describes things not shown on the page can be ignored or flagged.',
+      ],
+    ],
+    scope: [
+      [
+        'Schema audit',
+        'Test the current markup and list errors, warnings and duplicates.',
+        'A clear starting point',
+      ],
+      [
+        'Business and website',
+        'Organization or LocalBusiness, WebSite and contact details in one connected graph.',
+        'A consistent business identity',
+      ],
+      [
+        'Services and offers',
+        'Describe each service and its starting price where you publish one.',
+        'Services clearly described',
+      ],
+      [
+        'FAQs, articles and breadcrumbs',
+        'Mark up FAQs, blog posts and page paths that already appear on the page.',
+        'Richer page descriptions',
+      ],
+      [
+        'Products and reviews',
+        'Product data for stores, and genuine reviews only where the rules allow.',
+        'Accurate product details',
+      ],
+      [
+        'Testing and monitoring',
+        'Validate with Google’s tools and check Search Console after launch.',
+        'Markup that stays valid',
+      ],
+    ],
+    fitTitle: 'Accurate Markup Beats More Markup.',
+    fitCopy: [
+      'Structured data helps search engines understand a page. It does not guarantee rich results, and adding misleading markup can do harm.',
+      'I only add types that match real content on your pages, and keep them consistent across the site.',
+    ],
+    fit: [
+      'Your site has no schema markup',
+      'Search Console shows schema errors',
+      'You have FAQs, services or products',
+      'You are rebuilding or migrating the site',
+    ],
+    faqs: [
+      [
+        'What is structured data?',
+        'Structured data, or schema markup, is code in a standard format (usually JSON-LD) that describes a page’s content to search engines, such as a business, service, FAQ, article or product.',
+      ],
+      [
+        'Will structured data give me star ratings in Google?',
+        'Not guaranteed. Google decides when to show rich results, and review stars are only allowed in specific cases. I add markup that follows the guidelines.',
+      ],
+      [
+        'Do I need a plugin for it?',
+        'Not always. Some platforms add basic markup, but custom JSON-LD is often cleaner and more accurate.',
+      ],
+      [
+        'Can you fix errors from my SEO plugin?',
+        'Yes. I find which tool creates each block, remove duplicates and keep one consistent version.',
+      ],
+    ],
+    cta: 'Want Search Engines to Read Your Business Correctly?',
+    projects: ['pipePatch', 'baumgaertner', 'born'],
+  },
 ];
 
 const processes: Record<ServiceGroup, Triple[]> = {

@@ -1,0 +1,74 @@
+---
+// Homepage proof row: four facts, each saying what it means for the visitor and linking to the
+// evidence behind it. Every number comes from the site's own data, never from a guess.
+import proofCss from '../../styles/sections/proof.css?url';
+import { projects } from '../../data/featured-work';
+import { platformGuides } from '../../data/platforms';
+
+const facts = [
+  {
+    value: String(projects.length),
+    label: 'Detailed case studies',
+    meaning:
+      'Real projects with the brief, the work and what the client said. Judge the work before you spend anything.',
+    link: ['Read the case studies', '/case-studies/'],
+    icon: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5',
+  },
+  {
+    value: String(platformGuides.length),
+    label: 'Platforms and tools',
+    meaning:
+      'WordPress, Shopify, Wix, Framer and more. You get the platform that fits your business, not the only one I know.',
+    link: ['Compare the platforms', '/platforms/'],
+    icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  },
+  {
+    value: 'DE · EN',
+    label: 'Bilingual websites live',
+    meaning:
+      'German and English sites already delivered, so multilingual projects and international audiences are familiar ground.',
+    link: ['See a bilingual project', '/case-study/born-accelerators-case-study-website/'],
+    icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z',
+  },
+  {
+    value: '1',
+    label: 'Person, start to finish',
+    meaning:
+      'The person on your first call designs, builds and launches your site. No hand-offs, no account managers.',
+    link: ['Meet Stephen', '/about/'],
+    icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  },
+];
+---
+
+<link rel="stylesheet" href={proofCss} />
+
+<div class="pf">
+  <div class="pf-head">
+    <p class="rx-eyebrow">WHY CLIENTS TRUST THE PROCESS</p>
+    <h2 id="proof-title">
+      Proof, <span class="pm-grad">not promises.</span>
+    </h2>
+    <p>Four facts you can check for yourself. Each one links to the evidence.</p>
+  </div>
+  <ul class="pf-grid">
+    {facts.map((fact, index) => (
+      <li class="pf-card" style={`--d:${index}`}>
+        <a href={fact.link[1]}>
+          <span class="pf-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d={fact.icon}></path>
+            </svg>
+          </span>
+          <b class="pf-value">{fact.value}</b>
+          <span class="pf-label">{fact.label}</span>
+          <span class="pf-meaning">{fact.meaning}</span>
+          <span class="pf-link">
+            {fact.link[0]}
+            <i aria-hidden="true">→</i>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

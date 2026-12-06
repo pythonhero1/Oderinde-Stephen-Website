@@ -7,9 +7,13 @@ const inGroup = (group: ServiceLink['group']): NavLink[] =>
     .filter((item) => item.group === group)
     .map((item) => ({ label: item.label, href: item.href, note: item.description }));
 
+const searchPaths = ['/seo-ready-websites/', '/answer-ready-content/', '/structured-data/'];
+export const searchLinks: NavLink[] = inGroup('websites').filter((link) =>
+  searchPaths.includes(link.href),
+);
 export const websiteLinks: NavLink[] = [
   { label: 'Business website development', href: '/business-website-development/' },
-  ...inGroup('websites'),
+  ...inGroup('websites').filter((link) => !searchPaths.includes(link.href)),
   {
     label: 'White-label for agencies',
     href: '/white-label-website-development/',
@@ -87,6 +91,7 @@ export const mainMenu: MenuItem[] = [
       { title: 'Websites', links: websiteLinks },
       { title: 'Business systems', links: systemLinks },
       { title: 'Platform development', links: platformLinks },
+      { title: 'Search & AI readiness', links: searchLinks },
     ],
     chips: {
       title: 'Platform guides',
