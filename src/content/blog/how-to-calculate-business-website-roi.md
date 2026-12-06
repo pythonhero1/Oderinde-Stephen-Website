@@ -5,7 +5,7 @@ description: 'Compare website costs with attributable contribution using a worke
 category: 'Website Strategy'
 readingTime: 2
 image: how-to-calculate-business-website-roi-editorial.webp
-imageAlt: "Editorial illustration for How Can I Calculate the ROI of My Business Website?"
+imageAlt: 'Editorial illustration for How Can I Calculate the ROI of My Business Website?'
 updated: '2026-12-06'
 draft: false
 ---
@@ -21,11 +21,11 @@ Suppose a fictional installation business earns five incremental projects from w
 | Contribution from five projects           |  £4,000 |
 | Website and maintenance investment        |  £3,000 |
 | Net contribution after website investment |  £1,000 |
-| Illustrative ROI                          |   33.3% |
+| ROI                                       |   33.3% |
 
 <div class="ia-tool ia-roi" role="group" aria-labelledby="ia-roi-title">
 <p class="ia-tool__title" id="ia-roi-title">Try it: change the number of incremental sales</p>
-<p class="ia-tool__hint">Fictional example: £800 contribution per job, £3,000 website and maintenance investment.</p>
+<p class="ia-tool__hint">Example figures: £800 contribution per job, £3,000 website and maintenance investment.</p>
 <div class="ia-seg" role="radiogroup" aria-label="Incremental projects">
 <label><input type="radio" name="ia-roi" value="2" />2 jobs</label>
 <label><input type="radio" name="ia-roi" value="3" />3 jobs</label>

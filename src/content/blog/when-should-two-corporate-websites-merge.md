@@ -5,7 +5,7 @@ description: Consider merging when two websites serve closely related audiences 
 category: 'Business Systems'
 readingTime: 1
 image: when-should-two-corporate-websites-merge-editorial.webp
-imageAlt: "Editorial illustration for When Should Two Corporate Websites Merge?"
+imageAlt: 'Editorial illustration for When Should Two Corporate Websites Merge?'
 draft: false
 ---
 

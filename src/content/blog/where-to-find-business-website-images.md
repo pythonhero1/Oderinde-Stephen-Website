@@ -5,7 +5,7 @@ description: Choose original photos, licensed stock or openly licensed assets by
 category: 'Website Planning'
 readingTime: 3
 image: where-to-find-business-website-images-editorial.webp
-imageAlt: "Editorial illustration for Where Can I Find Images I Can Use on My Business Website?"
+imageAlt: 'Editorial illustration for Where Can I Find Images I Can Use on My Business Website?'
 draft: false
 ---
 

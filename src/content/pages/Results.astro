@@ -52,7 +52,10 @@ const results = [
       </div>
     </div>
   </section>
-  <section class="rx-section">
+  <section class="rx-section" aria-labelledby="results-list-title">
+    <h2 id="results-list-title" class="visually-hidden">
+      Results by project
+    </h2>
     <div class="rx-wrap rx-grid rx-cols-2">
       {results.map(([project, result]) => (
         <article class="rx-card rx-story">

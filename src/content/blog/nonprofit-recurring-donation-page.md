@@ -5,7 +5,7 @@ description: Help donors check the amount, frequency and receipt. Map the recurr
 category: 'Industry Websites'
 readingTime: 3
 image: nonprofit-recurring-donation-page-editorial.webp
-imageAlt: "Editorial illustration for How to Design a Donation Page for One-Time and Monthly Giving"
+imageAlt: 'Editorial illustration for How to Design a Donation Page for One-Time and Monthly Giving'
 draft: false
 ---
 
@@ -25,7 +25,7 @@ Where you use suggested amounts, leave space for a custom amount. Tie an example
 
 <figure class="insight-example">
   <img src="/images/insight-examples/nonprofit-recurring-donation-page.avif" alt="The example makes the recurring amount clear in the frequency choice, the summary and the next action." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. The example makes the recurring amount clear in the frequency choice, the summary and the next action.</figcaption>
+  <figcaption>The example makes the recurring amount clear in the frequency choice, the summary and the next action.</figcaption>
 </figure>
 
 ## Give repeat donors a way to manage the relationship

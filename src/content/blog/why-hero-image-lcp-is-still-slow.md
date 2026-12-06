@@ -5,7 +5,7 @@ description: Read a four-part LCP timing example, distinguish discovery delay fr
 category: 'Design and Development'
 readingTime: 3
 image: why-hero-image-lcp-is-still-slow-editorial.webp
-imageAlt: "Editorial illustration for Why Is My Hero Image Still Slow After Compression? A Worked LCP Diagnosis"
+imageAlt: 'Editorial illustration for Why Is My Hero Image Still Slow After Compression? A Worked LCP Diagnosis'
 draft: false
 ---
 

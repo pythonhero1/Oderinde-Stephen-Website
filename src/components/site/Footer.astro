@@ -46,9 +46,9 @@ const technology: [string, string][] = [
 ];
 const socials = [
   ['LinkedIn', site.linkedin, 'Black-and-Blue-linkedin-social-media-icon.avif'],
-  ['Instagram', '', 'Black-and-blue-instagram-social-media-icon.avif'],
-  ['X', '', 'Black-and-blue-x-twitter-social-media-icon.avif'],
-  ['GitHub', '', 'Black-and-blue-github-social-media-icon.avif'],
+  ['Instagram', site.instagram, 'Black-and-blue-instagram-social-media-icon.avif'],
+  ['X', site.x, 'Black-and-blue-x-twitter-social-media-icon.avif'],
+  ['GitHub', site.github, 'Black-and-blue-github-social-media-icon.avif'],
 ];
 ---
 
@@ -121,17 +121,13 @@ const socials = [
 
     <div class="nx-footer-row">
       <div class="nx-socials">
-        {socials.map(([name, href, source]) =>
-          href ? (
+        {socials
+          .filter(([, href]) => href)
+          .map(([name, href, source]) => (
             <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
               <ResponsiveImage source={source} width="1254" height="1254" sizes="96px" />
             </a>
-          ) : (
-            <span>
-              <ResponsiveImage source={source} alt={name} width="1254" height="1254" sizes="96px" />
-            </span>
-          ),
-        )}
+          ))}
       </div>
       <ul class="nx-footer-inline">
         <li>

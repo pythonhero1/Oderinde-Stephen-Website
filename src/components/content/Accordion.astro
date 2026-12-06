@@ -7,11 +7,11 @@ const { class: className, ...attributes } = Astro.props;
   {...attributes}
   data-accordion
 >
-  <h5 class="accordion-title">
+  <h3 class="accordion-title">
     <button type="button" class="accordion-trigger" aria-expanded="false">
       <slot name="title" />
     </button>
-  </h5>
+  </h3>
   <div class="accordion-content clearfix flex-block" hidden>
     <slot />
   </div>

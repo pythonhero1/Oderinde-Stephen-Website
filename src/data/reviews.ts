@@ -66,6 +66,9 @@ export const sameAs = [
   site.linkedin,
   site.upwork,
   site.fiverr,
+  site.instagram,
+  site.x,
+  site.github,
   'https://www.trustpilot.com/review/oderindestephen.com',
   'https://clutch.co/profile/oderinde-stephen',
 ];

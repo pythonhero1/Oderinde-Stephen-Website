@@ -5,7 +5,7 @@ description: Test whether selected dates, occupancy, room and rate survive the h
 category: 'Industry Websites'
 readingTime: 3
 image: hotel-direct-booking-website-handoff-editorial.webp
-imageAlt: "Editorial illustration for How to Improve Direct Hotel Bookings Across Your Website and Booking Engine"
+imageAlt: 'Editorial illustration for How to Improve Direct Hotel Bookings Across Your Website and Booking Engine'
 draft: false
 ---
 

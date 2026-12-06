@@ -5,7 +5,7 @@ description: Use a practical transfer, rebuild or replace worksheet for layouts,
 category: 'Business Systems'
 readingTime: 4
 image: what-moves-wix-to-wordpress-editorial.webp
-imageAlt: "Editorial illustration for What Can I Move from Wix to WordPress, and What Must Be Rebuilt?"
+imageAlt: 'Editorial illustration for What Can I Move from Wix to WordPress, and What Must Be Rebuilt?'
 draft: false
 ---
 

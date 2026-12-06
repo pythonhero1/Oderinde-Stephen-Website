@@ -5,7 +5,7 @@ description: Classify zero-result queries, distinguish a missing product from a 
 category: 'Design and Development'
 readingTime: 3
 image: fix-website-search-no-results-editorial.webp
-imageAlt: "Editorial illustration for How Can I Fix No-Results Searches on an Ecommerce Website?"
+imageAlt: 'Editorial illustration for How Can I Fix No-Results Searches on an Ecommerce Website?'
 draft: false
 ---
 
@@ -32,7 +32,7 @@ For the replacement-cover shopper, “We do not currently list replacement cover
 
 <figure class="insight-example">
   <img src="/images/insight-examples/fix-website-search-no-results.avif" alt="A shop search example offers to remove one filter while keeping the original search and colour choice." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. A shop search example offers to remove one filter while keeping the original search and colour choice.</figcaption>
+  <figcaption>A shop search example offers to remove one filter while keeping the original search and colour choice.</figcaption>
 </figure>
 
 ## Build a small relevance test set

@@ -5,7 +5,7 @@ description: Specify content limits, missing assets, keyboard focus and responsi
 category: 'Agency and Freelance'
 readingTime: 3
 image: figma-developer-handoff-component-states-editorial.webp
-imageAlt: "Editorial illustration for How to Hand Off Figma Components So Developers Can Build Every State"
+imageAlt: 'Editorial illustration for How to Hand Off Figma Components So Developers Can Build Every State'
 draft: false
 ---
 

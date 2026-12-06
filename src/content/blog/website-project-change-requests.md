@@ -5,7 +5,7 @@ description: Separate a defect from a new feature, document the effect on delive
 category: 'Agency and Freelance'
 readingTime: 3
 image: website-project-change-requests-editorial.webp
-imageAlt: "Editorial illustration for How to Handle a Website Change Request Without Losing Scope or Trust"
+imageAlt: 'Editorial illustration for How to Handle a Website Change Request Without Losing Scope or Trust'
 draft: false
 ---
 

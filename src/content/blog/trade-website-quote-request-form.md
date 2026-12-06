@@ -5,7 +5,7 @@ description: Use job type, coverage, optional photos and a clear follow-up promi
 category: 'Industry Websites'
 readingTime: 4
 image: trade-website-quote-request-form-editorial.webp
-imageAlt: "Editorial illustration for How to Build a Quote Request Form for a Trades Business"
+imageAlt: 'Editorial illustration for How to Build a Quote Request Form for a Trades Business'
 draft: false
 ---
 
@@ -28,7 +28,7 @@ Use the language customers use. Someone may understand “a tap leaks when turne
 
 <figure class="insight-example">
   <img src="/images/insight-examples/trade-website-quote-request-form.avif" alt="A trade enquiry example separates the job type and location from optional photos that help the estimator." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. A trade enquiry example separates the job type and location from optional photos that help the estimator.</figcaption>
+  <figcaption>A trade enquiry example separates the job type and location from optional photos that help the estimator.</figcaption>
 </figure>
 
 ## Explain what a photo is for

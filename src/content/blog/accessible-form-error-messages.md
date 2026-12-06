@@ -5,7 +5,7 @@ description: Write clear field-level corrections, preserve valid inputs and test
 category: 'Design and Development'
 readingTime: 3
 image: accessible-form-error-messages-editorial.webp
-imageAlt: "Editorial illustration for How to Write Accessible Form Errors That Help People Finish"
+imageAlt: 'Editorial illustration for How to Write Accessible Form Errors That Help People Finish'
 draft: false
 ---
 
@@ -32,7 +32,7 @@ For a long form, an error summary near the top can link directly to each invalid
 
 <figure class="insight-example">
   <img src="/images/insight-examples/accessible-form-error-messages.avif" alt="The email correction appears directly below the field while the rest of the enquiry stays filled in." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. The email correction appears directly below the field while the rest of the enquiry stays filled in.</figcaption>
+  <figcaption>The email correction appears directly below the field while the rest of the enquiry stays filled in.</figcaption>
 </figure>
 
 ## Try the recovery path with realistic data

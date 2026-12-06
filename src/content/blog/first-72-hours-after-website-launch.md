@@ -5,7 +5,7 @@ description: 'Run a post-launch check for forms, redirects, indexing and custome
 category: 'Website Delivery'
 readingTime: 3
 image: first-72-hours-after-website-launch-editorial.webp
-imageAlt: "Editorial illustration for What Should I Check in the First 72 Hours After a Website Redesign?"
+imageAlt: 'Editorial illustration for What Should I Check in the First 72 Hours After a Website Redesign?'
 updated: '2026-12-06'
 draft: false
 ---

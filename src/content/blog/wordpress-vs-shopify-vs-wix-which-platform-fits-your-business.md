@@ -5,7 +5,7 @@ description: 'Compare WordPress, Shopify and Wix by business model, ownership, e
 category: 'Platform Guide'
 readingTime: 11
 image: wordpress-vs-shopify-vs-wix-which-platform-fits-your-business-editorial.webp
-imageAlt: "Editorial illustration for WordPress vs Shopify vs Wix: Which Platform Fits Your Business?"
+imageAlt: 'Editorial illustration for WordPress vs Shopify vs Wix: Which Platform Fits Your Business?'
 updated: '2026-11-16'
 draft: false
 ---

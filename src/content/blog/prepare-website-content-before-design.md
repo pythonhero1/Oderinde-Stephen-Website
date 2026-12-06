@@ -5,7 +5,7 @@ description: Turn sales questions, service records and customer examples into a 
 category: 'Website Planning'
 readingTime: 3
 image: prepare-website-content-before-design-editorial.webp
-imageAlt: "Editorial illustration for How to Prepare Website Content When Nobody Has Written the Copy"
+imageAlt: 'Editorial illustration for How to Prepare Website Content When Nobody Has Written the Copy'
 draft: false
 ---
 

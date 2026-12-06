@@ -5,7 +5,7 @@ description: Improve category navigation by testing where customers expect to fi
 category: 'E-commerce'
 readingTime: 1
 image: how-to-improve-category-navigation-in-a-large-catalogue-editorial.webp
-imageAlt: "Editorial illustration for How to Improve Category Navigation in a Large Catalogue"
+imageAlt: 'Editorial illustration for How to Improve Category Navigation in a Large Catalogue'
 draft: false
 ---
 

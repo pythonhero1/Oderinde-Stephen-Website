@@ -5,7 +5,7 @@ description: Track accepted form enquiries in GA4, test duplicate submissions, a
 category: 'Analytics and Automation'
 readingTime: 6
 image: ga4-form-submission-tracking-editorial.webp
-imageAlt: "Editorial illustration for How to Track Form Submissions and Real Leads in GA4"
+imageAlt: 'Editorial illustration for How to Track Form Submissions and Real Leads in GA4'
 draft: false
 ---
 

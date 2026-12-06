@@ -5,7 +5,7 @@ description: 'Use Search Console page, query and device breakdowns to diagnose f
 category: 'SEO and Analytics'
 readingTime: 2
 image: why-search-console-impressions-up-clicks-down-editorial.webp
-imageAlt: "Editorial illustration for Why Are Google Search Impressions Up but Clicks Down?"
+imageAlt: 'Editorial illustration for Why Are Google Search Impressions Up but Clicks Down?'
 updated: '2026-12-06'
 draft: false
 ---
@@ -23,7 +23,7 @@ Consider this fictional comparison. Each row describes a defined group of querie
 | Total                          |                   4,000 / 330 |                  6,000 / 309 |
 
 <div class="ia-tool ia-gsc" role="group" aria-labelledby="ia-gsc-title">
-<p class="ia-tool__title" id="ia-gsc-title">Switch between the fictional query groups</p>
+<p class="ia-tool__title" id="ia-gsc-title">Switch between the example query groups</p>
 <div class="ia-seg" role="radiogroup" aria-label="Query group">
 <label><input type="radio" name="ia-gsc" value="total" checked />Total</label>
 <label><input type="radio" name="ia-gsc" value="name" />Business name</label>

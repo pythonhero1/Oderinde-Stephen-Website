@@ -5,7 +5,7 @@ description: 'Organise product specifications, variants, availability and delive
 category: 'E-commerce'
 readingTime: 3
 image: ecommerce-product-page-specification-checklist-editorial.webp
-imageAlt: "Editorial illustration for What Information Should an Ecommerce Product Page Include?"
+imageAlt: 'Editorial illustration for What Information Should an Ecommerce Product Page Include?'
 updated: '2026-12-06'
 draft: false
 ---
@@ -25,12 +25,12 @@ List the reasons a customer might buy the wrong item. For a filter, check model 
 | Can I return it?        | Applicable terms and link to full policy            |
 
 <div class="ia-tool ia-pack" role="group" aria-labelledby="ia-pack-title">
-<p class="ia-tool__title" id="ia-pack-title">Fictional product: choose a pack size</p>
+<p class="ia-tool__title" id="ia-pack-title">Example product: choose a pack size</p>
 <div class="ia-pack__card">
 <div class="ia-pack__pic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="ia-pack__info">
 <p class="ia-pack__name">Replacement water filter</p>
-<p class="ia-pack__fit"><b>Fits:</b> models FX-200 and FX-210 (fictional). <b>Not for:</b> FX-200 Mini.</p>
+<p class="ia-pack__fit"><b>Fits:</b> models FX-200 and FX-210. <b>Not for:</b> FX-200 Mini.</p>
 <div class="ia-seg" role="radiogroup" aria-label="Pack size">
 <label><input type="radio" name="ia-pack" value="2" checked />Pack of 2</label>
 <label><input type="radio" name="ia-pack" value="6" />Pack of 6</label>

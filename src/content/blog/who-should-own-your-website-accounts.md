@@ -5,7 +5,7 @@ description: The business should have authorised control of the accounts it depe
 category: 'Website Planning'
 readingTime: 1
 image: who-should-own-your-website-accounts-editorial.webp
-imageAlt: "Editorial illustration for Who Should Own Your Website Accounts?"
+imageAlt: 'Editorial illustration for Who Should Own Your Website Accounts?'
 draft: false
 ---
 

@@ -5,7 +5,7 @@ description: Audit animations by purpose, build a static fallback and test menus
 category: 'Design and Development'
 readingTime: 3
 image: accessible-motion-design-reduced-motion-editorial.webp
-imageAlt: "Editorial illustration for How to Add Website Motion That Respects Reduced-Motion Preferences"
+imageAlt: 'Editorial illustration for How to Add Website Motion That Respects Reduced-Motion Preferences'
 draft: false
 ---
 

@@ -5,7 +5,7 @@ description: Plan a manufacturing request-for-quotation page around revision, qu
 category: 'Industry Websites'
 readingTime: 4
 image: manufacturing-rfq-website-form-editorial.webp
-imageAlt: "Editorial illustration for How to Build a Manufacturing RFQ Page Buyers and Estimators Can Use"
+imageAlt: 'Editorial illustration for How to Build a Manufacturing RFQ Page Buyers and Estimators Can Use'
 draft: false
 ---
 

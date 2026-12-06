@@ -5,7 +5,7 @@ description: Preserve row and column meaning, choose when horizontal scrolling i
 category: 'Design and Development'
 readingTime: 3
 image: responsive-mobile-comparison-tables-editorial.webp
-imageAlt: "Editorial illustration for How to Design Comparison Tables That Still Work on Mobile"
+imageAlt: 'Editorial illustration for How to Design Comparison Tables That Still Work on Mobile'
 draft: false
 ---
 
@@ -37,7 +37,7 @@ Another approach is to let users select two plans for comparison while preservin
 
 <figure class="insight-example">
   <img src="/images/insight-examples/responsive-mobile-comparison-tables.avif" alt="This narrow-screen comparison keeps plan names next to their values so the reader can compare the same feature across plans." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. This narrow-screen comparison keeps plan names next to their values so the reader can compare the same feature across plans.</figcaption>
+  <figcaption>This narrow-screen comparison keeps plan names next to their values so the reader can compare the same feature across plans.</figcaption>
 </figure>
 
 ## How do I test the result?

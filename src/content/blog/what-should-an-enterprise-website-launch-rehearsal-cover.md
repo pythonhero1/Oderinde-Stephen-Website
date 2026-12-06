@@ -5,7 +5,7 @@ description: An enterprise launch rehearsal should test the people, decisions an
 category: 'Business Systems'
 readingTime: 1
 image: what-should-an-enterprise-website-launch-rehearsal-cover-editorial.webp
-imageAlt: "Editorial illustration for What Should an Enterprise Website Launch Rehearsal Cover?"
+imageAlt: 'Editorial illustration for What Should an Enterprise Website Launch Rehearsal Cover?'
 draft: false
 ---
 

@@ -5,7 +5,7 @@ description: Compare learner progress, recurring access and cancellation rules. 
 category: 'Business Systems'
 readingTime: 3
 image: course-website-or-membership-editorial.webp
-imageAlt: "Editorial illustration for Should I Build an Online Course Website or a Membership Site?"
+imageAlt: 'Editorial illustration for Should I Build an Online Course Website or a Membership Site?'
 draft: false
 ---
 

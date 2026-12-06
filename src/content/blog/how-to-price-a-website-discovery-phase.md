@@ -5,7 +5,7 @@ description: Price discovery around a clear decision, the investigation needed a
 category: 'Agency and Freelance'
 readingTime: 1
 image: how-to-price-a-website-discovery-phase-editorial.webp
-imageAlt: "Editorial illustration for How to Price a Website Discovery Phase"
+imageAlt: 'Editorial illustration for How to Price a Website Discovery Phase'
 draft: false
 ---
 

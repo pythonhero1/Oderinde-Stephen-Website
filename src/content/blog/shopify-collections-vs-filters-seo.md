@@ -5,7 +5,7 @@ description: Decide when a Shopify collection deserves a search landing page, wh
 category: 'E-commerce SEO'
 readingTime: 6
 image: shopify-collections-vs-filters-seo-editorial.webp
-imageAlt: "Editorial illustration for Shopify Collections vs Filters: Which Pages Should Rank?"
+imageAlt: 'Editorial illustration for Shopify Collections vs Filters: Which Pages Should Rank?'
 draft: false
 ---
 

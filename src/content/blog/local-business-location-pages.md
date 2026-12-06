@@ -40,7 +40,7 @@ For a larger group, add an owner and next review date to each branch record. Ask
 
 <figure class="insight-example">
   <img src="/images/insight-examples/local-business-location-pages.avif" alt="An example branch page keeps opening hours, access directions and the local booking action together." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. An example branch page keeps opening hours, access directions and the local booking action together.</figcaption>
+  <figcaption>An example branch page keeps opening hours, access directions and the local booking action together.</figcaption>
 </figure>
 
 ## What should you measure?

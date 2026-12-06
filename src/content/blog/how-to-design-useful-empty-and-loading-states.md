@@ -5,7 +5,7 @@ description: Design the state a visitor reaches when there is no result, data is
 category: 'Design and Development'
 readingTime: 1
 image: how-to-design-useful-empty-and-loading-states-editorial.webp
-imageAlt: "Editorial illustration for How to Design Useful Empty and Loading States"
+imageAlt: 'Editorial illustration for How to Design Useful Empty and Loading States'
 draft: false
 ---
 
@@ -17,7 +17,7 @@ While a calendar loads, retain the chosen location and dates. If there are no ap
 
 <figure class="insight-example">
   <img src="/images/insight-examples/how-to-design-useful-empty-and-loading-states.avif" alt="An empty booking state keeps the chosen service and branch while offering the next available day." width="720" height="500" loading="lazy" decoding="async" />
-  <figcaption>Illustrative interface. An empty booking state keeps the chosen service and branch while offering the next available day.</figcaption>
+  <figcaption>An empty booking state keeps the chosen service and branch while offering the next available day.</figcaption>
 </figure>
 
 ## Put states into the component handoff

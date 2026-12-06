@@ -5,7 +5,7 @@ description: Find the registrar, DNS provider, hosting and mail accounts, then t
 category: 'Website Planning'
 readingTime: 3
 image: who-controls-my-business-domain-editorial.webp
-imageAlt: "Editorial illustration for Who Controls My Business Domain and Where Can I Check?"
+imageAlt: 'Editorial illustration for Who Controls My Business Domain and Where Can I Check?'
 draft: false
 ---
 

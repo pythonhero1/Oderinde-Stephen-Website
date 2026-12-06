@@ -5,7 +5,7 @@ description: Pilot one approval workflow, define client roles and test file visi
 category: 'Business Systems'
 readingTime: 3
 image: when-to-build-a-client-portal-editorial.webp
-imageAlt: "Editorial illustration for When Should a Business Replace Email Approvals with a Client Portal?"
+imageAlt: 'Editorial illustration for When Should a Business Replace Email Approvals with a Client Portal?'
 draft: false
 ---
 

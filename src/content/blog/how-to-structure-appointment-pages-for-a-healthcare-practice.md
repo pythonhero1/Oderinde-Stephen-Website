@@ -5,7 +5,7 @@ description: An appointment page should tell a patient whom they are contacting,
 category: 'Industry Websites'
 readingTime: 1
 image: how-to-structure-appointment-pages-for-a-healthcare-practice-editorial.webp
-imageAlt: "Editorial illustration for How to Structure Appointment Pages for a Healthcare Practice"
+imageAlt: 'Editorial illustration for How to Structure Appointment Pages for a Healthcare Practice'
 draft: false
 ---
 

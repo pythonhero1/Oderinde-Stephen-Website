@@ -5,7 +5,7 @@ description: A useful architecture enquiry helps the practice determine whether 
 category: 'Industry Websites'
 readingTime: 1
 image: how-to-write-a-project-enquiry-page-for-an-architecture-practice-editorial.webp
-imageAlt: "Editorial illustration for How to Write a Project Enquiry Page for an Architecture Practice"
+imageAlt: 'Editorial illustration for How to Write a Project Enquiry Page for an Architecture Practice'
 draft: false
 ---
 

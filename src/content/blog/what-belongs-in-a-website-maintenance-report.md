@@ -5,7 +5,7 @@ description: A maintenance report should tell the business what changed, what wa
 category: 'Agency and Freelance'
 readingTime: 1
 image: what-belongs-in-a-website-maintenance-report-editorial.webp
-imageAlt: "Editorial illustration for What Belongs in a Website Maintenance Report?"
+imageAlt: 'Editorial illustration for What Belongs in a Website Maintenance Report?'
 draft: false
 ---
 
