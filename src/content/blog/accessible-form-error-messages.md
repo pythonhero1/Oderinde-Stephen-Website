@@ -30,6 +30,11 @@ Give each field a visible label. When validation fails, add descriptive text nex
 
 For a long form, an error summary near the top can link directly to each invalid field. Use a tested focus or announcement strategy that tells the user what happened after submission. Avoid moving focus unpredictably on every keystroke or announcing the same error several times through competing mechanisms. Keep the field instructions available while someone is typing.
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/accessible-form-error-messages.avif" alt="The email correction appears directly below the field while the rest of the enquiry stays filled in." width="720" height="500" loading="lazy" decoding="async" />
+  <figcaption>Illustrative interface. The email correction appears directly below the field while the rest of the enquiry stays filled in.</figcaption>
+</figure>
+
 ## Try the recovery path with realistic data
 
 Enter a valid name, a detailed project brief and an invalid email. Submit with a keyboard. Can you find the problem, change only the email and send the same brief? Repeat with two errors far apart. Ask a screen-reader user or tester to check that the summary, field label and correction are intelligible in sequence.

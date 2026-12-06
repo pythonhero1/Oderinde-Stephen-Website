@@ -42,6 +42,11 @@ List the reasons a customer might buy the wrong item. For a filter, check model 
 <p class="ia-tool__hint">Selecting a pack should update the quantity, availability and picture together. Check that the cart and order record show the same choice.</p>
 </div>
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/ecommerce-product-page-specification-checklist.avif" alt="The Pipe Patch Pro website shows the repair kit alongside labelled close-ups of its components." width="960" height="540" loading="lazy" decoding="async" />
+  <figcaption>Project example from Pipe Patch Pro. The product image identifies physical details that matter before a buyer chooses a kit.</figcaption>
+</figure>
+
 ## Test changes when a buyer selects a variant
 
 Imagine a filter sold in packs of two and six. Selecting six should update the quantity basis, price and availability consistently. If a photograph shows two but the heading now describes six, clarify which image is representative. Start a new session on a phone and test the unavailable combination. Check the cart and order record as well as the product page.

@@ -23,6 +23,11 @@ Design a nonprofit donation page so a donor can identify the organisation, under
 
 Where you use suggested amounts, leave space for a custom amount. Tie an example amount to an outcome only if the organisation can substantiate it and explain how funds may be used. A simple statement of what a programme funds is more trustworthy than a precise impact claim built from guesswork.
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/nonprofit-recurring-donation-page.avif" alt="The example makes the recurring amount clear in the frequency choice, the summary and the next action." width="720" height="500" loading="lazy" decoding="async" />
+  <figcaption>Illustrative interface. The example makes the recurring amount clear in the frequency choice, the summary and the next action.</figcaption>
+</figure>
+
 ## Give repeat donors a way to manage the relationship
 
 Recurring giving introduces tasks beyond the first payment. Someone may need to update payment details, change an amount, obtain a receipt or stop future donations. Write those journeys down before choosing a provider. Check which actions a donor can complete personally and which the nonprofit handles. Where support is required, identify who receives the request and how they find the relevant record. Give's donation product is one example to evaluate for recurring giving. Verify the available donor-management and payment features of the plan under consideration. [Give donation platform overview](https://www.liquidweb.com/software/give/)

@@ -26,6 +26,11 @@ Take an illustrative 90-minute colour treatment. Application takes 25 minutes, d
 
 Square documents processing time as a distinct appointment feature. Other systems expose different rules and plan options. Verify how the provider treats those gaps and staff availability in your setup before offering overlapping bookings. [Square processing-time documentation](https://squareup.com/help/us/en/article/6756-add-gap-times-to-your-square-appointments-services)
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/salon-online-booking-processing-time.avif" alt="A booking calendar example distinguishes processing time from the time the stylist and chair are occupied." width="720" height="500" loading="lazy" decoding="async" />
+  <figcaption>Illustrative interface. A booking calendar example distinguishes processing time from the time the stylist and chair are occupied.</figcaption>
+</figure>
+
 ## Write the service choices for a new client
 
 A person may know they want “roots refreshed” and have no idea which stylist category or technical code to select. Use plain names, show the expected total visit length and add a short explanation of who should book. If a first appointment needs a consultation before a service can be confirmed, build that route into the choices. Avoid treating an unreviewed enquiry as a booked treatment.

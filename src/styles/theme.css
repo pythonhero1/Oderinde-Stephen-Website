@@ -904,6 +904,23 @@ html:not([data-theme='dark']) .rx-hero::after {
   color: var(--tm-ink);
   font-weight: 650;
 }
+.insight-example {
+  margin: clamp(20px, 4vw, 36px) auto;
+  max-width: 60rem;
+}
+.insight-example img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rx-line);
+  border-radius: 14px;
+}
+.insight-example figcaption {
+  margin-top: 8px;
+  color: var(--rx-mute);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
 .insight-article-content.tm-prose table {
   display: block;
   overflow-x: auto;

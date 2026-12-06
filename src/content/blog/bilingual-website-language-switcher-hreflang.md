@@ -36,6 +36,11 @@ The headings may be perfect while the enquiry form, validation messages or recei
 
 On the Agentur Ostwest project, the public case study describes a DE/EN WordPress portfolio with a manageable editing workflow. It illustrates why the team maintaining both languages matters as much as the switcher design. A project story can demonstrate bilingual delivery without promising a search-performance uplift. [Agentur Ostwest bilingual project](/case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio/)
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/bilingual-website-language-switcher-hreflang.avif" alt="A still from the Born Accelerators bilingual website homepage." width="960" height="480" loading="lazy" decoding="async" />
+  <figcaption>Project example from Born Accelerators. Review the navigation and primary action when checking each locale, along with the technical page pairing.</figcaption>
+</figure>
+
 ## What if a page has no translation?
 
 Give the visitor an honest route. Label an English-only resource in the German interface if it is valuable. Avoid pairing an unrelated category or redirecting someone solely on assumed language when they have explicitly selected a version. Before launch, test one complete pair, one missing translation and one pair whose English URL changed. A bilingual release is ready when the customer can keep both their language and their place.

@@ -38,6 +38,11 @@ Show the small piece the reader needs. A labelled crop of the navigation before 
 
 Write your role plainly. A freelancer who designed the component system and handed it to another developer can describe the design and handoff accurately. An agency that inherited a brand identity should credit it. Scope clarity helps a buyer understand exactly what they can hire you to do.
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/freelance-portfolio-case-study-without-metrics.avif" alt="The redesigned Baumgaertner homepage shows the original red branding and a branded security van." width="960" height="480" loading="lazy" decoding="async" />
+  <figcaption>Project example from Einbruchschutz Baumgaertner. The delivered homepage is visible evidence of how the redesign retained the established brand.</figcaption>
+</figure>
+
 ## What if the project is confidential?
 
 Ask what can be shared: a project category, a redrawn diagram, a process description or an anonymised example. If approval is unavailable, create a clearly labelled demonstration project. A short, truthful case study with one verifiable improvement gives a prospective client more to assess than a long account of results nobody can check.

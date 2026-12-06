@@ -38,6 +38,11 @@ Link from a location finder, relevant service pages and the contact page using d
 
 For a larger group, add an owner and next review date to each branch record. Ask local managers to report temporary closures through a defined route. Test whether a temporary exception updates the website, directory and booking availability together. These operational checks are often more valuable than repeatedly adding the city name to the copy.
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/local-business-location-pages.avif" alt="An example branch page keeps opening hours, access directions and the local booking action together." width="720" height="500" loading="lazy" decoding="async" />
+  <figcaption>Illustrative interface. An example branch page keeps opening hours, access directions and the local booking action together.</figcaption>
+</figure>
+
 ## What should you measure?
 
 Look at enquiries and bookings by branch, wrong-branch calls and questions about directions or hours. Use Search Console to examine which page appears for a location query. If people arrive at the right page but repeatedly contact the wrong branch, repair the routing before commissioning more location content.
