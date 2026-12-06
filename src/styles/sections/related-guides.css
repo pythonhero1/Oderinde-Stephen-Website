@@ -1,0 +1,77 @@
+/* ───────── "Related guides" block on service and company pages ───────── */
+.rg {
+  margin-top: 26px;
+  padding: 18px;
+  border: 1px solid rgb(77 107 254 / 16%);
+  border-radius: 20px;
+  background: linear-gradient(140deg, #f4f7ff, #fff 55%, #f6f2ff);
+}
+.rg__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: #2556cc !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.rg__label svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.rg ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rg li {
+  margin: 0;
+  padding: 0;
+}
+.rg li::before {
+  content: none !important;
+}
+.rg a {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgb(25 37 58 / 8%);
+  border-radius: 14px;
+  background: #fff;
+  color: #19253a;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.rg a:hover {
+  border-color: #4d6bfe;
+  transform: translateY(-2px);
+}
+.rg a:focus-visible {
+  outline: 2px solid #4d6bfe;
+  outline-offset: 2px;
+}
+.rg a span {
+  font-weight: 650;
+  line-height: 1.4;
+}
+.rg a small {
+  color: #5b6884;
+  font-size: 12.5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rg a {
+    transition: none;
+  }
+}

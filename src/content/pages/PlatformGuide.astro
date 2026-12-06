@@ -14,6 +14,7 @@ import FaqBlock from '../../components/premium/FaqBlock.astro';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
 import ProjectCards from '../../components/trust/ProjectCards.astro';
 import ServicePricing from '../../components/pricing/ServicePricing.astro';
+import RelatedGuides from '../../components/insights/RelatedGuides.astro';
 
 const slug = Astro.url.pathname.replace(/^\/platforms\/|\/+$/g, '');
 const guide = platformGuides.find((item) => item.slug === slug);
@@ -177,6 +178,7 @@ const art = ['website', 'plan', 'platform', 'rocket'];
           .
         </p>
       </div>
+      <RelatedGuides path={`platforms/${slug}`} />
     </div>
   </section>
 

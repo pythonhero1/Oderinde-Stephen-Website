@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="os9-t os9-d">
+<title id="os9-t">A 90-minute salon appointment</title><desc id="os9-d">A 90-minute salon appointment. Apply: 25 minutes. Process: 35 minutes. Finish: 30 minutes.</desc>
+<metadata>{"interaction": "Highlight the processing segment to explain the stylist and chair constraints. Keep the 25 + 35 + 30 minute text equivalent visible.", "placement": "Enhance the first worked example or table. Keep the textual counterpart visible.", "source": "Original editorial illustration. Values and interface labels are illustrative.", "fallback": "Static SVG and visible article text. Honour prefers-reduced-motion."}</metadata>
+<rect x="0" y="0" width="1200" height="675" rx="0" fill="#f5f8fa" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="11" rx="0" fill="#076b61" stroke="none" stroke-width="2"/>
+<text x="59" y="72" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#076b61">INDUSTRY WEBSITES</text>
+<text x="55" y="153" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="700" fill="#12283f">A 90-minute salon appointment</text>
+<text x="60" y="272" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#076b61">ILLUSTRATIVE TIMELINE</text>
+<text x="60" y="335" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#12283f">90 min total</text>
+<rect x="61" y="376" width="296" height="36" rx="3" fill="#076b61" stroke="none" stroke-width="2"/>
+<circle cx="69" cy="474" r="7" fill="#076b61"/>
+<text x="88" y="482" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Apply</text>
+<text x="88" y="540" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="400" fill="#39536b">25 min</text>
+<rect x="360" y="376" width="416" height="36" rx="3" fill="#417c93" stroke="none" stroke-width="2"/>
+<circle cx="429" cy="474" r="7" fill="#417c93"/>
+<text x="448" y="482" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Process</text>
+<text x="448" y="540" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="400" fill="#39536b">35 min</text>
+<rect x="780" y="376" width="356" height="36" rx="3" fill="#665f91" stroke="none" stroke-width="2"/>
+<circle cx="789" cy="474" r="7" fill="#665f91"/>
+<text x="808" y="482" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Finish</text>
+<text x="808" y="540" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="400" fill="#39536b">30 min</text>
+<path d="M60 601 L1140 601" fill="none" stroke="#bfced7" stroke-width="3" stroke-linecap="round"/>
+<text x="60" y="646" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Oderinde Stephen</text>
+<text x="842" y="646" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#39536b">Website Insights</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="os4-t os4-d">
+<title id="os4-t">Choose an image by its job</title><desc id="os4-d">Choose an image by its job. Show the premises: Commission a real photograph. Set the scene: Check a stock licence. Explain a process: Draw an original diagram.</desc>
+<metadata>{"interaction": "Offer an image-use selector that reveals the appropriate source and rights-record fields. Do not use a real person's photo as an example endorsement.", "placement": "Enhance the first worked example or table. Keep the textual counterpart visible.", "source": "Original editorial illustration. Values and interface labels are illustrative.", "fallback": "Static SVG and visible article text. Honour prefers-reduced-motion."}</metadata>
+<rect x="0" y="0" width="1200" height="675" rx="0" fill="#f5f8fa" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="11" rx="0" fill="#205aa5" stroke="none" stroke-width="2"/>
+<text x="59" y="72" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#205aa5">PLANNING A WEBSITE</text>
+<text x="55" y="153" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="700" fill="#12283f">Choose an image by its job</text>
+<rect x="60" y="245" width="1083" height="76" rx="10" fill="#e3eefb" stroke="none" stroke-width="2"/>
+<rect x="60" y="254" width="6" height="58" rx="3" fill="#205aa5" stroke="none" stroke-width="2"/>
+<text x="88" y="292" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#12283f">Show the premises</text>
+<text x="535" y="291" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="400" fill="#39536b">Commission a real photograph</text>
+<rect x="60" y="341" width="1083" height="76" rx="10" fill="white" stroke="none" stroke-width="2"/>
+<rect x="60" y="350" width="6" height="58" rx="3" fill="#205aa5" stroke="none" stroke-width="2"/>
+<text x="88" y="388" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#12283f">Set the scene</text>
+<text x="535" y="387" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="400" fill="#39536b">Check a stock licence</text>
+<rect x="60" y="437" width="1083" height="76" rx="10" fill="#e3eefb" stroke="none" stroke-width="2"/>
+<rect x="60" y="446" width="6" height="58" rx="3" fill="#205aa5" stroke="none" stroke-width="2"/>
+<text x="88" y="484" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#12283f">Explain a process</text>
+<text x="535" y="483" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="400" fill="#39536b">Draw an original diagram</text>
+<path d="M60 601 L1140 601" fill="none" stroke="#bfced7" stroke-width="3" stroke-linecap="round"/>
+<text x="60" y="646" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Oderinde Stephen</text>
+<text x="842" y="646" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#39536b">Website Insights</text>
+</svg>

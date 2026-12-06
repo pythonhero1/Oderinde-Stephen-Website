@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="os11-t os11-d">
+<title id="os11-t">What must survive a booking handoff?</title><desc id="os11-d">What must survive a booking handoff?. Dates: 14–16 March. Party: Two adults. Booking engine: Same room and rate.</desc>
+<metadata>{"interaction": "Compare prefilled and reset booking states on user request. Use mock room data and no live reservation controls.", "placement": "Enhance the first worked example or table. Keep the textual counterpart visible.", "source": "Original editorial illustration. Values and interface labels are illustrative.", "fallback": "Static SVG and visible article text. Honour prefers-reduced-motion."}</metadata>
+<rect x="0" y="0" width="1200" height="675" rx="0" fill="#f5f8fa" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="11" rx="0" fill="#076b61" stroke="none" stroke-width="2"/>
+<text x="59" y="72" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#076b61">INDUSTRY WEBSITES</text>
+<text x="55" y="153" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="700" fill="#12283f">What must survive a booking</text><text x="55" y="213" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="700" fill="#12283f">handoff?</text>
+<path d="M380 381 L425 381" fill="none" stroke="#076b61" stroke-width="3" stroke-linecap="round"/>
+<path d="M416 371 L425 381" fill="none" stroke="#076b61" stroke-width="3" stroke-linecap="round"/>
+<path d="M416 391 L425 381" fill="none" stroke="#076b61" stroke-width="3" stroke-linecap="round"/>
+<rect x="60" y="267" width="320" height="239" rx="16" fill="white" stroke="#c7d6df" stroke-width="2"/>
+<rect x="61" y="268" width="318" height="12" rx="4" fill="#076b61" stroke="none" stroke-width="2"/>
+<circle cx="97" cy="323" r="8" fill="#076b61"/>
+<text x="86" y="375" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#12283f">Dates</text>
+<text x="86" y="440" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="400" fill="#39536b">14–16 March</text>
+<path d="M750 381 L795 381" fill="none" stroke="#076b61" stroke-width="3" stroke-linecap="round"/>
+<path d="M786 371 L795 381" fill="none" stroke="#076b61" stroke-width="3" stroke-linecap="round"/>
+<path d="M786 391 L795 381" fill="none" stroke="#076b61" stroke-width="3" stroke-linecap="round"/>
+<rect x="430" y="267" width="320" height="239" rx="16" fill="white" stroke="#c7d6df" stroke-width="2"/>
+<rect x="431" y="268" width="318" height="12" rx="4" fill="#076b61" stroke="none" stroke-width="2"/>
+<circle cx="467" cy="323" r="8" fill="#076b61"/>
+<text x="456" y="375" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#12283f">Party</text>
+<text x="456" y="440" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="400" fill="#39536b">Two adults</text>
+<rect x="800" y="267" width="320" height="239" rx="16" fill="white" stroke="#c7d6df" stroke-width="2"/>
+<rect x="801" y="268" width="318" height="12" rx="4" fill="#076b61" stroke="none" stroke-width="2"/>
+<circle cx="837" cy="323" r="8" fill="#076b61"/>
+<text x="826" y="375" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#12283f">Booking engine</text>
+<text x="826" y="440" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="400" fill="#39536b">Same room and rate</text>
+<path d="M60 601 L1140 601" fill="none" stroke="#bfced7" stroke-width="3" stroke-linecap="round"/>
+<text x="60" y="646" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Oderinde Stephen</text>
+<text x="842" y="646" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#39536b">Website Insights</text>
+</svg>

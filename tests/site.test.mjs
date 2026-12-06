@@ -139,7 +139,7 @@ test('Insights publishes a complete card and route for every published article',
       !/^draft: true$/m.test(await readFile(path.join('src/content/blog', file), 'utf8'))
     )
       articles.push(file);
-  assert.equal(articles.length, 12);
+  assert.equal(articles.length, 71);
   assert.equal(
     (insights.match(/class="(?:[^"]*\s)?insight-card(?:\s[^"]*)?"/g) || []).length,
     articles.length,

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="os26-t os26-d">
+<title id="os26-t">Where did 2,400 ms go?</title><desc id="os26-d">Where did 2,400 ms go?. Server response: 600 milliseconds. Discovery delay: 900 milliseconds. Download: 250 milliseconds. Render delay: 650 milliseconds.</desc>
+<metadata>{"interaction": "Select a phase to display the first diagnostic question. The accessible table gives the four illustrative times in milliseconds.", "placement": "Enhance the first worked example or table. Keep the textual counterpart visible.", "source": "Original editorial illustration. Values and interface labels are illustrative.", "fallback": "Static SVG and visible article text. Honour prefers-reduced-motion."}</metadata>
+<rect x="0" y="0" width="1200" height="675" rx="0" fill="#f5f8fa" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="11" rx="0" fill="#78492a" stroke="none" stroke-width="2"/>
+<text x="59" y="72" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#78492a">DESIGN AND DEVELOPMENT</text>
+<text x="55" y="153" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="700" fill="#12283f">Where did 2,400 ms go?</text>
+<text x="60" y="272" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#78492a">ILLUSTRATIVE TIMELINE</text>
+<text x="60" y="335" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#12283f">2,400 ms total</text>
+<rect x="61" y="376" width="267" height="36" rx="3" fill="#78492a" stroke="none" stroke-width="2"/>
+<circle cx="69" cy="474" r="7" fill="#78492a"/>
+<text x="88" y="482" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Server response</text>
+<text x="88" y="540" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="400" fill="#39536b">600 ms</text>
+<rect x="330" y="376" width="401" height="36" rx="3" fill="#417c93" stroke="none" stroke-width="2"/>
+<circle cx="339" cy="474" r="7" fill="#417c93"/>
+<text x="358" y="482" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Discovery delay</text>
+<text x="358" y="540" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="400" fill="#39536b">900 ms</text>
+<rect x="735" y="376" width="109" height="36" rx="3" fill="#665f91" stroke="none" stroke-width="2"/>
+<circle cx="609" cy="474" r="7" fill="#665f91"/>
+<text x="628" y="482" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Download</text>
+<text x="628" y="540" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="400" fill="#39536b">250 ms</text>
+<rect x="847" y="376" width="289" height="36" rx="3" fill="#7f5742" stroke="none" stroke-width="2"/>
+<circle cx="879" cy="474" r="7" fill="#7f5742"/>
+<text x="898" y="482" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Render delay</text>
+<text x="898" y="540" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="400" fill="#39536b">650 ms</text>
+<path d="M60 601 L1140 601" fill="none" stroke="#bfced7" stroke-width="3" stroke-linecap="round"/>
+<text x="60" y="646" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Oderinde Stephen</text>
+<text x="842" y="646" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#39536b">Website Insights</text>
+</svg>

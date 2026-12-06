@@ -141,7 +141,7 @@ const topics = [...new Set(posts.map((post) => post.category))]
   // stays visible and the controls stay hidden.
   const tools = document.querySelector<HTMLElement>('[data-insight-tools]');
   if (tools) {
-    const step = 6;
+    const step = 9;
     const input = tools.querySelector('input')!;
     const buttons = [...tools.querySelectorAll<HTMLButtonElement>('[data-topic]')];
     const status = tools.querySelector('.ix-status')!;

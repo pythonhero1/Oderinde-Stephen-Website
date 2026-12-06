@@ -9,6 +9,7 @@ import FaqBlock from '../../components/premium/FaqBlock.astro';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
 import { agencyFaqs } from '../../data/faqs';
 import proofRowCss from '../../styles/sections/proof-row.css?url';
+import RelatedGuides from '../../components/insights/RelatedGuides.astro';
 
 const handovers = [
   [
@@ -168,6 +169,7 @@ const steps = [
         </div>
       </div>
       <WorkGrid limit={3} />
+      <RelatedGuides path="white-label-website-development" />
     </div>
   </section>
 

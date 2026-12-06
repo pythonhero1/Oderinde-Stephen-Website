@@ -7,6 +7,7 @@ import SectionHead from '../../components/ui/SectionHead.astro';
 import pipePatchPreview from '../../assets/images/pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif';
 import samuelEdmondPreview from '../../assets/images/samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif';
 import baumgaertnerPreview from '../../assets/images/einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif';
+import RelatedGuides from '../../components/insights/RelatedGuides.astro';
 
 type PortfolioProject = {
   title: string;
@@ -445,6 +446,7 @@ const categories = ['All projects', 'Featured', 'Business', 'E-commerce'];
       <p class="rx-center rx-muted" data-portfolio-empty hidden>
         No projects match this filter.
       </p>
+      <RelatedGuides path="portfolio" />
     </div>
   </section>
 

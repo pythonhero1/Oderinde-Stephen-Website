@@ -1,0 +1,44 @@
+---
+// "Related guides" block for an existing page: links to the published insight articles listed
+// for that page in src/data/insight-links.ts. Renders nothing when there are none.
+import { getCollection } from 'astro:content';
+import { guideLinks } from '../../data/insight-links';
+import guidesCss from '../../styles/sections/related-guides.css?url';
+
+interface Props {
+  path: string;
+  class?: string;
+}
+const { path, class: className } = Astro.props;
+const wanted = guideLinks[path.replace(/^\/+|\/+$/g, '')] ?? [];
+const published = await getCollection('blog', ({ data }) => !data.draft);
+const guides = wanted
+  .map((slug) => published.find((entry) => entry.data.slug === slug))
+  .filter((entry) => entry !== undefined);
+---
+
+{guides.length > 0 && (
+  <>
+    <link rel="stylesheet" href={guidesCss} />
+    <aside class:list={['rg', className]} aria-label="Related guides">
+      <p class="rg__label">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M4 3.5h8.5L16 7v9.5H4z M12 3.5V7h4 M7 10.5h6 M7 13.5h4"></path>
+        </svg>
+        Related {guides.length === 1 ? 'guide' : 'guides'}
+      </p>
+      <ul>
+        {guides.map((entry) => (
+          <li>
+            <a href={`/${entry.data.slug}/`}>
+              <span>{entry.data.title}</span>
+              <small>
+                {entry.data.category} · {entry.data.readingTime} min read
+              </small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </>
+)}

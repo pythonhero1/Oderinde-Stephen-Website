@@ -9,6 +9,7 @@ import FaqBlock from '../../components/premium/FaqBlock.astro';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
 import { processFaqs, processSteps } from '../../data/how-i-work';
 import howCss from '../../styles/sections/how-i-work.css?url';
+import RelatedGuides from '../../components/insights/RelatedGuides.astro';
 
 const needs = [
   [
@@ -147,6 +148,7 @@ const promises = [
           </li>
         ))}
       </ol>
+      <RelatedGuides path="how-i-work" />
     </div>
   </section>
 

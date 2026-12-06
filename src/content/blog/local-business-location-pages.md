@@ -1,0 +1,55 @@
+---
+title: How to Create Useful Location Pages for a Multi-Location Business
+slug: local-business-location-pages
+description: Decide when a branch deserves its own page, what local facts to verify and how to keep branch booking, opening hours and Google Business Profile aligned.
+category: 'Business Systems'
+readingTime: 3
+image: local-business-location-pages-cover.webp
+imageAlt: 'The useful facts on a branch page. Arrival: Entrance and directions. Availability: Hours and local services. Action: Correct booking destination.'
+draft: false
+---
+
+A customer searches for your Leeds branch and lands on a page with the company's national phone number, head-office hours and a map centred on London. It has a Leeds title. It still cannot help them decide whether to leave home.
+
+Create a location page when your business has a distinct place or service operation that you can describe accurately. Give the visitor practical local facts, local services and the correct way to contact or book. For a service-area business, explain coverage and availability clearly instead of implying customers can visit a nonexistent office.
+
+## Make a branch record before writing the page
+
+Choose one maintained record for the branch name, address where appropriate, telephone, regular hours, exceptions and booking destination. Add the information that changes a real decision: step-free entrance, on-site collection, entrance from a different street, parking, languages or services available at that site. Confirm the details with the person who runs it.
+
+| Visitor question                    | Local evidence                         | Who checks it  |
+| ----------------------------------- | -------------------------------------- | -------------- |
+| Can I collect an order here?        | Collection hours and entrance          | Branch manager |
+| Can this branch provide my service? | Current local service list             | Operations     |
+| How do I get there?                 | Verified directions and access details | Local staff    |
+| Where does my booking go?           | Branch-specific calendar or phone      | Booking team   |
+
+A corporate office and a customer-facing showroom can share a town while requiring entirely different instructions. State which location the customer needs. Add genuine photographs or directions when they clarify the difference.
+
+## Decide when a town needs its own page
+
+Imagine a plumbing business based in one town serving eight nearby towns from the same dispatch office. Eight pages with interchangeable paragraphs and imaginary local addresses would mislead visitors. A useful service-area page can explain which postcodes are covered, how travel affects scheduling and how to check a borderline address. If a second dispatch team later operates different hours or services, the editorial case for another page becomes stronger.
+
+Google Business Profile has separate eligibility and representation rules for storefronts and service-area businesses. A location page on your website does not automatically entitle you to another Business Profile. Google also describes doorway abuse in its search spam policies. Review both when expanding geographically. [Google Search spam policies](https://developers.google.com/search/docs/essentials/spam-policies) [Google Business Profile representation guidelines](https://support.google.com/business/answer/3038177)
+
+## Put the branch into the customer's journey
+
+Link from a location finder, relevant service pages and the contact page using distinguishable location names. Where an eligible Business Profile points to a location page, check that the page presents matching business details. Test directions, the phone action and a booking from a mobile connection. A generic booking engine that silently returns to the first branch can undo the page's local clarity.
+
+For a larger group, add an owner and next review date to each branch record. Ask local managers to report temporary closures through a defined route. Test whether a temporary exception updates the website, directory and booking availability together. These operational checks are often more valuable than repeatedly adding the city name to the copy.
+
+## What should you measure?
+
+Look at enquiries and bookings by branch, wrong-branch calls and questions about directions or hours. Use Search Console to examine which page appears for a location query. If people arrive at the right page but repeatedly contact the wrong branch, repair the routing before commissioning more location content.
+
+## Can several location pages share a template?
+
+Yes. Shared layout and centrally maintained contact patterns support consistency. Fill each page with verified local information and a branch-specific next step. A swapped city name alone adds little for the visitor.
+
+Give regional teams [a clear content review and ownership process](/enterprise-website-content-approval-workflow/) for the facts only they can verify. Use [a buyer question and supporting evidence](/answer-ready-service-pages/) to make the local page useful.
+
+## Scope your branch pages
+
+Send two branches with different services or hours. I can scope a maintainable page structure and routing. For the implementation scope, see [SEO-ready website structure](/seo-ready-websites/).
+
+[Request an implementation proposal](/proposal/)

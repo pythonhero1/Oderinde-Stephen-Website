@@ -5,6 +5,7 @@ import LottieArt from '../../components/site/LottieArt.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import PageCta from '../../components/site/PageCta.astro';
 import { platformGuides, platformGroups } from '../../data/platforms';
+import RelatedGuides from '../../components/insights/RelatedGuides.astro';
 ---
 
 <article id="page-entry" class="rx platforms-page">
@@ -122,6 +123,7 @@ import { platformGuides, platformGroups } from '../../data/platforms';
           </li>
         </ul>
       </div>
+      <RelatedGuides path="platforms" />
     </div>
   </section>
   <PageCta title="Tell me what you want to build. I will help you choose the right platform." />

@@ -9,6 +9,7 @@ import ClientProof from '../../components/trust/ClientProof.astro';
 import { solutionFaqs } from '../../data/solutions';
 import { formatPrice, priceFor } from '../../data/pricing';
 import solutionsCss from '../../styles/sections/solutions.css?url';
+import RelatedGuides from '../../components/insights/RelatedGuides.astro';
 
 const half = '(max-width: 860px) 90vw, 600px';
 const from = (key: string) => {
@@ -227,6 +228,7 @@ const caseStudies = projects.map((project) => project[5]);
           ))}
         </div>
       </div>
+      <RelatedGuides path="business-website-solutions" />
     </div>
   </section>
 
