@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ax ax-design" viewBox="0 0 200 200" width="200" height="200" fill="none"><style>
+.ax{font-family:Inter,'Inter Variable',system-ui,-apple-system,'Segoe UI',sans-serif;overflow:visible}
+.ax :is(.pp,.wp,.gr,.pl,.rp,.sp,.sp2,.ck,.sw,.tk){transform-box:fill-box}
+.ax .fl{animation:ax-fl 6s ease-in-out infinite}
+.ax .fl2{animation:ax-fl 7s ease-in-out -3s infinite}
+.ax .fl3{animation:ax-fl 5s ease-in-out -1.5s infinite}
+@keyframes ax-fl{50%{transform:translateY(-7px)}}
+.ax .pp{transform-origin:center;animation:ax-pp .7s cubic-bezier(.2,.8,.3,1.25) both}
+@keyframes ax-pp{from{opacity:0;transform:scale(.55)}}
+.ax .up{animation:ax-up .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ax-up{from{opacity:0;transform:translateY(18px)}}
+.ax .wp{transform-origin:left center;animation:ax-wp 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ax-wp{from{transform:scaleX(0)}}
+.ax .gr{transform-origin:center bottom;animation:ax-gr 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ax-gr{from{transform:scaleY(0)}}
+.ax .dr{stroke-dasharray:1;animation:ax-dr 1.8s cubic-bezier(.4,0,.2,1) both}
+@keyframes ax-dr{from{stroke-dashoffset:1}}
+.ax .pl{transform-origin:center;animation:ax-pl 2.8s ease-in-out infinite}
+@keyframes ax-pl{50%{transform:scale(1.14);opacity:.55}}
+.ax .rp{transform-origin:center;animation:ax-rp 2.4s ease-out infinite}
+@keyframes ax-rp{from{transform:scale(.4);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.ax .sp{transform-origin:center;animation:ax-sp 18s linear infinite}
+.ax .sp2{transform-origin:center;animation:ax-sp 9s linear infinite reverse}
+@keyframes ax-sp{to{transform:rotate(1turn)}}
+.ax .bk{animation:ax-bk 1.1s steps(2) infinite}
+@keyframes ax-bk{50%{opacity:0}}
+.ax .fw{stroke-dasharray:4 7;animation:ax-fw 1.1s linear infinite}
+@keyframes ax-fw{to{stroke-dashoffset:-22}}
+.ax .mv{animation:ax-mv 3.2s cubic-bezier(.5,0,.5,1) infinite}
+.ax .cu{animation:ax-cu 6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes ax-cu{0%,12%{transform:translate(46px,34px)}40%,62%{transform:translate(0,0)}46%{transform:translate(0,0) scale(.86)}52%{transform:translate(0,0) scale(1)}90%,100%{transform:translate(46px,34px)}}
+.ax .ck{transform-origin:center;opacity:0;animation:ax-ck 6s ease-out infinite}
+@keyframes ax-ck{0%,44%{opacity:0;transform:scale(.3)}47%{opacity:.9}62%,100%{opacity:0;transform:scale(1.8)}}
+.ax .sw{transform-origin:center;animation:ax-sw 4s ease-in-out infinite}
+@keyframes ax-sw{50%{transform:rotate(-8deg)}}
+.ax .tk{transform-origin:center;animation:ax-tk 2.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes ax-tk{0%,30%{transform:translateX(0)}50%,80%{transform:translateX(var(--tk,14px))}}
+.ax .t1{animation-delay:.15s}.ax .t2{animation-delay:.3s}.ax .t3{animation-delay:.45s}.ax .t4{animation-delay:.6s}.ax .t5{animation-delay:.75s}.ax .t6{animation-delay:.9s}.ax .t7{animation-delay:1.05s}.ax .t8{animation-delay:1.2s}
+.ax .d1,.ax .d2,.ax .d3{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ax .d1{transform:translate(calc(var(--px,0)*-4px),calc(var(--py,0)*-3px))}
+.ax .d2{transform:translate(calc(var(--px,0)*7px),calc(var(--py,0)*5px))}
+.ax .d3{transform:translate(calc(var(--px,0)*13px),calc(var(--py,0)*9px))}
+.ax .hv{transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:bounding-box}
+.ax .hv:hover{transform:translateY(-6px)}
+.ax .ho{opacity:0;transition:opacity .3s}
+.ax:hover .ho,.is-hot .ax .ho{opacity:1}
+.is-hot .ax .hv{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.ax *{animation:none!important;transition:none!important}}
+html.motion-off .ax :is(.pp,.up,.wp,.gr,.dr){animation:none!important}
+html.motion-off .ax *{animation-play-state:paused!important}
+</style><defs><linearGradient id="objdesignf" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eef2fb"/></linearGradient><linearGradient id="objdesignb" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#6d8dff"/><stop offset="1" stop-color="#2848d0"/></linearGradient><linearGradient id="objdesignv" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#a88fff"/><stop offset="1" stop-color="#6646e0"/></linearGradient><linearGradient id="objdesignm" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#6fe8b8"/><stop offset="1" stop-color="#1c9e66"/></linearGradient><linearGradient id="objdesignt" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#5fe0d6"/><stop offset="1" stop-color="#0f8f87"/></linearGradient><linearGradient id="objdesigna" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#ffd77e"/><stop offset="1" stop-color="#f08c0a"/></linearGradient><linearGradient id="objdesignr" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#ff9fb2"/><stop offset="1" stop-color="#d93a5e"/></linearGradient><linearGradient id="objdesignn" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#26355f"/><stop offset="1" stop-color="#0b1430"/></linearGradient><linearGradient id="objdesigns" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#7fd8ff"/><stop offset="1" stop-color="#1d8fd6"/></linearGradient><linearGradient id="objdesignp" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#f6f8ff"/><stop offset="1" stop-color="#e3e9fb"/></linearGradient>
+<linearGradient id="objdesigng" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2556cc"/><stop offset=".55" stop-color="#8a7bff"/><stop offset="1" stop-color="#61e3ba"/></linearGradient>
+<linearGradient id="objdesigngl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="objdesignsv" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4f6fb"/><stop offset=".55" stop-color="#cfd6e4"/><stop offset="1" stop-color="#9aa5bb"/></linearGradient>
+<radialGradient id="objdesignsd"><stop stop-color="#0b1430" stop-opacity=".32"/><stop offset="1" stop-color="#0b1430" stop-opacity="0"/></radialGradient>
+<radialGradient id="objdesignhb"><stop stop-color="#7c8cff" stop-opacity=".34"/><stop offset=".6" stop-color="#8a7bff" stop-opacity=".1"/><stop offset="1" stop-color="#8a7bff" stop-opacity="0"/></radialGradient>
+<radialGradient id="objdesignhm"><stop stop-color="#61e3ba" stop-opacity=".32"/><stop offset="1" stop-color="#61e3ba" stop-opacity="0"/></radialGradient>
+<filter id="objdesignsh" x="-30%" y="-40%" width="160%" height="300%"><feDropShadow dy="16" stdDeviation="14" flood-color="#1a2550" flood-opacity=".17"/><feDropShadow dy="2" stdDeviation="2" flood-color="#1a2550" flood-opacity=".08"/></filter>
+<filter id="objdesigns2" x="-30%" y="-40%" width="160%" height="220%"><feDropShadow dy="8" stdDeviation="7" flood-color="#1a2550" flood-opacity=".2"/></filter>
+<pattern id="objdesigndt" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#2556cc" fill-opacity=".13"/></pattern>
+</defs><g class="d1"><circle cx="100" cy="100" r="96" fill="url(#objdesignhb)"/><circle cx="150" cy="150" r="50" fill="url(#objdesignhm)"/></g><ellipse cx="100" cy="176" rx="66" ry="9" fill="url(#objdesignsd)" opacity="1"/><g class="d1 up"><g filter="url(#objdesignsh)"><rect x="26" y="45" width="148" height="120" rx="16" fill="#cfd8ec"/><rect x="26" y="40" width="148" height="120" rx="16" fill="url(#objdesignf)" stroke="#0f1a3a" stroke-opacity=".06"/><path d="M42 41H158" stroke="#fff" stroke-opacity="1" stroke-width="1.4" stroke-linecap="round"/></g><path class="dr t1" pathLength="1" d="M46 130C70 70 120 150 154 68" stroke="url(#objdesigng)" stroke-width="5" stroke-linecap="round"/><path d="M46 130L70 92M154 68L128 104" stroke="#4d6bfe" stroke-width="1.5"/><rect x="42" y="126" width="8" height="8" rx="2" fill="#fff" stroke="#4d6bfe" stroke-width="2"/><rect x="150" y="64" width="8" height="8" rx="2" fill="#fff" stroke="#4d6bfe" stroke-width="2"/><circle cx="70" cy="92" r="4" fill="#4d6bfe"/><circle cx="128" cy="104" r="4" fill="#4d6bfe"/></g><g class="d3"><g class="fl"><g class="hv pp t3"><g><g transform="translate(118 128)"><g filter="url(#objdesignsh)"><rect x="0" y="3" width="66" height="30" rx="12" fill="#cfd8ec"/><rect x="0" y="0" width="66" height="30" rx="12" fill="url(#objdesignf)" stroke="#0f1a3a" stroke-opacity=".06"/><path d="M12 1H54" stroke="#fff" stroke-opacity="1" stroke-width="1.4" stroke-linecap="round"/></g><circle cx="14" cy="15" r="5.5" fill="#4d6bfe"/><circle cx="27" cy="15" r="5.5" fill="#7a5cf0"/><circle cx="40" cy="15" r="5.5" fill="#2fb36f"/><circle cx="53" cy="15" r="5.5" fill="#f59e0b"/></g></g></g></g></g><g class="d3"><g class="fl2"><g class="pp t2"><g><g transform="translate(30 28)"><path d="M4 34l6-14 14-14 8 8-14 14z" fill="url(#objdesigna)"/><path d="M4 34l6-14 8 8z" fill="#f4d3a0"/><path d="M4 34l2.6-6 3.4 3.4z" fill="#0b1430"/></g></g></g></g></g></svg>

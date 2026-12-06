@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ax ax-rocket" viewBox="0 0 200 200" width="200" height="200" fill="none"><style>
+.ax{font-family:Inter,'Inter Variable',system-ui,-apple-system,'Segoe UI',sans-serif;overflow:visible}
+.ax :is(.pp,.wp,.gr,.pl,.rp,.sp,.sp2,.ck,.sw,.tk){transform-box:fill-box}
+.ax .fl{animation:ax-fl 6s ease-in-out infinite}
+.ax .fl2{animation:ax-fl 7s ease-in-out -3s infinite}
+.ax .fl3{animation:ax-fl 5s ease-in-out -1.5s infinite}
+@keyframes ax-fl{50%{transform:translateY(-7px)}}
+.ax .pp{transform-origin:center;animation:ax-pp .7s cubic-bezier(.2,.8,.3,1.25) both}
+@keyframes ax-pp{from{opacity:0;transform:scale(.55)}}
+.ax .up{animation:ax-up .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ax-up{from{opacity:0;transform:translateY(18px)}}
+.ax .wp{transform-origin:left center;animation:ax-wp 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ax-wp{from{transform:scaleX(0)}}
+.ax .gr{transform-origin:center bottom;animation:ax-gr 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ax-gr{from{transform:scaleY(0)}}
+.ax .dr{stroke-dasharray:1;animation:ax-dr 1.8s cubic-bezier(.4,0,.2,1) both}
+@keyframes ax-dr{from{stroke-dashoffset:1}}
+.ax .pl{transform-origin:center;animation:ax-pl 2.8s ease-in-out infinite}
+@keyframes ax-pl{50%{transform:scale(1.14);opacity:.55}}
+.ax .rp{transform-origin:center;animation:ax-rp 2.4s ease-out infinite}
+@keyframes ax-rp{from{transform:scale(.4);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.ax .sp{transform-origin:center;animation:ax-sp 18s linear infinite}
+.ax .sp2{transform-origin:center;animation:ax-sp 9s linear infinite reverse}
+@keyframes ax-sp{to{transform:rotate(1turn)}}
+.ax .bk{animation:ax-bk 1.1s steps(2) infinite}
+@keyframes ax-bk{50%{opacity:0}}
+.ax .fw{stroke-dasharray:4 7;animation:ax-fw 1.1s linear infinite}
+@keyframes ax-fw{to{stroke-dashoffset:-22}}
+.ax .mv{animation:ax-mv 3.2s cubic-bezier(.5,0,.5,1) infinite}
+.ax .cu{animation:ax-cu 6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes ax-cu{0%,12%{transform:translate(46px,34px)}40%,62%{transform:translate(0,0)}46%{transform:translate(0,0) scale(.86)}52%{transform:translate(0,0) scale(1)}90%,100%{transform:translate(46px,34px)}}
+.ax .ck{transform-origin:center;opacity:0;animation:ax-ck 6s ease-out infinite}
+@keyframes ax-ck{0%,44%{opacity:0;transform:scale(.3)}47%{opacity:.9}62%,100%{opacity:0;transform:scale(1.8)}}
+.ax .sw{transform-origin:center;animation:ax-sw 4s ease-in-out infinite}
+@keyframes ax-sw{50%{transform:rotate(-8deg)}}
+.ax .tk{transform-origin:center;animation:ax-tk 2.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes ax-tk{0%,30%{transform:translateX(0)}50%,80%{transform:translateX(var(--tk,14px))}}
+.ax .t1{animation-delay:.15s}.ax .t2{animation-delay:.3s}.ax .t3{animation-delay:.45s}.ax .t4{animation-delay:.6s}.ax .t5{animation-delay:.75s}.ax .t6{animation-delay:.9s}.ax .t7{animation-delay:1.05s}.ax .t8{animation-delay:1.2s}
+.ax .d1,.ax .d2,.ax .d3{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ax .d1{transform:translate(calc(var(--px,0)*-4px),calc(var(--py,0)*-3px))}
+.ax .d2{transform:translate(calc(var(--px,0)*7px),calc(var(--py,0)*5px))}
+.ax .d3{transform:translate(calc(var(--px,0)*13px),calc(var(--py,0)*9px))}
+.ax .hv{transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:bounding-box}
+.ax .hv:hover{transform:translateY(-6px)}
+.ax .ho{opacity:0;transition:opacity .3s}
+.ax:hover .ho,.is-hot .ax .ho{opacity:1}
+.is-hot .ax .hv{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.ax *{animation:none!important;transition:none!important}}
+html.motion-off .ax :is(.pp,.up,.wp,.gr,.dr){animation:none!important}
+html.motion-off .ax *{animation-play-state:paused!important}
+</style><defs><linearGradient id="objrocketf" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eef2fb"/></linearGradient><linearGradient id="objrocketb" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#6d8dff"/><stop offset="1" stop-color="#2848d0"/></linearGradient><linearGradient id="objrocketv" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#a88fff"/><stop offset="1" stop-color="#6646e0"/></linearGradient><linearGradient id="objrocketm" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#6fe8b8"/><stop offset="1" stop-color="#1c9e66"/></linearGradient><linearGradient id="objrockett" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#5fe0d6"/><stop offset="1" stop-color="#0f8f87"/></linearGradient><linearGradient id="objrocketa" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#ffd77e"/><stop offset="1" stop-color="#f08c0a"/></linearGradient><linearGradient id="objrocketr" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#ff9fb2"/><stop offset="1" stop-color="#d93a5e"/></linearGradient><linearGradient id="objrocketn" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#26355f"/><stop offset="1" stop-color="#0b1430"/></linearGradient><linearGradient id="objrockets" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#7fd8ff"/><stop offset="1" stop-color="#1d8fd6"/></linearGradient><linearGradient id="objrocketp" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#f6f8ff"/><stop offset="1" stop-color="#e3e9fb"/></linearGradient>
+<linearGradient id="objrocketg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2556cc"/><stop offset=".55" stop-color="#8a7bff"/><stop offset="1" stop-color="#61e3ba"/></linearGradient>
+<linearGradient id="objrocketgl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="objrocketsv" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4f6fb"/><stop offset=".55" stop-color="#cfd6e4"/><stop offset="1" stop-color="#9aa5bb"/></linearGradient>
+<radialGradient id="objrocketsd"><stop stop-color="#0b1430" stop-opacity=".32"/><stop offset="1" stop-color="#0b1430" stop-opacity="0"/></radialGradient>
+<radialGradient id="objrockethb"><stop stop-color="#7c8cff" stop-opacity=".34"/><stop offset=".6" stop-color="#8a7bff" stop-opacity=".1"/><stop offset="1" stop-color="#8a7bff" stop-opacity="0"/></radialGradient>
+<radialGradient id="objrockethm"><stop stop-color="#61e3ba" stop-opacity=".32"/><stop offset="1" stop-color="#61e3ba" stop-opacity="0"/></radialGradient>
+<filter id="objrocketsh" x="-30%" y="-40%" width="160%" height="300%"><feDropShadow dy="16" stdDeviation="14" flood-color="#1a2550" flood-opacity=".17"/><feDropShadow dy="2" stdDeviation="2" flood-color="#1a2550" flood-opacity=".08"/></filter>
+<filter id="objrockets2" x="-30%" y="-40%" width="160%" height="220%"><feDropShadow dy="8" stdDeviation="7" flood-color="#1a2550" flood-opacity=".2"/></filter>
+<pattern id="objrocketdt" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#2556cc" fill-opacity=".13"/></pattern>
+</defs><g class="d1"><circle cx="100" cy="100" r="96" fill="url(#objrockethb)"/><circle cx="150" cy="150" r="50" fill="url(#objrockethm)"/></g><ellipse cx="100" cy="176" rx="66" ry="9" fill="url(#objrocketsd)" opacity="1"/><g class="d1"><path d="M30 150c10-14 30-14 40 0 6-8 22-8 28 2H22c0-2 2-2 8-2z" fill="#fff" opacity=".9"/><path d="M118 160c8-12 26-12 34 0 6-6 18-6 22 2h-60z" fill="#fff" opacity=".9"/></g><g class="d2" filter="url(#objrocketsh)"><g class="fl"><g class="up"><path d="M88 124h24l-12 40z" fill="url(#objrocketa)" class="fm"/><path d="M94 124h12l-6 20z" fill="#fff6c8"/><path d="M76 102L56 130l22-4z" fill="url(#objrocketv)"/><path d="M124 102l20 28-22-4z" fill="#4a2fb0"/><path d="M100 24C124 42 130 78 124 124H76C70 78 76 42 100 24z" fill="url(#objrocketf)" stroke="#d3dbee"/><path d="M100 24C124 42 130 78 124 124H100z" fill="#0b1430" opacity=".08"/><path d="M100 24C110 32 116 42 119 52H81C84 42 90 32 100 24z" fill="url(#objrocketr)"/><circle cx="100" cy="78" r="15" fill="#26355f"/><circle cx="100" cy="78" r="11" fill="url(#objrockets)"/><path d="M94 72a8 8 0 0 1 8-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><rect x="84" y="116" width="32" height="8" rx="3" fill="#c2cdea"/></g></g></g><style>.ax-rocket .fm{transform-box:fill-box;transform-origin:center top;animation:ax-fm .25s ease-in-out infinite alternate}@keyframes ax-fm{to{transform:scaleY(1.25)}}</style><g class="d3"><g class="fl"><g class="hv pp t4"><g filter="url(#objrockets2)"><circle cx="152" cy="57" r="15" fill="#137347"/><circle cx="152" cy="54" r="15" fill="url(#objrocketm)"/><ellipse cx="152" cy="47.3" rx="9.3" ry="5.4" fill="#fff" opacity=".28"/><path d="M5 12.5l4.5 4.5L19 7.5" transform="translate(143.3 45.3) scale(0.7)" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g></g></g></svg>

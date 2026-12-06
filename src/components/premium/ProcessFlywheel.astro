@@ -128,11 +128,20 @@ const stops = [225, 315, 45, 135, 180];
         <defs>
           <path id="fw-top" d={arcTop}></path>
           <path id="fw-bottom" d={arcBottom}></path>
+          <radialGradient id="fw-light" cx="400" cy="120" r="300" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fff" stop-opacity=".42"></stop>
+            <stop offset=".6" stop-color="#fff" stop-opacity=".06"></stop>
+            <stop offset="1" stop-color="#000" stop-opacity=".12"></stop>
+          </radialGradient>
         </defs>
         <circle class="fw-orbit" cx={cx} cy={cy} r={outer + 6}></circle>
         {starts.map((start, index) => (
           <g class:list={['fw-q', { 'is-on': index === 0 }]} data-fw-i={index} style={nudge(start)}>
-            <path d={quadrant(start)}></path>
+            <g class="fw-seg">
+              <path class="fw-side" d={quadrant(start)}></path>
+              <path class="fw-face" d={quadrant(start)}></path>
+              <path class="fw-sheen" d={quadrant(start)}></path>
+            </g>
             <path class="fw-arrow" d="M-6-7 8 0-6 7Z" transform={arrow(start)}></path>
             <text>
               <textPath href={labelArc[index][0]} startOffset={labelArc[index][1]}>

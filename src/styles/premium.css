@@ -846,11 +846,11 @@ a.pm-tile:hover {
   place-items: center;
   min-height: 150px;
 }
-.pm-tile__art svg {
-  width: 100%;
+.pm-tile__art .pm-art {
   max-width: 340px;
-  height: auto;
-  overflow: visible;
+}
+.pm-tile.is-12 .pm-art {
+  max-width: 470px;
 }
 .pm-tile .pm-chip-row {
   margin-top: auto;
@@ -1045,10 +1045,6 @@ a.pm-tile:hover .pm-arrow {
 .pm-dark .pm-ticks li::before {
   background-color: rgb(97 227 186 / 18%);
 }
-.pm-tabs__art svg {
-  width: 100%;
-  height: auto;
-}
 @media (max-width: 900px) {
   .pm-tabs__panel {
     grid-template-columns: minmax(0, 1fr);
@@ -1071,27 +1067,6 @@ a.pm-tile:hover .pm-arrow {
   place-items: center;
   aspect-ratio: 1;
   max-width: 520px;
-}
-.pm-globe svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.pm-globe__meridian {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pm-meridian 9s linear infinite;
-}
-@keyframes pm-meridian {
-  0% {
-    transform: scaleX(1);
-  }
-  50% {
-    transform: scaleX(-1);
-  }
-  100% {
-    transform: scaleX(1);
-  }
 }
 .pm-globe__tag {
   position: absolute;
@@ -1174,7 +1149,7 @@ a.pm-tile:hover .pm-arrow {
   border-radius: var(--pm-r);
 }
 .pm-video__screen video,
-.pm-video__screen > svg {
+.pm-video__art {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1487,10 +1462,6 @@ html[data-theme='dark'] .pm-cta {
 .pm-cta__art {
   position: relative;
 }
-.pm-cta__art svg {
-  width: 100%;
-  height: auto;
-}
 .pm-cta__art .pm-stage__float {
   bottom: -10px;
   left: -14px;
@@ -1504,15 +1475,18 @@ html[data-theme='dark'] .pm-cta {
   }
 }
 
-/* ───────── Page hero art (inner pages) ───────── */
-.pm-page-art {
-  position: relative;
+/* ───────── Illustrations (public/art, see scripts/build-art.mjs) ───────── */
+.pm-art,
+.lx-lottie {
+  display: block;
 }
-.pm-page-art > svg {
+.pm-art {
+  width: 100%;
+}
+:is(.pm-art, .lx-lottie) > svg {
+  display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 40px 50px rgb(25 37 58 / 14%));
 }
 
 /* ───────── Reveal on scroll ───────── */
