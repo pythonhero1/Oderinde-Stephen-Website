@@ -1,0 +1,34 @@
+---
+// One illustration from public/art (drawn by scripts/build-art.mjs). With `inline`, the drawing is
+// written into the page so it shows straight away (use it for art at the top of a page);
+// otherwise an empty box of the right shape is filled in when it nears the screen.
+const files = import.meta.glob<string>('/public/art/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+interface Props {
+  name: string;
+  inline?: boolean;
+  class?: string;
+}
+const { name, inline = false, class: className } = Astro.props;
+const markup = files[`/public/art/${name}.svg`];
+if (!markup) throw new Error(`Missing illustration: public/art/${name}.svg`);
+const [, w, h] = markup.match(/viewBox="0 0 (\d+) (\d+)"/) ?? [];
+const shown = markup
+  .replace(/ width="\d+" height="\d+"/, ' aria-hidden="true" focusable="false"')
+  .replace(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, '<svg');
+---
+
+{inline ? (
+  <span class:list={['pm-art pm-art-inline', className]} set:html={shown} />
+) : (
+  <span
+    class:list={['pm-art', className]}
+    data-art={`/art/${name}.svg`}
+    style={`aspect-ratio:${w}/${h}`}
+    aria-hidden="true"
+  />
+)}

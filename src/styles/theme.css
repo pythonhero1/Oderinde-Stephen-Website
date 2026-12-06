@@ -1134,14 +1134,14 @@ html[data-theme='light'] #site-root .tm-partner :is(p, li) {
   border-radius: 20px;
   background: #f3f6fd;
 }
-.tm-cover-card__art :is(img, svg) {
+.tm-cover-card__art :is(img, .cover-art) {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   transition: transform 0.6s var(--tm-ease);
 }
-.tm-cover-card:hover .tm-cover-card__art :is(img, svg) {
+.tm-cover-card:hover .tm-cover-card__art :is(img, .cover-art) {
   transform: scale(1.04);
 }
 .tm-cover-card__tag {
@@ -1215,45 +1215,20 @@ html[data-theme='light'] #site-root .tm-partner :is(p, li) {
 }
 
 /* Cover art motion */
-.cover-art .ca-spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tm-spin 40s linear infinite;
+.cover-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
 }
-.cover-art .ca-pulse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tm-pulse 3s ease-in-out infinite;
+.cover-art .pm-art {
+  width: 58%;
+  margin-top: 8%;
+  max-width: 230px;
+  transition: transform 0.6s var(--tm-ease);
 }
-.cover-art .ca-float {
-  animation: tm-float 5s ease-in-out infinite;
+.tm-cover-card:hover .cover-art .pm-art {
+  transform: scale(1.06) translateY(-4px);
 }
-.cover-art .ca-scan {
-  animation: tm-scan 5s ease-in-out infinite alternate;
-}
-.cover-art .ca-draw {
-  stroke-dasharray: 1;
-  animation: tm-draw 2.4s var(--tm-ease) both;
-}
-@keyframes tm-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes tm-scan {
-  to {
-    transform: translateY(46px);
-  }
-}
-@keyframes tm-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 /* ───────── Closing call to action: copy on the left, a live chart on the right ───────── */
 @media (min-width: 981px) {
   html:not([data-theme='dark']) .rx-cta {
@@ -1458,7 +1433,6 @@ html[data-theme='light'] #site-root .tm-partner :is(p, li) {
   .tm-pulse,
   .tm-dash,
   .tm-caret,
-  .cover-art *,
   .rx-hero::after,
   .rx-cta::after {
     animation: none !important;

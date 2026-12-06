@@ -18,6 +18,7 @@ const {
   text = 'Enter your current website and I’ll prepare a tailored proposal: what to keep, what to change and what it will cost. Starting from scratch? Book a free call instead.',
   id = 'cta-website',
 } = Astro.props;
+import Art from './Art.astro';
 ---
 
 <section class="rx-section">
@@ -40,56 +41,7 @@ const {
         </div>
       </div>
       <div class="pm-cta__art" aria-hidden="true">
-        <svg viewBox="0 0 400 320">
-          <rect
-            x="10"
-            y="10"
-            width="380"
-            height="290"
-            rx="26"
-            fill="#fff"
-            stroke="#19253A"
-            stroke-opacity=".08"
-          ></rect>
-          <g stroke="#19253A" stroke-opacity=".06" stroke-dasharray="3 6">
-            <path d="M40 90h320M40 150h320M40 210h320"></path>
-          </g>
-          <g fill="#DDE7FB">
-            <rect class="pm-anim-rise" x="56" y="206" width="34" height="54" rx="8"></rect>
-            <rect class="pm-anim-rise pm-d1" x="108" y="186" width="34" height="74" rx="8"></rect>
-            <rect class="pm-anim-rise pm-d2" x="160" y="196" width="34" height="64" rx="8"></rect>
-            <rect class="pm-anim-rise pm-d3" x="212" y="156" width="34" height="104" rx="8"></rect>
-            <rect class="pm-anim-rise pm-d4" x="264" y="130" width="34" height="130" rx="8"></rect>
-          </g>
-          <rect
-            class="pm-anim-rise pm-d5"
-            x="316"
-            y="74"
-            width="34"
-            height="186"
-            rx="8"
-            fill="#7C83F5"
-          ></rect>
-          <path
-            class="pm-anim-draw"
-            pathLength="1"
-            d="M73 212 L125 192 L177 202 L229 160 L281 136 L333 78"
-            fill="none"
-            stroke="#2556CC"
-            stroke-width="4.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          ></path>
-          <circle
-            class="pm-anim-pulse"
-            cx="333"
-            cy="78"
-            r="9"
-            fill="#fff"
-            stroke="#2556CC"
-            stroke-width="4"
-          ></circle>
-        </svg>
+        <Art name="home-cta" />
         <div class="pm-stage__float">
           <span class="pm-tick">
             <svg width="16" height="16" viewBox="0 0 16 16">

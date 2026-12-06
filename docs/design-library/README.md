@@ -79,5 +79,21 @@ endevsols.com and webfx.com. This replaces the dark style above and the earlier 
   (`rx-ledger`), steps (`rx-steps`, `rx-chain`), tabs, FAQ, light footer and header.
 - Interactive parts live in `src/scripts/demos.ts`: wheel (`data-wheel`), tabs, steps, demo,
   system builder, carousel, fit check and price picker.
-- Motion art is original Lottie JSON in `public/lottie/`. It stops with reduced motion and the
-  pause button.
+- Illustrations are original SVG scenes drawn by `scripts/build-art.mjs` (kit and scenes in
+  `scripts/art/`) into `public/art/`; see "Illustrations" below.
+
+## Illustrations (6 December 2026)
+
+The owner asked for richer, more realistic and interactive illustrations on every page. All art is
+now drawn in code by `scripts/build-art.mjs` (`npm run build:art`) into `public/art/*.svg`:
+
+- Style: light from the top left, gradient faces with a darker side for thickness, soft floor and
+  drop shadows, real interface parts (browser and phone frames, buttons, cards, people, photos).
+- Motion: entrances, floating cards and live details; everything stops with reduced motion and the
+  site's pause button.
+- Interaction: layers drift with the pointer for depth, floating cards lift on hover, and art wakes
+  up when its card is hovered.
+- `page-*` are inner-page heroes (`PageArt`), `obj-*` are service objects (`LottieArt name=`),
+  `hero-*`, `bento-*`, `aud-*` and `home-*` are homepage scenes. Use `Art.astro`; pass `inline` for
+  art at the top of a page.
+- No figures or claims inside the art; anything chart-like is labelled illustrative.

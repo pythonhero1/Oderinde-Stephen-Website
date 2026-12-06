@@ -55,23 +55,37 @@
 .fw-hub {
   cursor: pointer;
 }
-.fw-q > path:first-child {
-  fill: var(--c);
-  stroke: var(--c);
-  stroke-width: 12;
-  stroke-linejoin: round;
-  opacity: 0.78;
+.fw-seg {
+  opacity: 0.86;
   transition:
     transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
     opacity 0.4s,
     filter 0.4s;
 }
-.fw-q:hover > path:first-child {
-  opacity: 0.92;
+.fw-seg path {
+  stroke-width: 12;
+  stroke-linejoin: round;
 }
-.fw-q.is-on > path:first-child {
+.fw-side,
+.fw-face {
+  fill: var(--c);
+  stroke: var(--c);
+}
+.fw-side {
+  filter: brightness(0.62);
+  transform: translateY(7px);
+}
+.fw-sheen {
+  fill: url(#fw-light);
+  stroke: url(#fw-light);
+  pointer-events: none;
+}
+.fw-q:hover .fw-seg {
+  opacity: 0.95;
+}
+.fw-q.is-on .fw-seg {
   opacity: 1;
-  filter: drop-shadow(0 14px 22px rgb(20 30 80 / 28%));
+  filter: drop-shadow(0 16px 22px rgb(20 30 80 / 30%));
   transform: translate(var(--dx), var(--dy));
 }
 .fw-arrow {
@@ -97,6 +111,9 @@
   stroke: #d6e0ff;
   stroke-width: 2;
   transition: 0.4s;
+}
+.fw-hub > circle:first-child {
+  filter: drop-shadow(0 10px 14px rgb(20 30 80 / 18%));
 }
 .fw-hub.is-on circle {
   fill: #0b1430;

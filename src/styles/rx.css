@@ -3675,7 +3675,7 @@ a.rx-rating:hover {
     radial-gradient(var(--rx-line) 1px, transparent 1px) 0 0 / 18px 18px;
 }
 .rx-scene-body > .lx-lottie {
-  width: min(280px, 70%);
+  width: min(340px, 82%);
 }
 .rx-scene-badge {
   position: absolute;

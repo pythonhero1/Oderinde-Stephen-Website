@@ -13,11 +13,10 @@
     "new:post": "node scripts/new-post.mjs",
     "format": "prettier --write src scripts tests astro.config.mjs README.md",
     "format:check": "prettier --check src scripts tests astro.config.mjs README.md",
-    "build:lottie": "node scripts/build-lottie.mjs"
+    "build:art": "node scripts/build-art.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.7",
-    "lottie-web": "^5.13.0"
+    "astro": "^7.4.7"
   },
   "engines": {
     "node": ">=22.23.4"

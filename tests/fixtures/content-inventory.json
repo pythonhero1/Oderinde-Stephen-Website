@@ -20,8 +20,8 @@
     "hash": "10fe80a4c51d102530cdb6a9287ee801b94bd82fafdc70d1abce30124590d9dc"
   },
   "": {
-    "words": 2114,
-    "hash": "fadc6275156e5a791daa3f26fd78b00308283cdf44532b33da1ab284196ba6c2"
+    "words": 2092,
+    "hash": "457a31293f42de2b6c775bb1ddb72cb725085623f7de05774a470018a1d4145d"
   },
   "case-study/pipe-patch-pro-amazon-listing-website": {
     "words": 897,
@@ -48,7 +48,7 @@
     "hash": "348b8c594c4937748f95bda664c986d5b93108c335f4f53df61eeff4cdfb5fa8"
   },
   "privacy": {
-    "words": 79,
-    "hash": "e9a79721eaae65aafb6299ff79784f1f1ba5008293c36f941a672a51ef9eed77"
+    "words": 157,
+    "hash": "a89ea38e167d5d500a15fc18b789ca61532b9b9188c9fe8a440e3ef785c4aee6"
   }
 }

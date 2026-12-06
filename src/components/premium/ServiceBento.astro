@@ -2,6 +2,7 @@
 // The services overview as a bento grid. Each tile links to its service page and carries a small
 // animated illustration (decorative, hidden from assistive technology).
 const arrow = 'M5 11 11 5M6 5h5v5';
+import Art from './Art.astro';
 ---
 
 <div class="pm-bento">
@@ -25,80 +26,7 @@ const arrow = 'M5 11 11 5M6 5h5v5';
       every page. Built so you can edit them yourself.
     </p>
     <div class="pm-tile__art" aria-hidden="true">
-      <svg viewBox="0 0 340 170" class="pm-hover-lift">
-        <rect
-          x="40"
-          y="8"
-          width="260"
-          height="150"
-          rx="16"
-          fill="#fff"
-          stroke="#19253A"
-          stroke-opacity=".1"
-        ></rect>
-        <circle cx="58" cy="24" r="4" fill="#F87171"></circle>
-        <circle cx="70" cy="24" r="4" fill="#FBBF24"></circle>
-        <circle cx="82" cy="24" r="4" fill="#34D399"></circle>
-        <rect x="100" y="19" width="120" height="10" rx="5" fill="#EEF3FF"></rect>
-        <rect
-          class="pm-anim-wipe"
-          x="62"
-          y="50"
-          width="130"
-          height="12"
-          rx="6"
-          fill="#19253A"
-        ></rect>
-        <rect
-          class="pm-anim-wipe pm-d1"
-          x="62"
-          y="68"
-          width="96"
-          height="12"
-          rx="6"
-          fill="#2556CC"
-        ></rect>
-        <rect
-          class="pm-anim-wipe pm-d2"
-          x="62"
-          y="90"
-          width="150"
-          height="6"
-          rx="3"
-          fill="#C9D7F5"
-        ></rect>
-        <rect
-          class="pm-anim-pop pm-d3"
-          x="62"
-          y="108"
-          width="64"
-          height="20"
-          rx="10"
-          fill="#2556CC"
-        ></rect>
-        <rect
-          class="pm-anim-pop pm-d4"
-          x="222"
-          y="48"
-          width="62"
-          height="80"
-          rx="12"
-          fill="#EEF3FF"
-        ></rect>
-        <circle
-          class="pm-anim-pulse"
-          cx="253"
-          cy="80"
-          r="14"
-          fill="#8A7BFF"
-          fill-opacity=".5"
-        ></circle>
-        <g class="pm-anim-float">
-          <rect x="226" y="118" width="96" height="34" rx="12" fill="#0A1324"></rect>
-          <circle cx="244" cy="135" r="6" fill="#61E3BA"></circle>
-          <rect x="256" y="131" width="52" height="7" rx="3.5" fill="#fff" fill-opacity=".7"></rect>
-        </g>
-      </svg>
+      <Art name="bento-websites" />
     </div>
     <ul class="pm-chip-row" aria-label="Includes">
       <li>Custom design</li>
@@ -129,55 +57,7 @@ const arrow = 'M5 11 11 5M6 5h5v5';
       work.
     </p>
     <div class="pm-tile__art" aria-hidden="true">
-      <svg viewBox="0 0 300 170">
-        <g transform="translate(150 86)">
-          <g>
-            <ellipse
-              class="pm-anim-dash"
-              rx="120"
-              ry="48"
-              fill="none"
-              stroke="#568AFF"
-              stroke-opacity=".4"
-              stroke-dasharray="3 6"
-            ></ellipse>
-            <circle cx="120" cy="0" r="5" fill="#61E3BA"></circle>
-            <circle cx="-120" cy="0" r="4" fill="#8A7BFF"></circle>
-          </g>
-          <ellipse rx="80" ry="30" fill="none" stroke="#8A7BFF" stroke-opacity=".35"></ellipse>
-          <circle r="34" fill="#2556CC"></circle>
-          <path
-            d="M-14 -8h4l5 18h16l5 -12h-23"
-            fill="none"
-            stroke="#fff"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          ></path>
-          <circle cx="-2" cy="16" r="3" fill="#fff"></circle>
-          <circle cx="11" cy="16" r="3" fill="#fff"></circle>
-        </g>
-        <g class="pm-anim-float">
-          <rect x="16" y="20" width="70" height="46" rx="10" fill="#fff" fill-opacity=".95"></rect>
-          <rect x="26" y="30" width="22" height="26" rx="6" fill="#DDF8EF"></rect>
-          <rect x="54" y="32" width="24" height="6" rx="3" fill="#19253A"></rect>
-          <rect x="54" y="44" width="16" height="6" rx="3" fill="#0F7A5A"></rect>
-        </g>
-        <g class="pm-anim-float" style="animation-delay:-3s">
-          <rect
-            x="214"
-            y="104"
-            width="76"
-            height="44"
-            rx="10"
-            fill="#fff"
-            fill-opacity=".95"
-          ></rect>
-          <circle cx="232" cy="126" r="8" fill="#61E3BA"></circle>
-          <rect x="246" y="118" width="34" height="6" rx="3" fill="#19253A"></rect>
-          <rect x="246" y="130" width="24" height="6" rx="3" fill="#C9D7F5"></rect>
-        </g>
-      </svg>
+      <Art name="bento-store" />
     </div>
     <ul class="pm-chip-row" aria-label="Platforms">
       <li>Shopify</li>
@@ -188,51 +68,7 @@ const arrow = 'M5 11 11 5M6 5h5v5';
 
   <a class="pm-card pm-tile is-4" href="/website-redesign/">
     <div class="pm-tile__art" aria-hidden="true">
-      <svg viewBox="0 0 260 130">
-        <rect
-          x="20"
-          y="20"
-          width="100"
-          height="84"
-          rx="12"
-          fill="#F3F6FD"
-          stroke="#19253A"
-          stroke-opacity=".08"
-        ></rect>
-        <rect x="32" y="34" width="56" height="7" rx="3.5" fill="#B9C6DC"></rect>
-        <rect x="32" y="48" width="76" height="5" rx="2.5" fill="#DDE7FB"></rect>
-        <rect x="32" y="74" width="40" height="16" rx="4" fill="#B9C6DC"></rect>
-        <path
-          class="pm-anim-dash"
-          d="M124 62h20"
-          stroke="#2556CC"
-          stroke-width="2"
-          stroke-dasharray="4 4"
-        ></path>
-        <path
-          d="m140 56 6 6-6 6"
-          fill="none"
-          stroke="#2556CC"
-          stroke-width="2"
-          stroke-linecap="round"
-        ></path>
-        <g class="pm-hover-lift">
-          <rect
-            x="150"
-            y="14"
-            width="96"
-            height="96"
-            rx="14"
-            fill="#fff"
-            stroke="#2556CC"
-            stroke-opacity=".35"
-          ></rect>
-          <rect x="162" y="28" width="60" height="8" rx="4" fill="#19253A"></rect>
-          <rect x="162" y="42" width="44" height="8" rx="4" fill="#8A7BFF"></rect>
-          <rect x="162" y="58" width="70" height="5" rx="2.5" fill="#C9D7F5"></rect>
-          <rect x="162" y="78" width="44" height="18" rx="9" fill="#2556CC"></rect>
-        </g>
-      </svg>
+      <Art name="bento-redesign" />
     </div>
     <span class="pm-num">03 · Redesign & migration</span>
     <h3>Redesigns that keep what already works</h3>
@@ -244,40 +80,7 @@ const arrow = 'M5 11 11 5M6 5h5v5';
 
   <a class="pm-card pm-tile is-4" href="/workflow-automation/">
     <div class="pm-tile__art" aria-hidden="true">
-      <svg viewBox="0 0 260 130">
-        <g
-          stroke="#2556CC"
-          stroke-opacity=".35"
-          stroke-width="1.6"
-          stroke-dasharray="4 5"
-          fill="none"
-          class="pm-anim-dash"
-        >
-          <path d="M60 65 H 110"></path>
-          <path d="M150 65 C 170 65, 170 30, 200 30"></path>
-          <path d="M150 65 C 170 65, 170 100, 200 100"></path>
-        </g>
-        <rect x="20" y="45" width="40" height="40" rx="12" fill="#EEF3FF"></rect>
-        <path
-          d="M32 65h16M40 57v16"
-          stroke="#2556CC"
-          stroke-width="2.4"
-          stroke-linecap="round"
-        ></path>
-        <circle class="pm-anim-pulse" cx="130" cy="65" r="20" fill="#2556CC"></circle>
-        <path
-          d="m123 65 5 5 9-10"
-          fill="none"
-          stroke="#fff"
-          stroke-width="2.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        ></path>
-        <rect x="200" y="12" width="40" height="36" rx="10" fill="#ECFBF5"></rect>
-        <rect x="210" y="26" width="20" height="6" rx="3" fill="#0F7A5A"></rect>
-        <rect x="200" y="82" width="40" height="36" rx="10" fill="#F1EEFF"></rect>
-        <rect x="210" y="96" width="20" height="6" rx="3" fill="#4A3FD0"></rect>
-      </svg>
+      <Art name="bento-systems" />
     </div>
     <span class="pm-num">04 · Systems</span>
     <h3>Automation and integrations</h3>
@@ -288,30 +91,7 @@ const arrow = 'M5 11 11 5M6 5h5v5';
 
   <a class="pm-card pm-tile is-4" href="/white-label-website-development/">
     <div class="pm-tile__art" aria-hidden="true">
-      <svg viewBox="0 0 260 130">
-        <rect x="30" y="18" width="120" height="94" rx="14" fill="#0A1324"></rect>
-        <rect x="44" y="34" width="50" height="7" rx="3.5" fill="#61E3BA"></rect>
-        <rect x="44" y="50" width="92" height="5" rx="2.5" fill="#fff" fill-opacity=".35"></rect>
-        <rect x="44" y="62" width="70" height="5" rx="2.5" fill="#fff" fill-opacity=".25"></rect>
-        <rect x="44" y="84" width="46" height="16" rx="8" fill="#568AFF"></rect>
-        <g class="pm-anim-float">
-          <rect
-            x="124"
-            y="40"
-            width="112"
-            height="64"
-            rx="14"
-            fill="#fff"
-            stroke="#19253A"
-            stroke-opacity=".1"
-          ></rect>
-          <text x="138" y="62" font-size="10" font-weight="700" fill="#46536B" letter-spacing="1">
-            YOUR BRAND
-          </text>
-          <rect x="138" y="72" width="80" height="6" rx="3" fill="#C9D7F5"></rect>
-          <rect x="138" y="84" width="56" height="6" rx="3" fill="#DDE7FB"></rect>
-        </g>
-      </svg>
+      <Art name="bento-whitelabel" />
     </div>
     <span class="pm-num">05 · For agencies</span>
     <h3>White-label development</h3>
@@ -330,87 +110,7 @@ const arrow = 'M5 11 11 5M6 5h5v5';
       </p>
     </div>
     <div class="pm-tile__art" aria-hidden="true">
-      <svg viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="80" fill="none" stroke="#2556CC" stroke-opacity=".15"></circle>
-        <circle
-          cx="100"
-          cy="100"
-          r="52"
-          fill="none"
-          stroke="#8A7BFF"
-          stroke-opacity=".25"
-          stroke-dasharray="3 6"
-        ></circle>
-        <g class="pm-anim-spin" style="transform-origin:100px 100px;transform-box:view-box">
-          <circle
-            cx="100"
-            cy="20"
-            r="14"
-            fill="#EEF3FF"
-            stroke="#2556CC"
-            stroke-opacity=".3"
-          ></circle>
-          <text x="100" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#2556CC">
-            W
-          </text>
-          <circle
-            cx="180"
-            cy="100"
-            r="14"
-            fill="#ECFBF5"
-            stroke="#0F7A5A"
-            stroke-opacity=".3"
-          ></circle>
-          <text
-            x="180"
-            y="104"
-            text-anchor="middle"
-            font-size="11"
-            font-weight="700"
-            fill="#0F7A5A"
-          >
-            S
-          </text>
-          <circle
-            cx="100"
-            cy="180"
-            r="14"
-            fill="#F1EEFF"
-            stroke="#4A3FD0"
-            stroke-opacity=".3"
-          ></circle>
-          <text
-            x="100"
-            y="184"
-            text-anchor="middle"
-            font-size="10"
-            font-weight="700"
-            fill="#4A3FD0"
-          >
-            Wx
-          </text>
-          <circle
-            cx="20"
-            cy="100"
-            r="14"
-            fill="#FFF4E0"
-            stroke="#9A5B00"
-            stroke-opacity=".3"
-          ></circle>
-          <text x="20" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#9A5B00">
-            F
-          </text>
-        </g>
-        <circle cx="100" cy="100" r="28" fill="#2556CC"></circle>
-        <path
-          d="M90 100l7 7 13-14"
-          fill="none"
-          stroke="#fff"
-          stroke-width="3"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        ></path>
-      </svg>
+      <Art name="bento-platforms" />
     </div>
   </a>
 
@@ -424,35 +124,7 @@ const arrow = 'M5 11 11 5M6 5h5v5';
       </p>
     </div>
     <div class="pm-tile__art" aria-hidden="true">
-      <svg viewBox="0 0 200 200">
-        <circle cx="100" cy="104" r="70" fill="none" stroke="#E3ECFF" stroke-width="14"></circle>
-        <circle
-          class="pm-anim-draw"
-          cx="100"
-          cy="104"
-          r="70"
-          fill="none"
-          stroke="#0F7A5A"
-          stroke-width="14"
-          stroke-linecap="round"
-          pathLength="1"
-          transform="rotate(-90 100 104)"
-          style="stroke-dasharray:.9 1"
-        ></circle>
-        <path
-          d="M84 104l12 12 22-24"
-          fill="none"
-          stroke="#0F7A5A"
-          stroke-width="5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        ></path>
-        <g class="pm-anim-float">
-          <rect x="126" y="14" width="66" height="28" rx="14" fill="#0A1324"></rect>
-          <circle cx="142" cy="28" r="5" fill="#61E3BA"></circle>
-          <rect x="152" y="25" width="30" height="6" rx="3" fill="#fff" fill-opacity=".7"></rect>
-        </g>
-      </svg>
+      <Art name="bento-care" />
     </div>
   </a>
 
@@ -475,70 +147,7 @@ const arrow = 'M5 11 11 5M6 5h5v5';
       </ul>
     </div>
     <div class="pm-tile__art" aria-hidden="true">
-      <svg viewBox="0 0 420 220">
-        <rect
-          x="10"
-          y="20"
-          width="250"
-          height="150"
-          rx="16"
-          fill="#fff"
-          stroke="#19253A"
-          stroke-opacity=".08"
-        ></rect>
-        <rect x="26" y="36" width="170" height="22" rx="11" fill="#F3F6FD"></rect>
-        <rect
-          class="pm-anim-wipe"
-          x="44"
-          y="44"
-          width="90"
-          height="7"
-          rx="3.5"
-          fill="#C9D7F5"
-        ></rect>
-        <rect
-          x="26"
-          y="70"
-          width="218"
-          height="40"
-          rx="10"
-          fill="#ECFBF5"
-          stroke="#0F7A5A"
-          stroke-opacity=".3"
-        ></rect>
-        <rect x="38" y="80" width="80" height="5" rx="2.5" fill="#0F7A5A" fill-opacity=".5"></rect>
-        <rect x="38" y="92" width="150" height="7" rx="3.5" fill="#2556CC"></rect>
-        <rect x="26" y="120" width="218" height="34" rx="10" fill="#F6F8FC"></rect>
-        <rect x="38" y="130" width="120" height="6" rx="3" fill="#DDE7FB"></rect>
-        <g class="pm-anim-float">
-          <rect x="220" y="96" width="190" height="112" rx="18" fill="#0A1324"></rect>
-          <text x="238" y="122" font-size="10" font-weight="700" fill="#61E3BA" letter-spacing="1">
-            AI ANSWER
-          </text>
-          <rect x="238" y="134" width="150" height="6" rx="3" fill="#fff" fill-opacity=".4"></rect>
-          <rect x="238" y="146" width="130" height="6" rx="3" fill="#fff" fill-opacity=".28"></rect>
-          <rect
-            x="238"
-            y="166"
-            width="104"
-            height="22"
-            rx="11"
-            fill="#61E3BA"
-            fill-opacity=".18"
-          ></rect>
-          <circle cx="250" cy="177" r="5" fill="#61E3BA"></circle>
-          <rect x="260" y="174" width="70" height="6" rx="3" fill="#61E3BA"></rect>
-        </g>
-        <path
-          class="pm-anim-dash"
-          d="M150 154 C 170 190, 190 190, 220 170"
-          fill="none"
-          stroke="#2556CC"
-          stroke-opacity=".4"
-          stroke-width="1.6"
-          stroke-dasharray="4 6"
-        ></path>
-      </svg>
+      <Art name="bento-search" />
     </div>
   </a>
 </div>
