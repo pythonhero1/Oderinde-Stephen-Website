@@ -4,8 +4,8 @@ slug: where-should-shipping-and-returns-information-appear
 description: Put the shortest accurate delivery and returns information beside the product decision, then repeat any confirmed cost or important condition at checkout. Show the shipping promise before the buyer commits.
 category: 'E-commerce'
 readingTime: 1
-image: where-should-shipping-and-returns-information-appear-cover.webp
-imageAlt: 'Process diagram: review the current journey, show the shipping promise before the buyer commits, then verify the result.'
+image: where-should-shipping-and-returns-information-appear-editorial.webp
+imageAlt: "Editorial illustration for Where Should Shipping and Returns Information Appear?"
 draft: false
 ---
 

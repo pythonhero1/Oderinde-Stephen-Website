@@ -4,8 +4,8 @@ slug: why-hero-image-lcp-is-still-slow
 description: Read a four-part LCP timing example, distinguish discovery delay from download time and request before-and-after evidence for the fix.
 category: 'Design and Development'
 readingTime: 3
-image: why-hero-image-lcp-is-still-slow-cover.webp
-imageAlt: 'Where did 2,400 ms go?. Server response: 600 milliseconds. Discovery delay: 900 milliseconds. Download: 250 milliseconds. Render delay: 650 milliseconds.'
+image: why-hero-image-lcp-is-still-slow-editorial.webp
+imageAlt: "Editorial illustration for Why Is My Hero Image Still Slow After Compression? A Worked LCP Diagnosis"
 draft: false
 ---
 

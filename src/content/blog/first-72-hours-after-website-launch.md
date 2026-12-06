@@ -4,8 +4,8 @@ slug: 'first-72-hours-after-website-launch'
 description: 'Run a post-launch check for forms, redirects, indexing and customer journeys, with clear owners and retest evidence.'
 category: 'Website Delivery'
 readingTime: 3
-image: 'first-72-hours-after-website-launch-cover.webp'
-imageAlt: 'Launch day → Day one → Days two and three'
+image: first-72-hours-after-website-launch-editorial.webp
+imageAlt: "Editorial illustration for What Should I Check in the First 72 Hours After a Website Redesign?"
 updated: '2026-12-06'
 draft: false
 ---

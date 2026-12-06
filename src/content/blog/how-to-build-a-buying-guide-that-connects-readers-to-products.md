@@ -4,8 +4,8 @@ slug: how-to-build-a-buying-guide-that-connects-readers-to-products
 description: A buying guide should answer a question the catalogue alone leaves open. Move from a buyer question to a selection rule and relevant products.
 category: 'E-commerce'
 readingTime: 1
-image: how-to-build-a-buying-guide-that-connects-readers-to-products-cover.webp
-imageAlt: 'Process diagram: review the current journey, move from a buyer question to a selection rule and relevant products, then verify the result.'
+image: how-to-build-a-buying-guide-that-connects-readers-to-products-editorial.webp
+imageAlt: "Editorial illustration for How to Build a Buying Guide That Connects Readers to Products"
 draft: false
 ---
 

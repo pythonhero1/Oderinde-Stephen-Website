@@ -4,8 +4,8 @@ slug: when-to-build-a-client-portal
 description: Pilot one approval workflow, define client roles and test file visibility. Decide when shared documents are enough and a client portal earns its cost.
 category: 'Business Systems'
 readingTime: 3
-image: when-to-build-a-client-portal-cover.webp
-imageAlt: 'One approval inside a client portal. Agency: Publish the current version. Client: Approve or request changes. Record: Keep the version and decision.'
+image: when-to-build-a-client-portal-editorial.webp
+imageAlt: "Editorial illustration for When Should a Business Replace Email Approvals with a Client Portal?"
 draft: false
 ---
 

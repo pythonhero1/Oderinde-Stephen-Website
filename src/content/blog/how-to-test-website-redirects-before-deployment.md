@@ -4,8 +4,8 @@ slug: how-to-test-website-redirects-before-deployment
 description: Automate a small set of representative redirect checks so a theme or routing change cannot silently break important old links. Verify the initial status, final URL and final content.
 category: 'Design and Development'
 readingTime: 1
-image: how-to-test-website-redirects-before-deployment-cover.webp
-imageAlt: 'Process diagram: review the current journey, verify the initial status, final URL and final content, then verify the result.'
+image: how-to-test-website-redirects-before-deployment-editorial.webp
+imageAlt: "Editorial illustration for How to Test Website Redirects Before Deployment"
 draft: false
 ---
 

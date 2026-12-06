@@ -4,8 +4,8 @@ slug: collect-actionable-website-design-feedback
 description: Replace vague staging feedback with a task, observation, decision owner and retest. Includes a mobile quote-button example and a usable review log.
 category: 'Agency and Freelance'
 readingTime: 3
-image: collect-actionable-website-design-feedback-cover.webp
-imageAlt: 'Turn feedback into a retestable change. Observation: The main button wraps. Consequence: The next action is unclear. Retest: Find the quote action on mobile.'
+image: collect-actionable-website-design-feedback-editorial.webp
+imageAlt: "Editorial illustration for How to Collect Website Design Feedback a Developer Can Act On"
 draft: false
 ---
 

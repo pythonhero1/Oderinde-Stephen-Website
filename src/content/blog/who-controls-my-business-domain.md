@@ -4,8 +4,8 @@ slug: who-controls-my-business-domain
 description: Find the registrar, DNS provider, hosting and mail accounts, then test renewal and recovery before a supplier handover or website move.
 category: 'Website Planning'
 readingTime: 3
-image: who-controls-my-business-domain-cover.webp
-imageAlt: 'Who controls each service?. Registration: Registrar and renewal. DNS: Nameservers and records. Mail: Email administration.'
+image: who-controls-my-business-domain-editorial.webp
+imageAlt: "Editorial illustration for Who Controls My Business Domain and Where Can I Check?"
 draft: false
 ---
 

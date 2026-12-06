@@ -4,8 +4,8 @@ slug: answer-ready-service-pages
 description: Turn a real buyer question into a clear service-page answer with scope, evidence and a next step. Includes a bilingual example and Google AI search guidance.
 category: 'SEO and AI Search'
 readingTime: 6
-image: answer-ready-service-pages-cover.webp
-imageAlt: An annotated service-page answer shows a buyer question, scope conditions, supporting project evidence and the next action.
+image: answer-ready-service-pages-editorial.webp
+imageAlt: "Editorial illustration for How to Write a Service Page That Answers Buyer Questions"
 draft: false
 ---
 

@@ -4,8 +4,8 @@ slug: how-to-write-a-website-brief
 description: Use a worked brief for an accounting firm to define the audience, scope, content, responsibilities and acceptance tests before asking developers for quotes.
 category: 'Website Planning'
 readingTime: 3
-image: how-to-write-a-website-brief-cover.webp
-imageAlt: 'From enquiry to website brief. Visitor task: Check service fit. Scope: Two service pages. Proof of delivery: An enquiry in the CRM.'
+image: how-to-write-a-website-brief-editorial.webp
+imageAlt: "Editorial illustration for How to Write a Website Brief That Gets Comparable Quotes"
 draft: false
 ---
 

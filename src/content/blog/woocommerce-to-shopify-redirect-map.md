@@ -4,8 +4,8 @@ slug: woocommerce-to-shopify-redirect-map
 description: Build a WooCommerce to Shopify redirect map with worked URL examples, Shopify restrictions, launch checks and a practical handover for the store owner.
 category: 'Website Migration'
 readingTime: 5
-image: woocommerce-to-shopify-redirect-map-cover.webp
-imageAlt: Three migration outcomes showing a product redirect, a retained trade page and a retired giveaway.
+image: woocommerce-to-shopify-redirect-map-editorial.webp
+imageAlt: "Editorial illustration for How to Build a WooCommerce to Shopify Redirect Map"
 draft: false
 ---
 

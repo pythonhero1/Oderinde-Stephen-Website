@@ -4,8 +4,8 @@ slug: restaurant-menu-website-mobile
 description: Plan a readable restaurant menu with clear prices, venue, service times and booking links. Includes an update workflow for kitchens and front-of-house teams.
 category: 'Industry Websites'
 readingTime: 3
-image: restaurant-menu-website-mobile-cover.webp
-imageAlt: 'A menu ready for a phone. Venue: Choose your branch. Service: Lunch or dinner. Dish: Name, description and price.'
+image: restaurant-menu-website-mobile-editorial.webp
+imageAlt: "Editorial illustration for How to Put a Restaurant Menu Online So Guests Can Read It on a Phone"
 draft: false
 ---
 

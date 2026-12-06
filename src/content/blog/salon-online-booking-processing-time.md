@@ -4,8 +4,8 @@ slug: salon-online-booking-processing-time
 description: Model a colour appointment, processing time and chair use. Test the calendar before offering overlapping slots or promising a treatment time online.
 category: 'Industry Websites'
 readingTime: 3
-image: salon-online-booking-processing-time-cover.webp
-imageAlt: 'A 90-minute salon appointment. Apply: 25 minutes. Process: 35 minutes. Finish: 30 minutes.'
+image: salon-online-booking-processing-time-editorial.webp
+imageAlt: "Editorial illustration for How to Set Up Salon Booking Around Staff, Chairs and Processing Time"
 draft: false
 ---
 

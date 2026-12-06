@@ -4,8 +4,8 @@ slug: how-to-give-a-client-a-website-they-can-maintain
 description: A client can maintain a website when staff can complete their ordinary tasks with their actual permissions. Ask an editor to complete a real task without coaching.
 category: 'Agency and Freelance'
 readingTime: 1
-image: how-to-give-a-client-a-website-they-can-maintain-cover.webp
-imageAlt: 'Process diagram: review the current journey, ask an editor to complete a real task without coaching, then verify the result.'
+image: how-to-give-a-client-a-website-they-can-maintain-editorial.webp
+imageAlt: "Editorial illustration for How to Give a Client a Website They Can Maintain"
 draft: false
 ---
 

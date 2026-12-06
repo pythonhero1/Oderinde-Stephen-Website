@@ -4,8 +4,8 @@ slug: fix-website-search-no-results
 description: Classify zero-result queries, distinguish a missing product from a vocabulary problem and build a small relevance test before changing store search.
 category: 'Design and Development'
 readingTime: 3
-image: fix-website-search-no-results-cover.webp
-imageAlt: 'Why did this store search fail?. Vocabulary: Couch versus sofa. Constraint: No blue chair at this price. Missing range: Replacement covers unavailable.'
+image: fix-website-search-no-results-editorial.webp
+imageAlt: "Editorial illustration for How Can I Fix No-Results Searches on an Ecommerce Website?"
 draft: false
 ---
 

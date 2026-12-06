@@ -4,8 +4,8 @@ slug: how-to-set-a-third-party-script-budget-for-a-landing-page
 description: Start a script budget by listing the services a landing page loads and what business outcome each supports. Record each script's purpose, owner and measured cost.
 category: 'Design and Development'
 readingTime: 1
-image: how-to-set-a-third-party-script-budget-for-a-landing-page-cover.webp
-imageAlt: "Process diagram: review the current journey, record each script's purpose, owner and measured cost, then verify the result."
+image: how-to-set-a-third-party-script-budget-for-a-landing-page-editorial.webp
+imageAlt: "Editorial illustration for How to Set a Third-Party Script Budget for a Landing Page"
 draft: false
 ---
 

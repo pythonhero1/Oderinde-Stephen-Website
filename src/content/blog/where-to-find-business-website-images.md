@@ -4,8 +4,8 @@ slug: where-to-find-business-website-images
 description: Choose original photos, licensed stock or openly licensed assets by purpose. Keep a rights record and brief the mobile crop before you publish.
 category: 'Website Planning'
 readingTime: 3
-image: where-to-find-business-website-images-cover.webp
-imageAlt: 'Choose an image by its job. Show the premises: Commission a real photograph. Set the scene: Check a stock licence. Explain a process: Draw an original diagram.'
+image: where-to-find-business-website-images-editorial.webp
+imageAlt: "Editorial illustration for Where Can I Find Images I Can Use on My Business Website?"
 draft: false
 ---
 

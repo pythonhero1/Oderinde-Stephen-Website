@@ -4,8 +4,8 @@ slug: what-belongs-in-a-website-maintenance-report
 description: A maintenance report should tell the business what changed, what was checked and what needs a decision. Show completed work, results and outstanding decisions.
 category: 'Agency and Freelance'
 readingTime: 1
-image: what-belongs-in-a-website-maintenance-report-cover.webp
-imageAlt: 'Process diagram: review the current journey, show completed work, results and outstanding decisions, then verify the result.'
+image: what-belongs-in-a-website-maintenance-report-editorial.webp
+imageAlt: "Editorial illustration for What Belongs in a Website Maintenance Report?"
 draft: false
 ---
 

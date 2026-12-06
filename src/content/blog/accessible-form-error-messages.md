@@ -4,8 +4,8 @@ slug: accessible-form-error-messages
 description: Write clear field-level corrections, preserve valid inputs and test recovery with a keyboard and assistive technology. Includes a worked error-message table.
 category: 'Design and Development'
 readingTime: 3
-image: accessible-form-error-messages-cover.webp
-imageAlt: 'Show a correction a person can act on. Email field: Enter an address to receive a reply. Date range: End on or after the start date. File size: Choose a smaller attachment.'
+image: accessible-form-error-messages-editorial.webp
+imageAlt: "Editorial illustration for How to Write Accessible Form Errors That Help People Finish"
 draft: false
 ---
 

@@ -4,8 +4,8 @@ slug: ga4-form-submission-tracking
 description: Track accepted form enquiries in GA4, test duplicate submissions, and reconcile your events with CRM records so your reports show which leads qualified.
 category: 'Analytics and Automation'
 readingTime: 6
-image: ga4-form-submission-tracking-cover.webp
-imageAlt: Two views of 20 accepted enquiries show 16 observed GA4 events and eight CRM-qualified leads.
+image: ga4-form-submission-tracking-editorial.webp
+imageAlt: "Editorial illustration for How to Track Form Submissions and Real Leads in GA4"
 draft: false
 ---
 

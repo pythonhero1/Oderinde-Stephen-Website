@@ -4,8 +4,8 @@ slug: b2b-wholesale-website-catalogue-pricing
 description: Map trade accounts, location-specific catalogues, carton quantities and order totals. Use a sample order to test the buyer, invoice and warehouse views.
 category: 'Business Systems'
 readingTime: 3
-image: b2b-wholesale-website-catalogue-pricing-cover.webp
-imageAlt: 'A bottle and a carton are different units. Retail basket: One bottle at a time. Trade basket: Three cartons of twelve.'
+image: b2b-wholesale-website-catalogue-pricing-editorial.webp
+imageAlt: "Editorial illustration for How to Set Up a B2B Website for Trade Pricing and Wholesale Orders"
 draft: false
 ---
 

@@ -4,8 +4,8 @@ slug: enterprise-website-content-approval-workflow
 description: Assign owners for branch hours, prices, case studies and campaign updates. Rehearse an urgent correction and measure whether the process works across teams.
 category: 'Agency and Freelance'
 readingTime: 3
-image: enterprise-website-content-approval-workflow-cover.webp
-imageAlt: 'Who approves which website fact?. Branch hours: Local operations. Service scope: Product owner. Campaign expiry: Marketing publisher.'
+image: enterprise-website-content-approval-workflow-editorial.webp
+imageAlt: "Editorial illustration for How to Set Up Website Content Ownership and Approvals Across Teams"
 draft: false
 ---
 

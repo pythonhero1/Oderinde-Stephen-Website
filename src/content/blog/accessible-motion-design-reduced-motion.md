@@ -4,8 +4,8 @@ slug: accessible-motion-design-reduced-motion
 description: Audit animations by purpose, build a static fallback and test menus and SVGs with reduced motion enabled. Includes a compact CSS example.
 category: 'Design and Development'
 readingTime: 3
-image: accessible-motion-design-reduced-motion-cover.webp
-imageAlt: 'Two ways to communicate state. Standard preference: Optional restrained movement. Reduced motion: Stable, visible final state.'
+image: accessible-motion-design-reduced-motion-editorial.webp
+imageAlt: "Editorial illustration for How to Add Website Motion That Respects Reduced-Motion Preferences"
 draft: false
 ---
 

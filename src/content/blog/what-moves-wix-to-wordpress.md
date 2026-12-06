@@ -4,8 +4,8 @@ slug: what-moves-wix-to-wordpress
 description: Use a practical transfer, rebuild or replace worksheet for layouts, forms, records and domain settings. Test one representative page before estimating the move.
 category: 'Business Systems'
 readingTime: 4
-image: what-moves-wix-to-wordpress-cover.webp
-imageAlt: 'Transfer, rebuild or replace?. Transfer: Approved copy and media. Rebuild: Layout and templates. Replace: Forms and booking logic.'
+image: what-moves-wix-to-wordpress-editorial.webp
+imageAlt: "Editorial illustration for What Can I Move from Wix to WordPress, and What Must Be Rebuilt?"
 draft: false
 ---
 

@@ -4,8 +4,8 @@ slug: 'why-website-speed-matters-for-seo-conversions-and-customer-trust'
 description: 'Understand how website speed affects search visibility, conversions and trust, plus the practical steps that usually produce the biggest improvements.'
 category: 'Performance'
 readingTime: 9
-image: 'professionals-analyzing-data-charts-on-a-large-computer-scaled.avif'
-imageAlt: 'Professionals analysing website performance data on a large screen'
+image: why-website-speed-matters-for-seo-conversions-and-customer-trust-editorial.webp
+imageAlt: "Editorial illustration for Why Website Speed Matters for SEO, Conversions and Customer Trust"
 updated: '2026-11-14'
 draft: false
 ---

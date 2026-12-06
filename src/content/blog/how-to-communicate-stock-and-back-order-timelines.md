@@ -4,8 +4,8 @@ slug: how-to-communicate-stock-and-back-order-timelines
 description: Stock messages should describe what a customer can do now and what the merchant can commit to. Map each stock state to its customer message and action.
 category: 'E-commerce'
 readingTime: 1
-image: how-to-communicate-stock-and-back-order-timelines-cover.webp
-imageAlt: 'Process diagram: review the current journey, map each stock state to its customer message and action, then verify the result.'
+image: how-to-communicate-stock-and-back-order-timelines-editorial.webp
+imageAlt: "Editorial illustration for How to Communicate Stock and Back-Order Timelines"
 draft: false
 ---
 

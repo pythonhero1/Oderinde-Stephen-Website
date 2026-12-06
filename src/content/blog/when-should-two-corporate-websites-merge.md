@@ -4,8 +4,8 @@ slug: when-should-two-corporate-websites-merge
 description: Consider merging when two websites serve closely related audiences and duplicate important content or maintenance. Compare audience tasks, brand dependencies and existing URLs.
 category: 'Business Systems'
 readingTime: 1
-image: when-should-two-corporate-websites-merge-cover.webp
-imageAlt: 'Process diagram: review the current journey, compare audience tasks, brand dependencies and existing URLs, then verify the result.'
+image: when-should-two-corporate-websites-merge-editorial.webp
+imageAlt: "Editorial illustration for When Should Two Corporate Websites Merge?"
 draft: false
 ---
 

@@ -4,8 +4,8 @@ slug: 'how-to-calculate-business-website-roi'
 description: 'Compare website costs with attributable contribution using a worked service-business example and a simple break-even calculation.'
 category: 'Website Strategy'
 readingTime: 2
-image: 'how-to-calculate-business-website-roi-cover.webp'
-imageAlt: '£3,000 cost → £4,000 contribution → £1,000 net'
+image: how-to-calculate-business-website-roi-editorial.webp
+imageAlt: "Editorial illustration for How Can I Calculate the ROI of My Business Website?"
 updated: '2026-12-06'
 draft: false
 ---

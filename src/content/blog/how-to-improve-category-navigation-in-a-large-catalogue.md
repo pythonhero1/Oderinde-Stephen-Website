@@ -4,8 +4,8 @@ slug: how-to-improve-category-navigation-in-a-large-catalogue
 description: Improve category navigation by testing where customers expect to find goods before rearranging the catalogue. Test customer vocabulary against a simple category tree.
 category: 'E-commerce'
 readingTime: 1
-image: how-to-improve-category-navigation-in-a-large-catalogue-cover.webp
-imageAlt: 'Process diagram: review the current journey, test customer vocabulary against a simple category tree, then verify the result.'
+image: how-to-improve-category-navigation-in-a-large-catalogue-editorial.webp
+imageAlt: "Editorial illustration for How to Improve Category Navigation in a Large Catalogue"
 draft: false
 ---
 

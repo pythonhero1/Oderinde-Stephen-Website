@@ -4,8 +4,8 @@ slug: what-should-an-enterprise-website-launch-rehearsal-cover
 description: An enterprise launch rehearsal should test the people, decisions and systems involved in moving the site. Rehearse a failure with named decision makers.
 category: 'Business Systems'
 readingTime: 1
-image: what-should-an-enterprise-website-launch-rehearsal-cover-cover.webp
-imageAlt: 'Process diagram: review the current journey, rehearse a failure with named decision makers, then verify the result.'
+image: what-should-an-enterprise-website-launch-rehearsal-cover-editorial.webp
+imageAlt: "Editorial illustration for What Should an Enterprise Website Launch Rehearsal Cover?"
 draft: false
 ---
 

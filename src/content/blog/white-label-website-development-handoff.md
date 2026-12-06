@@ -4,8 +4,8 @@ slug: white-label-website-development-handoff
 description: Define client communication, design authority, tests, staging access and support. Use a sample page and handoff rehearsal before accepting the delivery.
 category: 'Agency and Freelance'
 readingTime: 3
-image: white-label-website-development-handoff-cover.webp
-imageAlt: 'A handoff both teams can verify. Agency: Approve one representative page. Partner: Build and test the preview. Reviewer: Repeat the agreed tasks.'
+image: white-label-website-development-handoff-editorial.webp
+imageAlt: "Editorial illustration for How to Hand Off a White-Label Website Build Without Losing Client Context"
 draft: false
 ---
 

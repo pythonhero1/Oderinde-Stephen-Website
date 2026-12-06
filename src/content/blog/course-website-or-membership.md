@@ -4,8 +4,8 @@ slug: course-website-or-membership
 description: Compare learner progress, recurring access and cancellation rules. Use a six-week course and an exercise library to define your first paid offer.
 category: 'Business Systems'
 readingTime: 3
-image: course-website-or-membership-cover.webp
-imageAlt: 'What happens after payment?. Course: Progress through lessons. Membership: Access while eligible.'
+image: course-website-or-membership-editorial.webp
+imageAlt: "Editorial illustration for Should I Build an Online Course Website or a Membership Site?"
 draft: false
 ---
 

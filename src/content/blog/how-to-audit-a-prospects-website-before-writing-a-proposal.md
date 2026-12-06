@@ -4,8 +4,8 @@ slug: how-to-audit-a-prospects-website-before-writing-a-proposal
 description: Start a prospect audit with public pages and a genuine customer task. Connect each observed issue to impact and a proposed test.
 category: 'Agency and Freelance'
 readingTime: 1
-image: how-to-audit-a-prospects-website-before-writing-a-proposal-cover.webp
-imageAlt: 'Process diagram: review the current journey, connect each observed issue to impact and a proposed test, then verify the result.'
+image: how-to-audit-a-prospects-website-before-writing-a-proposal-editorial.webp
+imageAlt: "Editorial illustration for How to Audit a Prospect's Website Before Writing a Proposal"
 draft: false
 ---
 

@@ -4,8 +4,8 @@ slug: figma-developer-handoff-component-states
 description: Specify content limits, missing assets, keyboard focus and responsive behaviour. Test one real component before replicating it across a website.
 category: 'Agency and Freelance'
 readingTime: 3
-image: figma-developer-handoff-component-states-cover.webp
-imageAlt: 'A service card beyond the ideal frame. Title: Try a long translation. Image: Try the missing-image state. Focus: Find the link by keyboard.'
+image: figma-developer-handoff-component-states-editorial.webp
+imageAlt: "Editorial illustration for How to Hand Off Figma Components So Developers Can Build Every State"
 draft: false
 ---
 

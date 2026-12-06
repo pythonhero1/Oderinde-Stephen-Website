@@ -4,8 +4,8 @@ slug: trade-website-quote-request-form
 description: Use job type, coverage, optional photos and a clear follow-up promise to help estimators qualify work without exhausting customers on a phone.
 category: 'Industry Websites'
 readingTime: 4
-image: trade-website-quote-request-form-cover.webp
-imageAlt: 'A quote form an estimator can use. Service: Which job needs attention?. Location: Is it in the service area?. Follow-up: How should we reply?.'
+image: trade-website-quote-request-form-editorial.webp
+imageAlt: "Editorial illustration for How to Build a Quote Request Form for a Trades Business"
 draft: false
 ---
 

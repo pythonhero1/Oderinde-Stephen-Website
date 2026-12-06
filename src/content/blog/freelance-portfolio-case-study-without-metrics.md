@@ -4,8 +4,8 @@ slug: freelance-portfolio-case-study-without-metrics
 description: Use approved screenshots, workflow evidence and a clear account of your role to write a credible case study when a client has no performance figures to share.
 category: 'Agency and Freelance'
 readingTime: 3
-image: freelance-portfolio-case-study-without-metrics-cover.webp
-imageAlt: 'Match a portfolio claim to evidence. Navigation changed: Before and after labels. Editing improved: Demonstrated handover task. Sales increased: Comparable approved data.'
+image: freelance-portfolio-case-study-without-metrics-editorial.webp
+imageAlt: "Editorial illustration for How to Write a Freelance Case Study Without Revenue or Analytics Data"
 draft: false
 ---
 

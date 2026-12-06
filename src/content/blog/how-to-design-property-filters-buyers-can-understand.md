@@ -4,8 +4,8 @@ slug: how-to-design-property-filters-buyers-can-understand
 description: Property filters should help someone explain why a listing matches. Show active criteria, units and an easy reset.
 category: 'Industry Websites'
 readingTime: 1
-image: how-to-design-property-filters-buyers-can-understand-cover.webp
-imageAlt: 'Process diagram: review the current journey, show active criteria, units and an easy reset, then verify the result.'
+image: how-to-design-property-filters-buyers-can-understand-editorial.webp
+imageAlt: "Editorial illustration for How to Design Property Filters Buyers Can Understand"
 draft: false
 ---
 
