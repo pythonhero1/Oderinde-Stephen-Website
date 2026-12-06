@@ -46,7 +46,7 @@ const common = {
     width={maximum}
     widths={widths}
     sizes={sizes}
-    format={priority ? 'webp' : 'avif'}
+    format={priority || source.endsWith('-editorial.webp') ? 'webp' : 'avif'}
     quality={75}
     {...common}
   />
