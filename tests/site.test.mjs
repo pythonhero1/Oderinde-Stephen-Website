@@ -129,12 +129,21 @@ test('the local Markdown article is rendered and listed in the sitemap', async (
   assert.ok((await readFile('dist/sitemap.xml', 'utf8')).includes(`/${slug}/`));
 });
 
-test('Insights publishes exactly six complete article cards and article routes', async () => {
+test('Insights publishes a complete card and route for every published article', async () => {
   const insights = await readFile('dist/insights/index.html', 'utf8');
   const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-  const articles = (await readdir('src/content/blog')).filter((file) => file.endsWith('.md'));
-  assert.equal(articles.length, 6);
-  assert.equal((insights.match(/class="(?:[^"]*\s)?insight-card(?:\s[^"]*)?"/g) || []).length, 6);
+  const articles = [];
+  for (const file of await readdir('src/content/blog'))
+    if (
+      file.endsWith('.md') &&
+      !/^draft: true$/m.test(await readFile(path.join('src/content/blog', file), 'utf8'))
+    )
+      articles.push(file);
+  assert.equal(articles.length, 12);
+  assert.equal(
+    (insights.match(/class="(?:[^"]*\s)?insight-card(?:\s[^"]*)?"/g) || []).length,
+    articles.length,
+  );
   for (const file of articles) {
     const slug = file.replace(/\.md$/, '');
     assert.ok(sitemap.includes(`/${slug}/`), slug);
