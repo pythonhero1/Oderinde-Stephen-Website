@@ -32,6 +32,11 @@ Show whether the displayed figure is per unit, per pack or per case. For an illu
 
 Agree how mixed baskets, volume breaks, back orders and taxes are represented for the actual market. Have finance and fulfilment review a sample order confirmation. The buyer, invoice and picking list should describe the same units even if those documents present them differently.
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/b2b-wholesale-website-catalogue-pricing.avif" alt="A wholesale product example shows price basis, pack size and minimum order together." width="720" height="500" loading="lazy" decoding="async" />
+  <figcaption>Illustrative interface. A wholesale product example shows price basis, pack size and minimum order together.</figcaption>
+</figure>
+
 ## Decide whether to share a storefront
 
 A shared catalogue may suit overlapping products and a common inventory operation. Separate storefronts may suit different brands, product data, trading arrangements or internal responsibilities. Compare who maintains images and stock, which prices are private and whether the buying journeys can still be understood when managed together.

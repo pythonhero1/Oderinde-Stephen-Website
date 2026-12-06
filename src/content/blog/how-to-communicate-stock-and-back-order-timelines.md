@@ -15,6 +15,11 @@ Stock messages should describe what a customer can do now and what the merchant 
 
 For an illustrative shop, an in-stock lamp can ship following the normal schedule. The blue variant is available to order with an estimated dispatch week. A retired finish has no expected date and offers a relevant alternative. Give each state a clear label, action and update owner.
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/how-to-communicate-stock-and-back-order-timelines.avif" alt="Each lamp variant has its own fulfilment status, so the buyer can see the consequence of selecting a different finish." width="720" height="500" loading="lazy" decoding="async" />
+  <figcaption>Illustrative interface. Each lamp variant has its own fulfilment status, so the buyer can see the consequence of selecting a different finish.</figcaption>
+</figure>
+
 ## Test the customer promise end to end
 
 Select each variant, add the eligible ones to a basket and inspect the confirmation. A back-order message that disappears at checkout can surprise someone after payment. Try a mixed basket containing a stock item and an expected item. Explain whether items dispatch together or separately according to the actual fulfilment arrangement.

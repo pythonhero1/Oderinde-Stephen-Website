@@ -26,6 +26,11 @@ Watch the person who reads requests process several typical enquiries. Which one
 
 Use the language customers use. Someone may understand “a tap leaks when turned off” more readily than a technical category. Offer an “unsure” route that still lets a real request reach the team.
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/trade-website-quote-request-form.avif" alt="A trade enquiry example separates the job type and location from optional photos that help the estimator." width="720" height="500" loading="lazy" decoding="async" />
+  <figcaption>Illustrative interface. A trade enquiry example separates the job type and location from optional photos that help the estimator.</figcaption>
+</figure>
+
 ## Explain what a photo is for
 
 For a kitchen refit, a wide view and one close-up may help the estimator judge the next step. Give that instruction beside the upload control. Let a person continue if they do not have pictures or the upload fails. A mobile user standing outside a property may be unable to take every requested picture immediately. Ask them to avoid including people, documents or details unrelated to the job.

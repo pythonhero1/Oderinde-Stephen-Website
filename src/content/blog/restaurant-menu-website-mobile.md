@@ -26,6 +26,11 @@ For a small menu, three anchored sections may be easier than multiple pages. For
 | Booking or ordering destination              | Front of house  | After a provider or venue change          |
 | Printed and profile versions                 | Named publisher | At each approved menu release             |
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/restaurant-menu-website-mobile.avif" alt="A mobile menu example puts serving times, prices and dietary information in readable page content." width="720" height="500" loading="lazy" decoding="async" />
+  <figcaption>Illustrative interface. A mobile menu example puts serving times, prices and dietary information in readable page content.</figcaption>
+</figure>
+
 ## Design for the table and the pavement
 
 Try the page outdoors on a phone. Can a guest scan names and prices without pinching? Does a long dish description push its price next to the wrong item? If a photograph appears, show a genuine dish in a proportionate size. Four large images before the first price make a simple menu harder to use.

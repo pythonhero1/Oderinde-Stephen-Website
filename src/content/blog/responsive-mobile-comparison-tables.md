@@ -35,6 +35,11 @@ For a modest table, wrapping text and reducing nonessential columns can solve th
 
 Another approach is to let users select two plans for comparison while preserving an accessible full table. This is most useful when there are many options and readers shortlist a pair. Provide the critical values in the initial HTML, and check what remains when scripts are unavailable. W3C's reflow guidance discusses exceptions for content whose meaning requires two-dimensional layout; apply that narrowly to the table. [W3C guidance on reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow)
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/responsive-mobile-comparison-tables.avif" alt="This narrow-screen comparison keeps plan names next to their values so the reader can compare the same feature across plans." width="720" height="500" loading="lazy" decoding="async" />
+  <figcaption>Illustrative interface. This narrow-screen comparison keeps plan names next to their values so the reader can compare the same feature across plans.</figcaption>
+</figure>
+
 ## How do I test the result?
 
 Use a narrow mobile viewport, enlarged text, keyboard navigation and a screen reader. Ask someone to name the cheapest option that includes weekend support without an add-on. Then ask them to explain the difference between extended and enterprise contact arrangements. Note whether they can identify the row and column together.

@@ -30,6 +30,11 @@ Repeat the query so the visitor can recognise a typo. Keep it editable. Show act
 
 For the replacement-cover shopper, “We do not currently list replacement covers. Contact the parts team with your sofa model” is useful if that team actually handles such enquiries. Showing a cushion simply because both items use fabric may produce a click but leave the buyer frustrated.
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/fix-website-search-no-results.avif" alt="A shop search example offers to remove one filter while keeping the original search and colour choice." width="720" height="500" loading="lazy" decoding="async" />
+  <figcaption>Illustrative interface. A shop search example offers to remove one filter while keeping the original search and colour choice.</figcaption>
+</figure>
+
 ## Build a small relevance test set
 
 Write down a sample of real, nonpersonal queries, the intended meaning and a few results that should or should not appear. Include singular and plural, everyday vocabulary, model numbers, misspellings and an intentionally unavailable item. After changing a synonym, rerun the whole set. A rule that treats all “covers” as sofa covers might damage searches for table covers.

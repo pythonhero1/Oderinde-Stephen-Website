@@ -24,6 +24,11 @@ Choose business website images by job. Use original or commissioned photos where
 
 A search-result thumbnail or a credit under another company's article is a lead to investigate. Follow it back to the rights holder or a legitimate distributor. For Creative Commons material, check the exact licence. CC BY 4.0 requires appropriate credit, a link to the licence and an indication of changes. Other licences can impose different conditions. [Creative Commons attribution terms](https://creativecommons.org/licenses/by/4.0/deed.en)
 
+<figure class="insight-example">
+  <img src="/images/insight-examples/where-to-find-business-website-images.avif" alt="The Bau-Helden construction website homepage from the project portfolio." width="960" height="480" loading="lazy" decoding="async" />
+  <figcaption>Project example from Bau-Helden. A real project image can show the kind of work a visitor will find on the website.</figcaption>
+</figure>
+
 ## Keep a record the next editor can use
 
 For each selected image, save the source URL, creator, asset ID or filename, licence and date checked, any invoice, intended pages and the approved credit. Where the permission is limited to one client or project, make that visible. If the supplier changes or a stock subscription ends, the team should be able to establish which terms applied without reconstructing an old conversation.
