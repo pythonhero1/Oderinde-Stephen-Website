@@ -8,6 +8,7 @@ import WorkGrid from '../../components/premium/WorkGrid.astro';
 import FaqBlock from '../../components/premium/FaqBlock.astro';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
 import { agencyFaqs } from '../../data/faqs';
+import proofRowCss from '../../styles/sections/proof-row.css?url';
 
 const handovers = [
   [
@@ -50,6 +51,8 @@ const steps = [
   ],
 ];
 ---
+
+<link rel="stylesheet" href={proofRowCss} />
 
 <div class="rx">
   <PageHero

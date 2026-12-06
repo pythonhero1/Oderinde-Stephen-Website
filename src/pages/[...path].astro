@@ -8,6 +8,7 @@ import ResponsiveImage from '../components/content/ResponsiveImage.astro';
 import ArticleToc from '../components/insights/ArticleToc.astro';
 import RankingfyPromo from '../components/insights/RankingfyPromo.astro';
 import CoverArt from '../components/graphics/CoverArt.astro';
+import articleCss from '../styles/sections/insight-article.css?url';
 
 export async function getStaticPaths() {
   const pageManifest = [...basePages, ...locationManifest];
@@ -64,6 +65,7 @@ const sectionCount = page.headings?.filter((heading) => heading.depth === 2).len
 ---
 
 <SiteLayout page={page} stylesheet={stylesheet} bodyClass={page.bodyClass}>
+  {Article && <link rel="stylesheet" href={articleCss} />}
   {Article ? (
     <article class="rx insight-article tm-article">
       <header class="rx-hero tm-article-hero">
