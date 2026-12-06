@@ -5,9 +5,15 @@ import ResponsiveImage from '../content/ResponsiveImage.astro';
 import SectionHead from '../ui/SectionHead.astro';
 import LottieArt from './LottieArt.astro';
 import RankingfyPromo from '../insights/RankingfyPromo.astro';
+import filterCss from '../../styles/sections/insights-filter.css?url';
 const { posts } = Astro.props;
+// Topics for the filter with article counts, the busiest first.
+const topics = [...new Set(posts.map((post) => post.category))]
+  .map((topic) => [topic, posts.filter((post) => post.category === topic).length] as const)
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
 
+<link rel="stylesheet" href={filterCss} />
 <article id="page-entry" class="rx insights-page">
   <PageHero
     eyebrow="INSIGHTS & GUIDES"
@@ -46,9 +52,40 @@ const { posts } = Astro.props;
       >
         Practical ideas for <span>a better website.</span>
       </SectionHead>
+      <div class="ix-tools" data-insight-tools hidden>
+        <label class="ix-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5"></circle>
+            <path d="m13 13 4 4"></path>
+          </svg>
+          <span class="visually-hidden">Search insights</span>
+          <input type="search" placeholder="Search articles" />
+        </label>
+        <div class="ix-topics" role="group" aria-label="Filter by topic">
+          <button type="button" data-topic="" aria-pressed="true">
+            All topics <b>{posts.length}</b>
+          </button>
+          {topics.map(([topic, count]) => (
+            <button type="button" data-topic={topic} aria-pressed="false">
+              {topic} <b>{count}</b>
+            </button>
+          ))}
+        </div>
+        <p class="ix-status" aria-live="polite"></p>
+      </div>
+      <div class="ix-empty" data-insight-empty hidden>
+        <p>No articles match your search yet.</p>
+        <button type="button" class="rx-btn" data-insight-clear>
+          Show all articles
+        </button>
+      </div>
       <div class="rx-grid rx-cols-3">
         {posts.map((post, index) => (
-          <article class="rx-card tm-cover-card insight-card">
+          <article
+            class="rx-card tm-cover-card insight-card"
+            data-topic={post.category}
+            data-text={`${post.title} ${post.description} ${post.category}`.toLowerCase()}
+          >
             <a
               class="tm-cover-card__art rx-story-media"
               href={`/${post.path}/`}
@@ -76,6 +113,11 @@ const { posts } = Astro.props;
           </article>
         ))}
       </div>
+      <div class="ix-more" data-insight-more hidden>
+        <button type="button" class="rx-btn">
+          Load more articles
+        </button>
+      </div>
     </div>
   </section>
 
@@ -93,3 +135,79 @@ const { posts } = Astro.props;
     id="end-cta-website"
   />
 </article>
+
+<script>
+  // Search, topic filter and "load more" for the article grid. Without script every article
+  // stays visible and the controls stay hidden.
+  const tools = document.querySelector<HTMLElement>('[data-insight-tools]');
+  if (tools) {
+    const step = 6;
+    const input = tools.querySelector('input')!;
+    const buttons = [...tools.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+    const status = tools.querySelector('.ix-status')!;
+    const empty = document.querySelector<HTMLElement>('[data-insight-empty]')!;
+    const more = document.querySelector<HTMLElement>('[data-insight-more]')!;
+    const moreButton = more.querySelector('button')!;
+    const cards = [...document.querySelectorAll<HTMLElement>('.insight-card[data-topic]')];
+    const params = new URLSearchParams(location.search);
+    let topic = buttons.some((b) => b.dataset.topic === params.get('topic'))
+      ? params.get('topic')!
+      : '';
+    let limit = step;
+    input.value = params.get('q') ?? '';
+
+    const apply = () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const matches = cards.filter(
+        (card) =>
+          (!topic || card.dataset.topic === topic) &&
+          words.every((word) => card.dataset.text!.includes(word)),
+      );
+      for (const card of cards)
+        card.hidden = matches.indexOf(card) < 0 || matches.indexOf(card) >= limit;
+      const shown = Math.min(limit, matches.length);
+      const left = matches.length - shown;
+      for (const button of buttons)
+        button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
+      empty.hidden = matches.length > 0;
+      more.hidden = left === 0;
+      moreButton.textContent = `Load more articles (${left} more)`;
+      const filtered = topic || words.length;
+      status.textContent = filtered
+        ? `Showing ${shown} of ${matches.length} matching articles (${cards.length} in total)`
+        : `Showing ${shown} of ${cards.length} articles`;
+      const url = new URL(location.href);
+      url.search = '';
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+      if (topic) url.searchParams.set('topic', topic);
+      history.replaceState(null, '', url);
+      return matches;
+    };
+    // A new search or topic starts again from the first few articles.
+    const restart = () => {
+      limit = step;
+      apply();
+    };
+
+    input.addEventListener('input', restart);
+    for (const button of buttons)
+      button.addEventListener('click', () => {
+        topic = button.dataset.topic!;
+        restart();
+      });
+    empty.querySelector('button')!.addEventListener('click', () => {
+      topic = '';
+      input.value = '';
+      restart();
+      input.focus();
+    });
+    moreButton.addEventListener('click', () => {
+      const first = limit;
+      limit += step;
+      // Move keyboard focus to the first newly shown article so it is not lost.
+      apply()[first]?.querySelector<HTMLElement>('h3 a')?.focus();
+    });
+    tools.hidden = false;
+    apply();
+  }
+</script>

@@ -1,0 +1,156 @@
+/* ───────── Insights hub: search box and topic filter above the article grid ───────── */
+.ix-tools {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 28px;
+  padding: 18px;
+  border: 1px solid rgb(77 107 254 / 16%);
+  border-radius: 22px;
+  background: linear-gradient(140deg, #f4f7ff, #fff 55%, #f6f2ff);
+  box-shadow: 0 24px 50px -40px rgb(25 37 58 / 55%);
+}
+.ix-tools[hidden],
+.ix-empty[hidden],
+.insight-card[hidden] {
+  display: none !important;
+}
+.ix-search {
+  position: relative;
+  display: block;
+}
+.ix-search svg {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #4d6bfe;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.ix-search input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px 0 46px;
+  border: 1px solid #cbd6ec;
+  border-radius: 14px;
+  background: #fff;
+  color: #19253a;
+  font: inherit;
+  font-size: 16px;
+}
+.ix-search input:focus {
+  border-color: #4d6bfe;
+  outline: 3px solid rgb(77 107 254 / 22%);
+}
+.ix-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ix-topics button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #d5def2;
+  border-radius: 99px;
+  background: #fff;
+  color: #3c4a66;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ix-topics button:hover {
+  border-color: #4d6bfe;
+  color: #2556cc;
+}
+.ix-topics button b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: #e8eefc;
+  color: #2556cc;
+  font-size: 12px;
+}
+.ix-topics button[aria-pressed='true'] {
+  border-color: transparent;
+  background: linear-gradient(135deg, #4d6bfe, #7a5cf0);
+  box-shadow: 0 8px 16px -10px #4d6bfe;
+  color: #fff;
+}
+.ix-topics button[aria-pressed='true'] b {
+  background: rgb(255 255 255 / 22%);
+  color: #fff;
+}
+.ix-topics button:focus-visible {
+  outline: 2px solid #4d6bfe;
+  outline-offset: 2px;
+}
+.ix-status {
+  margin: 0;
+  color: #5b6884 !important;
+  font-size: 14px;
+}
+.ix-empty {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding: 36px 20px;
+  border: 1px dashed #cbd6ec;
+  border-radius: 22px;
+  text-align: center;
+}
+.ix-empty p {
+  margin: 0;
+  color: #19253a !important;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .ix-tools {
+    padding: 14px;
+  }
+  .ix-topics {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -14px;
+    padding: 2px 14px 6px;
+    scrollbar-width: none;
+  }
+  .ix-topics button {
+    flex: none;
+  }
+}
+.ix-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+.ix-more[hidden] {
+  display: none;
+}
+.ix-more .rx-btn {
+  min-height: 48px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4d6bfe, #7a5cf0);
+  box-shadow: 0 12px 24px -14px #4d6bfe;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ix-more .rx-btn:focus-visible {
+  outline: 2px solid #4d6bfe;
+  outline-offset: 3px;
+}
