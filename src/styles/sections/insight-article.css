@@ -1,0 +1,65 @@
+/* ───────── Insight articles: partner panels sit under the table of contents ───────── */
+.tm-partners {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(25 37 58 / 8%);
+}
+.tm-partners__label {
+  margin: 0;
+  color: #6b7891 !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.tm-partners .tm-partner {
+  gap: 10px;
+  padding: 18px;
+  border-radius: 18px;
+}
+.tm-partners .tm-partner .rx-eyebrow {
+  display: none;
+}
+.tm-partners .tm-partner h2 {
+  margin: 0;
+  font-size: 1.02rem !important;
+  line-height: 1.3;
+}
+.tm-partners .tm-partner p {
+  display: none;
+}
+.tm-partners .tm-partner .rx-btn {
+  width: 100%;
+  min-height: 40px;
+  justify-content: center;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.tm-partners .tm-toc + * {
+  margin-top: 0;
+}
+.tm-partners-m {
+  display: none;
+}
+@media (min-width: 1081px) {
+  .tm-article-rail {
+    align-self: stretch;
+  }
+  .tm-rail-stick {
+    position: sticky;
+    top: calc(var(--rx-header) + 32px);
+  }
+  .tm-rail-stick .tm-toc {
+    position: static;
+  }
+}
+@media (max-width: 1080px) {
+  .tm-partners {
+    display: none;
+  }
+  .tm-partners-m {
+    display: block;
+  }
+}

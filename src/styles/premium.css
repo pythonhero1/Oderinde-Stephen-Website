@@ -1322,42 +1322,6 @@ a.pm-tile:hover .pm-arrow {
   }
 }
 
-/* ───────── Proof row ───────── */
-.pm-proof {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pm-proof li {
-  padding: 22px;
-  border: 1px solid var(--pm-line);
-  border-radius: 22px;
-  background: var(--pm-surface);
-  box-shadow: var(--tm-card-shadow);
-}
-.pm-proof b {
-  display: block;
-  color: var(--pm-ink);
-  font-family: var(--tm-display);
-  font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem);
-  line-height: 1;
-}
-.pm-proof span {
-  display: block;
-  margin-top: 8px;
-  color: var(--pm-soft);
-  font-size: 14px;
-  line-height: 1.45;
-}
-@media (max-width: 900px) {
-  .pm-proof {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 /* ───────── FAQ (details) ───────── */
 .pm-faq {
   display: grid;
@@ -1494,15 +1458,6 @@ html[data-theme='dark'] .pm-cta {
   height: auto;
 }
 
-/* ───────── Reveal on scroll ───────── */
-@supports (animation-timeline: view()) {
-  .pm-reveal {
-    animation: pm-in linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 40%;
-  }
-}
-
 /* ───────── Reduced motion ───────── */
 @media (prefers-reduced-motion: reduce) {
   .pm-hero *,
@@ -1514,7 +1469,6 @@ html[data-theme='dark'] .pm-cta {
   .pm-snap *,
   .pm-cta *,
   .pm-page-art *,
-  .pm-reveal,
   .pm-tabs__panel,
   .pm-done,
   .pm-stage__float,
@@ -1891,62 +1845,94 @@ html.motion-off .nx-mega-art i {
   position: relative;
   margin: 0;
 }
+/* A light studio set: the photo is daylight, so a bright backdrop keeps the lighting consistent. */
 .pm-portrait__frame {
+  position: relative;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 12%);
+  isolation: isolate;
+  border: 1px solid #dbe3f7;
   border-radius: calc(var(--pm-r) + 8px);
   background:
-    radial-gradient(90% 60% at 20% 0%, #2c55d6 0%, transparent 60%),
-    radial-gradient(80% 60% at 100% 100%, #128a6a 0%, transparent 60%),
-    linear-gradient(165deg, #0c1834, #13264f);
-  box-shadow: 0 40px 80px -40px rgb(13 27 58 / 60%);
+    radial-gradient(55% 40% at 50% 24%, #fff, transparent 70%),
+    linear-gradient(180deg, #f1f5ff, #dce5fb);
+  box-shadow:
+    0 40px 80px -40px rgb(13 27 58 / 45%),
+    inset 0 1px 0 #fff;
   aspect-ratio: 5 / 6;
 }
-.pm-portrait__frame :is(picture, img) {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.pm-portrait__art {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 100%;
-  background-image: radial-gradient(rgb(255 255 255 / 14%) 1px, transparent 1.2px);
-  background-size: 16px 16px;
-}
-.pm-portrait__art svg {
-  width: 78%;
-  height: auto;
-}
-.pm-portrait__ring {
-  transform-origin: 200px 210px;
-  animation: pm-spin 40s linear infinite;
-}
-.pm-portrait__soon {
+.pm-portrait__frame::before,
+.pm-portrait__frame::after {
+  content: '';
   position: absolute;
-  top: 16px;
-  right: 16px;
-  padding: 6px 12px;
-  border: 1px solid rgb(255 255 255 / 20%);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 8%);
-  color: #d1dced;
-  font-size: 12px;
-  font-weight: 600;
+  pointer-events: none;
+}
+.pm-portrait__frame::before {
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(rgb(37 86 204 / 7%) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgb(37 86 204 / 7%) 1px, transparent 1px) 0 0 / 28px 28px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 35%, #000, transparent);
+  mask-image: radial-gradient(70% 60% at 50% 35%, #000, transparent);
+}
+/* Floor: the lower body melts into the backdrop instead of being cut by the frame. */
+.pm-portrait__frame::after {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 30%;
+  background: linear-gradient(rgb(220 229 251 / 0%), rgb(220 229 251 / 88%) 75%, #dce5fb);
+}
+/* Brand disc behind the shoulders; the head rises over its edge. */
+.pm-portrait__halo {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  z-index: -1;
+  width: 84%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgb(255 255 255 / 55%), transparent 45%),
+    linear-gradient(150deg, #86a0ff, #a893ff 55%, #84e9c9);
+  box-shadow:
+    0 30px 60px -24px rgb(77 107 254 / 60%),
+    inset 0 -40px 70px rgb(47 64 170 / 22%);
+  transform: translateX(-50%);
+}
+.pm-portrait__halo::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border: 1.5px dashed rgb(77 107 254 / 35%);
+  border-radius: 50%;
+  animation: pm-spin 60s linear infinite;
+}
+.pm-portrait__photo {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  display: block;
+  width: 94%;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 70%)) drop-shadow(0 22px 26px rgb(20 30 80 / 30%));
+  transform: translateX(-50%);
 }
 .pm-portrait__plate {
   position: absolute;
   bottom: 18px;
   left: 18px;
+  z-index: 2;
   display: grid;
   gap: 2px;
   padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 80%);
   border-radius: 16px;
-  background: rgb(255 255 255 / 92%);
-  box-shadow: 0 18px 40px -18px rgb(13 27 58 / 55%);
-  backdrop-filter: blur(10px);
+  background: rgb(255 255 255 / 86%);
+  box-shadow: 0 18px 40px -18px rgb(13 27 58 / 45%);
+  backdrop-filter: blur(12px);
 }
 .pm-portrait__plate b {
   color: #17243d;
@@ -1961,26 +1947,50 @@ html.motion-off .nx-mega-art i {
   position: absolute;
   top: 18px;
   left: 18px;
+  z-index: 2;
   display: grid;
   gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+html[data-theme] #site-root .pm-portrait .pm-portrait__chips li {
+  color: #17243d !important;
+}
 .pm-portrait__chips li {
   width: fit-content;
   padding: 7px 12px;
+  border: 1px solid #e1e7f5;
   border-radius: 999px;
   background: rgb(255 255 255 / 92%);
-  color: #17243d !important;
   font-size: 12.5px;
   font-weight: 600;
   box-shadow: 0 10px 24px -14px rgb(13 27 58 / 50%);
 }
-.pm-portrait:not(.is-compact) .pm-portrait__soon {
-  top: auto;
-  right: 18px;
-  bottom: 26px;
+@media (max-width: 640px) {
+  .pm-portrait__chips {
+    right: 14px;
+    left: 14px;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .pm-portrait:not(.is-compact) .pm-portrait__photo {
+    top: 15%;
+  }
+  .pm-portrait:not(.is-compact) .pm-portrait__halo {
+    top: 32%;
+  }
+  .pm-portrait__plate {
+    bottom: 12px;
+    left: 12px;
+    padding: 9px 12px;
+  }
+  .pm-portrait__plate b {
+    font-size: 14px;
+  }
+  .pm-portrait__plate span {
+    font-size: 12px;
+  }
 }
 .pm-author {
   display: grid;
@@ -2052,72 +2062,6 @@ html.motion-off .nx-mega-art i {
 @media (max-width: 520px) {
   .pm-author__facts {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ───────── Insight articles: partner panels sit under the table of contents ───────── */
-.tm-partners {
-  display: grid;
-  gap: 10px;
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid rgb(25 37 58 / 8%);
-}
-.tm-partners__label {
-  margin: 0;
-  color: #6b7891 !important;
-  font-size: 11px !important;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.tm-partners .tm-partner {
-  gap: 10px;
-  padding: 18px;
-  border-radius: 18px;
-}
-.tm-partners .tm-partner .rx-eyebrow {
-  display: none;
-}
-.tm-partners .tm-partner h2 {
-  margin: 0;
-  font-size: 1.02rem !important;
-  line-height: 1.3;
-}
-.tm-partners .tm-partner p {
-  display: none;
-}
-.tm-partners .tm-partner .rx-btn {
-  width: 100%;
-  min-height: 40px;
-  justify-content: center;
-  margin-top: 12px;
-  font-size: 14px;
-}
-.tm-partners .tm-toc + * {
-  margin-top: 0;
-}
-.tm-partners-m {
-  display: none;
-}
-@media (min-width: 1081px) {
-  .tm-article-rail {
-    align-self: stretch;
-  }
-  .tm-rail-stick {
-    position: sticky;
-    top: calc(var(--rx-header) + 32px);
-  }
-  .tm-rail-stick .tm-toc {
-    position: static;
-  }
-}
-@media (max-width: 1080px) {
-  .tm-partners {
-    display: none;
-  }
-  .tm-partners-m {
-    display: block;
   }
 }
 
