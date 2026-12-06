@@ -654,7 +654,7 @@ html:not([data-theme='dark']) .rx-hero::after {
 }
 .tm-article-hero__media img {
   width: 100%;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 .tm-read-bar {
@@ -1137,7 +1137,7 @@ html[data-theme='light'] #site-root .tm-partner :is(p, li) {
 .tm-cover-card__art :is(img, .cover-art) {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   transition: transform 0.6s var(--tm-ease);
 }

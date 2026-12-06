@@ -15,6 +15,7 @@ import ClosingCta from '../../components/premium/ClosingCta.astro';
 import { faqsFor, serviceSeo } from '../../data/service-seo';
 import { formatPrice, priceFor } from '../../data/pricing';
 import serviceCss from '../../styles/sections/service.css?url';
+import RelatedGuides from '../../components/insights/RelatedGuides.astro';
 
 const slug = Astro.props.slug ?? Astro.url.pathname.replace(/^\/+|\/+$/g, '');
 const data = servicePages[slug];
@@ -68,36 +69,6 @@ const head = (text: string, words = 3) => accent(text, words);
 const seo = serviceSeo[data.path];
 if (!seo) throw new Error(`Missing service-seo entry for ${data.path}`);
 const price = priceFor(data.path);
-// Insight articles linked from one section of a service page: `fit` sits under the
-// "is it the right fit?" copy, `scope` under the list of what is included.
-const articleLinks: Record<string, ['scope' | 'fit', string, string]> = {
-  'analytics-dashboards': [
-    'fit',
-    'calculating business website ROI',
-    '/how-to-calculate-business-website-roi/',
-  ],
-  'website-redesign': [
-    'scope',
-    'testing a website after launch',
-    '/first-72-hours-after-website-launch/',
-  ],
-  'website-maintenance': [
-    'scope',
-    'rehearsing a WordPress backup restore',
-    '/wordpress-backup-restore-rehearsal/',
-  ],
-  'seo-ready-websites': [
-    'scope',
-    'diagnosing falling search clicks',
-    '/why-search-console-impressions-up-clicks-down/',
-  ],
-  'ecommerce-development': [
-    'scope',
-    'planning an ecommerce product page',
-    '/ecommerce-product-page-specification-checklist/',
-  ],
-};
-const article = articleLinks[data.path];
 const faqs = faqsFor(data.path);
 const audienceIcons = [
   'M4 20v-1a6 6 0 0 1 12 0v1M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
@@ -361,6 +332,7 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
           ))}
         </ul>
       </div>
+      <RelatedGuides path={data.path} />
     </div>
   </section>
 
@@ -537,11 +509,6 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
               </>
             ))}
             .
-          </p>
-        )}
-        {article?.[0] === 'fit' && (
-          <p class="sv-fit__guide">
-            See the guide to <a href={article[2]}>{article[1]}</a>.
           </p>
         )}
         <a class="pm-link" href="/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/">

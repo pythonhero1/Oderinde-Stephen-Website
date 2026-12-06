@@ -134,6 +134,8 @@ Track meaningful actions such as form starts, completed enquiries, booking click
 
 Then compare website data with lead quality. A page that creates ten unsuitable enquiries may be less valuable than one that creates three strong opportunities.
 
+For a step-by-step setup, see [how to track form submissions and real leads in GA4](/ga4-form-submission-tracking/).
+
 The most useful optimisation question is not simply “How do we get more conversions?” It is “How do we help more of the right visitors take the right action?”
 
 ## A Strong Website Begins Before the Design Stage

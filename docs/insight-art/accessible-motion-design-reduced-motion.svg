@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="os29-t os29-d">
+<title id="os29-t">Two ways to communicate state</title><desc id="os29-d">Two ways to communicate state. Standard preference: Optional restrained movement. Reduced motion: Stable, visible final state.</desc>
+<metadata>{"interaction": "Offer an explicit demo toggle and honour the system preference on initial load. Keep both versions operable by keyboard.", "placement": "Enhance the first worked example or table. Keep the textual counterpart visible.", "source": "Original editorial illustration. Values and interface labels are illustrative.", "fallback": "Static SVG and visible article text. Honour prefers-reduced-motion."}</metadata>
+<rect x="0" y="0" width="1200" height="675" rx="0" fill="#f5f8fa" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="11" rx="0" fill="#78492a" stroke="none" stroke-width="2"/>
+<text x="59" y="72" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#78492a">DESIGN AND DEVELOPMENT</text>
+<text x="55" y="153" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="700" fill="#12283f">Two ways to communicate state</text>
+<rect x="60" y="249" width="528" height="265" rx="18" fill="white" stroke="#cbd8e1" stroke-width="2"/>
+<rect x="86" y="279" width="68" height="9" rx="4" fill="#78492a" stroke="none" stroke-width="2"/>
+<text x="86" y="357" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#78492a">Standard preference</text>
+<text x="86" y="440" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="700" fill="#12283f">Optional restrained</text><text x="86" y="484" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="700" fill="#12283f">movement</text>
+<rect x="612" y="249" width="528" height="265" rx="18" fill="white" stroke="#cbd8e1" stroke-width="2"/>
+<rect x="638" y="279" width="68" height="9" rx="4" fill="#78492a" stroke="none" stroke-width="2"/>
+<text x="638" y="357" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#78492a">Reduced motion</text>
+<text x="638" y="440" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="700" fill="#12283f">Stable, visible final</text><text x="638" y="484" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="700" fill="#12283f">state</text>
+<path d="M60 601 L1140 601" fill="none" stroke="#bfced7" stroke-width="3" stroke-linecap="round"/>
+<text x="60" y="646" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#12283f">Oderinde Stephen</text>
+<text x="842" y="646" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#39536b">Website Insights</text>
+</svg>
