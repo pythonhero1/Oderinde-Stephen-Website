@@ -1,112 +1,28 @@
 ---
-import growthIcon from '../../assets/images/neon-growth-chart-icon.avif?url';
-import { chatFallback, chatServices, chatTopics } from '../../data/chat';
+// Chat launcher. The assistant itself (src/scripts/project-chat.ts and its styles) loads only
+// when a visitor opens it, so it adds almost nothing to page weight.
 ---
 
-<div
-  data-project-chat
-  data-knowledge={JSON.stringify({ chatFallback, chatServices, chatTopics })}
-  translate="no"
->
+<div data-project-chat translate="no">
   <button
     type="button"
     class="chat-launch"
     data-chat-launch
-    aria-label="Ask about a project"
-    aria-haspopup="dialog"
     aria-controls="project-chat"
+    aria-expanded="false"
+    aria-label="Plan your project: open chat"
+    title="Plan your project"
     hidden
   >
-    <svg
-      aria-hidden="true"
-      width="29"
-      height="29"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.7-4.2A8.5 8.5 0 1 1 21 11.5Z" />
-      <path d="M9 11.5h7m-7 3h4" />
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.7-4.2A8.5 8.5 0 1 1 21 11.5Z"></path>
+      <path d="M9 11.5h7m-7 3h4"></path>
     </svg>
+    <i aria-hidden="true"></i>
   </button>
-  <dialog id="project-chat" aria-labelledby="project-chat-title">
-    <div class="chat-panel">
-      <button type="button" class="chat-close" data-chat-close aria-label="Close chat" autofocus>
-        ×
-      </button>
-      <div class="chat-body" data-chat-body>
-        <aside class="chat-guide" aria-labelledby="project-chat-title">
-          <header class="chat-header">
-            <img src={growthIcon} width="54" height="54" alt="" loading="lazy" />
-            <p>Oderinde Stephen</p>
-            <h2 id="project-chat-title">Project assistant</h2>
-          </header>
-          <div class="chat-prompts" aria-labelledby="project-chat-prompts" role="group">
-            <h3 id="project-chat-prompts">Suggested questions</h3>
-            {chatTopics.map(
-              ({ prompt }) =>
-                prompt && (
-                  <button type="button" data-chat-prompt={prompt}>
-                    {prompt}
-                  </button>
-                ),
-            )}
-          </div>
-        </aside>
-        <section class="chat-conversation" aria-labelledby="project-chat-conversation">
-          <h3 id="project-chat-conversation">Conversation</h3>
-          <p class="chat-bubble">Hi! Ask me about website services, pricing or getting started.</p>
-          <div class="chat-log" data-chat-log role="log" aria-label="Conversation"></div>
-        </section>
-      </div>
-      <form class="chat-form" data-chat-form>
-        <label for="project-chat-question">Your question</label>
-        <div>
-          <input
-            id="project-chat-question"
-            name="question"
-            type="text"
-            placeholder="Ask about your project…"
-            maxlength="300"
-            autocomplete="off"
-            required
-          />
-          <button type="submit">
-            Send
-            <svg
-              aria-hidden="true"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="m5 12 14-7-4 14-3-6-7-1Zm7 1 7-8" />
-            </svg>
-          </button>
-        </div>
-      </form>
-    </div>
-  </dialog>
 </div>
 
 <style>
-  .chat-launch,
-  .chat-form button {
-    background: var(--tm-grad-btn);
-    color: white;
-    border: 1px solid #789cff;
-    border-radius: 999px;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
   .chat-launch {
     position: fixed;
     z-index: 950;
@@ -114,279 +30,44 @@ import { chatFallback, chatServices, chatTopics } from '../../data/chat';
     bottom: max(1rem, env(safe-area-inset-bottom));
     display: grid;
     place-items: center;
-    width: 58px;
-    height: 58px;
+    width: 60px;
+    height: 60px;
     padding: 0;
-    box-shadow:
-      inset 0 1px 1px #ffffff70,
-      0 0 0 4px #2556cc20,
-      0 9px 26px #173ea65c;
+    border: 0;
+    border-radius: 50%;
+    background: var(--tm-grad-btn);
+    box-shadow: 0 14px 30px -10px #173ea6a8;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.25s;
   }
   .chat-launch:hover {
-    box-shadow:
-      inset 0 1px 1px #ffffff70,
-      0 0 0 6px #2556cc24,
-      0 9px 26px #173ea680;
+    transform: translateY(-2px);
   }
-  .chat-launch[hidden] {
+  .chat-launch[hidden],
+  :global(.pc-open) .chat-launch {
     display: none;
   }
-  dialog {
-    position: fixed;
-    inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
-    margin: 0;
-    padding: 0;
-    width: min(47rem, calc(100% - 2rem));
-    max-width: none;
-    max-height: none;
-    border: 1px solid #c2d1ee;
-    border-radius: 24px;
-    color: var(--tm-ink);
-    background: #f6f8fc;
-    box-shadow: 0 24px 80px #0c12395c;
-    overflow: hidden;
-    font-size: 0.9rem;
-    line-height: 1.5;
+  .chat-launch svg {
+    width: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
   }
-  dialog::backdrop {
-    background: rgb(12 18 57 / 40%);
-  }
-  .chat-panel {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    height: min(37rem, calc(100dvh - 2rem - env(safe-area-inset-bottom)));
-  }
-  .chat-close {
+  .chat-launch i {
     position: absolute;
-    z-index: 1;
-    top: 0.85rem;
-    right: 0.85rem;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid #c6d5f0;
+    top: 4px;
+    right: 4px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
     border-radius: 50%;
-    background: #fff;
-    color: #172960;
-    font:
-      1.5rem/1 Inter,
-      sans-serif;
-    cursor: pointer;
+    background: #2fca78;
   }
-  .chat-close:hover {
-    background: #e3ecff;
-  }
-  .chat-body {
-    display: grid;
-    grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr);
-    gap: 0.85rem;
-    min-height: 0;
-    padding: 0.85rem;
-    overflow: hidden;
-    background: linear-gradient(135deg, #e1ebff, #f6f8fc 60%, #ebedff);
-  }
-  .chat-guide,
-  .chat-conversation {
-    min-width: 0;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border: 1px solid #d3dff4;
-    border-radius: 17px;
-  }
-  .chat-guide {
-    padding: 1rem;
-    color: #f8faff;
-    border-color: #29498a;
-    background:
-      url('/images/website-project-clarity-question-background.avif') right top / auto 12rem
-        no-repeat,
-      radial-gradient(ellipse at 0 0, #1140a6, transparent 65%),
-      linear-gradient(140deg, #0c1239 1%, #000 55%, #0c1239 100%);
-  }
-  .chat-header img {
-    display: block;
-    margin-bottom: 0.55rem;
-    object-fit: contain;
-  }
-  .chat-header h2 {
-    margin: 0.55rem 0 0;
-    color: inherit;
-    font: 700 clamp(1.4rem, 4vw, 1.85rem)/1.1 var(--tm-display);
-  }
-  .chat-header p {
-    display: inline-flex;
-    gap: 0.4rem;
-    align-items: center;
-    margin: 0;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid #4e70b7;
-    border-radius: 999px;
-    background: #101c40;
-    color: #d5e3ff;
-    font-size: 0.75rem;
-  }
-  .chat-header p::before {
-    content: '';
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 50%;
-    background: var(--tm-mint);
-  }
-  .chat-prompts,
-  .chat-log {
-    display: grid;
-    gap: 0.55rem;
-    margin-top: 0.8rem;
-  }
-  .chat-prompts h3,
-  .chat-conversation h3 {
-    margin: 0;
-    color: inherit;
-    font: 700 1rem/1.25 var(--tm-display);
-  }
-  .chat-prompts button {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    padding: 0.45rem 0.65rem;
-    border: 1px solid #5574b7;
-    border-radius: 10px;
-    background: #142346;
-    color: #f0f5ff;
-    text-align: start;
-    font: inherit;
-    cursor: pointer;
-  }
-  .chat-prompts button::after {
-    content: '';
-    width: 0.4rem;
-    height: 0.4rem;
-    border-top: 1px solid #c2d4ff;
-    border-right: 1px solid #c2d4ff;
-    transform: rotate(45deg);
-  }
-  .chat-prompts button:hover {
-    background: #233d74;
-  }
-  .chat-conversation {
-    padding: 0 0.85rem 0.85rem;
-    background: #f5f8ff;
-  }
-  .chat-conversation h3 {
-    position: sticky;
-    top: 0;
-    margin: 0 -0.85rem 0.8rem;
-    min-height: 44px;
-    padding: 0.8rem 3rem 0.7rem 0.85rem;
-    border-bottom: 1px solid #dae4f6;
-    background: #f5f8ff;
-  }
-  .chat-bubble,
-  .chat-log :global(.chat-bubble) {
-    width: fit-content;
-    max-width: 95%;
-    margin: 0;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid #d7e2f5;
-    border-inline-start: 3px solid #568aff;
-    border-radius: 5px 15px 15px;
-    background: #fff;
-    box-shadow: var(--tm-card-shadow);
-    overflow-wrap: anywhere;
-  }
-  .chat-log :global(.chat-question) {
-    justify-self: end;
-    border-inline-start-width: 1px;
-    border-radius: 15px 5px 15px 15px;
-    background: #e3ecff;
-  }
-  .chat-log :global(p) {
-    margin: 0;
-  }
-  .chat-log :global(a) {
-    display: inline-block;
-    margin: 0.5rem 0.45rem 0 0;
-    padding: 0.25rem 0.55rem;
-    border: 1px solid #cedcf7;
-    border-radius: 999px;
-    background: #edf3ff;
-    color: #1d47a7;
-    font-weight: 700;
-  }
-  .chat-log :global(a:hover) {
-    text-decoration: underline;
-  }
-  .chat-form {
-    padding: 0.65rem 1rem 0.85rem;
-    border-top: 1px solid #d7e2f5;
-    background: #fff;
-  }
-  .chat-form label {
-    display: block;
-    margin-bottom: 0.3rem;
-    font-weight: 700;
-  }
-  .chat-form div {
-    display: flex;
-    gap: 0.5rem;
-  }
-  .chat-form input {
-    flex: 1;
-    min-width: 0;
-    min-height: 44px;
-    border: 1px solid #8799bc;
-    border-radius: 12px;
-    padding: 0.5rem 0.65rem;
-    background: #f6f8fc;
-    font: inherit;
-    font-size: 1rem;
-    color: inherit;
-  }
-  .chat-form button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.9rem;
-  }
-  :is(button, input, a):focus-visible,
-  .chat-log :global(a:focus-visible) {
+  .chat-launch:focus-visible {
     outline: 2px solid #2556cc;
-    outline-offset: 2px;
-  }
-  .chat-prompts button:focus-visible {
-    outline-color: #9dbdff;
-  }
-  @media (max-width: 640px) {
-    dialog {
-      inset-inline: max(0.5rem, env(safe-area-inset-left)) max(0.5rem, env(safe-area-inset-right));
-      width: auto;
-    }
-    .chat-body {
-      display: block;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-    .chat-guide,
-    .chat-conversation {
-      overflow: visible;
-    }
-    .chat-header {
-      padding-inline-end: 2rem;
-    }
-    .chat-prompts {
-      grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
-    }
-    .chat-prompts h3 {
-      grid-column: 1 / -1;
-    }
-    .chat-conversation {
-      margin-top: 0.75rem;
-    }
-    .chat-conversation h3 {
-      position: static;
-    }
+    outline-offset: 3px;
   }
 </style>

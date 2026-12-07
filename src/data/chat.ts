@@ -1,144 +1,212 @@
+// Facts for the project chat, built from the same data as the rest of the site: starting prices,
+// case studies and FAQ answers. Served as /chat.json and fetched only when a visitor opens the chat,
+// so it adds nothing to normal page loads. The conversation itself lives in src/scripts/project-chat.ts.
 import site from '../config/site.json';
+import contact from '../config/contact.json';
+import { caseStudies } from './case-studies';
 import { contactFaqs } from './contact';
 import { homeFaqs } from './faqs';
 import { formatPrice, priceFor } from './pricing';
 
-type ChatLink = { label: string; href: string };
-export type ChatReply = { text: string; links: ChatLink[] };
-type Topic = ChatReply & { keywords: string[]; prompt?: string };
+export type ChatLink = { label: string; href: string };
+export type ChatFaq = { keywords: string[]; text: string; links: ChatLink[]; chip?: string };
+export type ChatPrice = { label: string; from: string; includes: string; href: string };
+export type ChatCase = { title: string; client: string; href: string };
+export type ChatKnowledge = {
+  endpoint: string;
+  booking: string;
+  email: string;
+  prices: Record<string, ChatPrice>;
+  cases: Record<string, ChatCase>;
+  faqs: ChatFaq[];
+};
 
-const pricing = { label: 'See pricing', href: '/pricing/' };
-const proposal = { label: 'Request a proposal', href: '/proposal/' };
+const answer = (faqs: [string, string][], start: string) => {
+  const found = faqs.find(([question]) => question.startsWith(start));
+  if (!found) throw new Error(`Chat FAQ not found: ${start}`);
+  return found[1];
+};
+
+const priceKeys = [
+  'business-website-development',
+  'wordpress-development',
+  'wix-website-development',
+  'shopify-development',
+  'woocommerce-development',
+  'ecommerce-development',
+  'website-redesign',
+  'website-migration',
+  'landing-page-design',
+  'lead-generation-systems',
+  'booking-systems',
+  'crm-email-integrations',
+  'client-portals',
+  'analytics-dashboards',
+  'workflow-automation',
+  'website-maintenance',
+];
+
+const pricing = { label: 'See all prices', href: '/pricing/' };
+const proposal = { label: 'Get a written proposal', href: '/proposal/' };
 const booking = { label: 'Book a free call', href: site.booking };
-const contact = { label: 'Contact Stephen', href: '/contact/' };
 
-export const chatTopics: Topic[] = [
-  {
-    prompt: 'How much does a website cost?',
-    keywords: [
-      'price',
-      'prices',
-      'pricing',
-      'cost',
-      'costs',
-      'budget',
-      'how much',
-      'estimate',
-      'rates',
-      'fee',
-      'fees',
-    ],
-    text: homeFaqs[0][1],
-    links: [pricing, proposal],
-  },
-  {
-    prompt: 'What services do you offer?',
-    keywords: [
-      'services',
-      'solutions',
-      'what do you offer',
-      'what do you do',
-      'website development',
-    ],
-    text: 'Stephen builds business websites, online stores and custom business systems, and redesigns existing websites. He also builds websites under an agency’s brand.',
-    links: [{ label: 'Explore services', href: '/services/' }],
-  },
-  {
-    prompt: 'How long does a website take?',
-    keywords: [
-      'how long',
-      'timeline',
-      'turnaround',
-      'deadline',
-      'launch date',
-      'how soon',
-      'when can',
-    ],
-    text: contactFaqs[5][1],
-    links: [proposal],
-  },
-  {
-    prompt: 'How do I get started?',
-    keywords: ['start', 'started', 'proposal', 'quote', 'quotation', 'enquiry', 'inquiry'],
-    text: 'Share a little about your business, your goals and your current website if you have one. Stephen can review the details and prepare a written proposal with the scope, platform, timeline and fixed price.',
-    links: [proposal, booking],
-  },
-  {
-    keywords: [
-      'contact',
-      'email',
-      'phone',
-      'book',
-      'call',
-      'meeting',
-      'consultation',
-      'speak',
-      'human',
-    ],
-    text: contactFaqs[7][1],
-    links: [contact, booking],
-  },
-  {
-    keywords: ['portfolio', 'examples', 'case studies', 'past work', 'projects you built'],
-    text: 'See examples of Stephen’s website projects and how they were built.',
-    links: [{ label: 'Browse case studies', href: '/case-studies/' }],
-  },
-  {
-    keywords: ['platform', 'platforms', 'cms', 'which platform', 'wordpress vs shopify'],
-    text: homeFaqs[4][1],
-    links: [{ label: 'Compare platforms', href: '/platforms/' }],
-  },
-  {
-    keywords: ['international', 'remote', 'other countries', 'overseas', 'abroad'],
-    text: homeFaqs[2][1],
-    links: [contact],
-  },
-  {
-    keywords: ['edit', 'update myself', 'edit myself', 'handover', 'manage myself'],
-    text: homeFaqs[6][1],
-    links: [{ label: 'See how projects work', href: '/how-i-work/' }],
-  },
-  {
-    keywords: ['white label', 'agency', 'agencies'],
-    text: homeFaqs[3][1],
-    links: [{ label: 'See white-label development', href: '/white-label-website-development/' }],
-  },
-  { keywords: ['google', 'seo', 'ai search', 'rankings'], text: homeFaqs[5][1], links: [proposal] },
-];
+export function chatKnowledge(): ChatKnowledge {
+  const prices: Record<string, ChatPrice> = {};
+  for (const key of priceKeys) {
+    const item = priceFor(key);
+    if (item)
+      prices[key] = {
+        label: item.label,
+        from: formatPrice(item),
+        includes: item.includes,
+        href: item.href,
+      };
+  }
+  const cases: Record<string, ChatCase> = {};
+  for (const study of caseStudies)
+    cases[study.slug] = {
+      title: study.card.title,
+      client: study.client,
+      href: `/case-studies/${study.slug}/`,
+    };
 
-const serviceTopics = [
-  { key: 'business-website-development', keywords: ['business website', 'business site'] },
-  {
-    key: 'ecommerce-development',
-    keywords: ['ecommerce', 'e commerce', 'online store', 'webshop'],
-  },
-  {
-    key: 'website-redesign',
-    keywords: ['redesign', 'rebuild', 'improve my website', 'existing website'],
-  },
-  {
-    key: 'digital-solutions',
-    keywords: ['automation', 'custom system', 'business system', 'dashboard', 'crm'],
-  },
-  { key: 'wordpress-development', keywords: ['wordpress', 'elementor', 'divi'] },
-  { key: 'shopify-development', keywords: ['shopify'] },
-  { key: 'wix-website-development', keywords: ['wix'] },
-];
-
-export const chatServices = serviceTopics.flatMap(({ key, keywords }) => {
-  const item = priceFor(key);
-  if (!item) return [];
-  return [
+  const faqs: ChatFaq[] = [
     {
-      keywords,
-      text: item.includes,
-      pricedText: `${item.label} starts from ${formatPrice(item)}. The final price depends on the agreed scope.`,
-      links: [{ label: item.label, href: item.href }, pricing],
+      chip: 'Prices',
+      keywords: [
+        'price',
+        'pricing',
+        'cost',
+        'costs',
+        'budget',
+        'how much',
+        'expensive',
+        'cheap',
+        'rate',
+        'fee',
+        'quote',
+      ],
+      text: answer(homeFaqs, 'How much does a website cost'),
+      links: [pricing, proposal],
+    },
+    {
+      chip: 'Timelines',
+      keywords: [
+        'how long',
+        'timeline',
+        'time frame',
+        'timeframe',
+        'turnaround',
+        'deadline',
+        'how soon',
+        'weeks',
+        'fast',
+      ],
+      text: answer(contactFaqs, 'How long does it take'),
+      links: [{ label: 'How a project runs', href: '/how-i-work/' }],
+    },
+    {
+      chip: 'Platforms',
+      keywords: [
+        'platform',
+        'wordpress',
+        'shopify',
+        'wix',
+        'squarespace',
+        'framer',
+        'webflow',
+        'cms',
+        'which is best',
+        'woocommerce',
+      ],
+      text: answer(homeFaqs, 'Which platform is best'),
+      links: [{ label: 'Compare platforms', href: '/platforms/' }],
+    },
+    {
+      chip: 'Editing it myself',
+      keywords: [
+        'edit',
+        'update it',
+        'update myself',
+        'manage',
+        'handover',
+        'training',
+        'change content',
+        'own',
+      ],
+      text: 'Yes. Every site is built so you can update text, images and products yourself, and you get a handover walkthrough at launch. You own the website and every account.',
+      links: [{ label: 'How a project runs', href: '/how-i-work/' }],
+    },
+    {
+      chip: 'Working worldwide',
+      keywords: [
+        'country',
+        'countries',
+        'international',
+        'remote',
+        'abroad',
+        'overseas',
+        'where are you',
+        'location',
+        'time zone',
+        'timezone',
+      ],
+      text: answer(homeFaqs, 'Do you work with clients in other countries'),
+      links: [booking],
+    },
+    {
+      chip: 'Google and AI search',
+      keywords: ['seo', 'google', 'ranking', 'rank', 'search engine', 'ai search', 'chatgpt'],
+      text: answer(homeFaqs, 'Will my website be ready for Google'),
+      links: [{ label: 'SEO-ready websites', href: '/seo-ready-websites/' }],
+    },
+    {
+      keywords: ['agency', 'agencies', 'white label', 'whitelabel', 'subcontract', 'outsource'],
+      text: answer(homeFaqs, 'Do you work with agencies'),
+      links: [{ label: 'White-label development', href: '/white-label-website-development/' }],
+    },
+    {
+      keywords: [
+        'portfolio',
+        'examples',
+        'case study',
+        'case studies',
+        'past work',
+        'previous work',
+        'your work',
+        'samples',
+      ],
+      text: 'Here are real projects with the brief, how they were built and what the client said.',
+      links: [
+        { label: 'Case studies', href: '/case-studies/' },
+        { label: 'Portfolio', href: '/portfolio/' },
+      ],
+    },
+    {
+      keywords: [
+        'maintenance',
+        'care plan',
+        'support after',
+        'after launch',
+        'updates',
+        'backups',
+        'hosting',
+      ],
+      text: `Care plans cover updates, backups, monitoring and small fixes each month, from ${prices['website-maintenance']?.from ?? 'a monthly fee'}. Hosting and domains stay in your name.`,
+      links: [{ label: 'Website maintenance', href: '/website-maintenance/' }],
+    },
+    {
+      keywords: ['payment', 'pay', 'deposit', 'invoice', 'paypal', 'stripe', 'installments'],
+      text: 'The price is fixed in your written proposal before work starts, with the payment schedule set out there. Hosting, domains and paid plugins are listed separately so there are no surprises.',
+      links: [proposal],
     },
   ];
-});
-
-export const chatFallback: ChatReply = {
-  text: 'I can help with website services, starting prices, timelines and proposals. For a question about your specific project, you can reach Stephen directly.',
-  links: [contact, booking],
-};
+  return {
+    endpoint: contact.endpoint,
+    booking: site.booking,
+    email: site.email,
+    prices,
+    cases,
+    faqs,
+  };
+}
