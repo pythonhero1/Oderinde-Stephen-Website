@@ -1,4 +1,5 @@
 ---
+import ServiceScene from '../../components/premium/ServiceScene.astro';
 import { accent, sentence } from '../../lib/headline';
 import LottieArt from '../../components/site/LottieArt.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
@@ -126,32 +127,13 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
     form
     secondary={['Starting from scratch? Book a free call', site.booking]}
   >
-    <div class="rx-hero-visual" data-no-tilt slot="media">
-      <div class="rx-scene">
-        <div class="rx-scene-bar" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-          <small>oderindestephen.com</small>
-        </div>
-        <div class="rx-scene-body">
-          <LottieArt name={scene} />
-          {data.heroImage && (
-            <ResponsiveImage
-              source={data.heroImage}
-              alt={data.heroImageAlt}
-              priority
-              sizes="96px"
-              class="rx-scene-badge"
-            />
-          )}
-        </div>
-        <ol class="rx-nodes" data-flow aria-label="How it fits together">
-          {nodes.slice(0, 4).map((node) => (
-            <li data-flow-step>{node}</li>
-          ))}
-        </ol>
-      </div>
+    <div class="rx-hero-visual" slot="media">
+      <ServiceScene
+        path={data.path}
+        nodes={nodes}
+        image={data.heroImage}
+        imageAlt={data.heroImageAlt}
+      />
     </div>
   </PageHero>
 

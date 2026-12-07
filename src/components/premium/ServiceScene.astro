@@ -1,0 +1,913 @@
+---
+// Hero illustration for each service page. Every service has its own animated scene that shows
+// what that service does for a client, and uses the page's own flow labels (`nodes`) inside it.
+// Decorative: the page copy beside it carries the message, so the scene is hidden from screen
+// readers apart from its label. Styles: src/styles/sections/service-scenes.css.
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+import sceneCss from '../../styles/sections/service-scenes.css?url';
+
+interface Props {
+  path: string;
+  nodes: string[];
+  image?: string;
+  imageAlt?: string;
+}
+const { path, nodes, image, imageAlt } = Astro.props;
+const n = [...nodes, '', '', '', ''].slice(0, 4);
+
+// Which scene each service page shows.
+const kinds: Record<string, string> = {
+  'business-website-development': 'enquiry',
+  'wordpress-development': 'editor',
+  'shopify-development': 'checkout',
+  'wix-website-development': 'canvas',
+  'wix-to-wordpress-migration': 'move',
+  'woocommerce-shopify-migration': 'transfer',
+  'website-redesign': 'before-after',
+  'ecommerce-development': 'orders',
+  'landing-page-design': 'landing',
+  'website-maintenance': 'care',
+  'website-performance': 'speed',
+  'website-migration': 'servers',
+  'seo-ready-websites': 'serp',
+  'answer-ready-content': 'answer',
+  'structured-data': 'schema',
+  'lead-generation-systems': 'leads',
+  'booking-systems': 'calendar',
+  'membership-platforms': 'membership',
+  'learning-platforms': 'course',
+  'client-portals': 'portal',
+  'crm-email-integrations': 'crm',
+  'workflow-automation': 'automation',
+  'analytics-dashboards': 'dashboard',
+  'woocommerce-development': 'catalogue',
+  'squarespace-development': 'template',
+  'framer-development': 'motion',
+  'figma-website-design': 'figma',
+  'elementor-divi-development': 'widgets',
+};
+const kind = kinds[path] ?? 'enquiry';
+const labels: Record<string, string> = {
+  enquiry: 'From visitor to enquiry',
+  editor: 'Edit it yourself, see it live',
+  checkout: 'From product to paid order',
+  canvas: 'Built in the Wix editor',
+  move: 'Wix content moving to WordPress',
+  transfer: 'Store data changing platform',
+  'before-after': 'Before and after',
+  orders: 'Orders coming in',
+  landing: 'One page, one action',
+  care: 'Monthly website care',
+  speed: 'Faster pages',
+  servers: 'A safe move to a new host',
+  serp: 'Structure search engines understand',
+  answer: 'Your page as the answer',
+  schema: 'Code that becomes a rich result',
+  leads: 'Every lead followed up',
+  calendar: 'Booked without the back-and-forth',
+  membership: 'Members in, content unlocked',
+  course: 'From first lesson to certificate',
+  portal: 'Your clients in one place',
+  crm: 'Form, CRM and email in sync',
+  automation: 'Work that runs itself',
+  dashboard: 'Numbers you can act on',
+  catalogue: 'A catalogue that sells',
+  template: 'From template to your brand',
+  motion: 'Designed with motion',
+  figma: 'Designed in Figma, ready to build',
+  widgets: 'Pages your team can edit',
+};
+const label = labels[kind];
+const tick = 'M5 12.5l4.2 4.2L19 7';
+---
+
+<link rel="stylesheet" href={sceneCss} />
+
+<figure class:list={['sx', `sx--${kind}`]} data-no-tilt>
+  <figcaption class="sx-head">
+    <span class="sx-live" aria-hidden="true"></span>
+    {label}
+    {image && (
+      <ResponsiveImage source={image} alt={imageAlt} priority sizes="40px" class="sx-logo" />
+    )}
+  </figcaption>
+
+  <div class="sx-stage" aria-hidden="true">
+    {kind === 'enquiry' && (
+      <>
+        <ul class="en-src">
+          <li style="--d:0">Search</li>
+          <li style="--d:1">Social</li>
+          <li style="--d:2">Referral</li>
+        </ul>
+        <span class="en-dot is-1" />
+        <span class="en-dot is-2" />
+        <span class="en-dot is-3" />
+        <div class="sx-card en-site">
+          <span class="sx-bar">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span class="sx-line w80 is-dark" />
+          <span class="sx-line w55 is-accent" />
+          <span class="sx-line w90" />
+          <span class="sx-btn en-cta">Get a quote</span>
+        </div>
+        <div class="sx-card en-inbox">
+          <b>Inbox</b>
+          <span class="en-mail is-1">
+            <i />
+            New enquiry
+          </span>
+          <span class="en-mail is-2">
+            <i />
+            New enquiry
+          </span>
+          <span class="en-mail is-3">
+            <i />
+            Call booked
+          </span>
+        </div>
+        <ol class="sx-track">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'editor' && (
+      <>
+        <div class="sx-card ed-panel">
+          <b>Edit page</b>
+          <span class="ed-field">
+            <small>Heading</small>
+            <span class="ed-type">Fresh bread, daily</span>
+          </span>
+          <span class="ed-field">
+            <small>Button</small>
+            <span>Order now</span>
+          </span>
+          <span class="ed-field">
+            <small>Image</small>
+            <span class="ed-img" />
+          </span>
+          <span class="sx-btn ed-save">Update</span>
+        </div>
+        <div class="sx-card ed-page">
+          <span class="sx-bar">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span class="ed-hero">
+            <span class="ed-live">Fresh bread, daily</span>
+            <span class="sx-line w60" />
+            <span class="sx-btn">Order now</span>
+          </span>
+          <span class="ed-pic" />
+        </div>
+        <ul class="sx-tags ed-tags">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {kind === 'checkout' && (
+      <>
+        <div class="sx-card co-product">
+          <span class="co-photo" />
+          <b>Linen tote</b>
+          <span class="sx-line w60" />
+          <span class="sx-btn co-add">Add to cart</span>
+        </div>
+        <span class="co-fly" />
+        <span class="co-cart">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.2H18l2-7H6.2" />
+            <circle cx="9.5" cy="19.5" r="1.3" />
+            <circle cx="17" cy="19.5" r="1.3" />
+          </svg>
+          <b class="co-count" />
+        </span>
+        <div class="sx-card co-checkout">
+          <b>Checkout</b>
+          {n.map((step, i) => (
+            <span class="co-step" style={`--d:${i}`}>
+              <i />
+              {step}
+            </span>
+          ))}
+          <span class="sx-btn co-pay">Pay now</span>
+        </div>
+        <span class="sx-card co-done">
+          <svg viewBox="0 0 24 24">
+            <path d={tick} />
+          </svg>
+          Order confirmed · receipt emailed
+        </span>
+      </>
+    )}
+
+    {kind === 'canvas' && (
+      <>
+        <div class="sx-card cv-page">
+          <span class="sx-bar">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span class="cv-block is-head" />
+          <span class="cv-slot" />
+          <span class="cv-block is-foot" />
+          <span class="cv-guide is-v" />
+          <span class="cv-guide is-h" />
+        </div>
+        <div class="cv-drag">
+          <span class="cv-block is-drag">
+            <i />
+            <i />
+          </span>
+          <svg class="sx-cursor" viewBox="0 0 24 24">
+            <path d="M5 3l14 8-6 1.6L10 19z" />
+          </svg>
+        </div>
+        <ul class="cv-panel sx-card">
+          {n.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {kind === 'move' && (
+      <>
+        <div class="sx-card mv-box is-from">
+          <b>Wix</b>
+          <span class="sx-line w70" />
+          <span class="sx-line w50" />
+          <span class="sx-line w60" />
+        </div>
+        <div class="mv-belt">
+          {['Pages', 'Images', 'Blog', 'Forms'].map((item, i) => (
+            <span class="mv-item" style={`--d:${i}`}>
+              {item}
+            </span>
+          ))}
+        </div>
+        <div class="sx-card mv-box is-to">
+          <b>WordPress</b>
+          <span class="mv-fill">
+            <i style="--d:0" />
+            <i style="--d:1" />
+            <i style="--d:2" />
+            <i style="--d:3" />
+          </span>
+        </div>
+        <ol class="sx-track">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'transfer' && (
+      <>
+        <div class="tf-ends">
+          <span class="sx-card">WooCommerce</span>
+          <span class="tf-arrow">→</span>
+          <span class="sx-card">Shopify</span>
+        </div>
+        <div class="sx-card tf-rows">
+          {['Products', 'Customers', 'Orders'].map((item, i) => (
+            <span class="tf-row" style={`--d:${i}`}>
+              <b>{item}</b>
+              <span class="tf-bar">
+                <i />
+              </span>
+              <svg viewBox="0 0 24 24">
+                <path d={tick} />
+              </svg>
+            </span>
+          ))}
+        </div>
+        <div class="sx-card tf-map">
+          <b>Redirects</b>
+          <code>/product/tote → /products/tote</code>
+          <code>/shop/bags → /collections/bags</code>
+        </div>
+        <ul class="sx-tags">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {kind === 'before-after' && (
+      <>
+        <div class="ba-frame sx-card">
+          <div class="ba-new">
+            <span class="sx-line w60 is-dark" />
+            <span class="sx-line w40 is-accent" />
+            <span class="sx-btn">Book a call</span>
+            <span class="ba-photo" />
+          </div>
+          <div class="ba-old">
+            <span class="ba-marquee">Welcome to our website!!!</span>
+            <span class="ba-oldline" />
+            <span class="ba-oldline is-short" />
+            <span class="ba-oldbtn">Click here</span>
+          </div>
+          <span class="ba-handle">
+            <i>⇆</i>
+          </span>
+          <span class="ba-tag is-old">Before</span>
+          <span class="ba-tag is-new">After</span>
+        </div>
+        <ol class="sx-track">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'orders' && (
+      <>
+        <div class="sx-card or-store">
+          <span class="sx-bar">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span class="or-grid">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
+        <div class="or-toasts">
+          {['New order', 'Payment received', 'Ready to ship'].map((item, i) => (
+            <span class="sx-card or-toast" style={`--d:${i}`}>
+              <i />
+              {item}
+            </span>
+          ))}
+        </div>
+        <ol class="sx-track">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'landing' && (
+      <>
+        <div class="sx-card ld-page">
+          {n.map((step, i) => (
+            <span class="ld-sec" style={`--d:${i}`}>
+              <b>{step}</b>
+              {i < 3 ? (
+                <span class="sx-line w70" />
+              ) : (
+                <span class="sx-btn ld-cta">Get started</span>
+              )}
+            </span>
+          ))}
+        </div>
+        <svg class="sx-cursor ld-cursor" viewBox="0 0 24 24">
+          <path d="M5 3l14 8-6 1.6L10 19z" />
+        </svg>
+        <span class="ld-click" />
+      </>
+    )}
+
+    {kind === 'care' && (
+      <>
+        <span class="cr-shield">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+            <path class="cr-tick" d={tick} />
+          </svg>
+        </span>
+        <div class="sx-card cr-list">
+          <b>This month</b>
+          {n.map((step, i) => (
+            <span class="cr-row" style={`--d:${i}`}>
+              <svg viewBox="0 0 24 24">
+                <path d={tick} />
+              </svg>
+              {step}
+              <small>Done</small>
+            </span>
+          ))}
+        </div>
+      </>
+    )}
+
+    {kind === 'speed' && (
+      <>
+        <div class="sx-card sp-gauge">
+          <svg viewBox="0 0 120 70">
+            <path class="sp-arc" d="M10 64a50 50 0 0 1 100 0" />
+            <path class="sp-good" d="M10 64a50 50 0 0 1 100 0" />
+          </svg>
+          <span class="sp-needle" />
+          <small>
+            <i>Slow</i>
+            <i>Fast</i>
+          </small>
+        </div>
+        <div class="sx-card sp-water">
+          <b>Page load</b>
+          {['HTML', 'Fonts', 'Images', 'Scripts'].map((item, i) => (
+            <span class="sp-row" style={`--d:${i}`}>
+              <small>{item}</small>
+              <span class="sp-bar">
+                <i />
+              </span>
+            </span>
+          ))}
+        </div>
+        <ul class="sx-tags">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {kind === 'servers' && (
+      <>
+        <div class="sx-card sv-host is-old">
+          <b>Old host</b>
+          <span class="sv-rack">
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
+        <div class="sx-card sv-host is-new">
+          <b>New host</b>
+          <span class="sv-rack">
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
+        <span class="sv-pipe">
+          <i />
+        </span>
+        <div class="sx-card sv-dns">
+          <small>yourdomain.com points to</small>
+          <b class="sv-switch">
+            <span>Old host</span>
+            <span>New host</span>
+          </b>
+        </div>
+        <ol class="sx-track">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'serp' && (
+      <>
+        <div class="sx-card se-outline">
+          <b>Page structure</b>
+          <span class="se-h is-1">H1 · Main topic</span>
+          <span class="se-h is-2">H2 · Service</span>
+          <span class="se-h is-2">H2 · Questions</span>
+          <span class="se-h is-3">H3 · Pricing</span>
+        </div>
+        <div class="sx-card se-result">
+          <span class="se-search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="6" />
+              <path d="M20 20l-4.5-4.5" />
+            </svg>
+            <span class="se-typed">website for my business</span>
+          </span>
+          <span class="se-snip">
+            <small>yourbusiness.com › services</small>
+            <b>Clear page title for the search</b>
+            <span class="sx-line w90" />
+            <span class="sx-line w70" />
+          </span>
+        </div>
+        <ul class="sx-tags">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {kind === 'answer' && (
+      <>
+        <div class="sx-card an-chat">
+          <span class="an-q">Who can redesign my bakery website?</span>
+          <span class="an-a">
+            <span class="an-typing">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span class="an-text">
+              <span class="sx-line w90" />
+              <span class="sx-line w80" />
+              <span class="sx-line w50" />
+            </span>
+          </span>
+          <span class="an-source">
+            <i />
+            Source: your service page
+          </span>
+        </div>
+        <ul class="sx-tags">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {kind === 'schema' && (
+      <>
+        <pre class="sx-card sc-code">
+            <span>{'{'}</span>
+            <span>{'  "@type": "LocalBusiness",'}</span>
+            <span>{'  "name": "Your Bakery",'}</span>
+            <span>{'  "openingHours": "Mo-Sa",'}</span>
+            <span>{'  "aggregateRating": {…}'}</span>
+            <span>{'}'}</span>
+          </pre>
+        <span class="sc-arrow">→</span>
+        <div class="sx-card sc-rich">
+          <small>yourbakery.com</small>
+          <b>Your Bakery</b>
+          <span class="sc-stars">★★★★★</span>
+          <span class="sc-chips">
+            <i>Open today</i>
+            <i>Menu</i>
+          </span>
+        </div>
+        <ol class="sx-track">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'leads' && (
+      <>
+        <div class="ls-lane">
+          {n.map((step, i) => (
+            <span class="sx-card ls-stop" style={`--d:${i}`}>
+              <i>{i + 1}</i>
+              {step}
+            </span>
+          ))}
+        </div>
+        <span class="ls-lead sx-card">
+          <i />
+          New lead
+        </span>
+        <div class="sx-card ls-reply">
+          <small>Auto reply · sent</small>
+          <b>Thanks, we will call you today</b>
+        </div>
+      </>
+    )}
+
+    {kind === 'calendar' && (
+      <>
+        <div class="sx-card ca-cal">
+          <b>Choose a time</b>
+          <span class="ca-grid">
+            {Array.from({ length: 12 }, (_, i) => (
+              <i class:list={{ 'is-pick': i === 6, 'is-off': i === 2 || i === 9 }} />
+            ))}
+          </span>
+        </div>
+        <div class="ca-flow">
+          {n.map((step, i) => (
+            <span class="sx-card ca-note" style={`--d:${i}`}>
+              <svg viewBox="0 0 24 24">
+                <path d={tick} />
+              </svg>
+              {step}
+            </span>
+          ))}
+        </div>
+      </>
+    )}
+
+    {kind === 'membership' && (
+      <>
+        <div class="sx-card ms-card">
+          <span class="ms-avatar" />
+          <b>Member</b>
+          <small>Active plan</small>
+          <span class="ms-badge">Renews monthly</span>
+        </div>
+        <div class="ms-content">
+          {['Welcome guide', 'Member videos', 'Community'].map((item, i) => (
+            <span class="sx-card ms-item" style={`--d:${i}`}>
+              <span class="ms-lock">
+                <svg viewBox="0 0 24 24">
+                  <rect x="5" y="11" width="14" height="9" rx="2" />
+                  <path class="ms-shackle" d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+              </span>
+              {item}
+            </span>
+          ))}
+        </div>
+        <ol class="sx-track">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'course' && (
+      <>
+        <div class="sx-card cs2-course">
+          <b>Your course</b>
+          <span class="cs2-prog">
+            <i />
+          </span>
+          {['Lesson 1', 'Lesson 2', 'Quiz', 'Lesson 3'].map((item, i) => (
+            <span class="cs2-lesson" style={`--d:${i}`}>
+              <svg viewBox="0 0 24 24">
+                <path d={tick} />
+              </svg>
+              {item}
+            </span>
+          ))}
+        </div>
+        <div class="sx-card cs2-cert">
+          <span class="cs2-seal">★</span>
+          <b>Certificate</b>
+          <small>Course complete</small>
+        </div>
+        <ol class="sx-track">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'portal' && (
+      <>
+        <div class="sx-card po-app">
+          <span class="po-side">
+            <i class="is-on" />
+            <i />
+            <i />
+            <i />
+          </span>
+          <span class="po-main">
+            <b>Project files</b>
+            <span class="po-file">
+              <i />
+              Proposal.pdf
+            </span>
+            <span class="po-file">
+              <i />
+              Design-v2.fig
+            </span>
+            <span class="po-approve sx-btn">Approve</span>
+            <span class="po-ok">Approved</span>
+          </span>
+        </div>
+        <ol class="sx-track">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {kind === 'crm' && (
+      <>
+        <div class="sx-card cm-form">
+          <b>Contact form</b>
+          <span class="cm-input" />
+          <span class="cm-input" />
+          <span class="sx-btn">Send</span>
+        </div>
+        <span class="cm-packet" />
+        <div class="sx-card cm-table">
+          <b>CRM contacts</b>
+          <span class="cm-row is-new">
+            <i />
+            New contact
+          </span>
+          <span class="cm-row">
+            <i />
+          </span>
+          <span class="cm-row">
+            <i />
+          </span>
+        </div>
+        <span class="sx-card cm-mail">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 6h18v12H3zM3 7l9 6 9-6" />
+          </svg>
+          Welcome email sent
+        </span>
+        <ul class="sx-tags">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {kind === 'automation' && (
+      <>
+        <svg class="au-wires" viewBox="0 0 400 220" preserveAspectRatio="none">
+          <path d="M80 73 C140 73 140 121 200 121 M200 121 C260 121 260 73 320 73 M200 121 C260 121 260 178 320 178" />
+        </svg>
+        <span class="au-pulse" />
+        {n.map((step, i) => (
+          <span class:list={['sx-card au-node', `is-${i}`]}>
+            <i>{['⚡', '?', '⚙', '🔔'][i]}</i>
+            {step}
+          </span>
+        ))}
+      </>
+    )}
+
+    {kind === 'dashboard' && (
+      <>
+        <div class="sx-card db-app">
+          <span class="db-kpis">
+            {n.map((step, i) => (
+              <span style={`--d:${i}`}>
+                <small>{step}</small>
+                <i />
+              </span>
+            ))}
+          </span>
+          <span class="db-bars">
+            {[40, 62, 48, 75, 58, 88, 70].map((h, i) => (
+              <i style={`--h:${h}%;--d:${i}`} />
+            ))}
+          </span>
+          <svg class="db-line" viewBox="0 0 200 60" preserveAspectRatio="none">
+            <path d="M0 50 L33 40 L66 44 L100 26 L133 30 L166 14 L200 18" />
+          </svg>
+        </div>
+      </>
+    )}
+
+    {kind === 'catalogue' && (
+      <>
+        <div class="sx-card cg-shop">
+          <span class="cg-filters">
+            <i class="is-on">Size</i>
+            <i>Colour</i>
+            <i>Price</i>
+          </span>
+          <span class="cg-grid">
+            {Array.from({ length: 6 }, (_, i) => (
+              <i style={`--d:${i}`} class:list={{ 'is-out': i === 1 || i === 4 }} />
+            ))}
+          </span>
+        </div>
+        <div class="sx-card cg-orders">
+          <b>Orders</b>
+          {n.map((step, i) => (
+            <span class="cg-order" style={`--d:${i}`}>
+              <i />
+              {step}
+            </span>
+          ))}
+        </div>
+        <span class="sx-card cg-stock">
+          <i />
+          Stock updated after each order
+        </span>
+      </>
+    )}
+
+    {kind === 'template' && (
+      <>
+        <div class="tp-gallery">
+          <span class="sx-card tp-tpl" />
+          <span class="sx-card tp-tpl is-pick" />
+          <span class="sx-card tp-tpl" />
+        </div>
+        <div class="sx-card tp-page">
+          <span class="tp-logo" />
+          <span class="sx-line w70 is-dark" />
+          <span class="sx-line w40 tp-accent" />
+          <span class="tp-photo" />
+        </div>
+        <span class="sx-card tp-brand">
+          <i />
+          <i />
+          <i />
+        </span>
+        <ul class="sx-tags">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {kind === 'motion' && (
+      <>
+        <div class="sx-card mo-preview">
+          <span class="mo-shape" />
+        </div>
+        <div class="sx-card mo-timeline">
+          {n.map((step, i) => (
+            <span class="mo-track" style={`--d:${i}`}>
+              <small>{step}</small>
+              <span>
+                <i />
+                <i />
+              </span>
+            </span>
+          ))}
+          <span class="mo-head" />
+        </div>
+      </>
+    )}
+
+    {kind === 'figma' && (
+      <>
+        <div class="sx-card fg-layers">
+          <b>Layers</b>
+          {n.map((step, i) => (
+            <span style={`--d:${i}`}>
+              <i />
+              {step}
+            </span>
+          ))}
+        </div>
+        <div class="fg-canvas">
+          <span class="sx-card fg-frame is-desk">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span class="sx-card fg-frame is-mob">
+            <i />
+            <i />
+          </span>
+          <span class="fg-pin">1</span>
+          <span class="fg-comment sx-card">Looks great, approved</span>
+          <span class="fg-ready">Ready for dev</span>
+        </div>
+      </>
+    )}
+
+    {kind === 'widgets' && (
+      <>
+        <div class="sx-card wd-panel">
+          {['Heading', 'Image', 'Button', 'Form'].map((item, i) => (
+            <span style={`--d:${i}`}>{item}</span>
+          ))}
+        </div>
+        <div class="sx-card wd-page">
+          <span class="wd-drop is-1" />
+          <span class="wd-drop is-2" />
+          <span class="wd-drop is-3" />
+        </div>
+        <span class="sx-card wd-global">
+          <small>Global style</small>
+          <span>
+            <i />
+            <i />
+            <i />
+          </span>
+        </span>
+        <ul class="sx-tags">
+          {n.map((step, i) => (
+            <li style={`--d:${i}`}>{step}</li>
+          ))}
+        </ul>
+      </>
+    )}
+  </div>
+</figure>
