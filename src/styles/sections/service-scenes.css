@@ -49,6 +49,93 @@
   height: 34px !important;
   object-fit: contain;
 }
+.sx-exhibit {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: clamp(152px, 46cqi, 242px);
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid #7e9afb62;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      ellipse at 52% 68%,
+      color-mix(in srgb, var(--a) 55%, transparent),
+      transparent 57%
+    ),
+    radial-gradient(
+      ellipse at 90% 5%,
+      color-mix(in srgb, var(--b) 38%, transparent),
+      transparent 61%
+    ),
+    linear-gradient(142deg, #0b1228 12%, #16264b 64%, #0a1530);
+  box-shadow:
+    inset 0 1px 0 #b7c8ff3d,
+    inset 0 -18px 40px #0712296b,
+    0 9px 18px -11px #101b5899;
+}
+.sx-exhibit__platform {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sx-exhibit__horizon,
+.sx-exhibit__orbit,
+.sx-exhibit__circuit {
+  fill: none;
+  stroke: #a9c8ff;
+  stroke-width: 0.8;
+}
+.sx-exhibit__horizon {
+  opacity: 0.19;
+}
+.sx-exhibit__orbit {
+  opacity: 0.31;
+}
+.sx-exhibit__orbit--inner {
+  stroke-dasharray: 3 7;
+}
+.sx-exhibit__circuit {
+  opacity: 0.65;
+}
+.sx-exhibit__edge {
+  fill: #101b40;
+  stroke: #779aff;
+  stroke-width: 0.8;
+}
+.sx-exhibit__face {
+  fill: #273d70;
+  stroke: #b6ceff;
+  stroke-opacity: 0.7;
+}
+.sx-exhibit__face-line {
+  fill: none;
+  stroke: #90c6ff;
+  stroke-opacity: 0.45;
+}
+.sx-exhibit__light {
+  fill: #bbf6ff;
+  filter: drop-shadow(0 0 5px #87ccff);
+}
+.sx-exhibit .sx-exhibit__object {
+  position: relative;
+  width: clamp(160px, 52cqi, 250px);
+  height: auto;
+  margin-top: -7%;
+  filter: drop-shadow(0 12px 14px #050c2887);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .sx-exhibit__object {
+    transition: translate 240ms ease-out;
+  }
+  html:not(.motion-off) .sx:hover .sx-exhibit__object {
+    translate: 0 -4px;
+  }
+}
 .sx-stage {
   position: relative;
   isolation: isolate;
@@ -2655,6 +2742,9 @@ html[data-theme='dark'] .sx-stage {
     min-width: 0;
     font-size: 11px;
     line-height: 1.4;
+  }
+  .sx-exhibit {
+    border-radius: 16px;
   }
   .sx-live,
   .sx-logo {
