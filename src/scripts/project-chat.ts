@@ -3,7 +3,7 @@
 // study, answers common questions, and sends the finished brief to Stephen through Formspree.
 // Facts (prices, case studies, answers) come from /chat.json, built from the site data.
 import chatCss from '../styles/sections/chat.css?url';
-import type { ChatKnowledge, ChatLink } from '../data/chat';
+import type { ChatDoc, ChatKnowledge, ChatLink } from '../data/chat';
 
 type Who = 'bot' | 'me';
 type Entry = { who: Who; text: string; links?: ChatLink[]; list?: string[] };
@@ -695,7 +695,7 @@ function matchFaq(n: string) {
       best = faq;
     }
   }
-  return best;
+  return best && { ...best, score };
 }
 
 const priceWords = ['price', 'cost', 'how much', 'budget', 'quote', 'charge', 'rate'];
@@ -758,6 +758,10 @@ function reply(n: string, text: string) {
       ]);
     }
   }
+  // Questions ("what is…", "who…", "how does…") get an answer before any project path starts.
+  const informational =
+    /^ (what|whats|who|whos|why|how|which|where|when|is|are|does|tell me|explain) /.test(n);
+  if (informational && answerQuestion(n, text)) return;
   if (has(n, ['redesign', 'revamp', 'refresh', 'outdated', 'old website', 'improve my website']))
     return startPath('redesign');
   if (
@@ -799,11 +803,7 @@ function reply(n: string, text: string) {
   )
     return startPath('website');
 
-  const faq = matchFaq(n);
-  if (faq) {
-    say(faq.text, { links: faq.links });
-    return afterAnswer();
-  }
+  if (answerQuestion(n, text)) return;
   say(
     'I do not have a ready answer for that one, but Stephen does. Shall I pass your question to him?',
   );
@@ -812,6 +812,90 @@ function reply(n: string, text: string) {
     { label: 'Plan a project instead', run: () => showMenu(true) },
     { label: 'See common questions', run: () => showFaq() },
   ]);
+}
+
+// ───────── Site search ─────────
+// Used when no prepared answer fits: finds the pages, articles and FAQ answers that best match the
+// question's words, giving titles the most weight.
+const stop = new Set(
+  'a about all am an and any are as at be been but by can could did do does for from get got have how i if in into is it its just like me my need no not of on or our please should so some tell than that the their them then there these they this to us want was we what when where which who why will with would you your handle offer provide make build create help work use also really much many more kind sort type thing things ok okay site sites website websites page pages'.split(
+    ' ',
+  ),
+);
+const stem = (word: string) =>
+  word.length > 5 && /(ing|ed)$/.test(word)
+    ? word.replace(/(ing|ed)$/, '')
+    : word.length > 3 && /[^s]s$/.test(word)
+      ? word.slice(0, -1)
+      : word;
+const words = (text: string) =>
+  norm(text)
+    .trim()
+    .split(' ')
+    .filter((word) => word.length > 1 && !stop.has(word))
+    .map(stem);
+
+// Two words match when they share a stem, or the same first five letters (migrate, migration).
+const same = (a: string, b: string) =>
+  a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, 5) === b.slice(0, 5));
+let indexed: { doc: ChatDoc; title: string[]; body: string[] }[] | undefined;
+
+function search(question: string) {
+  const terms = [...new Set(words(question))];
+  if (!terms.length) return [];
+  indexed ??= (knowledge?.docs ?? []).map((doc) => ({
+    doc,
+    title: words(doc.t),
+    body: words(`${doc.d} ${doc.k ?? ''}`),
+  }));
+  const total = indexed.length || 1;
+  // Rare words matter more: "portal" says more about the question than "website".
+  const weight = terms.map((term) => {
+    const df = indexed!.filter(
+      (item) => item.title.some((w) => same(w, term)) || item.body.some((w) => same(w, term)),
+    ).length;
+    return Math.log((total + 1) / (df + 0.5));
+  });
+  const needed = weight.reduce((sum, w) => sum + w, 0);
+  const scored: { doc: ChatDoc; score: number }[] = [];
+  for (const item of indexed) {
+    let score = 0;
+    let covered = 0;
+    terms.forEach((term, i) => {
+      const inTitle = item.title.some((w) => same(w, term));
+      const inBody = item.body.some((w) => same(w, term));
+      if (inTitle || inBody) covered += weight[i];
+      score += weight[i] * ((inTitle ? 3 : 0) + (inBody ? 1 : 0));
+    });
+    // Most of the meaning of the question has to be on the page.
+    if (covered >= needed * 0.5 && score > 0)
+      scored.push({ doc: item.doc, score: score + (item.doc.w ?? 0) });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  const seen = new Set<string>();
+  return scored.filter(({ doc }) => !seen.has(doc.u) && seen.add(doc.u)).slice(0, 3);
+}
+
+/** Prepared answers win when the match is strong; otherwise the site search answers. */
+function answerQuestion(n: string, text: string) {
+  const faq = matchFaq(n);
+  const found = search(text);
+  if (faq && (faq.score >= 8 || !found.length)) {
+    say(faq.text, { links: faq.links });
+    afterAnswer();
+    return true;
+  }
+  return answerFromSite(text, found);
+}
+
+function answerFromSite(question: string, found = search(question)) {
+  if (!found.length) return false;
+  const [best] = found;
+  say(`Here is what I found on the site. ${best.doc.d}`, {
+    links: found.map(({ doc }) => ({ label: doc.t, href: doc.u })),
+  });
+  afterAnswer();
+  return true;
 }
 
 function restart() {
