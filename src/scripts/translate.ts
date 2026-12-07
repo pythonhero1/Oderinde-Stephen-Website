@@ -78,8 +78,21 @@ export async function changeLanguage(language: string) {
     } catch {}
     return;
   }
-  showStatus('Automatically translating…');
+  showStatus('Translating…');
   const translations = translationsFor(language);
+  // 1. The page's ready-made translations: one small cached file, applied straight away.
+  try {
+    let path = location.pathname;
+    if (!path.endsWith('/') && !path.includes('.')) path += '/';
+    const response = await fetch(`/i18n/${language}/${textKey(path)}.json`, {
+      signal: controller.signal,
+    });
+    if (response.ok) Object.assign(translations, await response.json());
+  } catch {}
+  if (controller.signal.aborted) return;
+  apply(translations);
+  rememberTranslations(language, translations);
+  // 2. Anything not translated ahead of time (new copy) goes to the live translator.
   const keys = [...new Set(entries.map((entry) => entry.key))].filter((key) => !translations[key]);
   try {
     // Three bounded workers reduce round trips while the server limits model concurrency.
@@ -101,7 +114,7 @@ export async function changeLanguage(language: string) {
         completed += selection.length;
         apply(translations);
         rememberTranslations(language, translations);
-        showStatus(`Automatically translating… ${Math.round((completed / keys.length) * 100)}%`);
+        showStatus(`Translating… ${Math.round((completed / keys.length) * 100)}%`);
       }
     }
     await Promise.all(
@@ -118,6 +131,14 @@ export async function changeLanguage(language: string) {
   } catch {
     if (controller.signal.aborted) return;
     controller.abort();
+    // Keep what is already translated; only reset to English if nothing could be translated.
+    if (Object.keys(translations).length) {
+      apply(translations);
+      document.documentElement.lang = language;
+      showStatus('Translated · a few new lines are still in English');
+      dismissStatus(4000);
+      return;
+    }
     apply();
     selector.value = 'en';
     showStatus('Translation unavailable. Showing English. Please try again later.');

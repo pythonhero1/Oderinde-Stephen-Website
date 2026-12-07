@@ -5,3 +5,6 @@ dist/
 artifacts/
 public/
 package-lock.json
+
+# Machine-written translation dictionaries (scripts/pretranslate.mjs)
+src/i18n/
