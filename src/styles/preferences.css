@@ -140,6 +140,12 @@ html[data-theme='light'] #site-root :is(input, select, textarea) {
   border-color: #a9bcd9 !important;
   color-scheme: light;
 }
+/* Keep the language picker's arrow, which the white field rule above would remove. */
+html[data-theme='light'] #site-root .language-picker select {
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235b6577' stroke-width='1.6'/%3E%3C/svg%3E")
+    right 13px center / 10px no-repeat !important;
+}
 html[data-theme='light'] #site-root :is(input, textarea)::placeholder {
   color: #64748b !important;
 }
