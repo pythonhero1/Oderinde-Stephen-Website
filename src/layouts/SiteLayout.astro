@@ -1,5 +1,6 @@
 ---
 import Header from '../components/site/Header.astro';
+import ProjectChat from '../components/site/ProjectChat.astro';
 import Footer from '../components/site/Footer.astro';
 import SEO from '../components/site/SEO.astro';
 import Breadcrumbs from '../components/site/Breadcrumbs.astro';
@@ -8,9 +9,7 @@ import '../styles/article.css';
 import foundation from '../styles/foundation.css?url';
 import enhanceStyles from '../styles/enhance.css?url';
 import preferencesStyles from '../styles/preferences.css?url';
-import designStyles from '../styles/rx.css?url';
-import themeStyles from '../styles/theme.css?url';
-import premiumStyles from '../styles/premium.css?url';
+import designStyles from '../styles/shared-design.css?url';
 const { page, stylesheet, bodyClass } = Astro.props;
 ---
 
@@ -41,8 +40,6 @@ const { page, stylesheet, bodyClass } = Astro.props;
     <link rel="stylesheet" href={preferencesStyles} />
     <link rel="stylesheet" href={enhanceStyles} />
     <link rel="stylesheet" href={designStyles} />
-    <link rel="stylesheet" href={themeStyles} />
-    <link rel="stylesheet" href={premiumStyles} />
   </head>
   <body class={bodyClass}>
     <div id="page-top">
@@ -57,6 +54,7 @@ const { page, stylesheet, bodyClass } = Astro.props;
         </div>
       </div>
     </div>
+    <ProjectChat />
     <script>
       import '../scripts/ui';
     </script>

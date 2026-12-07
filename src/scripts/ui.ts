@@ -114,3 +114,17 @@ const reviewButton = document.querySelector<HTMLButtonElement>('.os-review-butto
 reviewButton?.addEventListener('click', () => {
   reviewButton.textContent = 'REVIEW READY ✓';
 });
+
+const chatLauncher = document.querySelector<HTMLButtonElement>('[data-chat-launch]');
+if (
+  chatLauncher &&
+  typeof HTMLDialogElement !== 'undefined' &&
+  HTMLDialogElement.prototype.showModal
+) {
+  chatLauncher.addEventListener('click', () => {
+    import('./project-chat')
+      .then(({ openProjectChat }) => openProjectChat())
+      .catch(() => location.assign('/contact/'));
+  });
+  chatLauncher.hidden = false;
+}
