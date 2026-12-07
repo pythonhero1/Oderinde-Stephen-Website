@@ -62,12 +62,12 @@ const results = [
           <a class="rx-story-media" href={project.caseStudy}>
             <ResponsiveImage
               source={project.image}
-              alt={`${project.title} website preview`}
+              alt={`${project.client ?? project.title} website preview`}
               sizes="(max-width: 767px) 90vw, 600px"
             />
           </a>
           <div>
-            <p>{project.tag}</p>
+            <p>{project.client ? `${project.client} · ${project.tag}` : project.tag}</p>
             <h3>{project.title}</h3>
             <div>
               <p>{result}</p>

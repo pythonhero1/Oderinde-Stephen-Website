@@ -1,26 +1,6 @@
-/* Shared premium sections for Case Studies and Pricing: case cards, previews, quotes, plans,
+/* Shared premium sections for Case Studies and Pricing: browser bars, previews, quotes, plans,
    link cards and the FAQ guidance panel. Pairs with how-i-work.css (hw-promise, hw-needs). */
 
-/* Case library */
-.md-cases {
-  display: grid;
-  gap: 22px;
-}
-.md-case {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(20px, 3vw, 40px);
-  padding: clamp(14px, 1.6vw, 20px);
-}
-.md-case__media {
-  position: relative;
-  align-self: start;
-  display: block;
-  overflow: hidden;
-  border: 1px solid var(--pm-line);
-  border-radius: 20px;
-  background: var(--pm-surface-2);
-}
 .md-bar {
   display: flex;
   align-items: center;
@@ -52,7 +32,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.md-case__media img,
 .md-folio__media img {
   display: block;
   width: 100%;
@@ -62,43 +41,9 @@
   object-position: top;
   transition: transform 0.9s var(--tm-ease);
 }
-.md-case__media:hover img,
 .md-folio:hover .md-folio__media img {
   transform: scale(1.04);
 }
-.md-case__body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: clamp(4px, 1vw, 12px) clamp(4px, 1vw, 12px) 8px 0;
-}
-.md-case__body > .pm-chip {
-  align-self: flex-start;
-  margin: 0;
-}
-.md-case__body h3 {
-  margin: 0;
-  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
-  line-height: 1.22;
-}
-.md-case__body p {
-  margin: 0;
-  font-size: 15.5px;
-  line-height: 1.65;
-}
-.md-case__facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 0;
-}
-.md-case__facts div {
-  padding: 14px 16px;
-  border: 1px solid var(--pm-line);
-  border-radius: 16px;
-  background: var(--pm-surface-2);
-}
-.md-case__facts dt,
 .md-label {
   margin: 0 0 6px;
   color: var(--tm-electric-ink);
@@ -107,32 +52,6 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.md-case__facts dd {
-  margin: 0;
-  color: var(--pm-ink);
-  font-size: 14.5px;
-  line-height: 1.5;
-}
-.md-case__outcome {
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: #eafaf2;
-}
-.md-case__outcome .md-label {
-  color: #1e8a57;
-}
-html[data-theme] #site-root .md-case__outcome p {
-  color: #145c3a;
-  font-size: 15px;
-  font-weight: 560;
-}
-html[data-theme='dark'] .md-case__outcome {
-  background: rgb(47 179 111 / 14%);
-}
-html[data-theme='dark'] #site-root .md-case__outcome p {
-  color: #bff3d8;
-}
-.md-case__body .pm-link,
 .md-card .pm-link {
   margin-top: auto;
   padding-top: 4px;
@@ -499,12 +418,6 @@ html[data-theme] #site-root .md-plan.pm-dark .md-plan__price b {
   }
 }
 @media (max-width: 1020px) {
-  .md-case {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .md-case__body {
-    padding: 4px 8px 8px;
-  }
   .md-folios,
   .md-quotes,
   .md-links {
@@ -517,8 +430,7 @@ html[data-theme] #site-root .md-plan.pm-dark .md-plan__price b {
   .md-folios,
   .md-quotes,
   .md-links,
-  .md-duo,
-  .md-case__facts {
+  .md-duo {
     grid-template-columns: minmax(0, 1fr);
   }
 }

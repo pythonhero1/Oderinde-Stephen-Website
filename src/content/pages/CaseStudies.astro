@@ -7,109 +7,33 @@ import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import SplitHead from '../../components/premium/SplitHead.astro';
 import howCss from '../../styles/sections/how-i-work.css?url';
 import pageCss from '../../styles/sections/page-modern.css?url';
+import libCss from '../../styles/sections/cs-library.css?url';
+import { caseStudies } from '../../data/case-studies';
 import pipePatchPreview from '../../assets/images/pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif';
 import samuelEdmondPreview from '../../assets/images/samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif';
 import baumgaertnerPreview from '../../assets/images/einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif';
 
 const half = '(max-width: 860px) 90vw, 680px';
-const cases = [
-  {
-    image: 'pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif',
-    alt: 'Pipe Patch Pro WordPress product website showcasing emergency pipe repair kits and product information.',
-    title: 'Pipe Patch Pro WordPress Product Website Development',
-    text: 'A WordPress product website featuring three pipe-repair kits, Amazon purchase links and WooCommerce infrastructure.',
-    focus: 'Standalone product website for three pipe-repair kits.',
-    system: 'WordPress product website with WooCommerce and Amazon links.',
-    tags: ['WordPress', 'WooCommerce', 'Hostinger'],
-    outcome: 'Website launched; direct WooCommerce payments pending client onboarding.',
-    href: '/case-study/pipe-patch-pro-amazon-listing-website/',
-  },
-  {
-    image: 'samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif',
-    alt: 'Samuel Edmondstone Homeless Trilogy WordPress website homepage showcasing the mission-driven project, book presentation and storytelling content.',
-    title: 'Doug Steinman building a launch-ready author website for Samuel Edmond Stone',
-    text: 'Doug needed help creating an online presence for the Samuel Edmondstone / Homeless Trilogy project. The work started around improving the website experience and later expanded into helping establish supporting social media presence.',
-    focus:
-      'Create a professional online presence for an upcoming book project with a clear structure for readers and visitors.',
-    system:
-      'A WordPress author website with a focused landing page, book presentation sections and clear calls to action.',
-    tags: ['WordPress', 'Hosting Setup', 'Responsive Design'],
-    outcome:
-      'The final Fiverr review gave 5/5 for Communication, 5/5 for Quality and 5/5 for Value. The client’s review: “I want a price to add the trilogy page and a couple more pages for the two new books into the website you made.',
-    href: '/case-study/samuel-edmond-stone-landing-page/',
-  },
-  {
-    image: 'einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif',
-    alt: 'Einbruchschutz Baumgaertner WordPress homepage showing alarm and video surveillance services, retained red branding, service calls to action and the branded security van.',
-    title:
-      'Einbruchschutz Baumgaertner modernizing an 11-page security site while protecting what already worked',
-    text: 'A larger repeat-client WordPress engagement covering visual redesign, responsive rebuilding, on-page SEO, video, manufacturer proof, Google reviews, staging and production migration for a German security business.',
-    focus: 'Modernize a live security-company website without discarding established brand equity.',
-    system:
-      'An 11-page WordPress redesign combining staging, responsive rebuild, SEO, proof integrations and controlled migration.',
-    tags: ['WordPress', 'On-page SEO', 'Trustindex'],
-    outcome:
-      'The buyer returned after Bau-Helden and commissioned a significantly larger 11-page redesign. The client explained: “I accepted your price after seeing that the work on Bau-Helden matched what I needed. I hired you for another website.”',
-    href: '/case-study/einbruchschutz-baumgaertner-modernizing-website-redesign-case-study/',
-  },
-  {
-    image: 'bau-helden-website-construction-homepage-1024x512.avif',
-    alt: 'Bau-Helden WordPress homepage for a German construction company, showing the hero section, navigation menu, service messaging and call-to-action buttons.',
-    title: 'Bau Helden turning a direct order into a structured redesign process',
-    text: 'A three-page German WordPress redesign that began without normal pre-sale discovery, moved through visual planning and mobile refinement, and became the design reference for the client’s next, larger engagement.',
-    focus: 'Turn a direct order into a clear, professional construction website.',
-    system: 'A three-page WordPress redesign with Elementor and responsive mobile UX.',
-    tags: ['WordPress', 'Elementor', 'Responsive UX'],
-    outcome:
-      'The strongest proof is retention. The same buyer later returned with a larger website and explicitly said: “I’d like a similar style to Bau-Helden you built that as well."',
-    href: '/case-study/bau-helden-website-redesign-case-study/',
-  },
-  {
-    image: 'born-accelerators-bilingual-website-homepage-de-en-1024x512.gif',
-    alt: 'BORN Accelerators bilingual WordPress homepage switching between German and English versions for the ISPO startup and investor campaign.',
-    title: 'BORN Accelerators building a bilingual launch platform around a moving campaign',
-    text: 'A Sport, Health & Tech accelerator website built to explain a new ecosystem, support German and English audiences, route startups and investors toward the right action, and still launch while campaign priorities were changing.',
-    focus: 'Explain a new accelerator ecosystem clearly to German and English audiences.',
-    system: 'A bilingual WordPress platform routing startups and investors to the right actions.',
-    tags: ['WordPress', 'Elementor', 'Bilingual UX'],
-    outcome:
-      'The Fiverr review recorded 5/5 Quality, 5/5 Value and 4/5 Communication. The client described the finished result as stable and solid after a complex bilingual launch.',
-    href: '/case-study/born-accelerators-case-study-website/',
-  },
-  {
-    image: 'agentur-ostwest-bilingual-website-homepage-1024x512.gif',
-    alt: 'Animated screen capture of the Agentur Ostwest bilingual WordPress homepage showing the agency introduction, service sections and portfolio presentation.',
-    title: 'Agentur Ostwest turning an outdated agency site into a clean bilingual portfolio',
-    text: 'A focused DE/EN WordPress redesign for a German voice-over agency: simpler structure, stronger portfolio presentation, clearer navigation and a content workflow the client could continue managing himself.',
-    focus: 'Modernize an outdated voice-over agency website for German and English users.',
-    system: 'A bilingual WordPress portfolio with clearer navigation and responsive UX.',
-    tags: ['WordPress', 'Bilingual UX', 'Responsive UX'],
-    outcome:
-      'The final Fiverr review gave 5/5 for Communication, 5/5 for Quality and 5/5 for Value. The client’s review: “Perfekte Lieferung! Vielen Dank!”',
-    href: '/case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio/',
-  },
-];
+const cases = caseStudies;
+const bySlug = (slug: string) => cases.find((item) => item.slug === slug)!;
 const previews = [
   {
     domain: 'pipepatchpro.net',
     url: 'https://www.pipepatchpro.net/',
-    previewTitle: 'Pipe Patch Pro WordPress Product Website Development',
     image: pipePatchPreview.src,
-    case: cases[0],
+    case: bySlug('pipe-patch-pro-product-website'),
   },
   {
     domain: 'samueledmondstone.com',
     url: 'https://www.samueledmondstone.com/',
-    previewTitle: 'Samuel Edmond Stone Author Website',
     image: samuelEdmondPreview.src,
-    case: cases[1],
+    case: bySlug('samuel-edmond-stone-author-website'),
   },
   {
     domain: 'einbruchschutz-baumgaertner.de',
     url: 'https://einbruchschutz-baumgaertner.de/',
-    previewTitle: 'Einbruchschutz Baumgaertner Security Website',
     image: baumgaertnerPreview.src,
-    case: cases[2],
+    case: bySlug('einbruchschutz-baumgaertner-website-redesign'),
   },
 ];
 const quotes = [
@@ -188,6 +112,7 @@ const explore = [
 
 <link rel="stylesheet" href={howCss} />
 <link rel="stylesheet" href={pageCss} />
+<link rel="stylesheet" href={libCss} />
 
 <article id="page-entry" class="rx case-studies-page">
   <PageHero
@@ -227,42 +152,73 @@ const explore = [
       >
         Every project, <span class="pm-grad">told in full.</span>
       </SplitHead>
-      <div class="md-cases">
-        {cases.map((item) => (
-          <article class="pm-card md-case rx-reveal">
-            <a class="md-case__media" href={item.href} tabindex="-1">
-              <span class="md-bar" aria-hidden="true">
-                <i></i>
-                <i></i>
-                <i></i>
-              </span>
-              <ResponsiveImage source={item.image} alt={item.alt} sizes={half} />
-            </a>
-            <div class="md-case__body">
-              <span class="pm-chip">CASE STUDY</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <dl class="md-case__facts">
+      <div class="csx-list">
+        {cases.map((item, index) => (
+          <article
+            class:list={['csx rx-reveal', { 'is-flip': index % 2 === 1 }]}
+            style={`--cs-a:${item.accent};--cs-b:${item.accent2}`}
+          >
+            <div class="csx__media">
+              <p class="csx__head">
+                <span class="csx__no">{String(index + 1).padStart(2, '0')}</span>
+                <span class="csx__live">
+                  <i aria-hidden="true"></i>
+                  Live project
+                </span>
+              </p>
+              <a
+                class="csx__frame"
+                href={`/case-studies/${item.slug}/`}
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <span class="md-bar">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <small>{item.domain}</small>
+                </span>
+                <ResponsiveImage source={item.image} alt="" sizes={half} />
+              </a>
+              <dl class="csx__stats">
+                {item.card.stats.map((stat, at) => (
+                  <div style={`--d:${at}`}>
+                    <dt>{stat.label}</dt>
+                    <dd>{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="csx__proof">{item.card.proof}</p>
+            </div>
+            <div class="csx__body">
+              <p class="csx__meta">
+                <b>{item.client}</b>
+                <span>{item.industry}</span>
+              </p>
+              <h3>
+                <a href={`/case-studies/${item.slug}/`}>{item.card.title}</a>
+              </h3>
+              <p class="csx__summary">{item.card.summary}</p>
+              <dl class="csx__story">
                 <div>
-                  <dt>BUSINESS FOCUS</dt>
-                  <dd>{item.focus}</dd>
+                  <dt>Challenge</dt>
+                  <dd>{item.card.challenge}</dd>
                 </div>
                 <div>
-                  <dt>SYSTEM DELIVERED</dt>
-                  <dd>{item.system}</dd>
+                  <dt>Solution</dt>
+                  <dd>{item.card.solution}</dd>
                 </div>
               </dl>
-              <ul class="pm-chip-row" aria-label="Built with">
-                {item.tags.map((tag) => (
-                  <li>{tag}</li>
-                ))}
-              </ul>
-              <div class="md-case__outcome">
-                <p>{item.outcome}</p>
+              <div class="csx__foot">
+                <ul class="pm-chip-row" aria-label="Built with">
+                  {item.card.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+                <a class="csx__go" href={`/case-studies/${item.slug}/`}>
+                  Read the case study <i aria-hidden="true">→</i>
+                </a>
               </div>
-              <a class="pm-link" href={item.href}>
-                View Case Study →
-              </a>
             </div>
           </article>
         ))}
@@ -294,12 +250,12 @@ const explore = [
               </span>
             </div>
             <div class="md-folio__body">
-              <h3>{item.case.title}</h3>
+              <h3>{item.case.card.title}</h3>
               <button
                 class="portfolio-preview-trigger pm-link"
                 type="button"
                 data-preview-url={item.url}
-                data-preview-title={item.previewTitle}
+                data-preview-title={item.case.card.title}
                 data-preview-image={item.image}
               >
                 <span>Preview website</span>

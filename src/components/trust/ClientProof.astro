@@ -32,7 +32,7 @@ const quotes = quotesFor(caseStudies);
           <figcaption>
             <b>{item.name}</b>
             <span>
-              {item.work.title} · {item.work.tag}
+              {item.work.client ?? item.work.title} · {item.work.tag}
             </span>
           </figcaption>
           {item.work.caseStudy && (

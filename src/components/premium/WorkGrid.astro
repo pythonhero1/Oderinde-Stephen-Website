@@ -23,6 +23,7 @@ const list = projects.filter((project) => project.href !== exclude).slice(0, lim
         <span class="pm-chip">{project.type}</span>
       </div>
       <div class="pm-work__body">
+        <span class="pm-num">{project.client}</span>
         <h3>{project.name}</h3>
         <p>{project.summary}</p>
         <p class="pm-fine">{project.proof}</p>

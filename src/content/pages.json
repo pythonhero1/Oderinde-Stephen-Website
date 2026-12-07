@@ -133,75 +133,70 @@
     "seoTitle": "Website Designer & Developer | Oderinde Stephen"
   },
   {
-    "path": "case-study/pipe-patch-pro-amazon-listing-website",
-    "title": "Pipe Patch Pro WordPress Product Website Development",
-    "description": "Discover my WordPress product website development project for Pipe Patch Pro, featuring three repair kits, Amazon purchase links and WooCommerce infrastructure.",
+    "path": "case-studies/pipe-patch-pro-product-website",
+    "title": "Pipe Patch Pro: a WordPress product website that sells beyond Amazon",
+    "description": "How a WordPress product website gave Pipe Patch Pro its own home beyond Amazon: three repair kits, Amazon and WooCommerce buying paths, and a Wix domain move.",
     "type": "project",
-    "updated": "2026-10-21",
+    "updated": "2026-12-07",
     "component": "CaseStudyPipePatchProAmazonListingWebsite",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Pipe Patch Pro WordPress Product Website Case Study"
+    "seoTitle": "Pipe Patch Pro Case Study: WordPress Product Website"
   },
   {
-    "path": "case-study/samuel-edmond-stone-landing-page",
-    "title": "Doug Steinman building a launch-ready author website for Samuel Edmond Stone",
-    "description": "Doug needed help creating an online presence for the Samuel Edmondstone / Homeless Trilogy project. The work started around improving the website experience and later expanded into helping establish supporting social media presence.",
+    "path": "case-studies/samuel-edmond-stone-author-website",
+    "title": "Samuel Edmond Stone: an author website ready before the book launch",
+    "description": "An author website built before the book was published: a WordPress landing page for Samuel Edmond Stone with hosting, book presentation and room for a trilogy.",
     "type": "project",
-    "updated": "2026-09-09",
+    "updated": "2026-12-07",
     "component": "CaseStudySamuelEdmondStoneLandingPage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Samuel Edmond Stone Author Website Case Study",
-    "seoDescription": "How Doug Steinman got a launch-ready author website for the Samuel Edmond Stone / Homeless Trilogy project, and why he came back for more pages."
+    "seoTitle": "Author Website Case Study: Samuel Edmond Stone"
   },
   {
-    "path": "case-study/einbruchschutz-baumgaertner-modernizing-website-redesign-case-study",
-    "title": "Einbruchschutz Baumgaertner modernizing an 11-page security site while protecting what already worked",
-    "description": "A larger repeat-client WordPress engagement covering visual redesign, responsive rebuilding, on-page SEO, video, manufacturer proof, Google reviews, staging and production migration for a German security business.",
+    "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
+    "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
+    "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",
     "type": "project",
-    "updated": "2026-09-03",
+    "updated": "2026-12-07",
     "component": "CaseStudyEinbruchschutzBaumgaertnerModernizingWebsiteRedesignCaseStudy",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Einbruchschutz Baumgaertner WordPress Redesign Case Study",
-    "seoDescription": "A repeat-client WordPress redesign for a German security business: responsive rebuild, on-page SEO, video, Google reviews, staging and migration."
+    "seoTitle": "Security Company Website Redesign: 11-Page Case Study"
   },
   {
-    "path": "case-study/bau-helden-website-redesign-case-study",
-    "title": "Bau Helden turning a direct order into a structured redesign process",
-    "description": "A three-page German WordPress redesign that began without normal pre-sale discovery, moved through visual planning and mobile refinement, and became the design reference for the client’s next, larger engagement.",
+    "path": "case-studies/bau-helden-construction-website-redesign",
+    "title": "Bau-Helden: a construction website redesign that won the next project",
+    "description": "A three-page WordPress redesign for a German renovation company that started as a direct order, was planned in a pre-design and won the client’s next project.",
     "type": "project",
-    "updated": "2026-09-03",
+    "updated": "2026-12-07",
     "component": "CaseStudyBauHeldenWebsiteRedesignCaseStudy",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Bau Helden Website Redesign Case Study | Oderinde Stephen",
-    "seoDescription": "A three-page German WordPress redesign, from visual planning to mobile refinement, that became the design reference for the client’s next project."
+    "seoTitle": "Construction Website Redesign Case Study: Bau-Helden"
   },
   {
-    "path": "case-study/born-accelerators-case-study-website",
-    "title": "BORN Accelerators building a bilingual launch platform around a moving campaign",
-    "description": "A Sport, Health & Tech accelerator website built to explain a new ecosystem, support German and English audiences, route startups and investors toward the right action, and still launch while campaign priorities were changing.",
+    "path": "case-studies/born-accelerators-bilingual-website",
+    "title": "BORN Accelerators: a bilingual launch platform for a moving campaign",
+    "description": "A German and English WordPress and Elementor platform for a sport, health and tech accelerator, launched for ISPO while the campaign brief kept changing.",
     "type": "project",
-    "updated": "2026-09-03",
+    "updated": "2026-12-07",
     "component": "CaseStudyBornAcceleratorsCaseStudyWebsite",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "BORN Accelerators Bilingual Website Case Study",
-    "seoDescription": "A bilingual German and English website for a Sport, Health & Tech accelerator, routing startups and investors to the right action while launching on time."
+    "seoTitle": "Bilingual WordPress Website Case Study: BORN Accelerators"
   },
   {
-    "path": "case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio",
-    "title": "Agentur Ostwest turning an outdated agency site into a clean bilingual portfolio",
-    "description": "A focused DE/EN WordPress redesign for a German voice-over agency: simpler structure, stronger portfolio presentation, clearer navigation and a content workflow the client could continue managing himself.",
+    "path": "case-studies/agentur-ostwest-agency-website-redesign",
+    "title": "Agentur Ostwest: an outdated agency site turned into a bilingual portfolio",
+    "description": "A German voice-over agency’s outdated site redesigned as a one-page German and English WordPress portfolio with nine portfolio areas the owner edits himself.",
     "type": "project",
-    "updated": "2026-09-03",
+    "updated": "2026-12-07",
     "component": "CaseStudyAgenturOstwestTurningAnOutdatedAgencySiteIntoACleanBilingualPortfolio",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Agentur Ostwest Bilingual Portfolio Redesign Case Study",
-    "seoDescription": "A DE/EN WordPress redesign for a German voice-over agency: simpler structure, a stronger portfolio, clearer navigation and easy content updates."
+    "seoTitle": "Agency Website Redesign Case Study: Agentur Ostwest"
   },
   {
     "path": "privacy",

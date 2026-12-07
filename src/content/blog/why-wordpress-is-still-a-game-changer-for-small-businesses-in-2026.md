@@ -194,7 +194,7 @@ Scalability begins with decisions such as how content is organised, which functi
 
 It also means thinking about whether another developer could understand and maintain the website later.
 
-The goal should be a maintainable system, not simply a [website with a long plugin list](/case-study/pipe-patch-pro-amazon-listing-website/).
+The goal should be a maintainable system, not simply a website with a long plugin list. The [Pipe Patch Pro product website](/case-studies/pipe-patch-pro-product-website/) is a small example: WordPress holds the product content, WooCommerce is ready for direct orders and the Amazon storefront stays one click away.
 
 ## 6. WordPress Can Be Manageable for Business Owners
 
@@ -310,7 +310,7 @@ Wix Studio can work well where the project benefits from its visual environment 
 
 ### When a Custom Application May Be Better
 
-Sometimes the business is actually [building software rather than a conventional website](/case-study/samuel-edmond-stone-landing-page/).
+Sometimes the business is actually building software rather than a conventional website.
 
 If the core product involves complex user workflows, highly specialised dashboards or significant application logic, forcing everything into WordPress may be the wrong architectural decision.
 
