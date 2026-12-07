@@ -4,11 +4,34 @@
 import proofCss from '../../styles/sections/proof.css?url';
 import { projects } from '../../data/featured-work';
 import { platformGuides } from '../../data/platforms';
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+
+// Small visuals for each card. Animated GIF screenshots are skipped: too heavy as thumbnails.
+const shots = projects.filter((project) => !project.image.endsWith('.gif'));
+const logos = [...new Map(platformGuides.map((guide) => [guide.icon, guide])).values()];
+const steps = ['Call', 'Design', 'Build', 'Launch'];
+// Round flags for the languages card: German and English are live, others can be added.
+const flags = [
+  [
+    'German',
+    '<path fill="#111" d="M0 0h36v12H0z"/><path fill="#dd0000" d="M0 12h36v12H0z"/><path fill="#ffce00" d="M0 24h36v12H0z"/>',
+  ],
+  [
+    'English',
+    '<path fill="#012169" d="M0 0h36v36H0z"/><path stroke="#fff" stroke-width="7" d="M0 0l36 36M36 0L0 36"/><path stroke="#c8102e" stroke-width="2.5" d="M0 0l36 36M36 0L0 36"/><path stroke="#fff" stroke-width="10" d="M18 0v36M0 18h36"/><path stroke="#c8102e" stroke-width="6" d="M18 0v36M0 18h36"/>',
+  ],
+  [
+    'French',
+    '<path fill="#0055a4" d="M0 0h12v36H0z"/><path fill="#fff" d="M12 0h12v36H12z"/><path fill="#ef4135" d="M24 0h12v36H24z"/>',
+  ],
+  ['Spanish', '<path fill="#aa151b" d="M0 0h36v36H0z"/><path fill="#f1bf00" d="M0 9h36v18H0z"/>'],
+];
 
 const facts = [
   {
     value: String(projects.length),
     label: 'Detailed case studies',
+    vis: 'projects',
     meaning:
       'Real projects with the brief, the work and what the client said. Judge the work before you spend anything.',
     link: ['Read the case studies', '/case-studies/'],
@@ -17,22 +40,25 @@ const facts = [
   {
     value: String(platformGuides.length),
     label: 'Platforms and tools',
+    vis: 'platforms',
     meaning:
       'WordPress, Shopify, Wix, Framer and more. You get the platform that fits your business, not the only one I know.',
     link: ['Compare the platforms', '/platforms/'],
     icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   },
   {
-    value: 'DE · EN',
-    label: 'Bilingual websites live',
+    value: 'Multilingual',
+    label: 'Websites in any language',
+    vis: 'languages',
     meaning:
-      'German and English sites already delivered, so multilingual projects and international audiences are familiar ground.',
+      'German and English sites are already live, and more languages can be added, each with its own translated pages and an easy language switch.',
     link: ['See a bilingual project', '/case-studies/born-accelerators-bilingual-website/'],
     icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z',
   },
   {
     value: '1',
     label: 'Person, start to finish',
+    vis: 'person',
     meaning:
       'The person on your first call designs, builds and launches your site. No hand-offs, no account managers.',
     link: ['Meet Stephen', '/about/'],
@@ -53,12 +79,48 @@ const facts = [
   </div>
   <ul class="pf-grid">
     {facts.map((fact, index) => (
-      <li class="pf-card" style={`--d:${index}`}>
+      <li class:list={['pf-card', `is-${fact.vis}`]} style={`--d:${index}`}>
         <a href={fact.link[1]}>
-          <span class="pf-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d={fact.icon}></path>
-            </svg>
+          <span class="pf-top">
+            <span class="pf-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={fact.icon}></path>
+              </svg>
+            </span>
+            <span class="pf-vis" aria-hidden="true">
+              {fact.vis === 'projects' && (
+                <span class="pf-stack">
+                  {shots.slice(0, 4).map((project) => (
+                    <ResponsiveImage source={project.image} sizes="96px" width="40" height="40" />
+                  ))}
+                  {projects.length > 4 && <i>+{projects.length - 4}</i>}
+                </span>
+              )}
+              {fact.vis === 'platforms' && (
+                <span class="pf-stack is-logos">
+                  {logos.slice(0, 5).map((guide) => (
+                    <ResponsiveImage source={guide.icon} sizes="96px" width="40" height="40" />
+                  ))}
+                  {platformGuides.length > 5 && <i>+{platformGuides.length - 5}</i>}
+                </span>
+              )}
+              {fact.vis === 'languages' && (
+                <span class="pf-stack is-flags">
+                  {flags.map(([name, art]) => (
+                    <svg viewBox="0 0 36 36" data-flag={name} set:html={art} />
+                  ))}
+                  <i>+</i>
+                </span>
+              )}
+              {fact.vis === 'person' && (
+                <span class="pf-path">
+                  {steps.map((step) => (
+                    <b>{step}</b>
+                  ))}
+                  <i>OS</i>
+                </span>
+              )}
+            </span>
           </span>
           <b class="pf-value">{fact.value}</b>
           <span class="pf-label">{fact.label}</span>
