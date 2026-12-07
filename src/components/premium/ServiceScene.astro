@@ -93,6 +93,15 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
   </figcaption>
 
   <div class="sx-stage" aria-hidden="true">
+    <svg class="sx-board" viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice">
+      <path d="M-30 292H86Q110 292 110 268V232Q110 208 134 208H220M560 69H469Q445 69 445 93V128Q445 152 421 152H356M560 290H448Q424 290 424 314V360" />
+      <path d="M0 51H90M470 330H560M193 360V327M274 0V30" />
+      <circle cx="90" cy="51" r="4" />
+      <circle cx="220" cy="208" r="4" />
+      <circle cx="356" cy="152" r="4" />
+      <circle cx="193" cy="327" r="4" />
+      <circle cx="274" cy="30" r="4" />
+    </svg>
     {kind === 'enquiry' && (
       <>
         <ul class="en-src">
@@ -109,9 +118,8 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
             <i />
             <i />
           </span>
-          <span class="sx-line w80 is-dark" />
-          <span class="sx-line w55 is-accent" />
-          <span class="sx-line w90" />
+          <b class="sx-preview-title">Home renovation</b>
+          <span class="sx-preview-caption">Kitchens, bathrooms and full refits</span>
           <span class="sx-btn en-cta">Get a quote</span>
         </div>
         <div class="sx-card en-inbox">
@@ -179,7 +187,9 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
     {kind === 'checkout' && (
       <>
         <div class="sx-card co-product">
-          <span class="co-photo" />
+          <span class="co-photo">
+            <i class="sx-product" />
+          </span>
           <b>Linen tote</b>
           <span class="sx-line w60" />
           <span class="sx-btn co-add">Add to cart</span>
@@ -315,7 +325,12 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
             <span class="sx-line w60 is-dark" />
             <span class="sx-line w40 is-accent" />
             <span class="sx-btn">Book a call</span>
-            <span class="ba-photo" />
+            <span class="ba-photo">
+              <ResponsiveImage
+                source="einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif"
+                sizes="240px"
+              />
+            </span>
           </div>
           <div class="ba-old">
             <span class="ba-marquee">Welcome to our website!!!</span>
@@ -346,12 +361,11 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
             <i />
           </span>
           <span class="or-grid">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
+            {Array.from({ length: 6 }, () => (
+              <i>
+                <span class="sx-product" />
+              </i>
+            ))}
           </span>
         </div>
         <div class="or-toasts">
@@ -525,9 +539,7 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
               <i />
             </span>
             <span class="an-text">
-              <span class="sx-line w90" />
-              <span class="sx-line w80" />
-              <span class="sx-line w50" />
+              <span>Start with a mobile menu, clear hours and a direct way to enquire.</span>
             </span>
           </span>
           <span class="an-source">
@@ -598,7 +610,7 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
           <b>Choose a time</b>
           <span class="ca-grid">
             {Array.from({ length: 12 }, (_, i) => (
-              <i class:list={{ 'is-pick': i === 6, 'is-off': i === 2 || i === 9 }} />
+              <i class:list={{ 'is-pick': i === 6, 'is-off': i === 2 || i === 9 }}>{i + 8}</i>
             ))}
           </span>
         </div>
@@ -708,8 +720,8 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
       <>
         <div class="sx-card cm-form">
           <b>Contact form</b>
-          <span class="cm-input" />
-          <span class="cm-input" />
+          <span class="cm-input">Alex Morgan</span>
+          <span class="cm-input">alex@example.com</span>
           <span class="sx-btn">Send</span>
         </div>
         <span class="cm-packet" />
@@ -721,9 +733,11 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
           </span>
           <span class="cm-row">
             <i />
+            Asked for a quote
           </span>
           <span class="cm-row">
             <i />
+            Follow-up due
           </span>
         </div>
         <span class="sx-card cm-mail">
@@ -788,7 +802,9 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
           </span>
           <span class="cg-grid">
             {Array.from({ length: 6 }, (_, i) => (
-              <i style={`--d:${i}`} class:list={{ 'is-out': i === 1 || i === 4 }} />
+              <i style={`--d:${i}`} class:list={{ 'is-out': i === 1 || i === 4 }}>
+                <span class="sx-product" />
+              </i>
             ))}
           </span>
         </div>
