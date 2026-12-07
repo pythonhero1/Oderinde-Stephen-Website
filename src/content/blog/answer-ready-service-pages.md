@@ -32,7 +32,7 @@ Take the bilingual handover question. A vague answer would be “I build flexibl
 
 Read that answer aloud. The first sentence deals with feasibility. The next names three conditions that affect the build. The final sentence asks for something the buyer can actually supply. If the service excludes translation or copy approval, say so where the decision is made. A prospective client should not need to open a terms page to understand the basic offer.
 
-Now put evidence beside the answer. In the [Agentur Ostwest project](/case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio/), a German voice-over agency received a DE/EN WordPress portfolio with nine portfolio tiles and an editing workflow for the client's final copy. Those are concrete details that support the capability claim. The case study can stand on those facts without a speculative claim about traffic or sales.
+Now put evidence beside the answer. In the [Agentur Ostwest project](/case-studies/agentur-ostwest-agency-website-redesign/), a German voice-over agency received a DE/EN WordPress portfolio with nine portfolio tiles and an editing workflow for the client's final copy. Those are concrete details that support the capability claim. The case study can stand on those facts without a speculative claim about traffic or sales.
 
 ## Keep the scope, evidence and next step together
 

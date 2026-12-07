@@ -1,0 +1,528 @@
+---
+// One case-study page, built from src/data/case-studies.ts. Each study picks its own hero layout,
+// accent colours and mix of story sections, so the pages share a system without looking the same.
+import { getCollection } from 'astro:content';
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+import SplitHead from '../premium/SplitHead.astro';
+import site from '../../config/site.json';
+import { caseStudies, caseStudyBySlug } from '../../data/case-studies';
+import csCss from '../../styles/sections/case-study.css?url';
+
+interface Props {
+  slug: string;
+}
+const study = caseStudyBySlug(Astro.props.slug);
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const guides = study.guides
+  .map((slug) => posts.find((post) => post.data.slug === slug))
+  .filter((post) => post !== undefined);
+const others = caseStudies.filter((item) => item.slug !== study.slug);
+const next = others[((caseStudies.indexOf(study) % others.length) + others.length) % others.length];
+const external = { target: '_blank', rel: 'noopener noreferrer' };
+const tick = 'M5 12.5l4.2 4.2L19 7';
+const cross = 'M7 7l10 10M17 7L7 17';
+---
+
+<link rel="stylesheet" href={csCss} />
+
+<article
+  id="page-entry"
+  class:list={['rx cs', `cs--${study.layout}`]}
+  style={`--cs-a:${study.accent};--cs-b:${study.accent2}`}
+>
+  <section class="cs-hero">
+    <span class="cs-hero__glow" aria-hidden="true"></span>
+    <div class="rx-wrap cs-hero__grid">
+      <div class="cs-hero__copy">
+        <p class="rx-eyebrow">{study.eyebrow}</p>
+        <h1>
+          {study.h1[0]} <span class="cs-grad">{study.h1[1]}</span>
+        </h1>
+        <p class="cs-hero__lead">{study.lead}</p>
+        <ul class="pm-chip-row" aria-label="Built with">
+          {study.chips.map((chip) => (
+            <li>{chip}</li>
+          ))}
+        </ul>
+        <div class="rx-actions">
+          <a class="rx-btn" href={study.url} {...external}>
+            Visit the live website
+          </a>
+          <a class="rx-btn rx-btn-line" href="/proposal/">
+            Get a proposal
+          </a>
+        </div>
+      </div>
+      <figure class="cs-device" data-no-tilt>
+        <div class="cs-device__frame">
+          <span class="cs-bar" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+            <small>{study.domain}</small>
+          </span>
+          <div class="cs-device__screen">
+            <ResponsiveImage
+              source={study.image}
+              alt={study.alt}
+              priority
+              sizes="(max-width: 1020px) 92vw, 680px"
+            />
+            <span class="cs-device__shine" aria-hidden="true"></span>
+          </div>
+        </div>
+        <span class="cs-float is-a" aria-hidden="true">
+          <i></i>
+          {study.badges[0]}
+        </span>
+        <span class="cs-float is-b" aria-hidden="true">
+          <i></i>
+          {study.badges[1]}
+        </span>
+      </figure>
+    </div>
+    <div class="rx-wrap">
+      <dl class="cs-facts">
+        {study.facts.map(([label, value], index) => (
+          <div style={`--d:${index}`}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  {study.sections.map((section, index) => {
+    const tone = index % 2 === 0 ? 'rx-cloud' : '';
+    if (section.type === 'brief')
+      return (
+        <section class:list={['rx-section', tone]}>
+          <div class="rx-wrap">
+            <SplitHead eyebrow={section.eyebrow} lead={section.text}>
+              {section.title}
+            </SplitHead>
+            <div class="cs-brief">
+              <article class="pm-card cs-brief__card rx-reveal">
+                <span class="cs-tag">{section.goal[0]}</span>
+                <p>{section.goal[1]}</p>
+              </article>
+              <article class="pm-dark cs-brief__card rx-reveal" data-theme-artwork>
+                <span class="cs-tag">{section.delivered[0]}</span>
+                <p>{section.delivered[1]}</p>
+              </article>
+            </div>
+            <ul class="cs-stack rx-reveal" aria-label="Technology">
+              {section.stack.map((item, at) => (
+                <li style={`--d:${at}`}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    if (section.type === 'shift')
+      return (
+        <section class:list={['rx-section', tone]}>
+          <div class="rx-wrap">
+            <SplitHead eyebrow={section.eyebrow} lead={section.text}>
+              {section.title}
+            </SplitHead>
+            <div class="cs-shift">
+              <article class="pm-card cs-shift__side is-before rx-reveal">
+                <span class="cs-tag">Before</span>
+                <h3>{section.before.title}</h3>
+                <ul class="cs-list is-cross">
+                  {section.before.items.map((item) => (
+                    <li>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d={cross} />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+              <ol class="cs-shift__pipe rx-reveal" aria-label="How it changed">
+                {section.steps.map((step, at) => (
+                  <li style={`--d:${at}`}>
+                    <b>{at + 1}</b>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+              <article class="pm-card cs-shift__side is-after rx-reveal">
+                <span class="cs-tag">After</span>
+                <h3>{section.after.title}</h3>
+                <ul class="cs-list is-tick">
+                  {section.after.items.map((item) => (
+                    <li>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d={tick} />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+      );
+    if (section.type === 'timeline')
+      return (
+        <section class:list={['rx-section', tone]}>
+          <div class="rx-wrap">
+            <SplitHead eyebrow={section.eyebrow} lead={section.text}>
+              {section.title}
+            </SplitHead>
+            <ol class="cs-timeline rx-reveal" style={`--n:${section.steps.length}`}>
+              {section.steps.map((step, at) => (
+                <li style={`--d:${at}`}>
+                  <span class="cs-timeline__dot">{String(at + 1).padStart(2, '0')}</span>
+                  <p class="cs-tag">{step.label}</p>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    if (section.type === 'hub')
+      return (
+        <section class:list={['rx-section', tone]}>
+          <div class="rx-wrap">
+            <SplitHead eyebrow={section.eyebrow} lead={section.text}>
+              {section.title}
+            </SplitHead>
+            <div class="cs-hub rx-reveal">
+              <svg
+                class="cs-hub__lines"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M22 22 L50 50 M78 22 L50 50 M22 78 L50 50 M78 78 L50 50" />
+              </svg>
+              {section.nodes.map((node, at) => (
+                <article class:list={['pm-card cs-hub__node', `is-${at}`]}>
+                  <span class="cs-tag">{node.label}</span>
+                  <h3>{node.title}</h3>
+                  <p>{node.text}</p>
+                </article>
+              ))}
+              <div class="cs-hub__core pm-dark" data-theme-artwork>
+                <span class="cs-hub__ring" aria-hidden="true"></span>
+                <p class="cs-tag">{section.core.label}</p>
+                <h3>{section.core.title}</h3>
+                <p>{section.core.text}</p>
+                <ul>
+                  {section.core.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            {section.flow && (
+              <ol class="cs-flow rx-reveal" aria-label="Flow">
+                {section.flow.map((item, at) => (
+                  <li style={`--d:${at}`}>{item}</li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </section>
+      );
+    if (section.type === 'sitemap')
+      return (
+        <section class:list={['rx-section', tone]}>
+          <div class="rx-wrap">
+            <SplitHead eyebrow={section.eyebrow} lead={section.text}>
+              {section.title}
+            </SplitHead>
+            <div class="cs-map rx-reveal" style={`--n:${section.pages.length}`}>
+              <span class="cs-map__root">
+                <i aria-hidden="true"></i>
+                {section.root}
+              </span>
+              <ol class:list={['cs-map__pages', { 'is-few': section.pages.length <= 3 }]}>
+                {section.pages.map((page, at) => (
+                  <li class="pm-card" style={`--d:${at}`}>
+                    <span class="cs-map__no">{page.label}</span>
+                    <h3>{page.title}</h3>
+                    <p>{page.text}</p>
+                  </li>
+                ))}
+              </ol>
+              {section.extras && (
+                <ul class="cs-stack is-center">
+                  {section.extras.map((item, at) => (
+                    <li style={`--d:${at}`}>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    if (section.type === 'tiers')
+      return (
+        <section class:list={['rx-section', tone]}>
+          <div class="rx-wrap">
+            <SplitHead eyebrow={section.eyebrow} lead={section.text}>
+              {section.title}
+            </SplitHead>
+            <div class="cs-tiers">
+              {section.tiers.map((tier, at) => (
+                <article
+                  class:list={['cs-tier rx-reveal', at === 1 ? 'pm-dark is-main' : 'pm-card']}
+                  data-theme-artwork={at === 1 ? '' : undefined}
+                  style={`--d:${at}`}
+                >
+                  <span class="cs-tag">{tier.name}</span>
+                  <p class="cs-tier__pack">{tier.pack}</p>
+                  <p class="cs-tier__price">{tier.price}</p>
+                  <p>{tier.text}</p>
+                </article>
+              ))}
+            </div>
+            <dl class="cs-specs rx-reveal">
+              {section.specs.map(([label, value]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      );
+    if (section.type === 'languages')
+      return (
+        <section class:list={['rx-section', tone]}>
+          <div class="rx-wrap">
+            <SplitHead eyebrow={section.eyebrow} lead={section.text}>
+              {section.title}
+            </SplitHead>
+            <div class="cs-lang rx-reveal">
+              {section.sides.map((side, at) => (
+                <article class="pm-card cs-lang__screen">
+                  <span class="cs-bar" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <small>{side.name}</small>
+                  </span>
+                  <div class="cs-lang__body">
+                    <span class="cs-lang__code">{side.code}</span>
+                    <h3>{side.title}</h3>
+                    <p>{side.text}</p>
+                    <span class="cs-lang__cta" aria-hidden="true">
+                      {side.cta}
+                    </span>
+                  </div>
+                  {at === 0 && (
+                    <span class="cs-lang__switch" aria-hidden="true">
+                      <i>⇄</i>
+                    </span>
+                  )}
+                </article>
+              ))}
+            </div>
+            <ul class="cs-stack is-center rx-reveal">
+              {section.shared.map((item, at) => (
+                <li style={`--d:${at}`}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    if (section.type === 'compare')
+      return (
+        <section class:list={['rx-section', tone]}>
+          <div class="rx-wrap">
+            <SplitHead eyebrow={section.eyebrow} lead={section.text}>
+              {section.title}
+            </SplitHead>
+            <div class="cs-compare">
+              <article class="pm-card cs-compare__side is-left rx-reveal">
+                <span class="cs-tag">{section.left.label}</span>
+                <h3>{section.left.title}</h3>
+                <ul class="cs-list is-dot">
+                  {section.left.items.map((item) => (
+                    <li>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3.2" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+              <span class="cs-compare__vs" aria-hidden="true">
+                +
+              </span>
+              <article class="pm-card cs-compare__side is-right rx-reveal">
+                <span class="cs-tag">{section.right.label}</span>
+                <h3>{section.right.title}</h3>
+                <ul class="cs-list is-tick">
+                  {section.right.items.map((item) => (
+                    <li>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d={tick} />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+      );
+    if (section.type === 'quote')
+      return (
+        <section class:list={['rx-section', tone]}>
+          <div class="rx-wrap">
+            <figure class="cs-quote pm-dark rx-reveal" data-theme-artwork>
+              <span class="cs-quote__mark" aria-hidden="true">
+                “
+              </span>
+              <blockquote>
+                <p>{section.quote}</p>
+                {section.translation && <p class="cs-quote__tr">{section.translation}</p>}
+              </blockquote>
+              <figcaption>
+                <b>{section.name}</b>
+                <span>{section.role}</span>
+              </figcaption>
+              <dl class="cs-quote__scores">
+                {section.scores.map(([label, value], at) => (
+                  <div style={`--d:${at}`}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {section.note && <p class="cs-quote__note">{section.note}</p>}
+            </figure>
+          </div>
+        </section>
+      );
+    return (
+      <section class:list={['rx-section', tone]}>
+        <div class="rx-wrap">
+          <SplitHead eyebrow={section.eyebrow} lead={section.text}>
+            {section.title}
+          </SplitHead>
+          <div class="cs-outcome">
+            <article class="cs-outcome__main rx-reveal">
+              <span class="cs-outcome__burst" aria-hidden="true"></span>
+              <p class="cs-outcome__value">{section.headline.value}</p>
+              <p class="cs-tag">{section.headline.label}</p>
+              <p>{section.headline.text}</p>
+            </article>
+            <ul class="cs-outcome__grid">
+              {section.items.map(([label, text], at) => (
+                <li class="pm-card rx-reveal" style={`--d:${at}`}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={tick} />
+                  </svg>
+                  <span class="cs-tag">{label}</span>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="rx-section rx-cloud">
+    <div class="rx-wrap">
+      <SplitHead
+        eyebrow="KEEP EXPLORING"
+        lead="The services behind this project, practical guides on the same problems and the live website."
+      >
+        From this project <span class="pm-grad">to your next step.</span>
+      </SplitHead>
+      <div class="cs-explore">
+        <div class="cs-explore__col">
+          <p class="cs-tag">Related services</p>
+          {study.services.map(([title, text, href]) => (
+            <a class="pm-card cs-link rx-reveal" href={href}>
+              <b>{title}</b>
+              <span>{text}</span>
+              <i aria-hidden="true">→</i>
+            </a>
+          ))}
+        </div>
+        <div class="cs-explore__col">
+          <p class="cs-tag">Practical guides</p>
+          {guides.map((post) => (
+            <a class="pm-card cs-link rx-reveal" href={`/${post.data.slug}/`}>
+              <b>{post.data.title}</b>
+              <span>
+                {post.data.category} · {post.data.readingTime} min read
+              </span>
+              <i aria-hidden="true">→</i>
+            </a>
+          ))}
+        </div>
+        <div class="cs-explore__col">
+          <p class="cs-tag">See it live</p>
+          <a class="pm-dark cs-live rx-reveal" href={study.url} data-theme-artwork {...external}>
+            <span class="cs-live__pulse" aria-hidden="true"></span>
+            <b>{study.domain}</b>
+            <span>Open the live {study.client} website in a new tab.</span>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a class="pm-card cs-link is-next rx-reveal" href={`/case-studies/${next.slug}/`}>
+            <small>Next case study</small>
+            <b>{next.client}</b>
+            <span>{next.card.title}</span>
+            <i aria-hidden="true">→</i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <div class="cs-cta pm-dark rx-reveal" data-theme-artwork>
+        <span class="cs-cta__orb" aria-hidden="true"></span>
+        <div>
+          <p class="rx-eyebrow">{study.cta.eyebrow}</p>
+          <h2>{study.cta.title}</h2>
+          <p>{study.cta.text}</p>
+          <div class="rx-actions">
+            <a class="rx-btn" href="/contact/">
+              {study.cta.button}
+            </a>
+            <a class="rx-btn rx-btn-line" href={site.booking} {...external}>
+              Book a free call
+            </a>
+          </div>
+        </div>
+        <div class="cs-cta__fit">
+          <p class="cs-tag">A good fit if you have</p>
+          <ul class="cs-list is-tick">
+            {study.cta.fit.map((item) => (
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={tick} />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <a class="cs-cta__all" href="/case-studies/">
+            All case studies →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>

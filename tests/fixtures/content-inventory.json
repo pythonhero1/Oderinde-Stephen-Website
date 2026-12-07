@@ -4,48 +4,48 @@
     "hash": "a6fb4d69d51edfeaaede391be2b6bd7fa5a86c2fedbfcac0689348e1f2be693d"
   },
   "case-studies": {
-    "words": 1763,
-    "hash": "c84a35835b477fd7485edc79d2ff90d55756a054098947629997bef8e76ec76d"
+    "words": 1532,
+    "hash": "590169439d52fdc273d5bb1e43cc424fd89a8ad3bc87e9a748b3173b2de0e604"
   },
   "contact": {
     "words": 1172,
     "hash": "ae38128b6f7e5691671d7719395ee9889299dbedae81486c1eaa340c5479ae53"
   },
   "business-website-development": {
-    "words": 2338,
-    "hash": "fec97716b8b1dbd2e82cc1a243dc06facf4ce06f0953033442b018abf146a62f"
+    "words": 2473,
+    "hash": "7a8543f8039f59fec33c0bab4037ac637c29d8a17644fc770dc5c36f93669e5b"
   },
   "business-website-solutions": {
-    "words": 1294,
-    "hash": "5abf9dce752b138d92c0e296c7002d4dd2f86094610dd1660efbda6a85ad4b10"
+    "words": 1304,
+    "hash": "e99528cc10338499b61325ca8c60a59ac841772f213d132e8ad5b7bae7971d25"
   },
   "": {
-    "words": 2118,
-    "hash": "392a4aa264bba9591f50f27d84d3a7bc2eeaf6e174fbc71db17bf6a5bf1a61c0"
+    "words": 2153,
+    "hash": "e30cd5b4b4573666f246b7cd129aad4480ab8ed402619391c677d2e9c3a1c0c2"
   },
-  "case-study/pipe-patch-pro-amazon-listing-website": {
-    "words": 897,
-    "hash": "fadf593d54407ec8a88578fc0d3a7c9b792dd3ae70e4db40d481a4c4fe908a0e"
+  "case-studies/pipe-patch-pro-product-website": {
+    "words": 873,
+    "hash": "409cd9686ff160266a02181d7c7ffd090a0e7fbe803d95cdb4ab3cd603a714c7"
   },
-  "case-study/samuel-edmond-stone-landing-page": {
-    "words": 875,
-    "hash": "c807a473ff67346199b09ff5b769c5de936a108258209a02a99e02536fb0d257"
+  "case-studies/samuel-edmond-stone-author-website": {
+    "words": 736,
+    "hash": "1451d0de5b0c8737c4121a0e8a39b0140ccd83ed0311ada1ca5f3aa360c18073"
   },
-  "case-study/einbruchschutz-baumgaertner-modernizing-website-redesign-case-study": {
-    "words": 813,
-    "hash": "33b61cfd1d1e607302fd65155592b92dad602dfca6bf9bf4ff9ea3e9ba6811b2"
+  "case-studies/einbruchschutz-baumgaertner-website-redesign": {
+    "words": 717,
+    "hash": "6932be939a80e174ef40ab89b6005ccea6badadf92b8ab9a0b992138cf614e0d"
   },
-  "case-study/bau-helden-website-redesign-case-study": {
-    "words": 810,
-    "hash": "41a499f7a025e4a7a313e61ecbe7ffe80def107f90e26f809abd6e4ce1eb752f"
+  "case-studies/bau-helden-construction-website-redesign": {
+    "words": 637,
+    "hash": "bd46f000eec2bed85b1e275181362cab98da0f6d3d32c0b5e39d3694b2488a06"
   },
-  "case-study/born-accelerators-case-study-website": {
-    "words": 1055,
-    "hash": "2e340483a5470e773a249b3173cd7300953b7da3d6a2c397710372c3aee9004b"
+  "case-studies/born-accelerators-bilingual-website": {
+    "words": 808,
+    "hash": "e86aa5ed2fda5c0582fee27b17f20ca0379ac8d1daaf8e748e47394df3ea40a4"
   },
-  "case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio": {
-    "words": 752,
-    "hash": "348b8c594c4937748f95bda664c986d5b93108c335f4f53df61eeff4cdfb5fa8"
+  "case-studies/agentur-ostwest-agency-website-redesign": {
+    "words": 607,
+    "hash": "1792dc48592bbfb234f854a4afb3f951c50a381f4dc6727b220286a00220ee2d"
   },
   "privacy": {
     "words": 157,

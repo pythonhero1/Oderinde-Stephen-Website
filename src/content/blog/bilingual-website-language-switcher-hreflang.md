@@ -34,7 +34,7 @@ Check canonicals separately. When English and German pages are genuine translate
 
 The headings may be perfect while the enquiry form, validation messages or receipt remain in another language. Try the complete journey: open a case study, switch language, view its service, submit a test enquiry and read the response. Assign responsibility for translated button labels, image descriptions and emails alongside body copy.
 
-On the Agentur Ostwest project, the public case study describes a DE/EN WordPress portfolio with a manageable editing workflow. It illustrates why the team maintaining both languages matters as much as the switcher design. A project story can demonstrate bilingual delivery without promising a search-performance uplift. [Agentur Ostwest bilingual project](/case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio/)
+On the Agentur Ostwest project, the public case study describes a DE/EN WordPress portfolio with a manageable editing workflow. It illustrates why the team maintaining both languages matters as much as the switcher design. A project story can demonstrate bilingual delivery without promising a search-performance uplift. [Agentur Ostwest bilingual project](/case-studies/agentur-ostwest-agency-website-redesign/)
 
 <figure class="insight-example">
   <img src="/images/insight-examples/bilingual-website-language-switcher-hreflang.avif" alt="A still from the Born Accelerators bilingual website homepage." width="960" height="480" loading="lazy" decoding="async" />

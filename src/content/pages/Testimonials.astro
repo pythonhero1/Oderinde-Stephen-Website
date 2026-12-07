@@ -28,7 +28,7 @@ const quotes = clientQuotes.map(
           <span class="rx-pill is-plain">{project.tag}</span>
           <blockquote>“{quote}”</blockquote>
           <p>
-            {name} · {project.title}
+            {name} · {project.client ?? project.title}
           </p>
           <a class="rx-link" href={project.caseStudy}>
             Read the case study

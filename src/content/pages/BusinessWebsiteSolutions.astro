@@ -1,4 +1,5 @@
 ---
+import { projectCard } from '../../data/case-studies';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
 import PageHero from '../../components/premium/PageHero.astro';
 import FaqBlock from '../../components/premium/FaqBlock.astro';
@@ -90,32 +91,16 @@ const platforms = [
     'Dedicated commerce builds for businesses that want a managed store platform and simple operations.',
   ],
 ];
-const projects = [
+const projects = (
   [
-    'pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif',
-    'Pipe Patch Pro WordPress product website showcasing emergency pipe repair kits and product information.',
-    'Pipe Patch Pro',
-    'WordPress product website',
-    'A WordPress product website featuring three pipe-repair kits, Amazon purchase links and WooCommerce infrastructure.',
-    '/case-study/pipe-patch-pro-amazon-listing-website/',
-  ],
-  [
-    'samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif',
-    'Samuel Edmondstone Homeless Trilogy WordPress website homepage showcasing the mission-driven project, book presentation and storytelling content.',
-    'Samuel Edmondstone / Homeless Trilogy',
-    'Author website',
-    'Doug needed an online presence for the Samuel Edmondstone / Homeless Trilogy project. The work began with the website and later expanded into a supporting social media presence.',
-    '/case-study/samuel-edmond-stone-landing-page/',
-  ],
-  [
-    'einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif',
-    'Einbruchschutz Baumgaertner WordPress homepage showing alarm and video surveillance services, retained red branding, service calls to action and the branded security van.',
-    'Einbruchschutz Baumgaertner',
-    'WordPress redesign',
-    'A repeat-client engagement covering visual redesign, responsive rebuilding, on-page SEO, video, manufacturer proof, Google reviews, staging and production migration for a German security business.',
-    '/case-study/einbruchschutz-baumgaertner-modernizing-website-redesign-case-study/',
-  ],
-];
+    ['pipe-patch-pro-product-website', 'WordPress product website'],
+    ['samuel-edmond-stone-author-website', 'Author website'],
+    ['einbruchschutz-baumgaertner-website-redesign', 'WordPress redesign'],
+  ] as const
+).map(([slug, type]) => {
+  const card = projectCard(slug);
+  return [card.image, card.alt, card.title, type, card.description, card.caseStudy];
+});
 const steps = [
   [
     'Clarify the problem',

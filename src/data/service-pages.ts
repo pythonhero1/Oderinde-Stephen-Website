@@ -1,7 +1,10 @@
+import { projectCard } from './case-studies';
 import { buildService, compactServices } from './more-services';
 
 export type ServiceProject = {
   title: string;
+  /** Client or brand name, for labels and quote attributions. Defaults to the title. */
+  client?: string;
   description: string;
   url: string;
   image?: string;
@@ -43,51 +46,30 @@ export type ServicePageData = {
   ctaCopy: string;
 };
 
+const pick = (slug: string) => {
+  const { title, client, description, url, image, caseStudy } = projectCard(slug);
+  return { title, client, description, url, image, caseStudy };
+};
+
 const commonProjects = {
   pipePatch: {
-    title: 'PipePatchPro',
-    description:
-      'A product-led WordPress website with three repair-kit journeys, Amazon purchase paths and WooCommerce infrastructure.',
-    url: 'https://pipepatchpro.net/',
-    image: 'pipe-patch-pro-product-website-case-study-feature-image-1024x576.avif',
-    caseStudy: '/case-study/pipe-patch-pro-amazon-listing-website/',
+    ...pick('pipe-patch-pro-product-website'),
     tag: 'WordPress product website',
   },
   born: {
-    title: 'BORN Accelerators',
-    description:
-      'A bilingual launch platform designed around startup and investor journeys while campaign priorities were changing.',
-    url: 'https://bornaccelerators.com/',
-    image: 'born-accelerators-bilingual-website-homepage-de-en-1024x512.gif',
-    caseStudy: '/case-study/born-accelerators-case-study-website/',
+    ...pick('born-accelerators-bilingual-website'),
     tag: 'Bilingual WordPress website',
   },
   baumgaertner: {
-    title: 'Einbruchschutz Baumgaertner',
-    description:
-      'An 11-page WordPress redesign with responsive rebuilding, on-page SEO, manufacturer proof and production migration.',
-    url: 'https://einbruchschutz-baumgaertner.de/',
-    image: 'einbruchschutz-baumgaertner-website-security-homepage-1024x512.avif',
-    caseStudy: '/case-study/einbruchschutz-baumgaertner-modernizing-website-redesign-case-study/',
+    ...pick('einbruchschutz-baumgaertner-website-redesign'),
     tag: 'WordPress redesign',
   },
   bauhelden: {
-    title: 'Bauhelden',
-    description:
-      'A structured three-page German website redesign refined across desktop, tablet and mobile.',
-    url: 'https://bau-helden.de/',
-    image: 'bau-helden-website-construction-homepage-1024x512.avif',
-    caseStudy: '/case-study/bau-helden-website-redesign-case-study/',
+    ...pick('bau-helden-construction-website-redesign'),
     tag: 'Responsive WordPress redesign',
   },
   agentur: {
-    title: 'Agentur Ostwest',
-    description:
-      'A cleaner bilingual portfolio with simpler navigation and a manageable content workflow for the client.',
-    url: 'https://agenturostwest.de/',
-    image: 'agentur-ostwest-bilingual-website-homepage-1024x512.gif',
-    caseStudy:
-      '/case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio/',
+    ...pick('agentur-ostwest-agency-website-redesign'),
     tag: 'Bilingual WordPress redesign',
   },
 };
@@ -177,15 +159,7 @@ export const servicePages: Record<string, ServicePageData> = {
       'Real projects for product brands, authors and service businesses, each with a live site you can visit.',
     projects: [
       commonProjects.pipePatch,
-      {
-        title: 'Samuel Edmondstone / Homeless Trilogy',
-        description:
-          'A launch-ready author website for a mission-driven book project, later expanded with a supporting social media presence.',
-        url: 'https://samueledmondstone.com/',
-        image: 'samuel-edmondstone-homeless-trilogy-website-website-1024x576.avif',
-        caseStudy: '/case-study/samuel-edmond-stone-landing-page/',
-        tag: 'WordPress author website',
-      },
+      { ...pick('samuel-edmond-stone-author-website'), tag: 'WordPress author website' },
       commonProjects.baumgaertner,
       commonProjects.bauhelden,
       commonProjects.born,

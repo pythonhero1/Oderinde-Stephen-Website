@@ -28,7 +28,7 @@ Write a short evidence inventory before writing the story. It might contain an a
 
 ## Write the story around cause and effect
 
-An effective sequence is context, obstacle, decision, implementation and observed result. For example: “A voice-over agency needed a compact bilingual portfolio. The redesign grouped the work into nine portfolio tiles and gave staff a way to manage final copy.” This is concrete enough for a reader to inspect. The [Agentur Ostwest case study](/case-study/agentur-ostwest-turning-an-outdated-agency-site-into-a-clean-bilingual-portfolio/) provides the public project context.
+An effective sequence is context, obstacle, decision, implementation and observed result. For example: “A voice-over agency needed a compact bilingual portfolio. The redesign grouped the work into nine portfolio tiles and gave staff a way to manage final copy.” This is concrete enough for a reader to inspect. The [Agentur Ostwest case study](/case-studies/agentur-ostwest-agency-website-redesign/) provides the public project context.
 
 Explain one discarded option if it clarifies your judgment. Perhaps a large gallery would have looked impressive but made it harder for staff to maintain equal language versions. Only include that detail if it really occurred. A design rationale reconstructed after the fact should be described as a lesson or interpretation instead of a client decision.
 
