@@ -51,25 +51,13 @@
     border-color 0.35s,
     box-shadow 0.35s;
 }
-.pf-card a::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, #fff));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s;
-}
 .pf-card a:hover,
 .pf-card a:focus-visible {
-  border-color: color-mix(in srgb, var(--c) 35%, transparent);
-  box-shadow: 0 28px 54px -30px color-mix(in srgb, var(--c) 55%, transparent);
+  border-color: color-mix(in srgb, var(--c) 40%, transparent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--c) 10%, transparent),
+    0 28px 54px -30px color-mix(in srgb, var(--c) 55%, transparent);
   transform: translateY(-4px);
-}
-.pf-card a:hover::before,
-.pf-card a:focus-visible::before {
-  transform: none;
 }
 
 /* Top row: icon left, visual right */
