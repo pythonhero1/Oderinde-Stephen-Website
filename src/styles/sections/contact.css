@@ -329,9 +329,17 @@ html[data-theme] #site-root .ct-ways p:not(.ct-ways__label) {
 .ct-qa {
   padding: 24px;
   border: 1px solid var(--rx-line, #e3e8f2);
-  border-left: 4px solid #4d6bfe;
   border-radius: 18px;
   background: #fff;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+.ct-qa:hover {
+  border-color: #b4c6f5;
+  box-shadow: 0 0 0 4px rgb(77 107 254 / 8%);
+  transform: translateY(-2px);
 }
 .ct-qa h3 {
   margin: 0 0 8px;

@@ -53,12 +53,27 @@ const at = (radius: number, degrees: number) => {
 const xy = (radius: number, degrees: number) => at(radius, degrees).join(' ');
 // Quadrants clockwise from top left: 180–270, 270–360, 0–90, 90–180 degrees (screen angles).
 const starts = [180, 270, 0, 90];
+// Each band is drawn inset by the corner radius and stroked with a round join of twice that width,
+// which rounds all four corners. Gaps between bands are straight and even, like a cross.
+const corner = 14;
+const gap = 14;
+const rotate = ([x, y]: number[], turns: number) => {
+  let point = [x, y];
+  for (let i = 0; i < turns; i++) point = [-point[1], point[0]];
+  return point;
+};
 const quadrant = (start: number) => {
-  const a = start + 3;
-  const b = start + 87;
-  const o = outer - 6;
-  const i = inner + 6;
-  return `M${xy(o, a)}A${o} ${o} 0 0 1 ${xy(o, b)}L${xy(i, b)}A${i} ${i} 0 0 0 ${xy(i, a)}Z`;
+  const turns = starts.indexOf(start);
+  const o = outer - corner;
+  const i = inner + corner;
+  const d = gap / 2 + corner;
+  const p = (x: number, y: number) =>
+    rotate([x, y], turns)
+      .map((n, k) => +(n + (k ? cy : cx)).toFixed(1))
+      .join(' ');
+  const so = Math.sqrt(o * o - d * d);
+  const si = Math.sqrt(i * i - d * d);
+  return `M${p(-so, -d)}A${o} ${o} 0 0 1 ${p(-d, -so)}L${p(-d, -si)}A${i} ${i} 0 0 0 ${p(-si, -d)}Z`;
 };
 // Arrow near the clockwise end of each quadrant, pointing along the direction of travel.
 const arrow = (start: number) => {
@@ -100,7 +115,7 @@ const { video = '#walkthrough' } = Astro.props;
 // Timer in the hub: a ring with a pointer that travels clockwise. The tail is a 70° arc ending at
 // 0°, so rotating the group by an angle puts the arrow tip at that angle. Each step becomes active
 // when the pointer reaches the middle of its quadrant; Grow takes the gap before the next lap.
-const timerR = 54;
+const timerR = inner - 20;
 const tail = `M${xy(timerR, -70)}A${timerR} ${timerR} 0 0 1 ${xy(timerR, 0)}`;
 const tip = `M${cx + timerR - 7} ${cy - 2}l7 9 7 -9Z`;
 const stops = [225, 315, 45, 135, 180];
@@ -128,20 +143,10 @@ const stops = [225, 315, 45, 135, 180];
         <defs>
           <path id="fw-top" d={arcTop}></path>
           <path id="fw-bottom" d={arcBottom}></path>
-          <radialGradient id="fw-light" cx="400" cy="120" r="300" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#fff" stop-opacity=".42"></stop>
-            <stop offset=".6" stop-color="#fff" stop-opacity=".06"></stop>
-            <stop offset="1" stop-color="#000" stop-opacity=".12"></stop>
-          </radialGradient>
         </defs>
-        <circle class="fw-orbit" cx={cx} cy={cy} r={outer + 6}></circle>
         {starts.map((start, index) => (
           <g class:list={['fw-q', { 'is-on': index === 0 }]} data-fw-i={index} style={nudge(start)}>
-            <g class="fw-seg">
-              <path class="fw-side" d={quadrant(start)}></path>
-              <path class="fw-face" d={quadrant(start)}></path>
-              <path class="fw-sheen" d={quadrant(start)}></path>
-            </g>
+            <path class="fw-face" d={quadrant(start)}></path>
             <path class="fw-arrow" d="M-6-7 8 0-6 7Z" transform={arrow(start)}></path>
             <text>
               <textPath href={labelArc[index][0]} startOffset={labelArc[index][1]}>
@@ -157,13 +162,13 @@ const stops = [225, 315, 45, 135, 180];
             <path class="fw-tail" d={tail}></path>
             <path class="fw-tip" d={tip}></path>
           </g>
-          <text x={cx} y={cy - 33} class="fw-hub__tag">
+          <text x={cx} y={cy - 46} class="fw-hub__tag">
             05 · GROW
           </text>
-          <text x={cx} y={cy + 44} class="fw-hub__title">
+          <text x={cx} y={cy - 22} class="fw-hub__title">
             Keeps improving
           </text>
-          <text x={cx} y={cy + 62} class="fw-hub__sub">
+          <text x={cx} y={cy - 3} class="fw-hub__sub">
             after launch day
           </text>
         </g>
@@ -182,10 +187,25 @@ const stops = [225, 315, 45, 135, 180];
         aria-pressed={index === 0 ? 'true' : 'false'}
         style={`--c:${colours[index]};--y:${(((lines[index].y - 70) / 400) * 100).toFixed(1)}%`}
       >
-        <span class="fw-call__no">Step {index + 1}</span>
-        <span class="fw-call__name">{name}</span>
+        <span class="fw-call__head">
+          <span class="fw-call__badge" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span>
+            <span class="fw-call__no">Step {index + 1}</span>
+            <span class="fw-call__name">{name}</span>
+          </span>
+        </span>
         <span class="fw-call__text">{text}</span>
-        <span class="fw-call__out">You receive: {output}</span>
+        <span class="fw-call__out">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 10.5l3 3 7-7"></path>
+          </svg>
+          <span>
+            <small>You receive</small>
+            {output}
+          </span>
+        </span>
       </button>
     ))}
   </div>
@@ -194,12 +214,27 @@ const stops = [225, 315, 45, 135, 180];
     class="fw-call is-grow"
     data-fw-i="4"
     aria-pressed="false"
-    style="--c:#0b1430"
+    style="--c:#1f9d63"
   >
-    <span class="fw-call__no">Step 5 · the hub</span>
-    <span class="fw-call__name">{steps[4][0]}</span>
-    <span class="fw-call__text">{steps[4][1]}</span>
-    <span class="fw-call__out">You receive: {steps[4][2]}</span>
+    <span class="fw-call__badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 0-14-5l-2 2M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"></path>
+      </svg>
+    </span>
+    <span class="fw-call__body">
+      <span class="fw-call__no">Step 5 · the hub</span>
+      <span class="fw-call__name">{steps[4][0]}</span>
+      <span class="fw-call__text">{steps[4][1]}</span>
+    </span>
+    <span class="fw-call__out">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M5 10.5l3 3 7-7"></path>
+      </svg>
+      <span>
+        <small>You receive</small>
+        {steps[4][2]}
+      </span>
+    </span>
   </button>
 </div>
 

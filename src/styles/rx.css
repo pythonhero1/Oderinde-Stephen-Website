@@ -466,26 +466,14 @@ body {
     box-shadow 0.25s,
     border-color 0.25s;
 }
-.rx-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--rx-blue);
-  opacity: 0.18;
-  transition: opacity 0.25s;
-}
 .rx-card:hover,
 .rx-card:focus-within,
 .rx-card.is-on {
-  transform: translateY(-3px);
-  border-color: #c3d3ec;
-  box-shadow: var(--rx-shadow-lg);
-}
-.rx-card:hover::before,
-.rx-card:focus-within::before,
-.rx-card.is-on::before {
-  opacity: 1;
+  transform: translateY(-4px);
+  border-color: #b4c6f5;
+  box-shadow:
+    0 0 0 4px rgb(77 107 254 / 8%),
+    var(--rx-shadow-lg);
 }
 .rx-card > p,
 .rx-card li {
@@ -1649,7 +1637,6 @@ a.rx-rating:hover {
   align-items: center;
   overflow: hidden;
   border: 1px solid var(--rx-blue-100);
-  border-top: 3px solid var(--rx-blue);
   border-radius: 18px;
   background: linear-gradient(180deg, #f4f8ff, #fff);
 }
