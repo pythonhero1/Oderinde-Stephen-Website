@@ -7,7 +7,6 @@ import Insights from '../components/site/Insights.astro';
 import ResponsiveImage from '../components/content/ResponsiveImage.astro';
 import ArticleToc from '../components/insights/ArticleToc.astro';
 import RankingfyPromo from '../components/insights/RankingfyPromo.astro';
-import CoverArt from '../components/graphics/CoverArt.astro';
 import articleCss from '../styles/sections/insight-article.css?url';
 
 export async function getStaticPaths() {
@@ -204,12 +203,17 @@ const sectionCount = page.headings?.filter((heading) => heading.depth === 2).len
             {relatedPosts.map((post) => (
               <a class="rx-card tm-cover-card insight-related__card" href={`/${post.path}/`}>
                 <span class="tm-cover-card__art">
-                  <CoverArt seed={`/${post.path}/`} />
+                  <ResponsiveImage
+                    source={post.image}
+                    alt=""
+                    sizes="(max-width: 800px) 90vw, 30vw"
+                  />
                   <span class="tm-cover-card__tag">
                     {post.category} · {post.readingTime} min read
                   </span>
                 </span>
                 <h3>{post.title}</h3>
+                <p>{post.description}</p>
                 <span class="rx-link insight-related__link">Read article</span>
               </a>
             ))}

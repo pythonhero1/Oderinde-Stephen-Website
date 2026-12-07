@@ -1,4 +1,5 @@
 ---
+import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 // Home page. Two routes in: enter a website for a tailored proposal, or book a call to start
 // something new. Every claim on this page is backed by a case study or the price list.
 import site from '../../config/site.json';
@@ -15,7 +16,6 @@ import WorldReach from '../../components/premium/WorldReach.astro';
 import PriceCards from '../../components/premium/PriceCards.astro';
 import FaqBlock from '../../components/premium/FaqBlock.astro';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
-import CoverArt from '../../components/graphics/CoverArt.astro';
 import AuthorCard from '../../components/trust/AuthorCard.astro';
 import { homeFaqs } from '../../data/faqs';
 
@@ -226,12 +226,13 @@ const latest = posts.slice(0, 3);
           {latest.map((post) => (
             <a class="rx-card tm-cover-card" href={`/${post.path}/`}>
               <span class="tm-cover-card__art">
-                <CoverArt seed={`/${post.path}/`} />
+                <ResponsiveImage source={post.image} alt="" sizes="(max-width: 800px) 90vw, 30vw" />
                 <span class="tm-cover-card__tag">
                   {post.category} · {post.readingTime} min read
                 </span>
               </span>
               <h3>{post.title}</h3>
+              <p>{post.description}</p>
               <span class="rx-link">Read article</span>
             </a>
           ))}
