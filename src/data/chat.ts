@@ -3,15 +3,20 @@
 // so it adds nothing to normal page loads. The conversation itself lives in src/scripts/project-chat.ts.
 import site from '../config/site.json';
 import contact from '../config/contact.json';
+import { getCollection } from 'astro:content';
+import pages from '../content/pages.json';
 import { caseStudies } from './case-studies';
+import { serviceSeo } from './service-seo';
 import { contactFaqs } from './contact';
-import { homeFaqs } from './faqs';
-import { formatPrice, priceFor } from './pricing';
+import { faqGroups, homeFaqs } from './faqs';
+import { addOnPrices, formatPrice, priceFor } from './pricing';
 
 export type ChatLink = { label: string; href: string };
 export type ChatFaq = { keywords: string[]; text: string; links: ChatLink[]; chip?: string };
 export type ChatPrice = { label: string; from: string; includes: string; href: string };
 export type ChatCase = { title: string; client: string; href: string };
+/** One searchable page: title, url, summary and extra words to match. */
+export type ChatDoc = { t: string; u: string; d: string; k?: string; w?: number };
 export type ChatKnowledge = {
   endpoint: string;
   booking: string;
@@ -19,6 +24,7 @@ export type ChatKnowledge = {
   prices: Record<string, ChatPrice>;
   cases: Record<string, ChatCase>;
   faqs: ChatFaq[];
+  docs: ChatDoc[];
 };
 
 const answer = (faqs: [string, string][], start: string) => {
@@ -50,7 +56,7 @@ const pricing = { label: 'See all prices', href: '/pricing/' };
 const proposal = { label: 'Get a written proposal', href: '/proposal/' };
 const booking = { label: 'Book a free call', href: site.booking };
 
-export function chatKnowledge(): ChatKnowledge {
+export async function chatKnowledge(): Promise<ChatKnowledge> {
   const prices: Record<string, ChatPrice> = {};
   for (const key of priceKeys) {
     const item = priceFor(key);
@@ -200,6 +206,45 @@ export function chatKnowledge(): ChatKnowledge {
       text: 'The price is fixed in your written proposal before work starts, with the payment schedule set out there. Hosting, domains and paid plugins are listed separately so there are no surprises.',
       links: [proposal],
     },
+    {
+      keywords: [
+        'copywriting',
+        'copywriter',
+        'write content',
+        'write the content',
+        'write the text',
+        'content writing',
+        'write my',
+        'write copy',
+        'no content',
+        'text for',
+      ],
+      text: `Yes. Page copywriting can be added to any website for £${addOnPrices.copyPerPage} per page, or you can send your own text and I will structure it for the page. The price estimator includes it, and your proposal confirms it.`,
+      links: [
+        { label: 'Estimate with copywriting', href: '/pricing/#calculator' },
+        { label: 'Preparing content', href: '/prepare-website-content-before-design/' },
+      ],
+    },
+    {
+      keywords: [
+        'who is stephen',
+        'who are you',
+        'about stephen',
+        'about you',
+        'oderinde',
+        'stephen',
+        'yourself',
+        'experience',
+        'background',
+        'freelancer',
+        'team',
+      ],
+      text: 'Stephen Oderinde is a website designer and developer. He builds business websites, online stores and connected systems for business owners, individuals and agencies around the world, and you work with him directly from the first call to launch day and beyond.',
+      links: [
+        { label: 'About Stephen', href: '/about/' },
+        { label: 'How he works', href: '/how-i-work/' },
+      ],
+    },
   ];
   return {
     endpoint: contact.endpoint,
@@ -208,5 +253,41 @@ export function chatKnowledge(): ChatKnowledge {
     prices,
     cases,
     faqs,
+    docs: await searchDocs(),
   };
+}
+
+// Everything the chat can search when no prepared answer fits: every page, article, FAQ answer
+// and service summary on the site.
+async function searchDocs(): Promise<ChatDoc[]> {
+  const url = (path: string) => (path ? `/${path}/` : '/');
+  const docs: ChatDoc[] = pages
+    .filter((page) => !['404', 'sitemap'].includes(page.path))
+    .map((page) => ({
+      t: page.title,
+      u: url(page.path),
+      d: serviceSeo[page.path]?.answer ?? page.description,
+      w: page.type === 'service' ? 2 : 1,
+      k: [page.seoTitle?.replace(/\s*\|\s*Oderinde Stephen$/, ''), page.path.replace(/[-/]/g, ' ')]
+        .filter(Boolean)
+        .join(' '),
+    }));
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  for (const post of posts)
+    docs.push({
+      t: post.data.title,
+      u: `/${post.data.slug}/`,
+      d: post.data.description,
+      k: `${post.data.category} ${post.data.slug.replace(/-/g, ' ')}`,
+    });
+  for (const [group, faqs] of faqGroups)
+    for (const [question, text] of faqs) docs.push({ t: question, u: '/faq/', d: text, k: group });
+  for (const study of caseStudies)
+    docs.push({
+      t: study.card.title,
+      u: `/case-studies/${study.slug}/`,
+      d: study.card.summary,
+      k: `${study.client} ${study.industry} ${study.card.tags.join(' ')} case study`,
+    });
+  return docs;
 }
