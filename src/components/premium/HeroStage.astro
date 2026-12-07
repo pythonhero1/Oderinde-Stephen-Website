@@ -67,30 +67,14 @@ import Art from './Art.astro';
     </div>
   </div>
 
-  <div class="pm-stage__float is-a" aria-hidden="true">
-    <span class="pm-tick">
-      <svg width="16" height="16" viewBox="0 0 16 16">
-        <path
-          d="m3.5 8.4 3 3 6-6.4"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        ></path>
-      </svg>
-    </span>
-    <span>
-      <b>Reviewed by a person</b>
-      <small>Not an automated score</small>
-    </span>
-  </div>
-
   <div class="pm-stage__caption">
-    {tabs.map(([, title, text], index) => (
+    {tabs.map(([label, title, text], index) => (
       <p data-caption={index + 1}>
+        <span>
+          {String(index + 1).padStart(2, '0')} · {label}
+        </span>
         <strong>{title}</strong>
-        {text}
+        <small>{text}</small>
       </p>
     ))}
   </div>
