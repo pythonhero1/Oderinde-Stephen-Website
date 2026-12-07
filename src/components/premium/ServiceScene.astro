@@ -4,15 +4,17 @@
 // Decorative: the page copy beside it carries the message, so the scene is hidden from screen
 // readers apart from its label. Styles: src/styles/sections/service-scenes.css.
 import ResponsiveImage from '../content/ResponsiveImage.astro';
+import Art from './Art.astro';
 import sceneCss from '../../styles/sections/service-scenes.css?url';
 
 interface Props {
   path: string;
   nodes: string[];
+  artwork: string;
   image?: string;
   imageAlt?: string;
 }
-const { path, nodes, image, imageAlt } = Astro.props;
+const { path, nodes, artwork, image, imageAlt } = Astro.props;
 const n = [...nodes, '', '', '', ''].slice(0, 4);
 
 // Which scene each service page shows.
@@ -92,6 +94,33 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
     )}
   </figcaption>
 
+  <div class="sx-exhibit" aria-hidden="true">
+    <svg class="sx-exhibit__platform" viewBox="0 0 480 232" preserveAspectRatio="xMidYMid meet">
+      <path
+        class="sx-exhibit__horizon"
+        d="M0 143h480M0 175h480M0 209h480M139 120 27 232m166-112-53 112m100-112v112m47-112 53 112m1-112 112 112"
+      />
+      <ellipse class="sx-exhibit__orbit" cx="240" cy="111" rx="170" ry="81" />
+      <ellipse
+        class="sx-exhibit__orbit sx-exhibit__orbit--inner"
+        cx="240"
+        cy="111"
+        rx="145"
+        ry="65"
+      />
+      <path class="sx-exhibit__edge" d="m152 166 88-34 88 34v12l-88 35-88-35z" />
+      <path class="sx-exhibit__face" d="m152 166 88-34 88 34-88 34z" />
+      <path class="sx-exhibit__face-line" d="m168 166 72-28 72 28-72 28z" />
+      <path
+        class="sx-exhibit__circuit"
+        d="M48 128h50l34-23h28m167 17h27l29-24h48M77 194h61l28-13m152 0 24 13h61"
+      />
+      <circle class="sx-exhibit__light" cx="48" cy="128" r="3" />
+      <circle class="sx-exhibit__light" cx="431" cy="98" r="3" />
+      <circle class="sx-exhibit__light" cx="403" cy="194" r="3" />
+    </svg>
+    <Art name={`obj-${artwork}`} inline class="sx-exhibit__object" />
+  </div>
   <div class="sx-stage" aria-hidden="true">
     <svg class="sx-board" viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice">
       <path d="M-30 292H86Q110 292 110 268V232Q110 208 134 208H220M560 69H469Q445 69 445 93V128Q445 152 421 152H356M560 290H448Q424 290 424 314V360" />
