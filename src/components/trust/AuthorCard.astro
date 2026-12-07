@@ -19,6 +19,32 @@ const date = updated
       year: 'numeric',
     })
   : undefined;
+const facts = [
+  [
+    String(caseStudies),
+    'documented ',
+    'case studies',
+    '',
+    '/case-studies/',
+    'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
+  ],
+  [
+    String(platformGuides.length),
+    '',
+    'platforms',
+    ' I build with',
+    '/platforms/',
+    'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  ],
+  [
+    '5',
+    'clear ',
+    'project steps',
+    '',
+    '/how-i-work/',
+    'M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10',
+  ],
+];
 const profiles = [
   ['LinkedIn', site.linkedin],
   ['Upwork', site.upwork],
@@ -41,24 +67,23 @@ const profiles = [
           with no account managers and no hand-offs.
         </p>
         <ul class="pm-author__facts">
-          <li>
-            <b>{caseStudies}</b>
-            <span>
-              documented <a href="/case-studies/">case studies</a>
-            </span>
-          </li>
-          <li>
-            <b>{platformGuides.length}</b>
-            <span>
-              <a href="/platforms/">platforms</a> I build with
-            </span>
-          </li>
-          <li>
-            <b>5</b>
-            <span>
-              clear <a href="/how-i-work/">project steps</a>
-            </span>
-          </li>
+          {facts.map(([value, before, link, after, href, icon]) => (
+            <li>
+              <a href={href}>
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d={icon}></path>
+                  </svg>
+                </i>
+                <b>{value}</b>
+                <span>
+                  {before}
+                  {link}
+                  {after}
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
         <div class="pm-author__links">
           <a class="rx-btn rx-btn-line" href="/about/">
