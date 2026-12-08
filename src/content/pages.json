@@ -88,15 +88,125 @@
   },
   {
     "path": "wix-website-development",
-    "title": "Wix, Wix Studio, Studio Two & Headless Development",
-    "description": "Wix website design and development using Wix Editor, Wix Studio, Studio Two or Wix Headless. Explore responsive builds, redesigns and relevant portfolio work.",
+    "title": "Wix Website Development Services",
+    "description": "Explore Wix website design, development and redesign services. Compare Wix editors and find dedicated help with stores, bookings, events and more.",
     "type": "service",
-    "updated": "2026-11-26",
+    "updated": "2026-12-08",
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Wix & Wix Studio Website Development | Oderinde Stephen",
-    "seoDescription": "Wix and Wix Studio website design and development: custom layouts, responsive breakpoints, SEO settings and Wix apps, with training to edit it yourself. From £400."
+    "seoTitle": "Wix Website Development Services | Oderinde Stephen",
+    "seoDescription": "Explore Wix website design, development and redesign services. Compare Wix editors and find dedicated help with stores, bookings, events and more."
+  },
+  {
+    "path": "wix-website-development/classic-editor",
+    "title": "Wix Classic Editor Development",
+    "description": "Build or improve a straightforward business website in the classic Wix Editor, with pages your team can update and a separate mobile layout review.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development/wix-studio",
+    "title": "Wix Studio Development",
+    "description": "Build a responsive Wix Studio website with deliberate breakpoint layouts, reusable sections and an editing workflow your team can follow.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development/studio-two",
+    "title": "Wix Studio Two Development",
+    "description": "Plan and build in Wix Studio Two when your account has access and the project fits its AI-assisted editor, React components and TypeScript workspace.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development/headless",
+    "title": "Wix Headless Development",
+    "description": "Build a custom frontend connected to Wix business tools when the website needs a distinct experience and the team can support a separate frontend.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development/website-design",
+    "title": "Wix Website Design",
+    "description": "Design a Wix website around the decisions your visitors need to make, from understanding your offer to contacting you.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development/website-redesign",
+    "title": "Wix Website Redesign",
+    "description": "Improve an existing Wix site with clearer navigation, responsive layouts and a launch plan for content, links and enquiries.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development/booking-website",
+    "title": "Wix Booking Website Development",
+    "description": "Build a Wix booking website that explains your services and helps clients choose the right appointment, staff member or location.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development/event-website",
+    "title": "Wix Event Website Development",
+    "description": "Create a Wix event website that connects your programme and venue information with registration or ticketing.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development/online-store",
+    "title": "Wix Online Store Development",
+    "description": "Build a Wix store with a clear catalogue, useful product information and a checkout that sets accurate delivery expectations.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development/cms-website",
+    "title": "Wix CMS and Dynamic Pages",
+    "description": "Use Wix CMS collections and dynamic pages for repeatable content such as locations, directories, projects or team profiles.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "wix-website-development/membership-website",
+    "title": "Wix Membership Website Development",
+    "description": "Plan a Wix membership site around what visitors, members and administrators should be able to view or do.",
+    "type": "service",
+    "updated": "2026-12-08",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
     "path": "wix-to-wordpress-migration",
@@ -654,17 +764,6 @@
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "What Is Wix? A Guide for Businesses | Oderinde Stephen"
-  },
-  {
-    "path": "platforms/wix-studio",
-    "title": "Wix Studio Guide: What It Is, Who It Suits & How I Can Help",
-    "description": "Learn what Wix Studio is, who it suits, what to consider and how Stephen can help you plan, build or improve a Wix Studio project.",
-    "type": "page",
-    "updated": "2026-12-04",
-    "component": "PlatformGuide",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "What Is Wix Studio? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "platforms/squarespace",

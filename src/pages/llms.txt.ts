@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import pages from '../content/pages.json';
 import site from '../config/site.json';
 import { servicePageLinks } from '../data/service-pages';
-import { platformGuides } from '../data/platforms';
+import { platformGuides, platformGuideHref } from '../data/platforms';
 import { locationManifest } from '../data/locations';
 import { formatPrice, priceFor, priceGroups, visiblePrices } from '../data/pricing';
 
@@ -66,7 +66,7 @@ export async function GET() {
       'Plain-language guides to choosing a website platform',
     ),
     ...platformGuides.map((guide) =>
-      line(`${guide.name} guide`, `/platforms/${guide.slug}/`, guide.intro),
+      line(`${guide.name} guide`, platformGuideHref(guide), guide.intro),
     ),
     '',
     '## Case studies',

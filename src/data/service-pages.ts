@@ -629,11 +629,11 @@ export const servicePages: Record<string, ServicePageData> = {
   'wix-website-development': {
     path: 'wix-website-development',
     serviceType: 'Wix, Wix Studio, Studio Two and Wix Headless development',
-    eyebrow: 'WIX, WIX STUDIO, STUDIO TWO & HEADLESS',
-    heroTitle: 'Wix Websites Built With the',
-    heroAccent: 'Right Level of Flexibility.',
+    eyebrow: 'WIX WEBSITE DEVELOPMENT',
+    heroTitle: 'Wix website design',
+    heroAccent: 'and development.',
     intro:
-      'I design and improve Wix websites for small businesses, service brands, stores and teams that want visual control without sacrificing responsive quality. Projects can use the classic Wix Editor, Wix Studio, the newer Studio Two experience or a custom Wix Headless frontend, depending on what the website actually needs.',
+      'Find the right Wix service for your project, from building or redesigning a website to setting up bookings, events or an online store. Compare the development options and choose the editing workflow that fits your team.',
     heroImage: 'wix-studio-neon-badge-e1786964662327.avif',
     heroImageAlt: 'Wix Studio platform badge',
     benefits: [

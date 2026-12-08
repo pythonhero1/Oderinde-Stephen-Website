@@ -4,7 +4,7 @@ import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import PageCta from '../../components/site/PageCta.astro';
-import { platformGuides, platformGroups } from '../../data/platforms';
+import { platformGuides, platformGroups, platformGuideHref } from '../../data/platforms';
 import RelatedGuides from '../../components/insights/RelatedGuides.astro';
 ---
 
@@ -42,7 +42,7 @@ import RelatedGuides from '../../components/insights/RelatedGuides.astro';
       </div>
       <div class="rx-grid rx-cols-3">
         {platformGuides.map((guide) => (
-          <a class="rx-card pg-tile" href={`/platforms/${guide.slug}/`} data-platform={guide.group}>
+          <a class="rx-card pg-tile" href={platformGuideHref(guide)} data-platform={guide.group}>
             <div class="rx-card-top">
               <span class="pg-logo">
                 <ResponsiveImage source={guide.icon} alt="" sizes="96px" />
