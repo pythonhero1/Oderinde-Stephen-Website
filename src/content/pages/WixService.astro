@@ -1,0 +1,116 @@
+---
+import PageHero from '../../components/premium/PageHero.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
+import { platformGuides } from '../../data/platforms';
+import { wixComparisons, wixHub, wixServices } from '../../data/wix-services';
+
+const { page } = Astro.props;
+const service = wixServices.find((entry) => page.path === `${wixHub.slice(1)}${entry.slug}`);
+if (!service) throw new Error(`Missing Wix service for ${page.path}`);
+const guide =
+  service.slug === 'wix-studio'
+    ? platformGuides.find(({ slug }) => slug === 'wix-studio')
+    : undefined;
+const related = wixServices.filter(
+  (entry) => entry.group === service.group && entry.slug !== service.slug,
+);
+---
+
+<article class="rx">
+  <PageHero eyebrow="WIX SERVICES" title={service.title} lead={service.intro} art={service.art} />
+  <section class="rx-section">
+    <div class="rx-wrap rx-split is-top">
+      <div>
+        <SectionHead eyebrow="PROJECT SCOPE" align="left">
+          What the work covers
+        </SectionHead>
+        <ul class="rx-checks">
+          {service.scope.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="rx-card">
+        <h2>When this is a good fit</h2>
+        <p>{service.decision}</p>
+        <a class="rx-link" href={wixHub}>
+          View all Wix services
+        </a>
+      </div>
+    </div>
+  </section>
+  {guide && (
+    <section class="rx-section rx-cloud" id="studio-guide">
+      <div class="rx-wrap">
+        <SectionHead eyebrow="PLATFORM GUIDE" lead={guide.intro}>
+          What is Wix Studio?
+        </SectionHead>
+        <div class="rx-grid rx-cols-2">
+          <div class="rx-card">
+            <h3>How it works</h3>
+            {guide.what.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+          <div class="rx-card">
+            <h3>What to consider</h3>
+            <ul class="rx-checks">
+              {guide.consider.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="rx-card">
+            <h3>Who it suits</h3>
+            <ul class="rx-checks">
+              {guide.bestFor.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="rx-card">
+            <h3>Key features</h3>
+            {guide.features.map(([title, description]) => (
+              <p>
+                <strong>{title}.</strong> {description}
+              </p>
+            ))}
+            <a class="rx-link" href="/landing-page-design/">
+              Campaign and landing pages
+            </a>
+          </div>
+        </div>
+        <FaqBlock faqs={guide.faqs} />
+      </div>
+    </section>
+  )}
+  <section class="rx-section">
+    <div class="rx-wrap">
+      <SectionHead eyebrow="RELATED WIX SERVICES">Explore the other options</SectionHead>
+      <ul class="rx-grid rx-cols-3">
+        {related.map((entry) => (
+          <li>
+            <a class="rx-card" href={`${wixHub}${entry.slug}/`}>
+              {entry.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ul class="rx-checks">
+        {wixComparisons.map(([title, href]) => (
+          <li>
+            <a class="rx-link" href={href}>
+              {title}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="rx-link" href="/platforms/wix/">
+            Wix platform guide
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</article>

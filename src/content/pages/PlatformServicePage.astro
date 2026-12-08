@@ -4,7 +4,7 @@ import { accent, sentence } from '../../lib/headline';
 import LottieArt from '../../components/site/LottieArt.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import { servicePages, servicePageLinks } from '../../data/service-pages';
-import { platformGuides } from '../../data/platforms';
+import { platformGuides, platformGuideHref } from '../../data/platforms';
 import site from '../../config/site.json';
 import pages from '../pages.json';
 import ClientProof from '../../components/trust/ClientProof.astro';
@@ -17,6 +17,8 @@ import { faqsFor, serviceSeo } from '../../data/service-seo';
 import { formatPrice, priceFor } from '../../data/pricing';
 import serviceCss from '../../styles/sections/service.css?url';
 import RelatedGuides from '../../components/insights/RelatedGuides.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import { wixComparisons, wixHub, wixServices } from '../../data/wix-services';
 
 const slug = Astro.props.slug ?? Astro.url.pathname.replace(/^\/+|\/+$/g, '');
 const data = servicePages[slug];
@@ -136,6 +138,56 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
       />
     </div>
   </PageHero>
+
+  {slug === 'wix-website-development' && (
+    <section class="rx-section" id="wix-services">
+      <div class="rx-wrap">
+        <SectionHead eyebrow="WIX DEVELOPMENT">Choose your Wix service</SectionHead>
+        <div class="rx-grid rx-cols-2">
+          {(
+            [
+              ['editors', 'Editors and development'],
+              ['projects', 'Website and business services'],
+            ] as const
+          ).map(([group, title]) => (
+            <div class="rx-card">
+              <h3>{title}</h3>
+              <ul class="rx-checks">
+                {wixServices
+                  .filter((item) => item.group === group)
+                  .map((item) => (
+                    <li>
+                      <a class="rx-link" href={`${wixHub}${item.slug}/`}>
+                        {item.title}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <ul class="rx-checks">
+          {wixComparisons.map(([title, href]) => (
+            <li>
+              <a class="rx-link" href={href}>
+                {title}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a class="rx-link" href="/platforms/wix/">
+              Wix platform guide
+            </a>
+          </li>
+          <li>
+            <a class="rx-link" href="/wix-to-wordpress-migration/">
+              Wix to WordPress migration
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  )}
 
   <section class="rx-section is-tight sv-strip-wrap" aria-label="Service strengths">
     <div class="rx-wrap">
@@ -489,7 +541,7 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
             {guides.map((guide, index) => (
               <>
                 {index > 0 && ' and '}
-                <a href={`/platforms/${guide.slug}/`}>{guide.name} platform guide</a>
+                <a href={platformGuideHref(guide)}>{guide.name} platform guide</a>
               </>
             ))}
             .

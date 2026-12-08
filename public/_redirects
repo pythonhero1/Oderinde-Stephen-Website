@@ -12,3 +12,7 @@
 /case-study/born-accelerators-case-study-website/ /case-studies/born-accelerators-bilingual-website/ 301
 /case-study/born-accelerators-case-study-website /case-studies/born-accelerators-bilingual-website/ 301
 /case-study/* /case-studies/ 301
+
+# The Wix Studio guide is now part of the Wix Studio service.
+/platforms/wix-studio /wix-website-development/wix-studio/ 301
+/platforms/wix-studio/ /wix-website-development/wix-studio/ 301

@@ -348,7 +348,7 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'Wix Studio websites',
         text: 'Custom, responsive Wix Studio builds with editable content for your team.',
-        href: '/wix-website-development/',
+        href: '/wix-website-development/wix-studio/',
         link: 'Wix & Wix Studio development',
       },
       {
@@ -373,7 +373,10 @@ export const platformGuides: PlatformGuide[] = [
         'Wix Studio is simpler to run; WordPress offers more ownership and flexibility. The right choice depends on your goals and how much you want to manage.',
       ],
     ],
-    service: { href: '/wix-website-development/', label: 'Explore Wix Studio development' },
+    service: {
+      href: '/wix-website-development/wix-studio/',
+      label: 'Explore Wix Studio development',
+    },
   },
   {
     slug: 'squarespace',
@@ -772,9 +775,12 @@ export const platformGuides: PlatformGuide[] = [
   },
 ];
 
+export const platformGuideHref = (guide: PlatformGuide) =>
+  guide.slug === 'wix-studio' ? guide.service.href : `/platforms/${guide.slug}/`;
+
 export const platformGuideLinks = platformGuides.map((guide) => ({
   label: guide.name,
-  href: `/platforms/${guide.slug}/`,
+  href: platformGuideHref(guide),
   note: guide.kind,
   group: guide.group,
 }));
