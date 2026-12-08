@@ -51,6 +51,22 @@
 .sx-stage > * {
   position: absolute;
 }
+/* Keep the scenes that depict one workspace inside a lightweight outline. */
+:is(
+    .sx--editor,
+    .sx--canvas,
+    .sx--before-after,
+    .sx--landing,
+    .sx--portal,
+    .sx--dashboard,
+    .sx--figma
+  )
+  .sx-stage {
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--a) 24%, var(--pm-line)),
+    0 18px 30px -27px color-mix(in srgb, var(--a) 42%, transparent);
+}
 .sx-stage > .sx-board {
   inset: 0;
   z-index: -1;
