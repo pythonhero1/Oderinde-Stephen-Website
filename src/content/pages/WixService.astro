@@ -2,12 +2,25 @@
 import PageHero from '../../components/premium/PageHero.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import FaqBlock from '../../components/premium/FaqBlock.astro';
+import AuthorCard from '../../components/trust/AuthorCard.astro';
+import { servicePages } from '../../data/service-pages';
 import { platformGuides } from '../../data/platforms';
-import { wixComparisons, wixHub, wixRelatedServices, wixServices } from '../../data/wix-services';
+import {
+  wixComparisons,
+  wixHub,
+  wixPageDetails,
+  wixRelatedServices,
+  wixServiceForPath,
+  wixServices,
+} from '../../data/wix-services';
 
 const { page } = Astro.props;
-const service = wixServices.find((entry) => page.path === `${wixHub.slice(1)}${entry.slug}`);
+const service = wixServiceForPath(page.path);
 if (!service) throw new Error(`Missing Wix service for ${page.path}`);
+const details = wixPageDetails[service.slug];
+const project = servicePages['platforms/wix'].projects.find(
+  ({ title }) => title === details.project,
+);
 const guide =
   service.slug === 'wix-studio'
     ? platformGuides.find(({ slug }) => slug === 'wix-studio')
@@ -19,8 +32,15 @@ const related = wixServices.filter(
 ---
 
 <article class="rx">
-  <PageHero eyebrow="WIX SERVICES" title={service.title} lead={service.intro} art={service.art} />
-  <section class="rx-section">
+  <PageHero
+    eyebrow="WIX SERVICES"
+    title={service.title}
+    lead={service.intro}
+    art={service.art}
+    primary={['Request a project proposal', '/proposal/']}
+    secondary={['See what is included', '#wix-project-scope']}
+  />
+  <section class="rx-section" id="wix-project-scope">
     <div class="rx-wrap rx-split is-top">
       <div>
         <SectionHead eyebrow="PROJECT SCOPE" align="left">
@@ -35,6 +55,8 @@ const related = wixServices.filter(
       <div class="rx-card">
         <h2>When this is a good fit</h2>
         <p>{service.decision}</p>
+        <h3>What we check before handover</h3>
+        <p>{details.handover}</p>
         <a class="rx-link" href={wixHub}>
           View all Wix services
         </a>
@@ -82,10 +104,50 @@ const related = wixServices.filter(
             </a>
           </div>
         </div>
-        <FaqBlock faqs={guide.faqs} />
       </div>
     </section>
   )}
+  {project && (
+    <section class="rx-section rx-cloud">
+      <div class="rx-wrap">
+        <SectionHead eyebrow="RELATED WIX PROJECT" align="left">
+          {project.title}
+        </SectionHead>
+        <div class="rx-card">
+          <p>{project.description}</p>
+          <a class="rx-link" href={project.url}>
+            Visit the project website
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+  <AuthorCard updated={page.updated} />
+  <section class="rx-section" aria-labelledby="wix-faq-title">
+    <div class="rx-wrap">
+      <FaqBlock
+        id="wix-faq"
+        title={`Questions about ${service.title}`}
+        faqs={[...details.faqs, ...(guide?.faqs ?? [])]}
+      />
+    </div>
+  </section>
+  <section class="rx-section rx-cloud" aria-labelledby="wix-enquiry-title">
+    <div class="rx-wrap">
+      <div class="rx-card">
+        <h2 id="wix-enquiry-title">Tell me about your Wix project</h2>
+        <p>{details.enquiry} I’ll use that to discuss the scope, dependencies and next steps.</p>
+        <div class="rx-actions">
+          <a class="rx-btn" href="/proposal/">
+            Request a project proposal
+          </a>
+          <a class="rx-btn rx-btn-line" href="/pricing/">
+            See pricing and scope
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="rx-section">
     <div class="rx-wrap">
       <SectionHead eyebrow="RELATED WIX SERVICES">Explore the other options</SectionHead>
