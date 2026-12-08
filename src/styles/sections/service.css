@@ -5,7 +5,7 @@
 .sv-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: clamp(10px, 1.3vw, 18px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -13,15 +13,23 @@
 .sv-strip li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
-  border: 1px solid var(--pm-line);
-  border-radius: 16px;
-  background: var(--pm-surface);
+  gap: 12px;
+  min-height: 70px;
+  padding: 12px clamp(12px, 1.4vw, 20px);
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, var(--pm-surface) 35%, var(--pm-surface-2)) padding-box,
+    linear-gradient(140deg, rgb(87 103 218 / 24%), var(--pm-line) 60%, rgb(45 169 133 / 20%))
+      border-box;
   color: var(--pm-ink) !important;
   font-size: 14.5px;
-  font-weight: 600;
-  box-shadow: 0 14px 30px -26px rgb(23 36 61 / 40%);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  box-shadow:
+    0 2px 4px rgb(23 36 61 / 4%),
+    0 14px 26px -19px rgb(23 36 61 / 38%);
 }
 .rx svg path {
   vector-effect: non-scaling-stroke;
@@ -41,6 +49,17 @@
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.sv-strip svg {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border: 1px solid rgb(60 111 193 / 20%);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #4668df, #2748ab 67%, #254b98);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 26%),
+    0 4px 8px rgb(38 73 176 / 20%);
 }
 
 /* In short: the answer block */
