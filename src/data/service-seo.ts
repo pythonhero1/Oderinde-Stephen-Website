@@ -81,7 +81,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
     meta: 'Shopify store design and development: setup, theme customisation, product structure, apps and checkout, built so customers find and buy easily. From £250.',
   },
-  'wix-website-development': {
+  'platforms/wix': {
     keyword: 'Wix and Wix Studio website development',
     noun: 'a Wix website',
     answer:

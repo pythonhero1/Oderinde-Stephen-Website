@@ -280,7 +280,7 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'Wix website design',
         text: 'Improve the layout, content and enquiry path of your Wix website.',
-        href: '/wix-website-development/',
+        href: '/platforms/wix/',
         link: 'Wix & Wix Studio development',
       },
       {
@@ -311,7 +311,7 @@ export const platformGuides: PlatformGuide[] = [
         'Wix Studio is aimed at designers and agencies, with more responsive layout control and tools for managing client sites.',
       ],
     ],
-    service: { href: '/wix-website-development/', label: 'Explore Wix development' },
+    service: { href: '/platforms/wix/', label: 'Explore Wix development' },
   },
   {
     slug: 'wix-studio',
@@ -348,7 +348,7 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'Wix Studio websites',
         text: 'Custom, responsive Wix Studio builds with editable content for your team.',
-        href: '/wix-website-development/wix-studio/',
+        href: '/platforms/wix/wix-studio/',
         link: 'Wix & Wix Studio development',
       },
       {
@@ -374,7 +374,7 @@ export const platformGuides: PlatformGuide[] = [
       ],
     ],
     service: {
-      href: '/wix-website-development/wix-studio/',
+      href: '/platforms/wix/wix-studio/',
       label: 'Explore Wix Studio development',
     },
   },

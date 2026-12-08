@@ -69,9 +69,9 @@ export const servicePrices: ServicePrice[] = [
     addOns: true,
   },
   {
-    key: 'wix-website-development',
+    key: 'platforms/wix',
     label: 'Wix & Wix Studio development',
-    href: '/wix-website-development/',
+    href: '/platforms/wix/',
     group: 'websites',
     from: 400,
     includes: 'Up to 5 pages on Wix or Wix Studio',

@@ -1,4 +1,4 @@
-export const wixHub = '/wix-website-development/';
+export const wixHub = '/platforms/wix/';
 
 export const wixComparisons = [
   ['Wix Classic Editor vs Wix Studio', '/wix-classic-editor-vs-wix-studio/'],
@@ -172,3 +172,13 @@ export const wixServices = [
       'Write down the access rules for anonymous visitors and different members before choosing apps or building pages.',
   },
 ] as const;
+
+// Link each Wix implementation to the corresponding platform-independent service.
+export const wixRelatedServices: Record<string, readonly [string, string]> = {
+  'website-design': ['Business website development', '/business-website-development/'],
+  'website-redesign': ['Website redesign', '/website-redesign/'],
+  'booking-website': ['Booking systems', '/booking-systems/'],
+  'online-store': ['E-commerce development', '/ecommerce-development/'],
+  'cms-website': ['Business website solutions', '/business-website-solutions/'],
+  'membership-website': ['Membership platforms', '/membership-platforms/'],
+};

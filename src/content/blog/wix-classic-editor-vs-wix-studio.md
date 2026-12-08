@@ -30,4 +30,4 @@ Build or review a service page with a long heading, a two-column section and a b
 
 List your important URLs, connected apps, forms and CMS collections. Test what can be reused before promising a transition. If the main issues are cluttered content or inconsistent spacing, first price the work in the existing editor. If an essential layout cannot be maintained there, scope a Studio prototype and include launch checks for URLs, forms and analytics.
 
-Explore [Wix Classic Editor development](/wix-website-development/classic-editor/), [Wix Studio development](/wix-website-development/wix-studio/) or the [Wix service directory](/wix-website-development/).
+Explore [Wix Classic Editor development](/platforms/wix/classic-editor/), [Wix Studio development](/platforms/wix/wix-studio/) or the [Wix service directory](/platforms/wix/).

@@ -14,5 +14,10 @@
 /case-study/* /case-studies/ 301
 
 # The Wix Studio guide is now part of the Wix Studio service.
-/platforms/wix-studio /wix-website-development/wix-studio/ 301
-/platforms/wix-studio/ /wix-website-development/wix-studio/ 301
+/platforms/wix-studio /platforms/wix/wix-studio/ 301
+/platforms/wix-studio/ /platforms/wix/wix-studio/ 301
+
+# Wix services now live under Platforms.
+/wix-website-development /platforms/wix/ 301
+/wix-website-development/ /platforms/wix/ 301
+/wix-website-development/* /platforms/wix/:splat 301
