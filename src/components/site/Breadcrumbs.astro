@@ -6,17 +6,19 @@ const { page } = Astro.props;
 const guide = page.path?.startsWith('platforms/')
   ? platformGuides.find((item) => `platforms/${item.slug}` === page.path)
   : undefined;
-const parent = page.path?.startsWith('wix-website-development/')
-  ? ['Wix services', '/wix-website-development/']
-  : page.type === 'service'
-    ? ['Services', '/services/']
-    : page.type === 'project'
-      ? ['Case Studies', '/case-studies/']
-      : page.type === 'post'
-        ? ['Insights', '/insights/']
-        : guide
-          ? ['Platform Guides', '/platforms/']
-          : undefined;
+const parent = page.path?.startsWith('platforms/wix/')
+  ? ['Wix services', '/platforms/wix/']
+  : page.path === 'platforms/wix'
+    ? ['Platforms', '/platforms/']
+    : page.type === 'service'
+      ? ['Services', '/services/']
+      : page.type === 'project'
+        ? ['Case Studies', '/case-studies/']
+        : page.type === 'post'
+          ? ['Insights', '/insights/']
+          : guide
+            ? ['Platform Guides', '/platforms/']
+            : undefined;
 const current = guide?.name || page.title.replace(/\s*\|\s*Oderinde Stephen$/, '');
 ---
 

@@ -31,4 +31,4 @@ For a booking site, prototype service selection, availability, confirmation and 
 
 Include routine content edits, visual changes, dependency updates and investigation when a customer journey fails. Ask who owns each task and how they will test it. If a separately built frontend has a clear purpose and a named maintainer, include it in the scope. If a Wix Studio prototype delivers the same important journey with an easier handover, use that evidence in the decision.
 
-Explore [Wix Studio development](/wix-website-development/wix-studio/), [Wix Headless development](/wix-website-development/headless/) or the [Wix service directory](/wix-website-development/).
+Explore [Wix Studio development](/platforms/wix/wix-studio/), [Wix Headless development](/platforms/wix/headless/) or the [Wix service directory](/platforms/wix/).

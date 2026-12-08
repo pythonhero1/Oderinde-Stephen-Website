@@ -36,7 +36,7 @@ const answer = (faqs: [string, string][], start: string) => {
 const priceKeys = [
   'business-website-development',
   'wordpress-development',
-  'wix-website-development',
+  'platforms/wix',
   'shopify-development',
   'woocommerce-development',
   'ecommerce-development',

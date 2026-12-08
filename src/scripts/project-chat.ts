@@ -88,7 +88,7 @@ const paths: Record<string, Path> = {
       ({
         WordPress: 'wordpress-development',
         Shopify: 'shopify-development',
-        Wix: 'wix-website-development',
+        Wix: 'platforms/wix',
       })[a.platform] ??
       (a.business === 'Products to sell'
         ? 'ecommerce-development'
@@ -704,7 +704,7 @@ const serviceWords: [string, string[]][] = [
   ['woocommerce-development', ['woocommerce', 'woo']],
   ['ecommerce-development', ['online store', 'ecommerce', 'e commerce', 'shop']],
   ['website-redesign', ['redesign', 'revamp', 'refresh', 'existing website', 'my website']],
-  ['wix-website-development', ['wix']],
+  ['platforms/wix', ['wix']],
   ['wordpress-development', ['wordpress']],
   ['landing-page-design', ['landing page']],
   ['booking-systems', ['booking']],

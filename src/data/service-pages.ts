@@ -626,8 +626,8 @@ export const servicePages: Record<string, ServicePageData> = {
       'Share your store URL, catalogue size, target market and the biggest problem you want to solve. I will recommend a focused build, redesign or optimisation scope.',
   },
 
-  'wix-website-development': {
-    path: 'wix-website-development',
+  'platforms/wix': {
+    path: 'platforms/wix',
     serviceType: 'Wix, Wix Studio, Studio Two and Wix Headless development',
     eyebrow: 'WIX WEBSITE DEVELOPMENT',
     heroTitle: 'Wix website design',
@@ -1246,7 +1246,7 @@ export const servicePageLinks: ServiceLink[] = [
     group: 'platforms',
   },
   {
-    href: '/wix-website-development/',
+    href: '/platforms/wix/',
     label: 'Wix & Wix Studio development',
     description: 'Wix, Studio, Studio Two and Headless solutions.',
     group: 'platforms',

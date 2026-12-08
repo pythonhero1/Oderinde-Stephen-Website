@@ -3,7 +3,7 @@ import PageHero from '../../components/premium/PageHero.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import FaqBlock from '../../components/premium/FaqBlock.astro';
 import { platformGuides } from '../../data/platforms';
-import { wixComparisons, wixHub, wixServices } from '../../data/wix-services';
+import { wixComparisons, wixHub, wixRelatedServices, wixServices } from '../../data/wix-services';
 
 const { page } = Astro.props;
 const service = wixServices.find((entry) => page.path === `${wixHub.slice(1)}${entry.slug}`);
@@ -12,6 +12,7 @@ const guide =
   service.slug === 'wix-studio'
     ? platformGuides.find(({ slug }) => slug === 'wix-studio')
     : undefined;
+const broaderService = wixRelatedServices[service.slug];
 const related = wixServices.filter(
   (entry) => entry.group === service.group && entry.slug !== service.slug,
 );
@@ -98,6 +99,13 @@ const related = wixServices.filter(
         ))}
       </ul>
       <ul class="rx-checks">
+        {broaderService && (
+          <li>
+            <a class="rx-link" href={broaderService[1]}>
+              {broaderService[0]}
+            </a>
+          </li>
+        )}
         {wixComparisons.map(([title, href]) => (
           <li>
             <a class="rx-link" href={href}>
@@ -106,7 +114,7 @@ const related = wixServices.filter(
           </li>
         ))}
         <li>
-          <a class="rx-link" href="/platforms/wix/">
+          <a class="rx-link" href={`${wixHub}#wix-platform-guide`}>
             Wix platform guide
           </a>
         </li>
