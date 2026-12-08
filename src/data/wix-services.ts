@@ -182,3 +182,188 @@ export const wixRelatedServices: Record<string, readonly [string, string]> = {
   'cms-website': ['Business website solutions', '/business-website-solutions/'],
   'membership-website': ['Membership platforms', '/membership-platforms/'],
 };
+
+type WixServiceSlug = (typeof wixServices)[number]['slug'];
+
+export const wixPageDetails: Record<
+  WixServiceSlug,
+  { handover: string; enquiry: string; faqs: [string, string][]; project?: string }
+> = {
+  'classic-editor': {
+    handover:
+      'Review the live site on a phone and edit one service section together. Test where enquiries arrive before handing publishing back to your team.',
+    enquiry: 'Share the current Wix link and the pages you want to improve.',
+    faqs: [
+      [
+        'Can you improve my Classic Editor site without rebuilding it?',
+        'Yes, if its layout and apps still meet your needs. I would first audit the priority pages and check the mobile layout, menus and form destinations.',
+      ],
+      [
+        'When is a move to Wix Studio worth scoping?',
+        'Consider it when the team repeatedly runs into layout or collaboration limits. Compare the work needed to rebuild a representative page before committing.',
+      ],
+    ],
+  },
+  'wix-studio': {
+    handover:
+      'Review a page with long headings at desktop, tablet and phone widths. Then walk through a routine CMS or copy update with the person who will publish it.',
+    enquiry: 'Share your design files or existing URL, and tell me who will edit the site.',
+    faqs: [
+      [
+        'What can I approve before the rest of the site is built?',
+        'Start with one representative page and review its layout across breakpoints. Use real copy and images so the template is tested against the content it will hold.',
+      ],
+      [
+        'Can you work from an existing Figma design?',
+        'Yes. Share the key frames and any layout rules. We can identify which interactions and breakpoint behaviors need to be defined before building.',
+      ],
+    ],
+  },
+  'studio-two': {
+    handover:
+      'Before the full build, verify one page and one required app in the intended account. Agree who can edit content, review custom components and publish.',
+    enquiry:
+      'Tell me whether Studio Two is available in your account and list any Wix apps you depend on.',
+    faqs: [
+      [
+        'Is Studio Two the same editor as Wix Studio?',
+        'Studio Two is a separate Wix editor with its own code model. Confirm account access and compatibility with required integrations before choosing it.',
+      ],
+      [
+        'Can I move an existing Wix Studio site into Studio Two?',
+        'The scope depends on the site and the tools available in your account. Inventory pages, components, apps and data first, then test what can be reused with a small prototype.',
+      ],
+    ],
+  },
+  headless: {
+    handover:
+      'Test a complete customer journey and one failure scenario. Document who owns frontend deployments, Wix dashboard edits and integration support.',
+    enquiry:
+      'Describe the frontend requirement, the Wix business tools you need and who will maintain the build.',
+    faqs: [
+      [
+        'Can I keep Wix as the backend for a custom website?',
+        'Yes, where the required Wix business features are available to your integration. Confirm each critical flow, such as availability or checkout, before committing to a build.',
+      ],
+      [
+        'Who hosts and updates a Wix Headless frontend?',
+        'It depends on the hosting model. Agree who owns deployments, monitoring and updates, and specify which content the business can edit through Wix.',
+      ],
+    ],
+  },
+  'website-design': {
+    handover:
+      'Review the homepage and one service page with real content, then test the same enquiry route from both pages on a phone.',
+    enquiry:
+      'Send your main services, the audience you want to reach and one action you want visitors to take.',
+    project: 'Johns Creek Botanicals',
+    faqs: [
+      [
+        'What should I prepare before design starts?',
+        'Bring your service list, brand assets, essential copy or images, and a priority action. We can use one real page to agree the direction before expanding the design.',
+      ],
+      [
+        'What affects the cost of a Wix website?',
+        'The page count, content readiness, editor choice and business integrations affect scope. A focused brochure site and a site with bookings or a store require different setup and testing.',
+      ],
+    ],
+  },
+  'website-redesign': {
+    handover:
+      'Record the current URLs and enquiry flows before launch. Check the agreed redirects, navigation, forms and analytics after the new version goes live.',
+    enquiry:
+      'Send your existing URL, important pages and the problems you want the redesign to solve.',
+    project: 'Blu Blu',
+    faqs: [
+      [
+        'Can I redesign Wix and keep my existing domain?',
+        'Usually, the design can change while the domain is retained. The launch plan should identify any changes to the domain connection, important URLs and redirects.',
+      ],
+      [
+        'What happens to my current bookings and forms?',
+        'Identify every booking and form route before editing. Test it from the new pages and confirm submissions or bookings reach the intended destination.',
+      ],
+    ],
+  },
+  'booking-website': {
+    handover:
+      'Test an ordinary appointment and a reschedule using real staff schedules. Check the customer email, staff calendar and cancellation policy together.',
+    enquiry: 'Share your service list, appointment durations, staff schedules and payment rules.',
+    project: 'The Skin Lab',
+    faqs: [
+      [
+        'Can different staff offer different services and hours?',
+        'Map which staff can deliver each service, where they work and when they are available. Verify a sample booking for each distinct staffing rule.',
+      ],
+      [
+        'Should clients pay online or at the appointment?',
+        'Start with your existing policy. Test the confirmation and cancellation experience for any online payment, deposit or pay-later option you plan to use.',
+      ],
+    ],
+  },
+  'event-website': {
+    handover:
+      'Run a trial registration and confirm the attendee receives the correct date, time, venue and ticket. Check what visitors see when capacity is reached.',
+    enquiry: 'Send your event date, ticket or RSVP types, venue and registration capacity.',
+    faqs: [
+      [
+        'Can a Wix event page handle both free RSVPs and paid tickets?',
+        'Plan the registration model around the event and verify the options available in the chosen Wix setup. For paid tickets, test the purchase and confirmation path.',
+      ],
+      [
+        'What happens when an event sells out?',
+        'Decide what the page should show and whether to offer a separate waitlist or contact route. Test the capacity limit before publishing.',
+      ],
+    ],
+  },
+  'online-store': {
+    handover:
+      'Place a test order using a normal product and an edge case such as a variant, collection order or shipping exception. Check the order email and fulfilment record.',
+    enquiry: 'Share a sample catalogue, selling destinations and the delivery or collection rules.',
+    project: 'Kocozee',
+    faqs: [
+      [
+        'Can you organise products with several sizes or colours?',
+        'Yes. Start with representative products and map variant photos, stock and pricing. Confirm each choice updates the product page and basket correctly.',
+      ],
+      [
+        'What needs testing before a store goes live?',
+        'Verify supported payments, shipping rules, taxes where applicable, stock, order confirmations and how the team fulfils or refunds an order.',
+      ],
+    ],
+  },
+  'cms-website': {
+    handover:
+      'Ask an editor to add a record, change its URL or title where appropriate, and preview the list and detail pages. Test how the template handles missing optional data.',
+    enquiry:
+      'Share a sample spreadsheet or a few examples of the records you want editors to manage.',
+    faqs: [
+      [
+        'When should I use a Wix CMS collection?',
+        'Use a collection when records such as locations or listings share fields and a common template. A small set of unrelated pages may be easier to maintain individually.',
+      ],
+      [
+        'How do dynamic pages stay clear in search?',
+        'Give each indexable record a useful title, description and clear internal link. Check that empty or incomplete records are handled deliberately before publishing.',
+      ],
+    ],
+  },
+  'membership-website': {
+    handover:
+      'Verify access as a visitor, a member and an administrator. Test sign-up and what a member sees when paid access ends, if payments are in scope.',
+    enquiry: 'Send a list of member roles, gated resources and any payment or renewal rules.',
+    faqs: [
+      [
+        'Can I keep some pages public and make others members-only?',
+        'Define which resources each role can view, then apply and test the access rules with ordinary user accounts. Keep essential pre-sign-up information easy to find.',
+      ],
+      [
+        'What should a paid membership launch include?',
+        'Agree what each plan unlocks, how renewal is explained and what happens after cancellation. Test those changes against the member experience before launch.',
+      ],
+    ],
+  },
+};
+
+export const wixServiceForPath = (path?: string) =>
+  wixServices.find(({ slug }) => path === `${wixHub.slice(1)}${slug}`);

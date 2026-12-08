@@ -14,6 +14,7 @@ import { sameAs } from '../../data/reviews';
 import { locations, locationPath } from '../../data/locations';
 import { priceFor } from '../../data/pricing';
 import { homeFaqs, faqGroups, agencyFaqs } from '../../data/faqs';
+import { wixServiceForPath } from '../../data/wix-services';
 
 const { page } = Astro.props;
 // seoTitle / seoDescription (pages.json) are search-only overrides: they change what search
@@ -175,6 +176,7 @@ if (page.path === 'contact') extra.push(faqPage(contactFaqs));
 if (page.path === 'business-website-solutions') extra.push(faqPage(solutionFaqs));
 if (page.path === 'how-i-work') extra.push(faqPage(processFaqs));
 const serviceData = page.type === 'service' ? servicePages[page.path] : undefined;
+const wixService = page.type === 'service' ? wixServiceForPath(page.path) : undefined;
 if (serviceData) {
   extra.push({
     '@type': 'Service',
@@ -189,6 +191,18 @@ if (serviceData) {
     mainEntityOfPage: { '@id': id.page },
   });
   extra.push(faqPage(faqsFor(page.path)));
+} else if (wixService) {
+  extra.push({
+    '@type': 'Service',
+    '@id': `${canonical}#service`,
+    name: wixService.title,
+    serviceType: wixService.title,
+    description: wixService.intro,
+    url: canonical,
+    provider: { '@id': id.business },
+    areaServed,
+    mainEntityOfPage: { '@id': id.page },
+  });
 } else if (page.type === 'location') {
   const location = locations.find((item) => locationPath(item) === page.path);
   if (location)
