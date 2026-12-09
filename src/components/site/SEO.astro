@@ -14,7 +14,8 @@ import { sameAs } from '../../data/reviews';
 import { locations, locationPath } from '../../data/locations';
 import { priceFor } from '../../data/pricing';
 import { homeFaqs, faqGroups, agencyFaqs } from '../../data/faqs';
-import { wixServiceForPath } from '../../data/wix-services';
+import { wixPageDetails, wixServiceForPath } from '../../data/wix-services';
+import { breadcrumbParents } from '../../lib/breadcrumbs';
 
 const { page } = Astro.props;
 // seoTitle / seoDescription (pages.json) are search-only overrides: they change what search
@@ -86,25 +87,10 @@ const website = {
 };
 
 // Breadcrumb trail from the page's section.
-const guide = page.path?.startsWith('platforms/')
-  ? platformGuides.find((item) => `platforms/${item.slug}` === page.path)
-  : undefined;
-const parent = page.path?.startsWith('platforms/wix/')
-  ? ['Wix services', '/platforms/wix/']
-  : page.path === 'platforms/wix'
-    ? ['Platforms', '/platforms/']
-    : page.type === 'service'
-      ? ['Services', '/services/']
-      : page.type === 'project'
-        ? ['Case Studies', '/case-studies/']
-        : page.type === 'post'
-          ? ['Insights', '/insights/']
-          : guide
-            ? ['Platform Guides', '/platforms/']
-            : undefined;
+const { parents, guide } = breadcrumbParents(page);
 const crumbs = [
   ['Home', '/'],
-  ...(parent ? [parent] : []),
+  ...parents,
   ...(page.path ? [[guide?.name || page.title, `/${page.path}/`]] : []),
 ];
 const breadcrumb = {
@@ -197,12 +183,23 @@ if (serviceData) {
     '@id': `${canonical}#service`,
     name: wixService.title,
     serviceType: wixService.title,
-    description: wixService.intro,
+    description: wixService.answer,
     url: canonical,
     provider: { '@id': id.business },
     areaServed,
     mainEntityOfPage: { '@id': id.page },
   });
+  // Same questions as the page's visible FAQ block (Wix Studio adds its platform-guide FAQs).
+  const studioGuide =
+    wixService.slug === 'wix-studio'
+      ? platformGuides.find(({ slug }) => slug === 'wix-studio')
+      : undefined;
+  extra.push(
+    faqPage([
+      ...wixPageDetails[wixService.slug].faqs,
+      ...((studioGuide?.faqs ?? []) as [string, string][]),
+    ]),
+  );
 } else if (page.type === 'location') {
   const location = locations.find((item) => locationPath(item) === page.path);
   if (location)

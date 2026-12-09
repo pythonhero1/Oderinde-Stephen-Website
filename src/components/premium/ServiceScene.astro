@@ -11,8 +11,11 @@ interface Props {
   nodes: string[];
   image?: string;
   imageAlt?: string;
+  /** Overrides the scene chosen by path, and its caption (used by the Wix child pages). */
+  kind?: string;
+  label?: string;
 }
-const { path, nodes, image, imageAlt } = Astro.props;
+const { path, nodes, image, imageAlt, kind: kindProp, label: labelProp } = Astro.props;
 const n = [...nodes, '', '', '', ''].slice(0, 4);
 
 // Which scene each service page shows.
@@ -46,7 +49,7 @@ const kinds: Record<string, string> = {
   'figma-website-design': 'figma',
   'elementor-divi-development': 'widgets',
 };
-const kind = kinds[path] ?? 'enquiry';
+const kind = kindProp ?? kinds[path] ?? 'enquiry';
 const labels: Record<string, string> = {
   enquiry: 'From visitor to enquiry',
   editor: 'Edit it yourself, see it live',
@@ -77,7 +80,7 @@ const labels: Record<string, string> = {
   figma: 'Designed in Figma, ready to build',
   widgets: 'Pages your team can edit',
 };
-const label = labels[kind];
+const label = labelProp ?? labels[kind];
 const tick = 'M5 12.5l4.2 4.2L19 7';
 ---
 
@@ -369,7 +372,11 @@ const tick = 'M5 12.5l4.2 4.2L19 7';
           </span>
         </div>
         <div class="or-toasts">
-          {['New order', 'Payment received', 'Ready to ship'].map((item, i) => (
+          {[
+            'New order',
+            'Payment received',
+            path.endsWith('restaurant-website') ? 'Ready for pickup' : 'Ready to ship',
+          ].map((item, i) => (
             <span class="sx-card or-toast" style={`--d:${i}`}>
               <i />
               {item}

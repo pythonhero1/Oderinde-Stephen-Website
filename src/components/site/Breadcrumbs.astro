@@ -1,24 +1,9 @@
 ---
 // Visible breadcrumb trail for inner pages. Mirrors the BreadcrumbList in SEO.astro.
-import { platformGuides } from '../../data/platforms';
+import { breadcrumbParents } from '../../lib/breadcrumbs';
 
 const { page } = Astro.props;
-const guide = page.path?.startsWith('platforms/')
-  ? platformGuides.find((item) => `platforms/${item.slug}` === page.path)
-  : undefined;
-const parent = page.path?.startsWith('platforms/wix/')
-  ? ['Wix services', '/platforms/wix/']
-  : page.path === 'platforms/wix'
-    ? ['Platforms', '/platforms/']
-    : page.type === 'service'
-      ? ['Services', '/services/']
-      : page.type === 'project'
-        ? ['Case Studies', '/case-studies/']
-        : page.type === 'post'
-          ? ['Insights', '/insights/']
-          : guide
-            ? ['Platform Guides', '/platforms/']
-            : undefined;
+const { parents, guide } = breadcrumbParents(page);
 const current = guide?.name || page.title.replace(/\s*\|\s*Oderinde Stephen$/, '');
 ---
 
@@ -39,11 +24,11 @@ const current = guide?.name || page.title.replace(/\s*\|\s*Oderinde Stephen$/, '
           Home
         </a>
       </li>
-      {parent && (
+      {parents.map(([name, href]) => (
         <li>
-          <a href={parent[1]}>{parent[0]}</a>
+          <a href={href}>{name}</a>
         </li>
-      )}
+      ))}
       <li>
         <span aria-current="page">{current}</span>
       </li>

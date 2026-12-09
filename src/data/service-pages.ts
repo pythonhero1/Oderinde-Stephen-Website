@@ -1247,8 +1247,8 @@ export const servicePageLinks: ServiceLink[] = [
   },
   {
     href: '/platforms/wix/',
-    label: 'Wix & Wix Studio development',
-    description: 'Wix, Studio, Studio Two and Headless solutions.',
+    label: 'Wix design & development',
+    description: 'Editors, bookings, stores, events and more.',
     group: 'platforms',
   },
   {

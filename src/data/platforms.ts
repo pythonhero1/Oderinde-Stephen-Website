@@ -281,7 +281,7 @@ export const platformGuides: PlatformGuide[] = [
         title: 'Wix website design',
         text: 'Improve the layout, content and enquiry path of your Wix website.',
         href: '/platforms/wix/',
-        link: 'Wix & Wix Studio development',
+        link: 'Wix design & development',
       },
       {
         title: 'Moving from Wix to WordPress',
@@ -349,7 +349,7 @@ export const platformGuides: PlatformGuide[] = [
         title: 'Wix Studio websites',
         text: 'Custom, responsive Wix Studio builds with editable content for your team.',
         href: '/platforms/wix/wix-studio/',
-        link: 'Wix & Wix Studio development',
+        link: 'Wix Studio development',
       },
       {
         title: 'Campaign and landing pages',
