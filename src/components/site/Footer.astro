@@ -3,24 +3,35 @@ import site from '../../config/site.json';
 import ResponsiveImage from '../content/ResponsiveImage.astro';
 import LogoMarquee from './LogoMarquee.astro';
 import {
-  websiteLinks,
-  systemLinks,
-  platformLinks,
+  menuWebsiteLinks,
+  menuPlatformLinks,
+  automationFirst,
+  migrationLinks,
   specialistLinks,
   searchLinks,
   workLinks,
   aboutLinks,
   insightLinks,
   policyLinks,
+  type NavLink,
 } from '../../data/navigation';
 import { locationLinks } from '../../data/locations';
 
-const groups = [
-  { title: 'Website services', links: [...websiteLinks, ...searchLinks] },
-  { title: 'Business systems', links: systemLinks },
+// Same groups as the Solutions menu, so both read the same way.
+const groups: { title: string; links: NavLink[]; more?: { title: string; links: NavLink[] } }[] = [
+  {
+    title: 'Websites & stores',
+    links: menuWebsiteLinks,
+    more: { title: 'Migrations', links: migrationLinks },
+  },
+  {
+    title: 'Systems & automation',
+    links: automationFirst,
+    more: { title: 'Search & AI readiness', links: searchLinks },
+  },
   {
     title: 'Platforms',
-    links: [{ label: 'All platforms', href: '/platforms/' }, ...platformLinks],
+    links: [{ label: 'All platforms', href: '/platforms/' }, ...menuPlatformLinks],
   },
   { title: 'Specialist pages', links: specialistLinks },
   {
@@ -115,6 +126,18 @@ const socials = [
               </li>
             ))}
           </ul>
+          {group.more && (
+            <>
+              <strong class="nx-footer-sub">{group.more.title}</strong>
+              <ul>
+                {group.more.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </details>
       ))}
     </nav>

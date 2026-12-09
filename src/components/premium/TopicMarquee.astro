@@ -9,8 +9,11 @@ import { platformGuideLinks, platformGuides } from '../../data/platforms';
 interface Props {
   rows?: string[][];
   label?: string;
+  /** Chips with their own links (e.g. the Solutions menu's specialist pages). */
+  items?: { label: string; href: string }[];
 }
 const {
+  items,
   rows = [
     [
       'Business websites',
@@ -67,6 +70,7 @@ const links: Record<string, string> = {
   'Speed fixes': '/website-performance/',
   'Care plans': '/website-maintenance/',
   ...Object.fromEntries(platformGuideLinks.map((link) => [link.label, link.href])),
+  ...Object.fromEntries((items ?? []).map((item) => [item.label, item.href])),
 };
 // Platform chips show the platform's logo, served small so the chip keeps its size.
 const images = import.meta.glob<ImageMetadata>('../../assets/images/*', {
@@ -96,7 +100,7 @@ const icons = [
 ---
 
 <div class="pm-marquee" aria-label={label} role="region">
-  {rows.map((row, rowIndex) => (
+  {(items ? [items.map((item) => item.label)] : rows).map((row, rowIndex) => (
     <ul class:list={['pm-marquee__row', { 'is-reverse': rowIndex % 2 }]}>
       {[...row, ...row].map((item, index) => (
         <li aria-hidden={index >= row.length ? 'true' : undefined}>

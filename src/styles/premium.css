@@ -1778,6 +1778,13 @@ html[data-theme] #site-root .rx-nodes li.is-on {
   font-size: 11px;
   letter-spacing: 0.12em;
 }
+.nx-mega .nx-panel-title--more {
+  margin-top: 16px;
+}
+.nx-mega .nx-panel-columns ul a small {
+  font-size: 12px;
+  line-height: 1.35;
+}
 .nx-mega .nx-panel-columns ul a {
   display: flex;
   align-items: flex-start;

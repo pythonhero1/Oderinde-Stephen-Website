@@ -13,7 +13,7 @@ import { platformGuides } from '../../data/platforms';
 import { sameAs } from '../../data/reviews';
 import { locations, locationPath } from '../../data/locations';
 import { priceFor } from '../../data/pricing';
-import { homeFaqs, faqGroups, agencyFaqs } from '../../data/faqs';
+import { homeFaqs, faqGroups, agencyFaqs, aboutFaqs } from '../../data/faqs';
 import { hubChildForPath } from '../../data/hubs';
 import { breadcrumbParents } from '../../lib/breadcrumbs';
 
@@ -159,6 +159,7 @@ if (page.path === '') extra.push(faqPage(homeFaqs));
 if (page.path === 'faq') extra.push(faqPage(faqGroups.flatMap(([, faqs]) => faqs)));
 if (page.path === 'white-label-website-development') extra.push(faqPage(agencyFaqs));
 if (page.path === 'contact') extra.push(faqPage(contactFaqs));
+if (page.path === 'about') extra.push(faqPage(aboutFaqs));
 if (page.path === 'business-website-solutions') extra.push(faqPage(solutionFaqs));
 if (page.path === 'how-i-work') extra.push(faqPage(processFaqs));
 const serviceData = page.type === 'service' ? servicePages[page.path] : undefined;
