@@ -159,6 +159,40 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
   {wixGuide && (
     <section class="rx-section" id="wix-services">
       <div class="rx-wrap">
+        <div class="rx-card" aria-labelledby="wix-start-title">
+          <h2 id="wix-start-title">Where should I start with a Wix project?</h2>
+          <p>
+            If you already have a Wix site, identify what needs to improve before choosing a new
+            editor. For a new site, start with the main action visitors need to take, such as
+            booking an appointment, registering for an event or buying a product.
+          </p>
+          <ul class="rx-checks">
+            <li>
+              Existing site needs a refresh?
+              <a class="rx-inline-link" href={`${wixHub}website-redesign/`}>
+                Start with Wix website redesign.
+              </a>
+            </li>
+            <li>
+              Starting with a new layout or CMS?
+              <a class="rx-inline-link" href="/wix-classic-editor-vs-wix-studio/">
+                Compare Classic Editor and Wix Studio.
+              </a>
+            </li>
+            <li>
+              Need a separate frontend?
+              <a class="rx-inline-link" href="/wix-studio-vs-wix-headless/">
+                Compare Wix Studio and Wix Headless.
+              </a>
+            </li>
+            <li>
+              Know what customers need to do?
+              <a class="rx-inline-link" href="#wix-projects">
+                Browse bookings, events, online stores and memberships.
+              </a>
+            </li>
+          </ul>
+        </div>
         {(
           [
             ['editors', 'Choose a Wix editor or development approach'],
