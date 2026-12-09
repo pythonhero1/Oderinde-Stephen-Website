@@ -3,10 +3,10 @@ title: Wix Studio vs Wix Headless Development
 slug: wix-studio-vs-wix-headless
 description: Compare Wix Studio and Wix Headless by editing workflow, frontend ownership, hosting and the work required to maintain customer journeys.
 category: Website Strategy
-readingTime: 4
+readingTime: 5
 image: wix-studio-neon-badge-e1786964662327.avif
 imageAlt: Wix Studio brand artwork
-updated: 2026-12-08
+updated: 2026-12-09
 draft: false
 ---
 
@@ -27,8 +27,25 @@ Wix describes the available models in its [Wix Headless overview](https://suppor
 
 For a booking site, prototype service selection, availability, confirmation and one failure case. Ask the business owner to change a service duration and confirm the change appears on the site. For a headless prototype, also verify authentication where needed, how errors appear, who publishes frontend changes and who responds if the integration stops working.
 
+## Compare the options for a booking business
+
+**A clinic wants staff to manage its own website.** Start with a Wix Studio prototype if the existing booking flow meets the brief. Ask staff to change an appointment duration and update the accompanying service page. Then confirm that a mobile visitor sees the right duration and can complete the booking.
+
+**A business wants bookings inside an existing web application.** Test Wix Headless when keeping that application as the customer interface is a project requirement. Use a real service and check what happens when two people choose the same time. Include a signed-out visitor and an unsuccessful booking in the test plan. The prototype should prove the business can still manage availability in Wix and that the application communicates the result clearly.
+
+## Decide who runs the frontend
+
+| Responsibility           | What to agree before approving Headless                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Hosting and deployment   | Identify which hosting approach is in scope and who can deploy or roll back a change.                   |
+| Content updates          | List what staff can change in Wix and what requires a separate frontend update.                         |
+| Access and customer data | Document where customers sign in, which records the frontend uses and who investigates failed requests. |
+| Search and launch        | Include titles, page URLs, redirects and a check that public pages can be found and linked as intended. |
+
+Wix documents both managed and self-managed headless paths. Review the conditions of the route you intend to use before estimating setup or maintenance. [Wix Headless development paths](https://dev.wix.com/docs/go-headless/get-started/choose-your-development-path)
+
 ## Price the work after launch
 
 Include routine content edits, visual changes, dependency updates and investigation when a customer journey fails. Ask who owns each task and how they will test it. If a separately built frontend has a clear purpose and a named maintainer, include it in the scope. If a Wix Studio prototype delivers the same important journey with an easier handover, use that evidence in the decision.
 
-Explore [Wix Studio development](/platforms/wix/wix-studio/), [Wix Headless development](/platforms/wix/headless/) or the [Wix service directory](/platforms/wix/).
+Explore [Wix Studio development](/platforms/wix/wix-studio/), [Wix Headless development](/platforms/wix/headless/) or the [Wix service directory](/platforms/wix/). For a visual editor with a different development model, see [Wix Studio Two development](/platforms/wix/studio-two/).

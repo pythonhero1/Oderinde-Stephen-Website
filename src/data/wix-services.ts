@@ -183,7 +183,7 @@ export const wixRelatedServices: Record<string, readonly [string, string]> = {
   'membership-website': ['Membership platforms', '/membership-platforms/'],
 };
 
-type WixServiceSlug = (typeof wixServices)[number]['slug'];
+export type WixServiceSlug = (typeof wixServices)[number]['slug'];
 
 export const wixPageDetails: Record<
   WixServiceSlug,
