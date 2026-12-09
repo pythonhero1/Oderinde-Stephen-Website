@@ -50,7 +50,7 @@ Then check the awkward cases. Does the threshold apply before or after a discoun
 
 Separate what the customer sees in the theme from what happens inside hosted checkout. Product and cart messaging can often be improved in the storefront. Checkout apps that customise the information, shipping or payment steps are limited to Shopify Plus. Identify the exact screen and verify the store's plan before commissioning a customisation. A clearer product-page delivery note may solve the uncertainty before a buyer ever reaches that screen. [Shopify checkout app availability](https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/checkout-apps)
 
-Give guest and returning customers separate test runs. A customer who chooses an express wallet may see a different path. If the store sells to wholesale accounts as well, preserve the account controls required for that audience. For a wider rebuild, the [Shopify development service](/shopify-development/) explains how theme, catalogue and checkout work fit together.
+Give guest and returning customers separate test runs. A customer who chooses an express wallet may see a different path. If the store sells to wholesale accounts as well, preserve the account controls required for that audience. For a wider rebuild, the [Shopify development service](/platforms/shopify/) explains how theme, catalogue and checkout work fit together.
 
 ## Run a test order and measure one change
 

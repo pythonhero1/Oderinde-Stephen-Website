@@ -30,4 +30,4 @@ Assign someone to revise the estimate and contact affected customers through the
 
 ## Need help applying this to your website?
 
-See the [related website service](/shopify-development/) or [request a proposal](/proposal/).
+See the [related website service](/platforms/shopify/) or [request a proposal](/proposal/).

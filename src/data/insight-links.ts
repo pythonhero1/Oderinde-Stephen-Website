@@ -25,7 +25,7 @@ export const guideLinks: Record<string, string[]> = {
     'where-should-shipping-and-returns-information-appear',
     'how-to-improve-category-navigation-in-a-large-catalogue',
   ],
-  'figma-website-design': [
+  'platforms/figma': [
     'where-to-find-business-website-images',
     'figma-developer-handoff-component-states',
     'responsive-images-mobile-art-direction',
@@ -33,7 +33,7 @@ export const guideLinks: Record<string, string[]> = {
     'how-to-design-useful-empty-and-loading-states',
     'how-to-test-navigation-labels-before-designing-menus',
   ],
-  'framer-development': ['accessible-motion-design-reduced-motion'],
+  'platforms/framer': ['accessible-motion-design-reduced-motion'],
   'how-i-work': [
     'prepare-website-content-before-design',
     'website-project-change-requests',
@@ -60,7 +60,7 @@ export const guideLinks: Record<string, string[]> = {
     'local-business-location-pages',
     'how-to-build-a-buying-guide-that-connects-readers-to-products',
   ],
-  'shopify-development': [
+  'platforms/shopify': [
     'shopify-checkout-abandonment-audit',
     'b2b-wholesale-website-catalogue-pricing',
     'how-to-communicate-stock-and-back-order-timelines',

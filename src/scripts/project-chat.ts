@@ -87,7 +87,7 @@ const paths: Record<string, Path> = {
     price: (a) =>
       ({
         WordPress: 'platforms/wordpress',
-        Shopify: 'shopify-development',
+        Shopify: 'platforms/shopify',
         Wix: 'platforms/wix',
       })[a.platform] ??
       (a.business === 'Products to sell'
@@ -174,7 +174,7 @@ const paths: Record<string, Path> = {
       timeline,
     ],
     price: (a) =>
-      ({ Shopify: 'shopify-development', WooCommerce: 'platforms/wordpress/woocommerce' })[
+      ({ Shopify: 'platforms/shopify', WooCommerce: 'platforms/wordpress/woocommerce' })[
         a.platform
       ] ?? 'ecommerce-development',
     caseStudy: () => 'pipe-patch-pro-product-website',
@@ -701,7 +701,7 @@ function matchFaq(n: string) {
 
 const priceWords = ['price', 'cost', 'how much', 'budget', 'quote', 'charge', 'rate'];
 const serviceWords: [string, string[]][] = [
-  ['shopify-development', ['shopify']],
+  ['platforms/shopify', ['shopify']],
   ['platforms/wordpress/woocommerce', ['woocommerce', 'woo']],
   ['ecommerce-development', ['online store', 'ecommerce', 'e commerce', 'shop']],
   ['website-redesign', ['redesign', 'revamp', 'refresh', 'existing website', 'my website']],

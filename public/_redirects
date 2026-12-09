@@ -39,3 +39,13 @@
 # The n8n guide is now part of the n8n automation service.
 /platforms/n8n /workflow-automation/n8n/ 301
 /platforms/n8n/ /workflow-automation/n8n/ 301
+
+# Shopify, Squarespace, Framer and Figma services now live under Platforms.
+/shopify-development /platforms/shopify/ 301
+/shopify-development/ /platforms/shopify/ 301
+/squarespace-development /platforms/squarespace/ 301
+/squarespace-development/ /platforms/squarespace/ 301
+/framer-development /platforms/framer/ 301
+/framer-development/ /platforms/framer/ 301
+/figma-website-design /platforms/figma/ 301
+/figma-website-design/ /platforms/figma/ 301

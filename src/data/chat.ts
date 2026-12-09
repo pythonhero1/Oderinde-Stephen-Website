@@ -37,7 +37,7 @@ const priceKeys = [
   'business-website-development',
   'platforms/wordpress',
   'platforms/wix',
-  'shopify-development',
+  'platforms/shopify',
   'platforms/wordpress/woocommerce',
   'ecommerce-development',
   'website-redesign',

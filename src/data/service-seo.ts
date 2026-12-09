@@ -62,7 +62,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
     meta: 'WordPress website design, development and redesign: custom themes, clean plugin setups, WooCommerce and search-ready structure, built for owners and agencies. From £450.',
   },
-  'shopify-development': {
+  'platforms/shopify': {
     keyword: 'Shopify store design and development',
     noun: 'a Shopify store',
     answer:
@@ -442,7 +442,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
     meta: 'WooCommerce store development on WordPress: flexible products, payments, shipping and tax rules, a fast theme and essential extensions, with full ownership. From £300.',
   },
-  'squarespace-development': {
+  'platforms/squarespace': {
     keyword: 'Squarespace website design and development',
     noun: 'a Squarespace website',
     answer:
@@ -462,7 +462,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
     meta: 'Squarespace website design and development: custom styling, planned pages, SEO settings, forms or a simple store, and training to manage it yourself. From £400.',
   },
-  'framer-development': {
+  'platforms/framer': {
     keyword: 'Framer website design and development',
     noun: 'a Framer website',
     answer:
@@ -482,7 +482,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
     meta: 'Framer website design and development: motion-led marketing sites with reusable components, responsive breakpoints, CMS collections and SEO settings. From £500.',
   },
-  'figma-website-design': {
+  'platforms/figma': {
     keyword: 'Figma website design',
     noun: 'a Figma website design',
     answer:

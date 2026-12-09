@@ -1,60 +1,107 @@
 ---
+// /platforms/: every platform hub grouped by purpose, with quick links to its most searched pages,
+// then comparison guides and help choosing. Data: src/data/hubs/directory.ts.
 import PageHero from '../../components/premium/PageHero.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
-import LottieArt from '../../components/site/LottieArt.astro';
-import SectionHead from '../../components/ui/SectionHead.astro';
 import PageCta from '../../components/site/PageCta.astro';
-import { platformGuides, platformGroups, platformGuideHref } from '../../data/platforms';
 import RelatedGuides from '../../components/insights/RelatedGuides.astro';
+import { platformComparisons, platformDirectory } from '../../data/hubs/directory';
+import wixCss from '../../styles/sections/wix.css?url';
+import platformsCss from '../../styles/sections/platforms.css?url';
 ---
+
+<link rel="stylesheet" href={wixCss} />
+<link rel="stylesheet" href={platformsCss} />
 
 <article id="page-entry" class="rx platforms-page">
   <PageHero
-    eyebrow="PLATFORM GUIDES"
+    eyebrow="PLATFORMS"
     title="Choose the right platform"
     highlight="for your business."
-    lead="Plain-language guides to the platforms I build with: what each one does, who it suits and how I can help you plan, build or improve a website on it."
+    lead="Every platform I build with, organised in one place: what each one is for, its editors and builders, the projects I take on and the types of website it suits."
     art="systems"
-    primary={['Browse the guides', '#guides']}
+    primary={['Browse the platforms', '#platforms']}
     secondary={[
       'Compare the big three',
       '/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/',
     ]}
   />
 
-  <section class="rx-section" id="guides">
+  {platformDirectory.map((group, index) => (
+    <section
+      class:list={['rx-section', index % 2 === 1 && 'rx-cloud']}
+      id={index === 0 ? 'platforms' : `platforms-${group.key}`}
+      aria-labelledby={`platforms-${group.key}-title`}
+    >
+      <div class="rx-wrap">
+        <div class="pm-split-head">
+          <div>
+            <p class="rx-eyebrow">{group.eyebrow}</p>
+            <h2 id={`platforms-${group.key}-title`}>
+              {group.title} <span class="pm-grad">{group.accent}</span>
+            </h2>
+          </div>
+          <p>{group.intro}</p>
+        </div>
+        <div class="pd-grid">
+          {group.entries.map((entry) => (
+            <article class="pd-card pm-card">
+              <div class="pd-card__top">
+                <span class="pd-logo">
+                  <ResponsiveImage source={entry.icon} alt="" sizes="96px" />
+                </span>
+                <span class="wx-badge">
+                  {entry.count ? `${entry.count} services` : 'Part of WordPress'}
+                </span>
+              </div>
+              <h3>
+                <a href={entry.href}>{entry.name}</a>
+              </h3>
+              <p class="pd-kind">{entry.kind}</p>
+              <p>{entry.summary}</p>
+              <p class="pd-label">{entry.more ?? 'Related pages'}</p>
+              <ul class="pd-links">
+                {entry.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+              <a class="pm-link pd-more" href={entry.href}>
+                Explore {entry.name} →
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="rx-section" id="compare-platforms" aria-labelledby="compare-platforms-title">
     <div class="rx-wrap">
-      <SectionHead
-        eyebrow="ALL PLATFORMS"
-        lead="Filter by what you need: managing content, selling online, a simple builder, or design and automation tools."
-      >
-        Platform guides, <span>one place.</span>
-      </SectionHead>
-      <div class="st-filters" role="group" aria-label="Filter platforms">
-        <button type="button" data-platform-filter="all" aria-pressed="true">
-          All
-        </button>
-        {Object.entries(platformGroups).map(([key, label]) => (
-          <button type="button" data-platform-filter={key} aria-pressed="false">
-            {label}
-          </button>
-        ))}
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">COMPARE BEFORE YOU CHOOSE</p>
+          <h2 id="compare-platforms-title">
+            Comparisons and <span class="pm-grad">migration guides.</span>
+          </h2>
+        </div>
+        <p>
+          Side-by-side tables of editors, builders and tools, and guides for moving between
+          platforms without losing search traffic.
+        </p>
       </div>
-      <div class="rx-grid rx-cols-3">
-        {platformGuides.map((guide) => (
-          <a class="rx-card pg-tile" href={platformGuideHref(guide)} data-platform={guide.group}>
-            <div class="rx-card-top">
-              <span class="pg-logo">
-                <ResponsiveImage source={guide.icon} alt="" sizes="96px" />
-              </span>
-              <span class="rx-pill is-plain">{platformGroups[guide.group]}</span>
-            </div>
-            <h3>{guide.name}</h3>
-            <p>{guide.kind}</p>
-            <span class="rx-link">Read the guide</span>
-          </a>
+      <ul class="wx-guides is-row pd-compare">
+        {platformComparisons.map((item) => (
+          <li>
+            <a class="wx-guide pm-card" href={item.href}>
+              <small>{item.note}</small>
+              <b>{item.title}</b>
+              <i aria-hidden="true">→</i>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
@@ -116,9 +163,15 @@ import RelatedGuides from '../../components/insights/RelatedGuides.astro';
             </a>
           </li>
           <li>
+            Designing before you build:{' '}
+            <a class="rx-inline-link" href="/platforms/figma/">
+              Figma
+            </a>
+          </li>
+          <li>
             Automating repeated tasks:{' '}
-            <a class="rx-inline-link" href="/workflow-automation/n8n/">
-              n8n
+            <a class="rx-inline-link" href="/workflow-automation/">
+              n8n, Make or Zapier
             </a>
           </li>
         </ul>
@@ -128,15 +181,3 @@ import RelatedGuides from '../../components/insights/RelatedGuides.astro';
   </section>
   <PageCta title="Tell me what you want to build. I will help you choose the right platform." />
 </article>
-
-<script>
-  const filters = document.querySelectorAll<HTMLButtonElement>('[data-platform-filter]');
-  for (const filter of filters)
-    filter.addEventListener('click', () => {
-      for (const other of filters) other.setAttribute('aria-pressed', String(other === filter));
-      for (const tile of document.querySelectorAll<HTMLElement>('[data-platform]'))
-        tile.hidden =
-          filter.dataset.platformFilter !== 'all' &&
-          tile.dataset.platform !== filter.dataset.platformFilter;
-    });
-</script>

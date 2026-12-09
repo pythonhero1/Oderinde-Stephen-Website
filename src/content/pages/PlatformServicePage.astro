@@ -55,7 +55,7 @@ const related = [
 const nodes = data.nodes || data.process.map((step) => step.title.split(/[\s,]+/)[0]);
 const scenes: Record<string, string> = {
   'platforms/wordpress': 'website',
-  'shopify-development': 'store',
+  'platforms/shopify': 'store',
   'platforms/wix': 'builder',
   'wix-to-wordpress-migration': 'migration',
   'woocommerce-shopify-migration': 'migration',
@@ -77,9 +77,9 @@ const scenes: Record<string, string> = {
   'workflow-automation': 'automation',
   'analytics-dashboards': 'analytics',
   'platforms/wordpress/woocommerce': 'store',
-  'squarespace-development': 'design',
-  'framer-development': 'design',
-  'figma-website-design': 'design',
+  'platforms/squarespace': 'design',
+  'platforms/framer': 'design',
+  'platforms/figma': 'design',
 };
 const scene = scenes[data.path] || 'website';
 const scopeScenes = [scene, 'plan', 'design', 'builder', 'automation', 'launch'];
@@ -111,7 +111,7 @@ type Topic = keyof typeof topic;
 const topicMap: Record<string, Topic[]> = {
   'business-website-development': ['seo', 'answers', 'schema', 'speed'],
   'platforms/wordpress': ['seo', 'schema', 'speed'],
-  'shopify-development': ['schema', 'speed', 'seo'],
+  'platforms/shopify': ['schema', 'speed', 'seo'],
   'platforms/wix': ['seo', 'schema', 'speed'],
   'wix-to-wordpress-migration': ['seo', 'migration', 'schema'],
   'woocommerce-shopify-migration': ['seo', 'migration', 'schema'],
@@ -123,9 +123,9 @@ const topicMap: Record<string, Topic[]> = {
   'website-migration': ['seo', 'schema', 'speed'],
   'lead-generation-systems': ['answers', 'landing', 'seo'],
   'platforms/wordpress/woocommerce': ['schema', 'speed', 'seo'],
-  'squarespace-development': ['seo', 'answers', 'schema'],
-  'framer-development': ['seo', 'schema', 'speed'],
-  'figma-website-design': ['seo', 'answers'],
+  'platforms/squarespace': ['seo', 'answers', 'schema'],
+  'platforms/framer': ['seo', 'schema', 'speed'],
+  'platforms/figma': ['seo', 'answers'],
   'seo-ready-websites': ['answers', 'schema', 'speed', 'redesign'],
   'answer-ready-content': ['schema', 'seo', 'landing'],
   'structured-data': ['seo', 'answers', 'migration'],

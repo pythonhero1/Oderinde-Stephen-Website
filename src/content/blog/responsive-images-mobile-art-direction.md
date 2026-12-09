@@ -66,6 +66,6 @@ For a slow above-the-fold image, [measure LCP discovery and render delay](/why-h
 
 ## Scope your responsive image templates
 
-Send the wide and narrow layouts plus the subject that must remain visible in both. For the implementation scope, see [responsive website design](/figma-website-design/).
+Send the wide and narrow layouts plus the subject that must remain visible in both. For the implementation scope, see [responsive website design](/platforms/figma/).
 
 [Request a development proposal](/proposal/)

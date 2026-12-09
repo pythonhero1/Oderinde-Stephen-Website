@@ -3,9 +3,21 @@ import type { Hub, HubChild } from './types';
 import { wix } from './wix';
 import { wordpress } from './wordpress';
 import { automation } from './automation';
+import { shopify } from './shopify';
+import { squarespace } from './squarespace';
+import { framer } from './framer';
+import { figma } from './figma';
 
 export type { Hub, HubChild } from './types';
-export const hubs: readonly Hub[] = [wix, wordpress, automation];
+export const hubs: readonly Hub[] = [
+  wordpress,
+  shopify,
+  wix,
+  squarespace,
+  framer,
+  figma,
+  automation,
+];
 
 const clean = (path: string) => path.replace(/^\/+|\/+$/g, '');
 

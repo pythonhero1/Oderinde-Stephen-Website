@@ -53,6 +53,6 @@ Once an image is cleared, [plan its mobile crop and responsive sizes](/responsiv
 
 ## Plan the images your site needs
 
-Send the pages and customer questions the images must answer. I can include an asset and crop brief in the design scope. For the implementation scope, see [website design and asset planning](/figma-website-design/).
+Send the pages and customer questions the images must answer. I can include an asset and crop brief in the design scope. For the implementation scope, see [website design and asset planning](/platforms/figma/).
 
 [Request a website proposal](/proposal/)

@@ -30,4 +30,4 @@ Use a filter when a meaningful share of users can choose it and the data is depe
 
 ## Need help applying this to your website?
 
-See the [related website service](/figma-website-design/) or [request a proposal](/proposal/).
+See the [related website service](/platforms/figma/) or [request a proposal](/proposal/).
