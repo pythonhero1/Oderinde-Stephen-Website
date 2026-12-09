@@ -22,7 +22,7 @@ const n = [...nodes, '', '', '', ''].slice(0, 4);
 const kinds: Record<string, string> = {
   'business-website-development': 'enquiry',
   'platforms/wordpress': 'editor',
-  'shopify-development': 'checkout',
+  'platforms/shopify': 'checkout',
   'platforms/wix': 'canvas',
   'wix-to-wordpress-migration': 'move',
   'woocommerce-shopify-migration': 'transfer',
@@ -44,9 +44,9 @@ const kinds: Record<string, string> = {
   'workflow-automation': 'automation',
   'analytics-dashboards': 'dashboard',
   'platforms/wordpress/woocommerce': 'catalogue',
-  'squarespace-development': 'template',
-  'framer-development': 'motion',
-  'figma-website-design': 'figma',
+  'platforms/squarespace': 'template',
+  'platforms/framer': 'motion',
+  'platforms/figma': 'figma',
 };
 const kind = kindProp ?? kinds[path] ?? 'enquiry';
 const labels: Record<string, string> = {

@@ -66,6 +66,6 @@ Use [a task-based design review](/collect-actionable-website-design-feedback/) t
 
 ## Scope a motion component with a static alternative
 
-Send one animation, what it communicates and the interaction that must still work with motion reduced. For the implementation scope, see [motion-led website development](/framer-development/).
+Send one animation, what it communicates and the interaction that must still work with motion reduced. For the implementation scope, see [motion-led website development](/platforms/framer/).
 
 [Request a development proposal](/proposal/)

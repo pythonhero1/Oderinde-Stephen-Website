@@ -415,8 +415,8 @@ export const servicePages: Record<string, ServicePageData> = {
       'Send your current website, target pages and business goals. I will help you identify the most useful next step, whether that is a focused redesign, a complete build or a technical improvement plan.',
   },
 
-  'shopify-development': {
-    path: 'shopify-development',
+  'platforms/shopify': {
+    path: 'platforms/shopify',
     serviceType: 'Shopify store design, development and redesign',
     eyebrow: 'SHOPIFY DESIGN & DEVELOPMENT',
     heroTitle: 'Shopify Stores Designed to',
@@ -1240,9 +1240,9 @@ export const servicePageLinks: ServiceLink[] = [
     group: 'platforms',
   },
   {
-    href: '/shopify-development/',
+    href: '/platforms/shopify/',
     label: 'Shopify design & development',
-    description: 'Store builds, theme improvements and conversion-led UX.',
+    description: 'Themes, B2B, subscriptions, Markets and more.',
     group: 'platforms',
   },
   {

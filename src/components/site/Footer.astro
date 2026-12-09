@@ -6,23 +6,23 @@ import {
   websiteLinks,
   systemLinks,
   platformLinks,
+  specialistLinks,
   searchLinks,
   workLinks,
   aboutLinks,
   insightLinks,
   policyLinks,
 } from '../../data/navigation';
-import { platformGuideLinks } from '../../data/platforms';
 import { locationLinks } from '../../data/locations';
 
 const groups = [
   { title: 'Website services', links: [...websiteLinks, ...searchLinks] },
   { title: 'Business systems', links: systemLinks },
-  { title: 'Platforms', links: platformLinks },
   {
-    title: 'Platform guides',
-    links: [{ label: 'All platform guides', href: '/platforms/' }, ...platformGuideLinks],
+    title: 'Platforms',
+    links: [{ label: 'All platforms', href: '/platforms/' }, ...platformLinks],
   },
+  { title: 'Specialist pages', links: specialistLinks },
   {
     title: 'Work & proof',
     links: [...workLinks, ...aboutLinks],

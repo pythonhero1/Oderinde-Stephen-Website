@@ -55,6 +55,6 @@ For buyers needing custom quantities or engineering review, [offer an RFQ route]
 
 ## Scope a B2B ordering pilot
 
-Send an anonymised price list, a pack-size example and the rules for one trade account. For the implementation scope, see [Shopify store development](/shopify-development/).
+Send an anonymised price list, a pack-size example and the rules for one trade account. For the implementation scope, see [Shopify store development](/platforms/shopify/).
 
 [Request an implementation proposal](/proposal/)

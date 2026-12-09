@@ -21,7 +21,35 @@ export const websiteLinks: NavLink[] = [
   },
 ];
 export const systemLinks = inGroup('systems');
-export const platformLinks = inGroup('platforms');
+// Platform hubs in a fixed order, WooCommerce beside WordPress.
+const platformOrder = [
+  '/platforms/wordpress/',
+  '/platforms/wordpress/woocommerce/',
+  '/platforms/shopify/',
+  '/platforms/wix/',
+  '/platforms/squarespace/',
+  '/platforms/framer/',
+  '/platforms/figma/',
+];
+const platformRank = (href: string) =>
+  platformOrder.includes(href) ? platformOrder.indexOf(href) : platformOrder.length;
+export const platformLinks = inGroup('platforms').sort(
+  (a, b) => platformRank(a.href) - platformRank(b.href),
+);
+/** Specialist pages people search for by name, shown as chips under the Solutions menu. */
+export const specialistLinks: NavLink[] = [
+  { label: 'Elementor', href: '/platforms/wordpress/elementor/' },
+  { label: 'Divi', href: '/platforms/wordpress/divi/' },
+  { label: 'Bricks', href: '/platforms/wordpress/bricks/' },
+  { label: 'WooCommerce', href: '/platforms/wordpress/woocommerce/' },
+  { label: 'Wix Studio', href: '/platforms/wix/wix-studio/' },
+  { label: 'Shopify B2B', href: '/platforms/shopify/b2b-wholesale/' },
+  { label: 'Headless Shopify', href: '/platforms/shopify/headless/' },
+  { label: 'Figma to Framer', href: '/platforms/framer/figma-to-framer/' },
+  { label: 'n8n', href: '/workflow-automation/n8n/' },
+  { label: 'Make.com', href: '/workflow-automation/make/' },
+  { label: 'Zapier', href: '/workflow-automation/zapier/' },
+];
 export const platformGuideColumns = Object.entries(platformGroups).map(([group, title]) => ({
   title,
   links: platformGuideLinks
@@ -94,9 +122,9 @@ export const mainMenu: MenuItem[] = [
       { title: 'Search & AI readiness', links: searchLinks },
     ],
     chips: {
-      title: 'Platform guides',
+      title: 'Popular specialist pages',
       href: '/platforms/',
-      links: platformGuideLinks.map(({ label, href }) => ({ label, href })),
+      links: specialistLinks,
     },
     feature: {
       title: 'Websites, stores & systems',

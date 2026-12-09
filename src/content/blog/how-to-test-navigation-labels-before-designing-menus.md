@@ -25,4 +25,4 @@ Once labels and grouping support the most important tasks, test the visible mobi
 
 ## Need help applying this to your website?
 
-See the [related website service](/figma-website-design/) or [request a proposal](/proposal/).
+See the [related website service](/platforms/figma/) or [request a proposal](/proposal/).

@@ -218,7 +218,7 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'Shopify store setup',
         text: 'Theme setup, product structure, collections and checkout configured for your products.',
-        href: '/shopify-development/',
+        href: '/platforms/shopify/',
         link: 'Shopify development',
       },
       {
@@ -249,7 +249,7 @@ export const platformGuides: PlatformGuide[] = [
         'Yes. It is a common choice for small stores because it is quick to launch and easy to manage.',
       ],
     ],
-    service: { href: '/shopify-development/', label: 'Explore Shopify development' },
+    service: { href: '/platforms/shopify/', label: 'Explore Shopify development' },
   },
   {
     slug: 'wix',
@@ -420,7 +420,7 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'Squarespace websites',
         text: 'Custom Squarespace sites with clear structure and enquiry paths.',
-        href: '/squarespace-development/',
+        href: '/platforms/squarespace/',
         link: 'Squarespace development',
       },
       {
@@ -445,7 +445,7 @@ export const platformGuides: PlatformGuide[] = [
         'Some customisation is possible with code blocks, but options are more limited than open platforms.',
       ],
     ],
-    service: { href: '/squarespace-development/', label: 'Explore Squarespace development' },
+    service: { href: '/platforms/squarespace/', label: 'Explore Squarespace development' },
   },
   {
     slug: 'framer',
@@ -482,7 +482,7 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'Framer websites',
         text: 'Modern, animated Framer sites with editable content.',
-        href: '/framer-development/',
+        href: '/platforms/framer/',
         link: 'Framer development',
       },
       {
@@ -507,7 +507,7 @@ export const platformGuides: PlatformGuide[] = [
         'Yes. Text, images and CMS content can be edited after launch.',
       ],
     ],
-    service: { href: '/framer-development/', label: 'Explore Framer development' },
+    service: { href: '/platforms/framer/', label: 'Explore Framer development' },
   },
   {
     slug: 'elementor',
@@ -675,7 +675,7 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'Figma website design',
         text: 'Full website designs you can review and approve before building.',
-        href: '/figma-website-design/',
+        href: '/platforms/figma/',
         link: 'Figma website design',
       },
       {
@@ -712,7 +712,7 @@ export const platformGuides: PlatformGuide[] = [
         'Yes. A Figma design can be built in WordPress, Shopify, Wix Studio, Framer and others.',
       ],
     ],
-    service: { href: '/figma-website-design/', label: 'Explore Figma website design' },
+    service: { href: '/platforms/figma/', label: 'Explore Figma website design' },
   },
   {
     slug: 'n8n',

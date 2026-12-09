@@ -1,0 +1,119 @@
+/* /platforms/ directory: platform hub cards with quick links (Platforms.astro). */
+.pd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.pd-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(24px, 2.6vw, 32px);
+  border-radius: calc(var(--pm-r) + 2px);
+}
+.pd-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.pd-logo {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgb(37 86 204 / 12%);
+  border-radius: 16px;
+  background: #f4f7ff;
+}
+.pd-logo img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.pd-card h3 {
+  margin: 0;
+  font-size: clamp(1.3rem, 1.6vw, 1.5rem);
+  line-height: 1.2;
+}
+.pd-card h3 a {
+  color: var(--pm-ink);
+  text-decoration: none;
+}
+.pd-card h3 a:hover {
+  color: #2556cc;
+}
+.pd-card p {
+  margin: 0;
+  color: var(--pm-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.pd-card .pd-kind {
+  color: #2556cc;
+  font-size: 13px;
+  font-weight: 650;
+}
+.pd-card .pd-label {
+  margin-top: 8px;
+  color: var(--pm-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pd-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pd-links a {
+  display: inline-block;
+  padding: 7px 13px;
+  border: 1px solid rgb(37 86 204 / 16%);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--pm-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 0.3s,
+    color 0.3s,
+    background 0.3s;
+}
+.pd-links a:hover,
+.pd-links a:focus-visible {
+  border-color: #2556cc;
+  background: #f4f7ff;
+  color: #2556cc;
+}
+.pd-card .pd-more {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.wx-guides.is-row.pd-compare {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+@media (max-width: 1020px) {
+  .wx-guides.is-row.pd-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .pd-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .wx-guides.is-row.pd-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

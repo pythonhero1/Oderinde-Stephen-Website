@@ -306,15 +306,176 @@
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
-    "path": "shopify-development",
+    "path": "platforms/shopify",
     "title": "Shopify Store Design & Development Services",
-    "description": "Shopify store design, theme customisation and conversion-focused redesign. Improve product discovery, mobile shopping and the route from landing page to checkout.",
+    "description": "Shopify store design and development: theme customisation, custom themes, headless, apps and checkout, plus B2B, subscriptions, POS and migrations.",
     "type": "service",
-    "updated": "2026-11-26",
+    "updated": "2026-12-10",
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoDescription": "Shopify store design and development: setup, theme customisation, product structure, apps and checkout, built so customers find and buy easily. From £250."
+    "seoDescription": "Shopify design and development: themes, custom builds, headless and checkout, plus B2B wholesale, subscriptions, Markets, migrations, SEO and speed.",
+    "seoTitle": "Shopify Store Design & Development Services | Oderinde Stephen"
+  },
+  {
+    "path": "platforms/shopify/theme-customisation",
+    "title": "Shopify Theme Customisation",
+    "description": "Make a Shopify theme fit your brand and products: sections and blocks your team can edit, product pages that answer buyers’ questions and careful code changes where the editor stops.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/custom-theme-development",
+    "title": "Custom Shopify Theme Development",
+    "description": "Turn your store design into a custom Shopify theme: built in Liquid, with sections and blocks your team can rearrange and code kept lean and under version control.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/headless",
+    "title": "Headless Shopify Development",
+    "description": "Build a custom frontend on top of Shopify: full control of design and content, with Shopify still running products, orders and checkout. Planned only when a theme cannot do the job.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/custom-app-development",
+    "title": "Shopify App & Integration Development",
+    "description": "Connect Shopify to the rest of your business: custom apps, Shopify Functions and integrations with stock, ERP or CRM systems, built when no ready-made app fits.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/checkout-customisation",
+    "title": "Shopify Checkout Customisation",
+    "description": "Customise your Shopify checkout within what your plan allows: branding, extra fields, trust messages and custom rules, built with Shopify’s upgrade-safe checkout extensibility.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/store-setup",
+    "title": "Shopify Store Setup & Design",
+    "description": "Launch a Shopify store that is ready to sell: products and collections organised, a theme designed for your brand and payments, shipping and tax set up correctly.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/store-redesign",
+    "title": "Shopify Store Redesign",
+    "description": "Redesign your Shopify store around how customers buy: clearer navigation, collections and product pages, with products, URLs and search visibility kept intact.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/speed-optimisation",
+    "title": "Shopify Speed Optimisation",
+    "description": "Make your Shopify store faster on phones: measure what slows it down, remove unused apps and scripts, optimise images and clean the theme, with results compared before and after.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/seo",
+    "title": "Shopify SEO Services",
+    "description": "Help customers find your products in search and AI answers: collection structure, product content, structured data and technical fixes, built on Shopify’s own SEO settings.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/migration",
+    "title": "Migrate to Shopify",
+    "description": "Move your store to Shopify without losing customers or search traffic: products and customers imported, every old URL redirected and the domain switched only when the new store is ready.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/international",
+    "title": "Shopify Markets & International Stores",
+    "description": "Sell abroad from one Shopify store: markets for each country or region, local languages and currencies, translated content and clear duties and delivery information.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/maintenance",
+    "title": "Shopify Store Maintenance & Support",
+    "description": "Keep your Shopify store running smoothly: theme and app checks, small changes, speed and broken-link checks each month, and a developer when something needs fixing.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/b2b-wholesale",
+    "title": "Shopify B2B & Wholesale Store Development",
+    "description": "Let trade buyers order on their own: company accounts, wholesale catalogues and pricing, quantity rules and payment terms, set up in Shopify B2B beside your retail store.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/subscription-store",
+    "title": "Shopify Subscription Store Development",
+    "description": "Sell products on repeat: subscribe-and-save options on product pages, flexible frequencies and a customer portal where subscribers can skip, pause or change their plan.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/pos-retail",
+    "title": "Shopify POS & Retail Store Setup",
+    "description": "Run your shop and website as one: one catalogue, stock shared between locations, Shopify POS for in-person sales and pickup options for online orders.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/shopify/digital-products",
+    "title": "Shopify Digital Products & Services Store",
+    "description": "Sell downloads and services on Shopify: products without shipping, files or access delivered automatically after purchase and pages that explain exactly what buyers get.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
     "path": "platforms/wix",
@@ -934,40 +1095,340 @@
     "seoDescription": "WooCommerce store development on WordPress: flexible products, payments, shipping and tax rules, a fast theme and essential extensions, with full ownership. From £300."
   },
   {
-    "path": "squarespace-development",
+    "path": "platforms/squarespace",
     "title": "Squarespace development",
-    "description": "Elegant, managed websites that are simple to edit. Explore what is included, how it works and how to start.",
+    "description": "Squarespace website design: Fluid Engine layouts, 7.0 to 7.1 upgrades, custom code, and stores, bookings, member sites, restaurants and portfolios.",
     "type": "service",
-    "updated": "2026-12-03",
+    "updated": "2026-12-10",
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Squarespace Website Design & Development | Oderinde Stephen",
-    "seoDescription": "Squarespace website design and development: custom styling, planned pages, SEO settings, forms or a simple store, and training to manage it yourself. From £400."
+    "seoDescription": "Squarespace website design and development: Fluid Engine, 7.1 upgrades, stores, Acuity bookings, member sites, restaurants, portfolios, SEO and care."
   },
   {
-    "path": "framer-development",
-    "title": "Framer development",
-    "description": "Modern motion-led websites for brands and launches. Explore what is included, how it works and how to start.",
+    "path": "platforms/squarespace/fluid-engine",
+    "title": "Squarespace Fluid Engine Design",
+    "description": "Design Squarespace pages with Fluid Engine: grid-based layouts, separate mobile layouts that are checked properly and site styles that keep every page consistent.",
     "type": "service",
-    "updated": "2026-12-03",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/version-upgrade",
+    "title": "Squarespace 7.0 to 7.1 Upgrade",
+    "description": "Move an older Squarespace 7.0 site to version 7.1: content carried over, the design rebuilt in Fluid Engine, URLs kept and the domain switched only when the new site is ready.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/custom-code",
+    "title": "Squarespace Custom Code & CSS",
+    "description": "Go beyond the Squarespace editor with small, documented code changes: custom CSS for design details, embeds and scripts, tested so they do not break when Squarespace updates.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/website-design",
+    "title": "Squarespace Website Design",
+    "description": "Get a Squarespace website designed around your visitors: a clear page plan, a design that goes beyond the template and a site you can keep editing yourself.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/website-redesign",
+    "title": "Squarespace Website Redesign",
+    "description": "Redesign your Squarespace site without starting over: clearer structure and pages, fixed mobile layouts and URLs kept so search visibility is protected.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/seo",
+    "title": "Squarespace SEO Services",
+    "description": "Help customers find your Squarespace site: built-in SEO settings done properly, clear page structure, content that answers questions and tracking in Search Console.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/migration",
+    "title": "Squarespace Migration",
+    "description": "Move to or from Squarespace safely: content moved, the design rebuilt, every old URL redirected and the domain switched only when the new site is ready.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/maintenance",
+    "title": "Squarespace Website Maintenance",
+    "description": "Keep your Squarespace site current: content updates, form and link checks, mobile layout reviews and small improvements each month.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/online-store",
+    "title": "Squarespace Online Store Development",
+    "description": "Sell from your Squarespace website: a small, well-presented catalogue beside your content, with a simple checkout and orders you manage yourself.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/booking-website",
+    "title": "Squarespace Booking Website Development",
+    "description": "Let clients book online from your Squarespace site: services, availability, payments and reminders set up in Acuity Scheduling and placed on clear service pages.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/member-site",
+    "title": "Squarespace Member Site & Course Development",
+    "description": "Share paid or private content from Squarespace: member pages, courses and videos behind a sign-up, with free, one-off or recurring plans.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/restaurant-website",
+    "title": "Squarespace Restaurant Website Design",
+    "description": "Give diners what they need on their phones: readable menus, hours and location up front and a booking button that connects to your reservation system.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/squarespace/portfolio-website",
+    "title": "Squarespace Portfolio Website Design",
+    "description": "Show your work at its best: project pages with context, fast galleries and a clear way for the right clients to get in touch.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer",
+    "title": "Framer development",
+    "description": "Framer website design and development: Figma to Framer, CMS, localization, animations, migrations, SEO, and SaaS, portfolio and landing pages.",
+    "type": "service",
+    "updated": "2026-12-10",
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Framer Website Design & Development | Oderinde Stephen",
-    "seoDescription": "Framer website design and development: motion-led marketing sites with reusable components, responsive breakpoints, CMS collections and SEO settings. From £500."
+    "seoDescription": "Framer website design and development: Figma to Framer, CMS, localization, animations, migration from WordPress or Webflow, SEO and landing pages."
   },
   {
-    "path": "figma-website-design",
-    "title": "Figma website design",
-    "description": "Website and landing page designs planned in Figma, ready to build. Explore what is included, how it works and how to start.",
+    "path": "platforms/framer/website-design",
+    "title": "Framer Website Design & Development",
+    "description": "Get a design-led website built in Framer: designed and built on one canvas, responsive on every screen and easy for your team to update without a developer.",
     "type": "service",
-    "updated": "2026-12-04",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer/figma-to-framer",
+    "title": "Figma to Framer Development",
+    "description": "Turn your Figma design into a live Framer site: layouts imported, rebuilt as responsive components, given interactions and published without a separate development step.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer/cms-website",
+    "title": "Framer CMS Website Development",
+    "description": "Publish repeated content without designing every page: CMS collections for blogs, case studies or jobs, one template for every detail page and SEO filled from your content.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer/multilingual-website",
+    "title": "Framer Multilingual Website & Localization",
+    "description": "Publish your Framer site in more than one language: locales added to one site, pages and CMS content translated and reviewed, and visitors routed to the right language.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer/animations",
+    "title": "Framer Animations & Interactions",
+    "description": "Add motion that guides visitors: scroll and hover effects, transitions and animated components, built on the canvas and checked for speed and reduced-motion settings.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer/website-redesign",
+    "title": "Framer Website Redesign",
+    "description": "Redesign your Framer site without starting over: cleaner components, clearer pages and calls to action, and redirects where URLs change.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer/seo",
+    "title": "Framer SEO Services",
+    "description": "Help customers find your Framer site: page and CMS SEO settings, correct headings and alt text, content that answers questions and tracking in Search Console.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer/migration",
+    "title": "Migrate to Framer",
+    "description": "Move your site to Framer without losing search traffic: pages rebuilt, posts imported into the CMS, every old URL redirected and the domain switched when ready.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer/saas-website",
+    "title": "Framer SaaS & Startup Website Design",
+    "description": "Launch a product website your marketing team owns: clear product pages, pricing and comparisons, and a CMS for the blog and changelog, updated without developers.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer/portfolio-website",
+    "title": "Framer Portfolio Website Design",
+    "description": "Show your work as stories: CMS case studies, considered motion and a clear enquiry path, easy to update with every new project.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/framer/landing-page",
+    "title": "Framer Landing Page Design",
+    "description": "Launch campaign pages quickly: one clear goal, built from components, with forms and analytics connected and optional A/B testing.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/figma",
+    "title": "Figma website design",
+    "description": "Figma website design: design systems, prototypes and Figma Sites, and Figma designs built in WordPress, Shopify, Wix Studio or Framer.",
+    "type": "service",
+    "updated": "2026-12-10",
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Figma Website Design Services | Oderinde Stephen",
-    "seoDescription": "Figma website design: layouts for every screen, a design system and a clickable prototype, approved before build and ready for any developer or platform. From £300."
+    "seoTitle": "Figma Website Design & Development | Oderinde Stephen",
+    "seoDescription": "Figma website design: design systems, clickable prototypes, Figma Sites, and approved Figma designs built in WordPress, Shopify, Wix Studio or Framer."
+  },
+  {
+    "path": "platforms/figma/design-system",
+    "title": "Figma Design System Development",
+    "description": "Build a Figma design system your team can rely on: variables for colour, type and spacing, components with every state and a shared library developers build from.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/figma/prototyping",
+    "title": "Figma Prototyping & UX Design",
+    "description": "Test your website before it is built: key journeys designed as clickable Figma prototypes, tried with real people and improved before any code is written.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/figma/figma-sites",
+    "title": "Figma Sites Website Development",
+    "description": "Publish a simple website straight from Figma: designed with responsive breakpoints, published with Figma Sites and connected to your domain, after checking it fits your needs.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/figma/figma-to-wordpress",
+    "title": "Figma to WordPress Development",
+    "description": "Turn your Figma design into a WordPress website: built faithfully from the file, responsive on every screen and editable by your team in WordPress.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/figma/figma-to-shopify",
+    "title": "Figma to Shopify Development",
+    "description": "Turn your Figma design into a Shopify website: built faithfully from the file, responsive on every screen and editable by your team in Shopify.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/figma/figma-to-wix-studio",
+    "title": "Figma to Wix Studio Development",
+    "description": "Turn your Figma design into a Wix Studio website: built faithfully from the file, responsive on every screen and editable by your team in Wix Studio.",
+    "type": "service",
+    "updated": "2026-12-10",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
     "path": "services",
@@ -1108,50 +1569,6 @@
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Website Platform Guides: WordPress, Shopify, Wix & More",
     "seoDescription": "Plain-language guides to WordPress, WooCommerce, Shopify, Wix, Squarespace, Framer, Elementor, Divi, Figma and n8n, and how Stephen can help on each."
-  },
-  {
-    "path": "platforms/shopify",
-    "title": "Shopify Guide: What It Is, Who It Suits & How I Can Help",
-    "description": "Learn what Shopify is, who it suits, what to consider and how Stephen can help you plan, build or improve a Shopify project.",
-    "type": "page",
-    "updated": "2026-12-04",
-    "component": "PlatformGuide",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "What Is Shopify? A Guide for Businesses | Oderinde Stephen"
-  },
-  {
-    "path": "platforms/squarespace",
-    "title": "Squarespace Guide: What It Is, Who It Suits & How I Can Help",
-    "description": "Learn what Squarespace is, who it suits, what to consider and how Stephen can help you plan, build or improve a Squarespace project.",
-    "type": "page",
-    "updated": "2026-12-04",
-    "component": "PlatformGuide",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "What Is Squarespace? A Guide for Businesses | Oderinde Stephen"
-  },
-  {
-    "path": "platforms/framer",
-    "title": "Framer Guide: What It Is, Who It Suits & How I Can Help",
-    "description": "Learn what Framer is, who it suits, what to consider and how Stephen can help you plan, build or improve a Framer project.",
-    "type": "page",
-    "updated": "2026-12-04",
-    "component": "PlatformGuide",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "What Is Framer? A Guide for Businesses | Oderinde Stephen"
-  },
-  {
-    "path": "platforms/figma",
-    "title": "Figma Guide: What It Is, Who It Suits & How I Can Help",
-    "description": "Learn what Figma is, who it suits, what to consider and how Stephen can help you plan, build or improve a Figma project.",
-    "type": "page",
-    "updated": "2026-12-04",
-    "component": "PlatformGuide",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "What Is Figma? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "proposal",

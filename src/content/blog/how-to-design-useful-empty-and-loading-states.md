@@ -30,4 +30,4 @@ Force each condition on a test build and ask someone what happened and what they
 
 ## Need help applying this to your website?
 
-See the [related website service](/figma-website-design/) or [request a proposal](/proposal/).
+See the [related website service](/platforms/figma/) or [request a proposal](/proposal/).

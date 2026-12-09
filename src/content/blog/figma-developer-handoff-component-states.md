@@ -51,6 +51,6 @@ For animated components, [include the reduced-motion state](/accessible-motion-d
 
 ## Scope a design-to-development handoff
 
-Send a component that repeatedly breaks with real content and the screens where it appears. For the implementation scope, see [Figma website design and handoff](/figma-website-design/).
+Send a component that repeatedly breaks with real content and the screens where it appears. For the implementation scope, see [Figma website design and handoff](/platforms/figma/).
 
 [Discuss a project with me](/proposal/)
