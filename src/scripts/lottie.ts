@@ -10,8 +10,11 @@ try {
   paused ||= localStorage.getItem('site-motion') === 'off';
 } catch {}
 
+// Only real paths are fetched: the menu's feature cards use bare data-art names ("grid") as a
+// style hook.
 const source = (box: HTMLElement) =>
-  box.dataset.art || (box.dataset.lottie ? `/art/obj-${box.dataset.lottie}.svg` : '');
+  (box.dataset.art?.startsWith('/') ? box.dataset.art : '') ||
+  (box.dataset.lottie ? `/art/obj-${box.dataset.lottie}.svg` : '');
 
 async function load(box: HTMLElement) {
   if (box.querySelector('svg')) return;

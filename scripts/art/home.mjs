@@ -37,6 +37,7 @@ import {
   toggle,
   url,
 } from './lib.mjs';
+import { arcPath, graticule, landDots, projector } from './globe.mjs';
 
 const pane = (x, y, w, h, title, body = '', { paint = 'f', d = 4, shadow = 's2' } = {}) =>
   slab(x, y, w, h, 12, { paint, d, shadow }) +
@@ -851,24 +852,93 @@ export const audience = {
     ),
 };
 
-// A globe with real-looking land, turning slowly, with pinned places and links between them.
-const land = [
-  'M30 96c14-14 44-18 62-8 10 6 6 18 18 22 12 4 16 16 8 26-8 10-22 8-28 18-6 10 2 22-6 30-10 8-24-2-28-14-4-12-14-16-20-28-6-14-18-32-6-46z',
-  'M92 176c12-4 24 4 28 16 6 16-2 30 2 46 4 14-4 28-14 30-10 2-12-12-14-24-2-14-12-24-12-38 0-12 0-26 10-30z',
-  'M170 92c12-10 30-10 44-4 8 4 6 14 14 16 10 2 12 12 6 20-6 8-18 4-26 10-8 6-4 18-12 22-10 4-18-6-22-16-4-10-14-14-14-26 0-8 4-16 10-22z',
-  'M190 152c14-6 30 0 36 14 6 14 2 28 8 42 4 12-4 26-16 26-14 0-16-16-22-28-6-12-16-20-16-34 0-8 4-16 10-20z',
-  'M238 86c20-12 52-14 76-6 18 6 34 2 46 14 10 10 2 24-10 28-14 4-22 16-36 18-14 2-22-8-36-6-12 2-22 14-34 8-12-6-8-22-14-32-4-10 0-20 8-24z',
-  'M300 196c12-4 28-2 36 8 6 10-2 20 4 30 4 8-4 16-14 14-12-2-20-10-28-18-8-8-12-28 2-34z',
+// A globe drawn from real coastlines, centred on Europe. London is home; arcs fly to countries
+// the owner has confirmed client work in (December 2026). Add a country only when the owner
+// confirms it. The parts marked data-gl are redrawn each frame by WorldReach.astro so the globe
+// turns like the Earth, with each flag appearing as its country comes round; this drawing is the
+// still frame shown first and whenever motion is off.
+const view = projector({ cx: 200, cy: 200, r: 140, lon0: 6, lat0: 34 });
+const home = [-0.13, 51.51];
+export const clientPlaces = [
+  ['de', 11.6, 48.6],
+  ['se', 16, 62.5],
+  ['us', -98, 39],
+  ['ca', -106, 57],
+  ['au', 134, -25],
 ];
+const star = (x, y, r, points = 5) =>
+  `<path d="${Array.from({ length: points * 2 }, (_, i) => {
+    const a = (Math.PI * i) / points - Math.PI / 2;
+    const k = i % 2 ? r * 0.45 : r;
+    return `${i ? 'L' : 'M'}${(x + k * Math.cos(a)).toFixed(2)} ${(y + k * Math.sin(a)).toFixed(2)}`;
+  }).join('')}Z" fill="#fff"/>`;
+const unionJack =
+  '<rect x="-9" y="-9" width="18" height="18" fill="#012169"/>' +
+  '<path d="M-9-9L9 9M9-9L-9 9" stroke="#fff" stroke-width="3.6"/>' +
+  '<path d="M-9-9L9 9M9-9L-9 9" stroke="#c8102e" stroke-width="1.2"/>' +
+  '<path d="M0-9V9M-9 0H9" stroke="#fff" stroke-width="5"/>' +
+  '<path d="M0-9V9M-9 0H9" stroke="#c8102e" stroke-width="2.8"/>';
+// Simplified flags, drawn in an 18 × 18 box and shown inside a circle.
+const flags = {
+  gb: unionJack,
+  de:
+    '<rect x="-9" y="-9" width="18" height="6" fill="#000"/>' +
+    '<rect x="-9" y="-3" width="18" height="6" fill="#dd0000"/>' +
+    '<rect x="-9" y="3" width="18" height="6" fill="#ffce00"/>',
+  se:
+    '<rect x="-9" y="-9" width="18" height="18" fill="#006aa7"/>' +
+    '<rect x="-4.6" y="-9" width="3.2" height="18" fill="#fecc02"/>' +
+    '<rect x="-9" y="-1.6" width="18" height="3.2" fill="#fecc02"/>',
+  us:
+    '<rect x="-9" y="-9" width="18" height="18" fill="#fff"/>' +
+    Array.from(
+      { length: 7 },
+      (_, i) =>
+        `<rect x="-9" y="${(-9 + i * 2 * (18 / 13)).toFixed(2)}" width="18" height="${(18 / 13).toFixed(2)}" fill="#b22234"/>`,
+    ).join('') +
+    '<rect x="-9" y="-9" width="9.6" height="9.7" fill="#3c3b6e"/>' +
+    [-6.6, -4.2, -1.8]
+      .flatMap((x) =>
+        [-6.8, -4.4, -2].map((y) => `<circle cx="${x}" cy="${y}" r=".55" fill="#fff"/>`),
+      )
+      .join(''),
+  ca:
+    '<rect x="-9" y="-9" width="18" height="18" fill="#d52b1e"/>' +
+    '<rect x="-4.6" y="-9" width="9.2" height="18" fill="#fff"/>' +
+    '<path d="M0-4.6l.9 1.9 1.5-.6-.5 2.3 1.8-.7-.6 1.7.9.5-3 1 .3 1.5-1-.7V4.4h-.6V2.3l-1 .7.3-1.5-3-1 .9-.5-.6-1.7 1.8.7-.5-2.3 1.5.6z" fill="#d52b1e"/>',
+  au:
+    '<rect x="-9" y="-9" width="18" height="18" fill="#012169"/>' +
+    `<g transform="translate(-4.5 -4.5) scale(.5)">${unionJack}</g>` +
+    star(-4.5, 4.6, 1.8, 7) +
+    star(4.6, -5, 0.95, 7) +
+    star(2.2, -1.2, 0.95, 7) +
+    star(6.6, -0.4, 0.95, 7) +
+    star(4.6, 5.2, 0.95, 7) +
+    star(5.8, 2, 0.5),
+};
+const flagBadge = (code) =>
+  `<clipPath id="hgflag${code}"><circle r="9"/></clipPath>` +
+  circ(0, 0, 11, '#fff') +
+  `<g clip-path="url(#hgflag${code})">${flags[code]}</g>` +
+  circ(0, 0, 9, 'none', 'stroke="#0b1430" stroke-opacity=".12"');
+// Flags grow in as their country turns towards you and fade as it turns away.
+const placeAt = ({ x, y, face }, size) => {
+  const shown = Math.max(0, Math.min(1, (face - 0.05) * 6));
+  return `data-size="${size}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(size * (0.55 + 0.45 * shown)).toFixed(2)})" style="opacity:${shown.toFixed(2)}"`;
+};
 export const world = {
   globe: () => {
-    const strip = land.map((d) => `<path d="${d}" fill="url(#worldglobeld)"/>`).join('');
-    const pins = [
-      [148, 168, col.indigo],
-      [226, 150, col.mint],
-      [270, 232, col.violet],
-      [176, 250, col.amber],
-    ];
+    const [near, mid, far] = landDots(view, 1.75);
+    const arcs = clientPlaces.map(
+      ([, lon, lat], i) =>
+        `<path class="fw" data-gl="arc" data-to="${lon} ${lat}" d="${arcPath(view, home, [lon, lat])}" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round" style="animation-delay:-${(i * 0.3).toFixed(1)}s"/>`,
+    );
+    const flagPins = clientPlaces.map(
+      ([code, lon, lat]) =>
+        `<g data-gl="flag" data-at="${lon} ${lat}" ${placeAt(view(lon, lat), 0.72)}>${flagBadge(code)}</g>`,
+    );
+    const dotsOf = (d, width, opacity) =>
+      `<path data-gl="land" d="${d}" stroke="url(#hglobeld)" stroke-width="${width}" stroke-linecap="round" opacity="${opacity}"/>`;
     return svg(
       'globe',
       400,
@@ -879,45 +949,30 @@ export const world = {
           circ(200, 200, 176, 'none', 'stroke="#c9d5f3" stroke-dasharray="2 8" class="sp"'),
       ) +
         floor(200, 362, 120, 14) +
-        `<radialGradient id="worldglobeoc" cx=".36" cy=".3" r=".8"><stop stop-color="#7fa6ff"/><stop offset=".55" stop-color="#2f5bea"/><stop offset="1" stop-color="#14267a"/></radialGradient>` +
-        `<linearGradient id="worldglobeld" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8ff0c8"/><stop offset="1" stop-color="#26a96f"/></linearGradient>` +
-        `<radialGradient id="worldglobesh" cx=".7" cy=".72" r=".75"><stop offset=".45" stop-color="#050a1a" stop-opacity="0"/><stop offset="1" stop-color="#050a1a" stop-opacity=".55"/></radialGradient>` +
-        `<clipPath id="worldglobecl"><circle cx="200" cy="200" r="140"/></clipPath>` +
+        `<radialGradient id="hglobeoc" cx=".38" cy=".32" r=".78"><stop stop-color="#3d6cf2"/><stop offset=".6" stop-color="#1c3cae"/><stop offset="1" stop-color="#0d1c5c"/></radialGradient>` +
+        `<linearGradient id="hglobeld" x1="80" y1="60" x2="320" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#b8ffe0"/><stop offset=".55" stop-color="#5ee0a6"/><stop offset="1" stop-color="#2fb36f"/></linearGradient>` +
+        `<radialGradient id="hglobesh" cx=".68" cy=".7" r=".72"><stop offset=".5" stop-color="#050a1a" stop-opacity="0"/><stop offset="1" stop-color="#050a1a" stop-opacity=".5"/></radialGradient>` +
+        `<radialGradient id="hglobehi" cx=".32" cy=".26" r=".42"><stop stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
+        `<radialGradient id="hglobeat" cx=".5" cy=".5" r=".5"><stop offset=".86" stop-color="#8fb0ff" stop-opacity="0"/><stop offset=".93" stop-color="#8fb0ff" stop-opacity=".45"/><stop offset="1" stop-color="#8fb0ff" stop-opacity="0"/></radialGradient>` +
         g(
           'd2',
-          circ(200, 200, 150, '#8fb0ff', 'opacity=".25"') +
-            circ(200, 200, 140, 'url(#worldglobeoc)') +
-            `<g clip-path="url(#worldglobecl)">` +
-            `<g class="wl">${at(0, 0, strip)}${at(360, 0, strip)}</g>` +
-            [-80, -40, 0, 40, 80]
-              .map(
-                (dy) =>
-                  `<ellipse cx="200" cy="${200 + dy}" rx="${Math.sqrt(140 * 140 - dy * dy)}" ry="${Math.sqrt(140 * 140 - dy * dy) * 0.14}" stroke="#fff" stroke-opacity=".14"/>`,
-              )
-              .join('') +
-            [40, 90]
-              .map(
-                (rx) =>
-                  `<ellipse cx="200" cy="200" rx="${rx}" ry="140" stroke="#fff" stroke-opacity=".14"/>`,
-              )
-              .join('') +
-            circ(200, 200, 140, 'url(#worldglobesh)') +
-            `<ellipse cx="160" cy="124" rx="66" ry="34" fill="#fff" opacity=".2" transform="rotate(-28 160 124)"/>` +
-            '</g>' +
-            `<path class="fw" d="M148 168Q186 110 226 150" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>` +
-            `<path class="fw" d="M226 150Q280 180 270 232" stroke="#fff" stroke-width="2.2" stroke-linecap="round" style="animation-delay:-.4s"/>` +
-            `<path class="fw" d="M270 232Q220 280 176 250" stroke="#fff" stroke-width="2.2" stroke-linecap="round" style="animation-delay:-.8s"/>` +
-            pins
-              .map(
-                ([x, y, c], i) =>
-                  circ(x, y, 14, c, `class="rp" style="animation-delay:-${i * 0.6}s"`) +
-                  circ(x, y, 7, '#fff') +
-                  circ(x, y, 4.5, c),
-              )
-              .join(''),
+          circ(200, 200, 162, 'url(#hglobeat)') +
+            circ(200, 200, 140, 'url(#hglobeoc)') +
+            `<path data-gl="grid" d="${graticule(view)}" stroke="#fff" stroke-opacity=".1" stroke-width=".8"/>` +
+            dotsOf(far, 1.7, 0.5) +
+            dotsOf(mid, 2.2, 0.8) +
+            dotsOf(near, 2.6, 1) +
+            circ(200, 200, 140, 'url(#hglobesh)') +
+            circ(200, 200, 140, 'url(#hglobehi)') +
+            circ(200, 200, 140, 'none', 'stroke="#fff" stroke-opacity=".18"') +
+            arcs.join('') +
+            flagPins.join('') +
+            `<g data-gl="home" ${placeAt(view(...home), 0.85)}>` +
+            circ(0, 0, 14, col.amber, 'class="rp"') +
+            flagBadge('gb') +
+            '</g>',
           `filter="${url('sh')}"`,
-        ) +
-        `<style>.ax-globe .wl{animation:ax-wl 40s linear infinite}@keyframes ax-wl{to{transform:translateX(-360px)}}</style>`,
+        ),
     );
   },
 
