@@ -89,19 +89,29 @@
   {
     "path": "platforms/wix",
     "title": "Wix Website Development Services",
-    "description": "Explore Wix website design, development and redesign services. Compare Wix editors and find dedicated help with stores, bookings, events and more.",
+    "description": "Wix website design, development and redesign: compare Wix editors from Harmony to Wix Studio and get help with bookings, stores, events, restaurants, SEO and more.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Wix Website Development Services | Oderinde Stephen",
-    "seoDescription": "Explore Wix website design, development and redesign services. Compare Wix editors and find dedicated help with stores, bookings, events and more."
+    "seoDescription": "Wix website design, development and redesign: compare Wix editors from Harmony to Wix Studio and get help with bookings, stores, events, restaurants, SEO and more."
   },
   {
     "path": "platforms/wix/classic-editor",
     "title": "Wix Classic Editor Development",
     "description": "Build or improve a straightforward business website in the classic Wix Editor, with pages your team can update and a separate mobile layout review.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wix/harmony",
+    "title": "Wix Harmony Website Development",
+    "description": "Turn a Wix Harmony AI draft into a finished business website: clear structure, your real content and brand, and checks that the apps you need are available.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "WixService",
@@ -121,7 +131,17 @@
   {
     "path": "platforms/wix/studio-two",
     "title": "Wix Studio Two Development",
-    "description": "Plan and build in Wix Studio Two when your account has access and the project fits its AI-assisted editor, React components and TypeScript workspace.",
+    "description": "Plan and build in Wix Studio Two when your account has access and the project fits its AI-assisted editor and React code workspace.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wix/velo-development",
+    "title": "Wix Velo Development",
+    "description": "Add custom functionality to a Wix or Wix Studio site with Velo: dynamic interactions, data from Wix collections or external services, and backend logic your site can rely on.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "WixService",
@@ -159,6 +179,36 @@
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
+    "path": "platforms/wix/seo",
+    "title": "Wix SEO Services",
+    "description": "Improve how your Wix site appears in search: a clear page structure, accurate SEO settings, structured data and content that answers what your customers search for.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wix/multilingual-website",
+    "title": "Wix Multilingual Website Development",
+    "description": "Add languages to a Wix site with Wix Multilingual: reviewed translations, a clear language menu and SEO settings for each language your customers search in.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wix/website-maintenance",
+    "title": "Wix Website Maintenance",
+    "description": "Keep a Wix site accurate and working after launch, with regular checks of forms, bookings and checkout, content updates and fixes before small problems cost enquiries.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
     "path": "platforms/wix/booking-website",
     "title": "Wix Booking Website Development",
     "description": "Build a Wix booking website that explains your services and helps clients choose the right appointment, staff member or location.",
@@ -182,6 +232,26 @@
     "path": "platforms/wix/online-store",
     "title": "Wix Online Store Development",
     "description": "Build a Wix store with a clear catalogue, useful product information and a checkout that sets accurate delivery expectations.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wix/restaurant-website",
+    "title": "Wix Restaurant Website Development",
+    "description": "Build a Wix restaurant website with menus guests can read on a phone, online ordering for pickup or delivery, and table reservations that match how your kitchen runs.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "WixService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wix/blog-website",
+    "title": "Wix Blog Website Development",
+    "description": "Set up a Wix blog that helps people find your business: a clear topic structure, post layouts that are easy to read and SEO settings for every article.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "WixService",

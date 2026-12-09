@@ -18,7 +18,8 @@ import { formatPrice, priceFor } from '../../data/pricing';
 import serviceCss from '../../styles/sections/service.css?url';
 import RelatedGuides from '../../components/insights/RelatedGuides.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
-import { wixComparisons, wixHub, wixRelatedServices, wixServices } from '../../data/wix-services';
+import WixHub from '../../components/premium/WixHub.astro';
+import { wixRelatedServices, wixServiceHref, wixServices } from '../../data/wix-services';
 
 const slug = Astro.props.slug ?? Astro.url.pathname.replace(/^\/+|\/+$/g, '');
 const data = servicePages[slug];
@@ -141,8 +142,8 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
         <a class="rx-btn rx-btn-line" href="#wix-editors">
           Compare Wix editors
         </a>
-        <a class="rx-btn rx-btn-line" href="#wix-projects">
-          Explore Wix project services
+        <a class="rx-btn rx-btn-line" href="#wix-services">
+          Explore all Wix services
         </a>
       </nav>
     )}
@@ -155,102 +156,6 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
       />
     </div>
   </PageHero>
-
-  {wixGuide && (
-    <section class="rx-section" id="wix-services">
-      <div class="rx-wrap">
-        <div class="rx-card" aria-labelledby="wix-start-title">
-          <h2 id="wix-start-title">Where should I start with a Wix project?</h2>
-          <p>
-            If you already have a Wix site, identify what needs to improve before choosing a new
-            editor. For a new site, start with the main action visitors need to take, such as
-            booking an appointment, registering for an event or buying a product.
-          </p>
-          <ul class="rx-checks">
-            <li>
-              Existing site needs a refresh?
-              <a class="rx-inline-link" href={`${wixHub}website-redesign/`}>
-                Start with Wix website redesign.
-              </a>
-            </li>
-            <li>
-              Starting with a new layout or CMS?
-              <a class="rx-inline-link" href="/wix-classic-editor-vs-wix-studio/">
-                Compare Classic Editor and Wix Studio.
-              </a>
-            </li>
-            <li>
-              Need a separate frontend?
-              <a class="rx-inline-link" href="/wix-studio-vs-wix-headless/">
-                Compare Wix Studio and Wix Headless.
-              </a>
-            </li>
-            <li>
-              Know what customers need to do?
-              <a class="rx-inline-link" href="#wix-projects">
-                Browse bookings, events, online stores and memberships.
-              </a>
-            </li>
-          </ul>
-        </div>
-        {(
-          [
-            ['editors', 'Choose a Wix editor or development approach'],
-            ['projects', 'Wix services by project type'],
-          ] as const
-        ).map(([group, title]) => (
-          <section class="rx-section is-tight" id={`wix-${group}`}>
-            <SectionHead eyebrow="WIX SERVICES" align="left">
-              {title}
-            </SectionHead>
-            <ul class="rx-grid rx-cols-3">
-              {wixServices
-                .filter((item) => item.group === group)
-                .map((item) => (
-                  <li class="rx-card">
-                    <h3>
-                      <a class="rx-link" href={`${wixHub}${item.slug}/`}>
-                        {item.title}
-                      </a>
-                    </h3>
-                    <p>{item.intro}</p>
-                  </li>
-                ))}
-            </ul>
-          </section>
-        ))}
-        <div class="rx-card" id="wix-platform-guide">
-          <h2>About the Wix platform</h2>
-          {wixGuide.what.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-          <ul class="rx-checks">
-            {wixComparisons.map(([title, href]) => (
-              <li>
-                <a class="rx-link" href={href}>
-                  {title}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a class="rx-link" href="/wix-to-wordpress-migration/">
-                Wix to WordPress migration
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  )}
-  {wixImplementation && (
-    <div class="rx-wrap">
-      <p class="rx-card">
-        <a class="rx-link" href={`${wixHub}${wixImplementation.slug}/`}>
-          {wixImplementation.title}
-        </a>
-      </p>
-    </div>
-  )}
 
   <section class="rx-section is-tight sv-strip-wrap" aria-label="Service strengths">
     <div class="rx-wrap">
@@ -281,6 +186,12 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
             {topics.map(([label, href]) => (
               <a href={href}>{label}</a>
             ))}
+          </p>
+        )}
+        {wixImplementation && (
+          <p class="sv-topics">
+            <span>Building on Wix?</span>
+            <a href={wixServiceHref(wixImplementation.slug)}>{wixImplementation.title}</a>
           </p>
         )}
         <p class="sv-answer__by">
@@ -330,6 +241,8 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
       </aside>
     </div>
   </section>
+
+  {wixGuide && <WixHub about={wixGuide.what} />}
 
   <section class="rx-section rx-cloud" aria-labelledby="sv-signs-title">
     <div class="rx-wrap">

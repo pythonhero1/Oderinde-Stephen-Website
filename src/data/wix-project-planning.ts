@@ -293,6 +293,202 @@ export const wixProjectPlans: Record<WixServiceSlug, WixProjectPlan> = {
       'https://support.wix.com/en/article/cms-about-dynamic-pages',
     ],
   },
+  harmony: {
+    deliverables: [
+      [
+        'Editor and app fit check',
+        'Confirm Harmony access in your account and check each Wix app the business needs against the current list of supported apps. Record anything that would push the project to Wix Studio instead.',
+      ],
+      [
+        'Refined pages from the AI draft',
+        'Rework the generated structure into the pages your customers need, replace placeholder copy and images with your own, and give each page one clear next step.',
+      ],
+      [
+        'Editing walkthrough with Aria',
+        'Show how to change a section with Aria and with the manual controls, how to preview on mobile and what to check before publishing.',
+      ],
+    ],
+    example: [
+      'Turning a generated draft into a working local business site',
+      'A physiotherapist generates a site from a short description. Keep the useful structure, rewrite the service descriptions in plain language, add real photos and connect the booking button. Test the booking and contact routes on a phone before publishing.',
+    ],
+    check:
+      'Check that every app you rely on is available in Harmony, and that you do not need custom code, a CMS collection or another language yet. If you do, compare Wix Studio or the Classic Editor first.',
+    costs:
+      'The quote depends on how much of the AI draft can be kept, the number of pages, how ready your copy and images are and which apps need setting up.',
+    source: [
+      'Wix Help Center: about the Wix Harmony Editor',
+      'https://support.wix.com/en/article/about-the-new-wix-harmony-editor',
+    ],
+  },
+  'velo-development': {
+    deliverables: [
+      [
+        'Written requirement and approach',
+        'Describe what the feature does, the data it reads or writes and how it fails safely. Confirm no existing Wix app covers it before code is written.',
+      ],
+      [
+        'Frontend and backend code',
+        'Page code for the interaction and backend web methods for anything involving data, permissions or external services, with secrets stored in the Wix Secrets Manager.',
+      ],
+      [
+        'Testing, logging and documentation',
+        'Test normal, empty and error cases, enable logging and leave notes on where the code lives and how to change or disable it.',
+      ],
+    ],
+    example: [
+      'A quote calculator connected to a CMS price list',
+      'A cleaning company wants visitors to estimate a price from room counts and extras. Keep prices in a CMS collection the owner can edit, calculate the estimate in backend code and pass the result into the enquiry form so the team sees what the visitor chose.',
+    ],
+    check:
+      'Confirm which editor the site uses, whether the data lives in Wix or another system and who will maintain the code. Share API documentation and access for any external service.',
+    costs:
+      'The estimate depends on the number of features, the data involved, external integrations and how many failure cases need handling. Ongoing support for the code can be agreed separately.',
+    source: [
+      'Wix Help Center: developing custom websites with Velo',
+      'https://support.wix.com/en/article/developing-custom-websites',
+    ],
+  },
+  seo: {
+    deliverables: [
+      [
+        'SEO audit with priorities',
+        'Review indexing, page titles, descriptions, headings, URL slugs, redirects, image alt text and internal links. Sort findings by what is likely to matter most for enquiries.',
+      ],
+      [
+        'Fixes on priority pages',
+        'Update SEO settings, headings and internal links on the agreed pages, add structured data markup where it fits and set redirects for any changed or missing URLs.',
+      ],
+      [
+        'Search Console and monitoring plan',
+        'Connect Google Search Console, submit the sitemap and agree which pages, queries and errors to watch after the changes.',
+      ],
+    ],
+    example: [
+      'A service site that ranks for its name but not its services',
+      'A local accountant’s Wix site appears for the business name but not for the services it offers. Give each service its own page with a specific title, description and heading, link those pages from the homepage and check they are indexed in Search Console.',
+    ],
+    check:
+      'Share access to the Wix site and Search Console if connected, the services and locations that matter most and any recent changes such as a redesign or domain move.',
+    costs:
+      'The work depends on the number of pages, how many URLs need redirects, whether content needs rewriting and whether structured data is needed beyond the Wix defaults.',
+    source: [
+      'Wix Help Center: understanding your site’s default SEO settings',
+      'https://support.wix.com/en/article/understanding-your-sites-default-seo-settings-6447365',
+    ],
+  },
+  'multilingual-website': {
+    deliverables: [
+      [
+        'Language and URL plan',
+        'Choose the main and secondary languages, decide which pages and apps are translated and agree the URL structure, such as subdirectories or subdomains.',
+      ],
+      [
+        'Translated and reviewed content',
+        'Translate pages, menus, app content and automated emails using the Translation Manager, then review the important text with a fluent speaker.',
+      ],
+      [
+        'Localised SEO and language menu',
+        'Set a localised SEO title, description and URL slug for key pages in each language and test the language menu on desktop and mobile.',
+      ],
+    ],
+    example: [
+      'An English and German service site',
+      'A consultancy serving the UK and Germany adds German. Translate the service pages and contact form first, write German titles and descriptions with the terms German clients search for, and check that a German enquiry receives a German confirmation.',
+    ],
+    check:
+      'Decide which languages are worth the upkeep, who reviews the translations and how new pages will be translated after launch.',
+    costs:
+      'The scope depends on the number of languages and pages, the apps and emails to translate, whether professional translation is needed and how much SEO localisation is in scope.',
+    source: [
+      'Wix Help Center: optimising SEO settings for multilingual sites',
+      'https://support.wix.com/en/article/wix-multilingual-optimizing-seo-settings-for-multilingual-sites',
+    ],
+  },
+  'website-maintenance': {
+    deliverables: [
+      [
+        'Agreed monthly checklist',
+        'A written list of what is checked: forms, bookings or checkout, broken links, search errors, app notices and content that dates quickly, such as prices or opening hours.',
+      ],
+      [
+        'Updates and fixes',
+        'The content, image and app changes you request within the agreed time, plus fixes for problems found during checks.',
+      ],
+      [
+        'Monthly summary',
+        'A short report of what was checked and changed, what needs your decision and anything to plan for next month.',
+      ],
+    ],
+    example: [
+      'Keeping a booking site reliable through a busy season',
+      'A salon changes its prices and staff rota before the holidays. Update the services and prices, test a booking with each staff member and check that confirmation emails show the new details.',
+    ],
+    check:
+      'List the apps, forms and integrations the site depends on and who can approve changes. Share access to the Wix site with the right role.',
+    costs:
+      'Ongoing care is priced by the number of checks, the expected volume of updates and how quickly urgent problems need a response.',
+    source: [
+      'Wix instructions for setting up 301 redirects',
+      'https://support.wix.com/en/article/setting-up-a-301-redirect-for-a-page-on-your-site',
+    ],
+  },
+  'restaurant-website': {
+    deliverables: [
+      [
+        'Menus guests can read on a phone',
+        'Set up menus, sections and dish variations in Wix Restaurants Menus, with allergen or dietary notes where you provide them, so staff can update prices and items.',
+      ],
+      [
+        'Online ordering and reservations',
+        'Configure pickup, delivery or dine-in ordering, prep times and delivery areas, and Table Reservations with party sizes, availability and approval rules.',
+      ],
+      [
+        'Staff setup and service test',
+        'Invite staff with the right roles and locations, place a test order and reservation, and walk through how orders are received and marked ready.',
+      ],
+    ],
+    example: [
+      'A takeaway menu and an evening booking service',
+      'A family restaurant offers lunchtime pickup and evening table bookings. Show the lunch menu on its own ordering page, limit reservations to the evening and test that a large party booking needs manual approval.',
+    ],
+    check:
+      'Confirm the Wix plan required for online orders and reservations, your payment setup and delivery arrangements. Bring current menus, opening hours and table layout.',
+    costs:
+      'The quote depends on the number of menus and locations, ordering and delivery rules, reservation setup and whether photos and menu copy are supplied.',
+    source: [
+      'Wix Help Center: Wix Restaurants overview',
+      'https://support.wix.com/en/article/wix-restaurants-an-overview',
+    ],
+  },
+  'blog-website': {
+    deliverables: [
+      [
+        'Topic and category plan',
+        'Group the questions your customers ask into categories and a first set of posts, and decide which service page each topic should lead to.',
+      ],
+      [
+        'Blog feed and post design',
+        'Design the blog feed and post page for easy reading on a phone, with author details, related posts and a clear next step after each article.',
+      ],
+      [
+        'Publishing setup',
+        'Add writers with the right roles, set SEO defaults and per-post settings, and import or redirect existing posts where needed.',
+      ],
+    ],
+    example: [
+      'A blog that supports a service business',
+      'A garden design studio answers common client questions, such as costs and timelines, in a monthly post. Each post links to the matching service page, and categories mirror the services so readers find related articles.',
+    ],
+    check:
+      'Decide who writes, how often you will publish and the first topics. If posts already exist on another platform, list their URLs so they can be redirected.',
+    costs:
+      'The work depends on the blog design, the number of categories, whether posts are migrated and whether writing or editing posts is part of the project.',
+    source: [
+      'Wix Help Center: about the Wix Blog',
+      'https://support.wix.com/en/article/wix-blog-about-the-wix-blog',
+    ],
+  },
   'membership-website': {
     deliverables: [
       [

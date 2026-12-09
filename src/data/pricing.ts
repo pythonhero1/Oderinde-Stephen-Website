@@ -70,7 +70,7 @@ export const servicePrices: ServicePrice[] = [
   },
   {
     key: 'platforms/wix',
-    label: 'Wix & Wix Studio development',
+    label: 'Wix design & development',
     href: '/platforms/wix/',
     group: 'websites',
     from: 400,
