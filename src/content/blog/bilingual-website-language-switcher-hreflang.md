@@ -53,6 +53,6 @@ Give the implementation team [component states and content rules](/figma-develop
 
 ## Plan a bilingual website rebuild
 
-Send one English and German page pair, plus the editing and approval requirements for both versions. For the implementation scope, see [WordPress website development](/wordpress-development/).
+Send one English and German page pair, plus the editing and approval requirements for both versions. For the implementation scope, see [WordPress website development](/platforms/wordpress/).
 
 [Request an implementation proposal](/proposal/)

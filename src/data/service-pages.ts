@@ -235,8 +235,8 @@ export const servicePages: Record<string, ServicePageData> = {
       'Send your current website or describe your business. You will get a written proposal with a clear scope and a fixed price.',
   },
 
-  'wordpress-development': {
-    path: 'wordpress-development',
+  'platforms/wordpress': {
+    path: 'platforms/wordpress',
     serviceType: 'WordPress website design, development and redesign',
     eyebrow: 'WORDPRESS DESIGN & DEVELOPMENT',
     heroTitle: 'WordPress Websites Built to',
@@ -1234,9 +1234,9 @@ export type ServiceLink = {
 
 export const servicePageLinks: ServiceLink[] = [
   {
-    href: '/wordpress-development/',
+    href: '/platforms/wordpress/',
     label: 'WordPress design & development',
-    description: 'New builds, redesigns and WooCommerce-ready websites.',
+    description: 'Elementor, Divi, Bricks, WooCommerce and more.',
     group: 'platforms',
   },
   {

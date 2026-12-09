@@ -21,3 +21,21 @@
 /wix-website-development /platforms/wix/ 301
 /wix-website-development/ /platforms/wix/ 301
 /wix-website-development/* /platforms/wix/:splat 301
+
+# WordPress services now live under Platforms, with page builders as child pages.
+/wordpress-development /platforms/wordpress/ 301
+/wordpress-development/ /platforms/wordpress/ 301
+/woocommerce-development /platforms/wordpress/woocommerce/ 301
+/woocommerce-development/ /platforms/wordpress/woocommerce/ 301
+/platforms/woocommerce /platforms/wordpress/woocommerce/ 301
+/platforms/woocommerce/ /platforms/wordpress/woocommerce/ 301
+/elementor-divi-development /platforms/wordpress/elementor/ 301
+/elementor-divi-development/ /platforms/wordpress/elementor/ 301
+/platforms/elementor /platforms/wordpress/elementor/ 301
+/platforms/elementor/ /platforms/wordpress/elementor/ 301
+/platforms/divi /platforms/wordpress/divi/ 301
+/platforms/divi/ /platforms/wordpress/divi/ 301
+
+# The n8n guide is now part of the n8n automation service.
+/platforms/n8n /workflow-automation/n8n/ 301
+/platforms/n8n/ /workflow-automation/n8n/ 301

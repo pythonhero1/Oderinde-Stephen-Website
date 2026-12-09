@@ -64,16 +64,246 @@
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
-    "path": "wordpress-development",
+    "path": "platforms/wordpress",
     "title": "WordPress Website Design & Development Services",
-    "description": "WordPress website design, development and redesign for service businesses. Explore relevant work, process, SEO foundations and request a tailored project review.",
+    "description": "WordPress website design and development: compare Elementor, Divi, Bricks, Beaver Builder, Oxygen and the Block Editor, and get help with business, booking, event and membership websites.",
     "type": "service",
-    "updated": "2026-11-26",
+    "updated": "2026-12-09",
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "WordPress Website Design & Development | Oderinde Stephen",
-    "seoDescription": "WordPress website design, development and redesign: custom themes, clean plugin setups, WooCommerce and search-ready structure, built for owners and agencies. From £450."
+    "seoTitle": "WordPress Website Design & Development Services | Oderinde Stephen",
+    "seoDescription": "WordPress website design and development: compare Elementor, Divi, Bricks, Oxygen and the Block Editor, plus WooCommerce, bookings, events, memberships and more."
+  },
+  {
+    "path": "platforms/wordpress/block-editor",
+    "title": "WordPress Block Editor Development",
+    "description": "Build a WordPress site with the Block Editor and a block theme: reusable patterns, consistent global styles and templates your team can edit without a page builder plugin.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/elementor",
+    "title": "Elementor Website Development",
+    "description": "Build or improve a WordPress site with Elementor: a clean global kit, Theme Builder templates and pages that stay fast and easy for your team to edit.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/divi",
+    "title": "Divi Website Development",
+    "description": "Build, redesign or upgrade a Divi website: consistent global presets, Theme Builder templates and a planned move to Divi 5 that protects your existing pages.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/bricks",
+    "title": "Bricks Builder Development",
+    "description": "Build a fast WordPress site with Bricks: clean structure, reusable components, dynamic data from custom fields and templates that are easy for your team to keep editing.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/beaver-builder",
+    "title": "Beaver Builder Development",
+    "description": "Build or maintain a Beaver Builder website: simple, stable editing for your team, reusable rows and Beaver Themer templates for the whole site.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/oxygen",
+    "title": "Oxygen Builder Development",
+    "description": "Build or maintain an Oxygen Builder site: clean structure, reusable classes and templates, and a careful plan for sites moving to Oxygen 6.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/breakdance",
+    "title": "Breakdance Builder Development",
+    "description": "Build a WordPress site or WooCommerce store with Breakdance: visual editing, site-wide templates and store pages designed to match the rest of the brand.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/website-design",
+    "title": "WordPress Website Design",
+    "description": "Design a WordPress website around the decisions your visitors make, with a page plan, a design using your real content and a build your team can keep editing.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/website-redesign",
+    "title": "WordPress Website Redesign",
+    "description": "Redesign an existing WordPress site on a staging copy: clearer pages, better mobile layouts and faster loading, with URLs, content and search visibility protected.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/custom-theme-development",
+    "title": "Custom WordPress Theme Development",
+    "description": "Turn your design into a custom WordPress theme: only the templates and blocks your site needs, clean code under version control and editing that stays simple.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/custom-plugin-development",
+    "title": "Custom WordPress Plugin Development",
+    "description": "Add a feature your WordPress site needs, or connect it to another system, with a custom plugin that is secure, documented and independent of your theme.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/speed-optimisation",
+    "title": "WordPress Speed Optimisation",
+    "description": "Make a slow WordPress site fast: measure what is wrong, fix images, scripts, plugins and caching, then prove the improvement with before-and-after results.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/seo",
+    "title": "WordPress SEO Services",
+    "description": "Help your WordPress site get found in search and cited by AI tools: a technical audit, fixed on-page basics, structured data and content that answers what customers ask.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/maintenance",
+    "title": "WordPress Maintenance & Support",
+    "description": "Keep your WordPress site safe and working: tested backups, careful updates, security and uptime checks, and quick fixes when something breaks.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/migration",
+    "title": "Migrate Your Website to WordPress",
+    "description": "Move your website to WordPress, from another platform or another host, with content carried over, URLs redirected and the domain switched only when the new site is ready.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/multilingual-website",
+    "title": "WordPress Multilingual Website Development",
+    "description": "Publish your WordPress site in more than one language: a multilingual plugin set up properly, reviewed translations, localised SEO and a language switcher visitors can find.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/business-website",
+    "title": "WordPress Business Website Development",
+    "description": "Build a WordPress business website that explains what you do, shows proof and makes it easy to get in touch, with pages your team can update.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/booking-website",
+    "title": "WordPress Booking Website Development",
+    "description": "Let clients book online from your WordPress site: services, staff and availability set up properly, payments or deposits where needed, and confirmations that reduce no-shows.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/event-website",
+    "title": "WordPress Event Website Development",
+    "description": "Publish and sell your events from WordPress: a calendar people can browse, event pages search engines understand and registration or tickets that work on any phone.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/membership-website",
+    "title": "WordPress Membership Website Development",
+    "description": "Run a membership site on WordPress: clear plans, access rules that work, recurring payments and a member area people can navigate.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/learning-platform",
+    "title": "WordPress LMS & Online Course Website",
+    "description": "Sell or deliver online courses from your own WordPress site: structured lessons, quizzes and progress tracking, with payments or memberships built in.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/blog-website",
+    "title": "WordPress Blog Website Development",
+    "description": "Build a WordPress blog that brings the right readers: a clear topic structure, posts that are easy to read and articles linked to the services they support.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "platforms/wordpress/directory-website",
+    "title": "WordPress Directory Website Development",
+    "description": "Build a WordPress directory: listings with the fields you need, search and filters that work, and a submission process you can moderate.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
     "path": "shopify-development",
@@ -104,7 +334,7 @@
     "description": "Build or improve a straightforward business website in the classic Wix Editor, with pages your team can update and a separate mobile layout review.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -114,7 +344,7 @@
     "description": "Turn a Wix Harmony AI draft into a finished business website: clear structure, your real content and brand, and checks that the apps you need are available.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -124,7 +354,7 @@
     "description": "Build a responsive Wix Studio website with deliberate breakpoint layouts, reusable sections and an editing workflow your team can follow.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -134,7 +364,7 @@
     "description": "Plan and build in Wix Studio Two when your account has access and the project fits its AI-assisted editor and React code workspace.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -144,7 +374,7 @@
     "description": "Add custom functionality to a Wix or Wix Studio site with Velo: dynamic interactions, data from Wix collections or external services, and backend logic your site can rely on.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -154,7 +384,7 @@
     "description": "Build a custom frontend connected to Wix business tools when the website needs a distinct experience and the team can support a separate frontend.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -164,7 +394,7 @@
     "description": "Design a Wix website around the decisions your visitors need to make, from understanding your offer to contacting you.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -174,7 +404,7 @@
     "description": "Improve an existing Wix site with clearer navigation, responsive layouts and a launch plan for content, links and enquiries.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -184,7 +414,7 @@
     "description": "Improve how your Wix site appears in search: a clear page structure, accurate SEO settings, structured data and content that answers what your customers search for.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -194,7 +424,7 @@
     "description": "Add languages to a Wix site with Wix Multilingual: reviewed translations, a clear language menu and SEO settings for each language your customers search in.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -204,7 +434,7 @@
     "description": "Keep a Wix site accurate and working after launch, with regular checks of forms, bookings and checkout, content updates and fixes before small problems cost enquiries.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -214,7 +444,7 @@
     "description": "Build a Wix booking website that explains your services and helps clients choose the right appointment, staff member or location.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -224,7 +454,7 @@
     "description": "Create a Wix event website that connects your programme and venue information with registration or ticketing.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -234,7 +464,7 @@
     "description": "Build a Wix store with a clear catalogue, useful product information and a checkout that sets accurate delivery expectations.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -244,7 +474,7 @@
     "description": "Build a Wix restaurant website with menus guests can read on a phone, online ordering for pickup or delivery, and table reservations that match how your kitchen runs.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -254,7 +484,7 @@
     "description": "Set up a Wix blog that helps people find your business: a clear topic structure, post layouts that are easy to read and SEO settings for every article.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -264,7 +494,7 @@
     "description": "Use Wix CMS collections and dynamic pages for repeatable content such as locations, directories, projects or team profiles.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -274,7 +504,7 @@
     "description": "Plan a Wix membership site around what visitors, members and administrators should be able to view or do.",
     "type": "service",
     "updated": "2026-12-09",
-    "component": "WixService",
+    "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
@@ -572,12 +802,112 @@
     "title": "Workflow automation",
     "description": "Remove repeated tasks between the tools you already use. Explore what is included, how it works and how to start.",
     "type": "service",
-    "updated": "2026-12-03",
+    "updated": "2026-12-09",
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Business Workflow Automation | Oderinde Stephen",
-    "seoDescription": "Business workflow automation with n8n, Zapier or Make: connect forms, orders, bookings, CRM and email so repeated tasks run on their own, with error alerts. From £700."
+    "seoDescription": "Workflow automation with n8n, Make, Zapier or Power Automate: CRM and lead follow-up, email, AI agents, store orders, documents and reports, with error alerts. From £700."
+  },
+  {
+    "path": "workflow-automation/n8n",
+    "title": "n8n Automation Development",
+    "description": "Automate repeated work with n8n: workflows that connect your apps and AI, hosted on n8n Cloud or your own server, with error handling so nothing fails silently.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "workflow-automation/make",
+    "title": "Make.com Automation Development",
+    "description": "Automate your processes with Make: visual scenarios that connect your apps, handle branches and errors, and stay readable for the next person who opens them.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "workflow-automation/zapier",
+    "title": "Zapier Automation Development",
+    "description": "Automate everyday tasks between your apps with Zapier: reliable Zaps your team can understand, with filters and paths so each one does exactly what you need.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "workflow-automation/power-automate",
+    "title": "Microsoft Power Automate Development",
+    "description": "Automate work inside Microsoft 365 with Power Automate: approvals in Teams and Outlook, SharePoint and Excel updates, and document processing that saves manual entry.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "workflow-automation/crm-automation",
+    "title": "CRM & Lead Automation",
+    "description": "Make sure every lead is captured, assigned and followed up: enquiries flow from your website and ads into the CRM, with instant replies and reminders for your team.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "workflow-automation/email-automation",
+    "title": "Email Marketing Automation",
+    "description": "Send the right email when it matters: welcome, nurture and follow-up sequences triggered by what subscribers and customers do on your site.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "workflow-automation/ai-agents",
+    "title": "AI Agent & AI Workflow Automation",
+    "description": "Put AI to work inside your processes: classify enquiries, summarise documents, draft replies or run agents that use your tools, with human review and logs built in.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "workflow-automation/ecommerce-automation",
+    "title": "E-commerce Automation",
+    "description": "Take repeated store tasks off your team: orders, stock, fulfilment, customer tags and review requests handled automatically, with alerts when something needs a person.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "workflow-automation/document-automation",
+    "title": "Invoice & Document Automation",
+    "description": "Stop retyping documents: invoices, forms and receipts read automatically, data sent to accounting, and quotes or contracts generated and filed, with checks along the way.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+  },
+  {
+    "path": "workflow-automation/reporting-automation",
+    "title": "Reporting & Data Sync Automation",
+    "description": "Stop building the same report every week: data collected from your tools, systems kept in sync and reports or dashboards that update on their own.",
+    "type": "service",
+    "updated": "2026-12-09",
+    "component": "HubService",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
   },
   {
     "path": "analytics-dashboards",
@@ -592,7 +922,7 @@
     "seoDescription": "Website analytics dashboards: tracking and consent set up correctly, conversions defined and a clear Looker Studio dashboard of the numbers that matter. From £700."
   },
   {
-    "path": "woocommerce-development",
+    "path": "platforms/wordpress/woocommerce",
     "title": "WooCommerce development",
     "description": "WordPress stores with flexible products and content. Explore what is included, how it works and how to start.",
     "type": "service",
@@ -638,18 +968,6 @@
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Figma Website Design Services | Oderinde Stephen",
     "seoDescription": "Figma website design: layouts for every screen, a design system and a clickable prototype, approved before build and ready for any developer or platform. From £300."
-  },
-  {
-    "path": "elementor-divi-development",
-    "title": "Elementor & Divi development",
-    "description": "Cleaner WordPress page-builder sites and repairs. Explore what is included, how it works and how to start.",
-    "type": "service",
-    "updated": "2026-12-03",
-    "component": "PlatformServicePage",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Elementor & Divi Website Development | Oderinde Stephen",
-    "seoDescription": "Elementor and Divi website development and repairs: global styles, reusable templates, responsive settings and speed fixes for WordPress page-builder sites. From £400."
   },
   {
     "path": "services",
@@ -792,28 +1110,6 @@
     "seoDescription": "Plain-language guides to WordPress, WooCommerce, Shopify, Wix, Squarespace, Framer, Elementor, Divi, Figma and n8n, and how Stephen can help on each."
   },
   {
-    "path": "platforms/wordpress",
-    "title": "WordPress Guide: What It Is, Who It Suits & How I Can Help",
-    "description": "Learn what WordPress is, who it suits, what to consider and how Stephen can help you plan, build or improve a WordPress project.",
-    "type": "page",
-    "updated": "2026-12-04",
-    "component": "PlatformGuide",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "What Is WordPress? A Guide for Businesses | Oderinde Stephen"
-  },
-  {
-    "path": "platforms/woocommerce",
-    "title": "WooCommerce Guide: What It Is, Who It Suits & How I Can Help",
-    "description": "Learn what WooCommerce is, who it suits, what to consider and how Stephen can help you plan, build or improve a WooCommerce project.",
-    "type": "page",
-    "updated": "2026-12-04",
-    "component": "PlatformGuide",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "What Is WooCommerce? A Guide for Businesses | Oderinde Stephen"
-  },
-  {
     "path": "platforms/shopify",
     "title": "Shopify Guide: What It Is, Who It Suits & How I Can Help",
     "description": "Learn what Shopify is, who it suits, what to consider and how Stephen can help you plan, build or improve a Shopify project.",
@@ -847,28 +1143,6 @@
     "seoTitle": "What Is Framer? A Guide for Businesses | Oderinde Stephen"
   },
   {
-    "path": "platforms/elementor",
-    "title": "Elementor Guide: What It Is, Who It Suits & How I Can Help",
-    "description": "Learn what Elementor is, who it suits, what to consider and how Stephen can help you plan, build or improve a Elementor project.",
-    "type": "page",
-    "updated": "2026-12-04",
-    "component": "PlatformGuide",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "What Is Elementor? A Guide for Businesses | Oderinde Stephen"
-  },
-  {
-    "path": "platforms/divi",
-    "title": "Divi Guide: What It Is, Who It Suits & How I Can Help",
-    "description": "Learn what Divi is, who it suits, what to consider and how Stephen can help you plan, build or improve a Divi project.",
-    "type": "page",
-    "updated": "2026-12-04",
-    "component": "PlatformGuide",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "What Is Divi? A Guide for Businesses | Oderinde Stephen"
-  },
-  {
     "path": "platforms/figma",
     "title": "Figma Guide: What It Is, Who It Suits & How I Can Help",
     "description": "Learn what Figma is, who it suits, what to consider and how Stephen can help you plan, build or improve a Figma project.",
@@ -878,17 +1152,6 @@
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "What Is Figma? A Guide for Businesses | Oderinde Stephen"
-  },
-  {
-    "path": "platforms/n8n",
-    "title": "n8n Guide: What It Is, Who It Suits & How I Can Help",
-    "description": "Learn what n8n is, who it suits, what to consider and how Stephen can help you plan, build or improve a n8n project.",
-    "type": "page",
-    "updated": "2026-12-04",
-    "component": "PlatformGuide",
-    "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "What Is n8n? A Guide for Businesses | Oderinde Stephen"
   },
   {
     "path": "proposal",

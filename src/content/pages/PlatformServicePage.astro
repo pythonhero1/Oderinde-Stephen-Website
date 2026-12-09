@@ -4,7 +4,8 @@ import { accent, sentence } from '../../lib/headline';
 import LottieArt from '../../components/site/LottieArt.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import { servicePages, servicePageLinks } from '../../data/service-pages';
-import { platformGuides, platformGuideHref } from '../../data/platforms';
+import { platformGuides, platformGuideHref, platformGuideOn } from '../../data/platforms';
+import PlatformGuidePanels from '../../components/premium/PlatformGuidePanels.astro';
 import site from '../../config/site.json';
 import pages from '../pages.json';
 import ClientProof from '../../components/trust/ClientProof.astro';
@@ -18,8 +19,8 @@ import { formatPrice, priceFor } from '../../data/pricing';
 import serviceCss from '../../styles/sections/service.css?url';
 import RelatedGuides from '../../components/insights/RelatedGuides.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
-import WixHub from '../../components/premium/WixHub.astro';
-import { wixRelatedServices, wixServiceHref, wixServices } from '../../data/wix-services';
+import HubCatalog from '../../components/premium/HubCatalog.astro';
+import { hubChildHref, hubChildrenRelatedTo, hubForPath, hubs } from '../../data/hubs';
 
 const slug = Astro.props.slug ?? Astro.url.pathname.replace(/^\/+|\/+$/g, '');
 const data = servicePages[slug];
@@ -27,11 +28,19 @@ if (!data) throw new Error(`Missing service-page data for ${slug}`);
 const guides = platformGuides.filter(
   (guide) => guide.service.href === `/${slug}/` && platformGuideHref(guide) !== `/${slug}/`,
 );
-const wixImplementation = wixServices.find(
-  (item) => wixRelatedServices[item.slug]?.[1] === `/${slug}/`,
-);
-const wixGuide =
-  slug === 'platforms/wix' ? platformGuides.find((guide) => guide.slug === 'wix') : undefined;
+const hub = hubForPath(slug);
+// The platform guide this page took over (WordPress, WooCommerce, Wix): shown as an explainer.
+const ownGuide = platformGuideOn(`/${slug}/`);
+// "Building on Wix?" / "Building on WordPress?": the platform version of this general service.
+// Prefer the same service on the platform (website-redesign → WordPress website redesign), then
+// project pages over editors and builders.
+const rank = ({ child }: { child: { slug: string; capabilities?: unknown } }) =>
+  slug.endsWith(child.slug) ? 0 : child.capabilities ? 2 : 1;
+const hubRelated = hubChildrenRelatedTo(`/${slug}/`).sort((a, b) => rank(a) - rank(b));
+const implementations = hubs
+  .filter(({ path }) => path.startsWith('platforms/'))
+  .map((item) => hubRelated.find(({ hub: owner }) => owner === item))
+  .filter((item) => item !== undefined);
 
 const screenshotUrl = (url: string) =>
   `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200&h=675`;
@@ -45,7 +54,7 @@ const related = [
 ].slice(0, 6);
 const nodes = data.nodes || data.process.map((step) => step.title.split(/[\s,]+/)[0]);
 const scenes: Record<string, string> = {
-  'wordpress-development': 'website',
+  'platforms/wordpress': 'website',
   'shopify-development': 'store',
   'platforms/wix': 'builder',
   'wix-to-wordpress-migration': 'migration',
@@ -67,11 +76,10 @@ const scenes: Record<string, string> = {
   'crm-email-integrations': 'crm',
   'workflow-automation': 'automation',
   'analytics-dashboards': 'analytics',
-  'woocommerce-development': 'store',
+  'platforms/wordpress/woocommerce': 'store',
   'squarespace-development': 'design',
   'framer-development': 'design',
   'figma-website-design': 'design',
-  'elementor-divi-development': 'builder',
 };
 const scene = scenes[data.path] || 'website';
 const scopeScenes = [scene, 'plan', 'design', 'builder', 'automation', 'launch'];
@@ -102,7 +110,7 @@ const topic = {
 type Topic = keyof typeof topic;
 const topicMap: Record<string, Topic[]> = {
   'business-website-development': ['seo', 'answers', 'schema', 'speed'],
-  'wordpress-development': ['seo', 'schema', 'speed'],
+  'platforms/wordpress': ['seo', 'schema', 'speed'],
   'shopify-development': ['schema', 'speed', 'seo'],
   'platforms/wix': ['seo', 'schema', 'speed'],
   'wix-to-wordpress-migration': ['seo', 'migration', 'schema'],
@@ -114,11 +122,10 @@ const topicMap: Record<string, Topic[]> = {
   'website-performance': ['seo', 'schema', 'care'],
   'website-migration': ['seo', 'schema', 'speed'],
   'lead-generation-systems': ['answers', 'landing', 'seo'],
-  'woocommerce-development': ['schema', 'speed', 'seo'],
+  'platforms/wordpress/woocommerce': ['schema', 'speed', 'seo'],
   'squarespace-development': ['seo', 'answers', 'schema'],
   'framer-development': ['seo', 'schema', 'speed'],
   'figma-website-design': ['seo', 'answers'],
-  'elementor-divi-development': ['speed', 'seo', 'schema'],
   'seo-ready-websites': ['answers', 'schema', 'speed', 'redesign'],
   'answer-ready-content': ['schema', 'seo', 'landing'],
   'structured-data': ['seo', 'answers', 'migration'],
@@ -137,14 +144,13 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
     form
     secondary={['Starting from scratch? Book a free call', site.booking]}
   >
-    {wixGuide && (
-      <nav class="rx-actions" slot="after" aria-label="Explore Wix services">
-        <a class="rx-btn rx-btn-line" href="#wix-editors">
-          Compare Wix editors
-        </a>
-        <a class="rx-btn rx-btn-line" href="#wix-services">
-          Explore all Wix services
-        </a>
+    {hub && (
+      <nav class="rx-actions" slot="after" aria-label={`Explore ${hub.name} services`}>
+        {hub.heroLinks.map(([label, href]) => (
+          <a class="rx-btn rx-btn-line" href={href}>
+            {label}
+          </a>
+        ))}
       </nav>
     )}
     <div class="rx-hero-visual" slot="media">
@@ -188,12 +194,12 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
             ))}
           </p>
         )}
-        {wixImplementation && (
+        {implementations.map(({ hub: owner, child }) => (
           <p class="sv-topics">
-            <span>Building on Wix?</span>
-            <a href={wixServiceHref(wixImplementation.slug)}>{wixImplementation.title}</a>
+            <span>Building on {owner.name}?</span>
+            <a href={hubChildHref(owner, child)}>{child.title}</a>
           </p>
-        )}
+        ))}
         <p class="sv-answer__by">
           Answer by <a href="/about/">Oderinde Stephen</a>, website designer &amp; developer
           {updated && (
@@ -242,7 +248,9 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
     </div>
   </section>
 
-  {wixGuide && <WixHub about={wixGuide.what} />}
+  {hub && <HubCatalog hub={hub} />}
+
+  {ownGuide && <PlatformGuidePanels guide={ownGuide} id="platform-guide-panels" what={!hub} />}
 
   <section class="rx-section rx-cloud" aria-labelledby="sv-signs-title">
     <div class="rx-wrap">

@@ -35,10 +35,10 @@ const answer = (faqs: [string, string][], start: string) => {
 
 const priceKeys = [
   'business-website-development',
-  'wordpress-development',
+  'platforms/wordpress',
   'platforms/wix',
   'shopify-development',
-  'woocommerce-development',
+  'platforms/wordpress/woocommerce',
   'ecommerce-development',
   'website-redesign',
   'website-migration',

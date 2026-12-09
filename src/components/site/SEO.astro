@@ -14,7 +14,7 @@ import { sameAs } from '../../data/reviews';
 import { locations, locationPath } from '../../data/locations';
 import { priceFor } from '../../data/pricing';
 import { homeFaqs, faqGroups, agencyFaqs } from '../../data/faqs';
-import { wixPageDetails, wixServiceForPath } from '../../data/wix-services';
+import { hubChildForPath } from '../../data/hubs';
 import { breadcrumbParents } from '../../lib/breadcrumbs';
 
 const { page } = Astro.props;
@@ -162,7 +162,7 @@ if (page.path === 'contact') extra.push(faqPage(contactFaqs));
 if (page.path === 'business-website-solutions') extra.push(faqPage(solutionFaqs));
 if (page.path === 'how-i-work') extra.push(faqPage(processFaqs));
 const serviceData = page.type === 'service' ? servicePages[page.path] : undefined;
-const wixService = page.type === 'service' ? wixServiceForPath(page.path) : undefined;
+const hubService = page.type === 'service' ? hubChildForPath(page.path) : undefined;
 if (serviceData) {
   extra.push({
     '@type': 'Service',
@@ -177,28 +177,30 @@ if (serviceData) {
     mainEntityOfPage: { '@id': id.page },
   });
   extra.push(faqPage(faqsFor(page.path)));
-} else if (wixService) {
+} else if (hubService) {
+  const { hub, child } = hubService;
   extra.push({
     '@type': 'Service',
     '@id': `${canonical}#service`,
-    name: wixService.title,
-    serviceType: wixService.title,
-    description: wixService.answer,
+    name: child.title,
+    serviceType: child.title,
+    description: child.answer,
     url: canonical,
     provider: { '@id': id.business },
     areaServed,
+    isRelatedTo: { '@type': 'Service', name: hub.name, url: `${site.origin}/${hub.path}/` },
+    ...(child.priceKey ? offerFor(child.priceKey) : {}),
     mainEntityOfPage: { '@id': id.page },
   });
-  // Same questions as the page's visible FAQ block (Wix Studio adds its platform-guide FAQs).
-  const studioGuide =
-    wixService.slug === 'wix-studio'
-      ? platformGuides.find(({ slug }) => slug === 'wix-studio')
-      : undefined;
+  // Same questions as the page's visible FAQ block (a platform guide adds its own FAQs).
+  const childGuide = child.guide
+    ? platformGuides.find(({ slug }) => slug === child.guide)
+    : undefined;
   extra.push(
-    faqPage([
-      ...wixPageDetails[wixService.slug].faqs,
-      ...((studioGuide?.faqs ?? []) as [string, string][]),
-    ]),
+    faqPage([...child.faqs, ...((childGuide?.faqs ?? []) as [string, string][])] as [
+      string,
+      string,
+    ][]),
   );
 } else if (page.type === 'location') {
   const location = locations.find((item) => locationPath(item) === page.path);

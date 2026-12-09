@@ -52,7 +52,7 @@ export const locations: LocationPage[] = [
     ],
     services: [
       '/business-website-development/',
-      '/wordpress-development/',
+      '/platforms/wordpress/',
       '/website-redesign/',
       '/ecommerce-development/',
       '/website-performance/',

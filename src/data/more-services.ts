@@ -1128,7 +1128,7 @@ export const compactServices: CompactService[] = [
   {
     path: 'workflow-automation',
     label: 'Workflow automation',
-    short: 'Remove repeated tasks between the tools you already use.',
+    short: 'n8n, Make, Zapier, AI agents and more.',
     group: 'systems',
     title: 'Automate Repeated Work and',
     accent: 'Keep Control.',
@@ -1296,7 +1296,7 @@ export const compactServices: CompactService[] = [
     projects: ['born', 'baumgaertner', 'pipePatch'],
   },
   {
-    path: 'woocommerce-development',
+    path: 'platforms/wordpress/woocommerce',
     label: 'WooCommerce development',
     short: 'WordPress stores with flexible products and content.',
     group: 'platforms',
@@ -1636,93 +1636,6 @@ export const compactServices: CompactService[] = [
     ],
     cta: 'Want to See Your Website Before It Is Built?',
     projects: ['born', 'samuel', 'agentur'],
-  },
-  {
-    path: 'elementor-divi-development',
-    label: 'Elementor & Divi development',
-    short: 'Cleaner WordPress page-builder sites and repairs.',
-    group: 'platforms',
-    title: 'Elementor and Divi Websites That Stay',
-    accent: 'Clean and Editable.',
-    intro:
-      'I build, repair and redesign WordPress websites with Elementor and Divi. Shared styles, reusable sections and careful responsive settings make the site easier for you to manage.',
-    image: 'elementor-website-builder-icon.png',
-    imageAlt: 'Elementor website builder icon',
-    nodes: ['Styles', 'Templates', 'Pages', 'Editing'],
-    benefits: [
-      'Global styles',
-      'Reusable sections',
-      'Responsive repair',
-      'Client-friendly editing',
-    ],
-    problem: 'Page Builders Become Difficult When Every Page Is Different.',
-    pains: [
-      [
-        'Simple edits break the layout',
-        'Deep sections and one-off styles make changes hard to predict.',
-      ],
-      ['Pages look different from each other', 'Type, spacing and buttons need shared rules.'],
-      [
-        'The mobile view has gaps or overlap',
-        'Tablet and phone settings need their own careful review.',
-      ],
-    ],
-    scope: [
-      [
-        'New website build',
-        'Create a complete WordPress site with a suitable builder.',
-        'An editable site',
-      ],
-      [
-        'Builder redesign',
-        'Refresh current pages without replacing useful features.',
-        'A modern look',
-      ],
-      ['Global styles', 'Set shared type, colour, spacing and buttons.', 'Consistent pages'],
-      [
-        'Reusable templates',
-        'Build headers, footers, cards and page layouts once.',
-        'Faster updates',
-      ],
-      [
-        'Responsive repair',
-        'Fix overflow, spacing and order on smaller screens.',
-        'A better mobile visit',
-      ],
-      ['Speed clean-up', 'Reduce extra sections, widgets and heavy files.', 'Lighter pages'],
-    ],
-    fitTitle: 'A Builder Works Best With Clear Design Rules.',
-    fitCopy: [
-      'Elementor and Divi both make visual editing possible. The better choice often depends on what your site already uses.',
-      'I avoid changing builder unless there is a clear benefit.',
-    ],
-    fit: [
-      'You want visual editing',
-      'You already use Elementor or Divi',
-      'Your mobile layout needs repair',
-      'You need reusable pages',
-    ],
-    faqs: [
-      [
-        'Should I choose Elementor or Divi?',
-        'Both can work well. Your current site, licence and editing style help decide.',
-      ],
-      ['Can you fix only one section?', 'Yes. Focused repairs are welcome.'],
-      [
-        'Can you convert Elementor to Divi?',
-        'The design normally needs to be rebuilt because the builders store content differently.',
-      ],
-      [
-        'Do you work with Divi 5?',
-        'Yes. I check module and plugin support before changing an existing site.',
-      ],
-      [
-        'Are builder licences included?',
-        'Licence costs are agreed separately and should remain under your control.',
-      ],
-    ],
-    cta: 'Need a Better Elementor or Divi Website?',
-    projects: ['baumgaertner', 'bauhelden', 'agentur', 'born'],
   },
   {
     path: 'seo-ready-websites',

@@ -21,7 +21,7 @@ const n = [...nodes, '', '', '', ''].slice(0, 4);
 // Which scene each service page shows.
 const kinds: Record<string, string> = {
   'business-website-development': 'enquiry',
-  'wordpress-development': 'editor',
+  'platforms/wordpress': 'editor',
   'shopify-development': 'checkout',
   'platforms/wix': 'canvas',
   'wix-to-wordpress-migration': 'move',
@@ -43,11 +43,10 @@ const kinds: Record<string, string> = {
   'crm-email-integrations': 'crm',
   'workflow-automation': 'automation',
   'analytics-dashboards': 'dashboard',
-  'woocommerce-development': 'catalogue',
+  'platforms/wordpress/woocommerce': 'catalogue',
   'squarespace-development': 'template',
   'framer-development': 'motion',
   'figma-website-design': 'figma',
-  'elementor-divi-development': 'widgets',
 };
 const kind = kindProp ?? kinds[path] ?? 'enquiry';
 const labels: Record<string, string> = {

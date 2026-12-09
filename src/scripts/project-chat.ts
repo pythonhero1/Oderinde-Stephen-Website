@@ -86,7 +86,7 @@ const paths: Record<string, Path> = {
     ],
     price: (a) =>
       ({
-        WordPress: 'wordpress-development',
+        WordPress: 'platforms/wordpress',
         Shopify: 'shopify-development',
         Wix: 'platforms/wix',
       })[a.platform] ??
@@ -174,8 +174,9 @@ const paths: Record<string, Path> = {
       timeline,
     ],
     price: (a) =>
-      ({ Shopify: 'shopify-development', WooCommerce: 'woocommerce-development' })[a.platform] ??
-      'ecommerce-development',
+      ({ Shopify: 'shopify-development', WooCommerce: 'platforms/wordpress/woocommerce' })[
+        a.platform
+      ] ?? 'ecommerce-development',
     caseStudy: () => 'pipe-patch-pro-product-website',
   },
   systems: {
@@ -701,11 +702,11 @@ function matchFaq(n: string) {
 const priceWords = ['price', 'cost', 'how much', 'budget', 'quote', 'charge', 'rate'];
 const serviceWords: [string, string[]][] = [
   ['shopify-development', ['shopify']],
-  ['woocommerce-development', ['woocommerce', 'woo']],
+  ['platforms/wordpress/woocommerce', ['woocommerce', 'woo']],
   ['ecommerce-development', ['online store', 'ecommerce', 'e commerce', 'shop']],
   ['website-redesign', ['redesign', 'revamp', 'refresh', 'existing website', 'my website']],
   ['platforms/wix', ['wix']],
-  ['wordpress-development', ['wordpress']],
+  ['platforms/wordpress', ['wordpress']],
   ['landing-page-design', ['landing page']],
   ['booking-systems', ['booking']],
   ['workflow-automation', ['automation', 'automate']],
