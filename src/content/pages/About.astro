@@ -6,6 +6,41 @@ import PageHero from '../../components/premium/PageHero.astro';
 import PortraitSlot from '../../components/premium/PortraitSlot.astro';
 import VideoSlot from '../../components/premium/VideoSlot.astro';
 import WorldReach from '../../components/premium/WorldReach.astro';
+import WorkGrid from '../../components/premium/WorkGrid.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
+import ClientProof from '../../components/trust/ClientProof.astro';
+import { aboutFaqs } from '../../data/faqs';
+import { projects } from '../../data/featured-work';
+import pages from '../pages.json';
+
+// Facts only: each one is shown elsewhere on the site (case studies, contact, platform hubs).
+const caseStudyCount = pages.filter((page) => page.type === 'project').length;
+const facts = [
+  [
+    'Based in',
+    'London, UK',
+    'Working with clients across the UK and worldwide, with calls and reviews online.',
+    '/contact/',
+  ],
+  [
+    'Who I work with',
+    'Businesses, individuals and agencies',
+    'Business owners, authors and creators, plus white-label builds for agencies.',
+    '/white-label-website-development/',
+  ],
+  [
+    'What I build on',
+    'The platform that fits',
+    'WordPress, Shopify, Wix, Squarespace, Framer and Figma, with n8n, Make and Zapier for automation.',
+    '/platforms/',
+  ],
+  [
+    'Track record',
+    `${caseStudyCount} documented case studies`,
+    'From German and English business websites to an author launch and an Amazon brand’s own product site.',
+    '/case-studies/',
+  ],
+];
 
 const values = [
   [
@@ -37,6 +72,26 @@ const values = [
   >
     <PortraitSlot slot="media" priority />
   </PageHero>
+
+  <section class="rx-section" aria-labelledby="about-facts-title">
+    <div class="rx-wrap">
+      <header class="rx-head rx-reveal">
+        <p class="rx-eyebrow">AT A GLANCE</p>
+        <h2 id="about-facts-title">
+          A few things to know <span>about me.</span>
+        </h2>
+      </header>
+      <div class="rx-grid rx-cols-4 ab-facts">
+        {facts.map(([label, title, text, href]) => (
+          <a class="rx-card rx-reveal" href={href}>
+            <span class="rx-pill is-plain">{label}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section class="rx-section rx-cloud">
     <div class="rx-wrap rx-split is-top">
@@ -96,6 +151,26 @@ const values = [
     </div>
   </section>
 
+  <section class="rx-section rx-cloud" aria-labelledby="about-work-title">
+    <div class="rx-wrap">
+      <header class="rx-head rx-reveal">
+        <p class="rx-eyebrow">SELECTED WORK</p>
+        <h2 id="about-work-title">
+          Projects I have <span>designed and built.</span>
+        </h2>
+        <p>Redesigns, bilingual platforms and product sites, each with a full case study.</p>
+      </header>
+      <WorkGrid limit={3} />
+      <p class="rx-actions" style="margin-top:28px">
+        <a class="rx-link" href="/case-studies/">
+          All case studies
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <ClientProof caseStudies={projects.map((project) => project.href)} />
+
   <section class="rx-section rx-cloud" aria-label="Working worldwide">
     <div class="rx-wrap">
       <WorldReach />
@@ -143,6 +218,16 @@ const values = [
           </a>
         ))}
       </div>
+    </div>
+  </section>
+  <section class="rx-section" aria-labelledby="about-faq-title">
+    <div class="rx-wrap">
+      <FaqBlock
+        faqs={aboutFaqs}
+        id="about-faq"
+        title="Questions people ask about me"
+        intro="Where I am, who I work with and how to start."
+      />
     </div>
   </section>
   <PageCta />

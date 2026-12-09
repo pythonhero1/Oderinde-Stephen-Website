@@ -12,7 +12,7 @@ import {
   aboutLinks,
   policyLinks,
 } from '../../data/navigation';
-import { platformGuideLinks } from '../../data/platforms';
+import { hubs, hubChildHref } from '../../data/hubs';
 import { locationLinks } from '../../data/locations';
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -31,12 +31,19 @@ const groups = [
   },
   { title: 'Website services', links: websiteLinks },
   { title: 'Business systems', links: systemLinks },
-  { title: 'Platforms', links: platformLinks },
-  { title: 'Search & AI readiness', links: searchLinks },
   {
-    title: 'Platform guides',
-    links: [{ label: 'All platforms', href: '/platforms/' }, ...platformGuideLinks],
+    title: 'Platforms',
+    links: [{ label: 'All platforms', href: '/platforms/' }, ...platformLinks],
   },
+  { title: 'Search & AI readiness', links: searchLinks },
+  // Every hub with all of its child pages (WordPress builders, Shopify store types, n8n…).
+  ...hubs.map((hub) => ({
+    title: hub.key === 'automation' ? hub.name : `${hub.name} services`,
+    links: [
+      { label: hub.allLabel, href: `/${hub.path}/` },
+      ...hub.children.map((child) => ({ label: child.title, href: hubChildHref(hub, child) })),
+    ],
+  })),
   { title: 'Work', links: workLinks },
   {
     title: 'Case studies',
@@ -59,7 +66,7 @@ const groups = [
     eyebrow="SITEMAP"
     title="Find any"
     highlight="page."
-    lead="Every service, platform guide, case study and article on this website, in one place."
+    lead="Every service, platform, case study and article on this website, in one place."
     art="layers"
     primary={['Get a proposal', '/proposal/']}
   />

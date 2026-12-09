@@ -413,6 +413,20 @@ html:not([data-theme='dark']) .nx-header {
 .nx-footer-inline a {
   color: #d5deec;
 }
+.nx-footer-grid .nx-footer-sub {
+  display: block;
+  margin: 26px 0 14px;
+  color: var(--tm-mint);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (max-width: 640px) {
+  .nx-footer-grid .nx-footer-sub {
+    margin-top: 4px;
+  }
+}
 .nx-footer-grid a:hover,
 .nx-footer-inline a:hover,
 .nx-top {

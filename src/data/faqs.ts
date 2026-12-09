@@ -120,3 +120,36 @@ export const agencyFaqs: Faq[] = [
     'Each project gets a fixed quote based on the design, number of pages and features, agreed before work starts. Starting prices are listed on the pricing page.',
   ],
 ];
+
+// About page. Every answer restates facts shown elsewhere on the site; add personal details only
+// when the owner supplies them.
+export const aboutFaqs: Faq[] = [
+  [
+    'Who is Oderinde Stephen?',
+    'I’m Stephen Oderinde, a website designer and developer based in London. I design and build business websites, online stores and connected systems such as bookings, client portals and workflow automation, and you work with me directly from the first call to launch and after it.',
+  ],
+  [
+    'Where are you based, and do you work with clients outside the UK?',
+    'I’m based in London and work with clients across the UK and worldwide. Calls, progress reviews and handover happen online, so the project runs the same way wherever you are. My case studies include German and English websites for businesses in Germany.',
+  ],
+  [
+    'Will I work with you directly or with a team?',
+    'Directly with me. You speak with the person planning, designing and building your website, so nothing gets lost between a salesperson and a developer.',
+  ],
+  [
+    'What kind of clients do you work with?',
+    'Business owners, individuals such as authors and creators, and agencies that need a white-label developer. Past projects include a security systems company, a construction firm, a voice-over agency, a sport and tech accelerator, an author and an Amazon product brand.',
+  ],
+  [
+    'Which platforms do you build on?',
+    'WordPress (including Elementor, Divi, Bricks and WooCommerce), Shopify, Wix and Wix Studio, Squarespace and Framer, with Figma for design and n8n, Make or Zapier for automation. I recommend the platform that fits your goal rather than one I prefer.',
+  ],
+  [
+    'Where can I see your work and reviews?',
+    'Each project on the case studies page explains the brief, the build and the result. You can also see my profiles and client feedback on LinkedIn, Upwork and Fiverr.',
+  ],
+  [
+    'How do we start working together?',
+    'Enter your website on the proposal page for a written proposal, or book a free call if you are starting from scratch. Either way, you know the scope and price before any work begins.',
+  ],
+];

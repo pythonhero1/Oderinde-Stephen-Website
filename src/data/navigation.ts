@@ -102,24 +102,57 @@ export type MenuFeature = {
   link: string;
   art: 'grid' | 'work' | 'person' | 'guide';
 };
+export type MenuColumn = {
+  title: string;
+  links: NavLink[];
+  /** Show each link's note under its label. */
+  notes?: boolean;
+  /** A second short list under the first, in the same column. */
+  more?: { title: string; links: NavLink[] };
+};
 export type MenuItem = {
   label: string;
   href: string;
-  columns?: { title: string; links: NavLink[] }[];
+  columns?: MenuColumn[];
   /** Compact chip row under the columns (platform guides in the Solutions menu). */
   chips?: { title: string; href: string; links: NavLink[] };
   feature?: MenuFeature;
 };
+// Solutions menu. Platforms show short names ("WordPress") with what each hub covers.
+const pick = (links: NavLink[], hrefs: string[]) =>
+  hrefs
+    .map((href) => links.find((link) => link.href === href))
+    .filter((link) => link !== undefined);
+const migrationPaths = [
+  '/website-migration/',
+  '/wix-to-wordpress-migration/',
+  '/woocommerce-shopify-migration/',
+];
+export const menuWebsiteLinks = websiteLinks.filter((link) => !migrationPaths.includes(link.href));
+export const menuPlatformLinks = platformLinks.map((link) => ({
+  ...link,
+  label: link.label.replace(/ (design & development|development|website design)$/, ''),
+}));
+export const automationFirst = [
+  ...systemLinks.filter((link) => link.href === '/workflow-automation/'),
+  ...systemLinks.filter((link) => link.href !== '/workflow-automation/'),
+];
+export const migrationLinks = pick(websiteLinks, migrationPaths);
+
 export const mainMenu: MenuItem[] = [
   { label: 'Home', href: '/' },
   {
     label: 'Solutions',
     href: '/services/',
     columns: [
-      { title: 'Websites', links: websiteLinks },
-      { title: 'Business systems', links: systemLinks },
-      { title: 'Platform development', links: platformLinks },
-      { title: 'Search & AI readiness', links: searchLinks },
+      { title: 'Websites & stores', links: menuWebsiteLinks },
+      { title: 'Platforms', links: menuPlatformLinks, notes: true },
+      { title: 'Systems & automation', links: automationFirst },
+      {
+        title: 'Search & AI readiness',
+        links: searchLinks,
+        more: { title: 'Migrations', links: migrationLinks },
+      },
     ],
     chips: {
       title: 'Popular specialist pages',
