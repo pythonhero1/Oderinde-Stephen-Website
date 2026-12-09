@@ -89,7 +89,7 @@ export const guideLinks: Record<string, string[]> = {
   'white-label-website-development': ['white-label-website-development-handoff'],
   'wix-to-wordpress-migration': ['what-moves-wix-to-wordpress'],
   'woocommerce-shopify-migration': ['woocommerce-to-shopify-redirect-map'],
-  'wordpress-development': ['bilingual-website-language-switcher-hreflang'],
+  'platforms/wordpress': ['bilingual-website-language-switcher-hreflang'],
   'workflow-automation': [
     'enterprise-website-content-approval-workflow',
     'how-to-audit-website-content-across-multiple-brands',

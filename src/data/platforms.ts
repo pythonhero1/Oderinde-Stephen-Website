@@ -19,6 +19,8 @@ export type PlatformGuide = {
   compare: string[];
   faqs: [string, string][];
   service: { href: string; label: string };
+  /** Where the guide is shown when it is part of a service page rather than its own page. */
+  href?: string;
 };
 
 export const platformGroups = {
@@ -70,7 +72,7 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'New WordPress websites',
         text: 'A custom WordPress website planned around your services, customers and enquiries.',
-        href: '/wordpress-development/',
+        href: '/platforms/wordpress/',
         link: 'WordPress development',
       },
       {
@@ -107,10 +109,11 @@ export const platformGuides: PlatformGuide[] = [
         'WordPress gives you good control over page titles, descriptions, URLs and content structure. Results still depend on your content, speed and competition.',
       ],
     ],
-    service: { href: '/wordpress-development/', label: 'Explore WordPress development' },
+    service: { href: '/platforms/wordpress/', label: 'Explore WordPress development' },
   },
   {
     slug: 'woocommerce',
+    href: '/platforms/wordpress/woocommerce/',
     name: 'WooCommerce',
     icon: 'woocommerce-ecommerce-platform-icon.png',
     group: 'commerce',
@@ -144,7 +147,7 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'New WooCommerce stores',
         text: 'Product pages, checkout and payments set up around how your customers buy.',
-        href: '/woocommerce-development/',
+        href: '/platforms/wordpress/woocommerce/',
         link: 'WooCommerce development',
       },
       {
@@ -175,7 +178,10 @@ export const platformGuides: PlatformGuide[] = [
         'Yes. WooCommerce supports digital downloads, and extensions can add bookings or subscriptions.',
       ],
     ],
-    service: { href: '/woocommerce-development/', label: 'Explore WooCommerce development' },
+    service: {
+      href: '/platforms/wordpress/woocommerce/',
+      label: 'Explore WooCommerce development',
+    },
   },
   {
     slug: 'shopify',
@@ -315,6 +321,7 @@ export const platformGuides: PlatformGuide[] = [
   },
   {
     slug: 'wix-studio',
+    href: '/platforms/wix/wix-studio/',
     name: 'Wix Studio',
     icon: 'wix-studio-platform-icon.png',
     group: 'builder',
@@ -504,6 +511,7 @@ export const platformGuides: PlatformGuide[] = [
   },
   {
     slug: 'elementor',
+    href: '/platforms/wordpress/elementor/',
     name: 'Elementor',
     icon: 'elementor-website-builder-icon.png',
     group: 'cms',
@@ -537,13 +545,13 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'Elementor websites',
         text: 'Clean, consistent Elementor builds with reusable templates.',
-        href: '/elementor-divi-development/',
+        href: '/platforms/wordpress/elementor/',
         link: 'Elementor & Divi development',
       },
       {
         title: 'WordPress development',
         text: 'The wider WordPress setup, hosting and plugins behind your site.',
-        href: '/wordpress-development/',
+        href: '/platforms/wordpress/',
         link: 'WordPress development',
       },
       {
@@ -568,10 +576,11 @@ export const platformGuides: PlatformGuide[] = [
         'Yes. I can clean up layouts, spacing, mobile views and broken templates.',
       ],
     ],
-    service: { href: '/elementor-divi-development/', label: 'Explore Elementor development' },
+    service: { href: '/platforms/wordpress/elementor/', label: 'Explore Elementor development' },
   },
   {
     slug: 'divi',
+    href: '/platforms/wordpress/divi/',
     name: 'Divi',
     icon: 'site-website-builder-icon.png',
     group: 'cms',
@@ -605,13 +614,13 @@ export const platformGuides: PlatformGuide[] = [
       {
         title: 'Divi websites',
         text: 'Consistent Divi builds with reusable layouts and presets.',
-        href: '/elementor-divi-development/',
+        href: '/platforms/wordpress/divi/',
         link: 'Elementor & Divi development',
       },
       {
         title: 'WordPress development',
         text: 'Hosting, plugins and setup around your Divi website.',
-        href: '/wordpress-development/',
+        href: '/platforms/wordpress/',
         link: 'WordPress development',
       },
     ],
@@ -630,7 +639,7 @@ export const platformGuides: PlatformGuide[] = [
         'Yes. I can refresh layouts, fix mobile views and make templates more consistent.',
       ],
     ],
-    service: { href: '/elementor-divi-development/', label: 'Explore Divi development' },
+    service: { href: '/platforms/wordpress/divi/', label: 'Explore Divi development' },
   },
   {
     slug: 'figma',
@@ -707,6 +716,7 @@ export const platformGuides: PlatformGuide[] = [
   },
   {
     slug: 'n8n',
+    href: '/workflow-automation/n8n/',
     name: 'n8n',
     icon: 'n8n-automation-platform-icon.png',
     group: 'tools',
@@ -771,12 +781,16 @@ export const platformGuides: PlatformGuide[] = [
         'n8n can run on your own server for more control. Access to each app is set up with the minimum permissions needed.',
       ],
     ],
-    service: { href: '/workflow-automation/', label: 'Explore workflow automation' },
+    service: { href: '/workflow-automation/n8n/', label: 'Explore n8n automation' },
   },
 ];
 
 export const platformGuideHref = (guide: PlatformGuide) =>
-  guide.slug === 'wix-studio' ? guide.service.href : `/platforms/${guide.slug}/`;
+  guide.href ?? `/platforms/${guide.slug}/`;
+
+/** The guide shown on the page at `href` (e.g. the WooCommerce guide on its service page). */
+export const platformGuideOn = (href: string) =>
+  platformGuides.find((guide) => platformGuideHref(guide) === href);
 
 export const platformGuideLinks = platformGuides.map((guide) => ({
   label: guide.name,

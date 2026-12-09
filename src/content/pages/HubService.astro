@@ -1,55 +1,44 @@
 ---
-// Wix child service pages (/platforms/wix/<slug>/). Same premium layout as the main service
-// pages (service.css), with Wix-specific parts in wix.css.
+// Hub child service pages: /platforms/wix/<slug>/, /platforms/wordpress/<slug>/ and
+// /workflow-automation/<slug>/. Same premium layout as the main service pages (service.css),
+// with hub parts in wix.css. Data: src/data/hubs/.
 import PageHero from '../../components/premium/PageHero.astro';
 import ServiceScene from '../../components/premium/ServiceScene.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
 import FaqBlock from '../../components/premium/FaqBlock.astro';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
 import AuthorCard from '../../components/trust/AuthorCard.astro';
-import WixIcon from '../../components/premium/WixIcon.astro';
+import HubIcon from '../../components/premium/HubIcon.astro';
+import PlatformGuidePanels from '../../components/premium/PlatformGuidePanels.astro';
 import { accent } from '../../lib/headline';
 import site from '../../config/site.json';
-import { servicePages } from '../../data/service-pages';
 import { platformGuides } from '../../data/platforms';
-import { wixProjectPlans } from '../../data/wix-project-planning';
-import {
-  wixCapabilities,
-  wixComparisons,
-  wixGroups,
-  wixHub,
-  wixPageDetails,
-  wixPairs,
-  wixRelatedServices,
-  wixServiceForPath,
-  wixServiceHref,
-  wixServices,
-} from '../../data/wix-services';
+import { formatPrice, priceFor } from '../../data/pricing';
+import { hubChildForPath, hubChildHref } from '../../data/hubs';
 import serviceCss from '../../styles/sections/service.css?url';
 import wixCss from '../../styles/sections/wix.css?url';
 
 const { page } = Astro.props;
-const service = wixServiceForPath(page.path);
-if (!service) throw new Error(`Missing Wix service for ${page.path}`);
-const group = wixGroups[service.group];
-const details = wixPageDetails[service.slug];
-const plan = wixProjectPlans[service.slug];
-const project = details.project
-  ? servicePages['platforms/wix'].projects.find(({ title }) => title === details.project)
-  : undefined;
-const guide =
-  service.slug === 'wix-studio'
-    ? platformGuides.find(({ slug }) => slug === 'wix-studio')
-    : undefined;
-const bySlug = (slug: string) => wixServices.find((item) => item.slug === slug)!;
-const pairs = wixPairs[service.slug].map(bySlug);
-const siblings = wixServices.filter(
+const found = hubChildForPath(page.path);
+if (!found) throw new Error(`Missing hub service for ${page.path}`);
+const { hub, child: service } = found;
+const id = (part: string) => `${hub.key}-${part}`;
+const hubHref = `/${hub.path}/`;
+const group = hub.groups.find(({ key }) => key === service.group)!;
+const project = service.project;
+const guide = service.guide ? platformGuides.find(({ slug }) => slug === service.guide) : undefined;
+const price = service.priceKey ? priceFor(service.priceKey) : undefined;
+const bySlug = (slug: string) => hub.children.find((item) => item.slug === slug)!;
+const pairs = service.pairs.map(bySlug);
+const siblings = hub.children.filter(
   (item) => item.group === service.group && item.slug !== service.slug,
 );
-const broader = wixRelatedServices[service.slug];
-const capabilities = wixCapabilities[service.slug];
-// Sentence case, but keep Wix product names (Classic Editor, Harmony, Studio Two, Velo…) capitalised.
-const productWords = new Set(service.name.split(/\s+/).filter((word) => /^[A-Z]/.test(word)));
+const broader = service.related;
+const capabilities = service.capabilities;
+// Sentence case, but keep product names (Classic Editor, Block Editor, Power Automate…) capitalised.
+const productWords = new Set(
+  `${service.name} ${service.noun}`.split(/\s+/).filter((word) => /^[A-Z]/.test(word)),
+);
 const keepCase = (text: string) =>
   text
     .split(' ')
@@ -59,23 +48,22 @@ const keepCase = (text: string) =>
     })
     .join(' ');
 const [titleLead, titleAccent] = accent(service.title, 2).map(keepCase);
+// Closing heading: "Planning an n8n project?", "Planning an email marketing automation project?".
+const ctaName =
+  /^[a-z]/.test(service.noun) && !service.noun.startsWith('the ') ? service.noun : service.name;
+const article = /^(?:[aeiou]|n8n)/i.test(ctaName) ? 'an' : 'a';
 const tick = 'M5 10.5l3 3 7-7';
 
 const steps = [
-  ['Plan', service.scope[0], plan.deliverables[0][0]],
-  ['Build', service.scope[1], plan.deliverables[1][0]],
-  ['Test', service.scope[2], plan.deliverables[2][0]],
-  ['Hand over', details.handover, 'Walkthrough and next steps'],
+  ['Plan', service.scope[0], service.deliverables[0][0]],
+  ['Build', service.scope[1], service.deliverables[1][0]],
+  ['Test', service.scope[2], service.deliverables[2][0]],
+  ['Hand over', service.handover, 'Walkthrough and next steps'],
 ] as const;
 
 const guides = [
   ...(broader ? [{ title: broader[0], href: broader[1], note: 'Related service' }] : []),
-  ...wixComparisons.map(([title, href]) => ({ title, href, note: 'Comparison guide' })),
-  {
-    title: 'All Wix services',
-    href: wixHub,
-    note: 'Editors, projects and features',
-  },
+  ...hub.childGuides,
 ];
 const screenshotUrl = (url: string) =>
   `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200&h=675`;
@@ -90,9 +78,12 @@ const updated = page.updated
 <link rel="stylesheet" href={serviceCss} />
 <link rel="stylesheet" href={wixCss} />
 
-<article id="page-entry" class="rx platform-service-page wix-service-page">
+<article
+  id="page-entry"
+  class:list={['rx platform-service-page hub-service-page', `${hub.key}-service-page`]}
+>
   <PageHero
-    eyebrow={`WIX · ${group.eyebrow}`}
+    eyebrow={`${hub.eyebrow} · ${group.eyebrow}`}
     title={titleLead}
     highlight={titleAccent}
     lead={service.intro}
@@ -135,17 +126,23 @@ const updated = page.updated
         <p class="sv-topics">
           <span>Works best with</span>
           {pairs.map((item) => (
-            <a href={wixServiceHref(item.slug)}>{item.name}</a>
+            <a href={hubChildHref(hub, item)}>{item.name}</a>
           ))}
         </p>
         <p class="sv-answer__by">
-          Answer by <a href="/about/">Oderinde Stephen</a>, Wix website designer &amp; developer
+          Answer by <a href="/about/">Oderinde Stephen</a>, {hub.role}
           {updated && <> · reviewed {updated}</>}
         </p>
       </div>
       <aside class="sv-glance pm-dark" data-theme-artwork aria-label="At a glance">
         <span class="sv-glance__glow" aria-hidden="true"></span>
         <p class="sv-glance__label">At a glance</p>
+        {price && (
+          <p class="sv-glance__price">
+            <small>Starting from</small>
+            {formatPrice(price)}
+          </p>
+        )}
         <dl>
           <div>
             <dt>Built with</dt>
@@ -153,7 +150,7 @@ const updated = page.updated
           </div>
           <div>
             <dt>You receive</dt>
-            <dd>{plan.deliverables.map(([heading]) => heading).join(' · ')}</dd>
+            <dd>{service.deliverables.map(([heading]) => heading).join(' · ')}</dd>
           </div>
           <div>
             <dt>Process</dt>
@@ -176,7 +173,7 @@ const updated = page.updated
   </section>
 
   {capabilities && (
-    <section class="rx-section" id="wix-capabilities" aria-labelledby="wx-caps-title">
+    <section class="rx-section" id={id('capabilities')} aria-labelledby="wx-caps-title">
       <div class="rx-wrap">
         <div class="pm-split-head">
           <div>
@@ -186,13 +183,12 @@ const updated = page.updated
             </h2>
           </div>
           <div>
-            <p>
-              Every Wix editor makes different trade-offs. Knowing the limits before you start
-              avoids a rebuild later.
-            </p>
-            <a class="pm-link" href={`${wixHub}#wix-compare`}>
-              Compare all Wix editors →
-            </a>
+            <p>{hub.capsIntro}</p>
+            {hub.compare && (
+              <a class="pm-link" href={`${hubHref}#${id('compare')}`}>
+                {hub.compare.link} →
+              </a>
+            )}
           </div>
         </div>
         <div class="wx-caps">
@@ -224,8 +220,7 @@ const updated = page.updated
           </article>
         </div>
         <p class="wx-caps__note">
-          Based on Wix’s own documentation, reviewed {updated ?? 'recently'}. Wix updates its
-          editors often, so I confirm what your account can do before scoping the work.
+          Based on {hub.capsSource}, reviewed {updated ?? 'recently'}. {hub.capsNote}
         </p>
       </div>
     </section>
@@ -233,21 +228,21 @@ const updated = page.updated
 
   <section
     class="rx-section rx-cloud"
-    id="wix-project-scope"
-    aria-labelledby="wix-deliverables-title"
+    id={id('project-scope')}
+    aria-labelledby={id('deliverables-title')}
   >
     <div class="rx-wrap">
       <div class="pm-split-head">
         <div>
           <p class="rx-eyebrow">WHAT YOU RECEIVE</p>
-          <h2 id="wix-deliverables-title">
+          <h2 id={id('deliverables-title')}>
             What you can expect <span class="pm-grad">to receive.</span>
           </h2>
         </div>
         <p>{service.decision}</p>
       </div>
       <div class="sv-signs">
-        {plan.deliverables.map(([heading, description], index) => (
+        {service.deliverables.map(([heading, description], index) => (
           <article
             class:list={['sv-sign', index === 0 ? 'pm-dark' : 'pm-card']}
             data-theme-artwork={index === 0 ? '' : undefined}
@@ -312,88 +307,36 @@ const updated = page.updated
       <div class="wx-case">
         <article class="wx-case__example pm-dark" data-theme-artwork>
           <span class="wx-case__tag">Example project</span>
-          <h3>{plan.example[0]}</h3>
-          <p>{plan.example[1]}</p>
+          <h3>{service.example[0]}</h3>
+          <p>{service.example[1]}</p>
         </article>
         <article class="wx-case__check pm-card">
           <span class="wx-case__icon">
-            <WixIcon slug={service.slug} />
+            <HubIcon slug={service.icon} />
           </span>
           <h3>What to check before choosing this service</h3>
-          <p>{plan.check}</p>
-          <a class="wx-source" href={plan.source[1]} target="_blank" rel="noopener noreferrer">
-            <small>Wix documentation</small>
-            {plan.source[0]} ↗
+          <p>{service.check}</p>
+          <a class="wx-source" href={service.source[1]} target="_blank" rel="noopener noreferrer">
+            <small>{hub.docsLabel}</small>
+            {service.source[0]} ↗
           </a>
         </article>
       </div>
     </div>
   </section>
 
-  {guide && (
-    <section class="rx-section" id="studio-guide" aria-labelledby="studio-guide-title">
-      <div class="rx-wrap">
-        <div class="pm-split-head">
-          <div>
-            <p class="rx-eyebrow">PLATFORM GUIDE</p>
-            <h2 id="studio-guide-title">
-              What is <span class="pm-grad">Wix Studio?</span>
-            </h2>
-          </div>
-          <p>{guide.intro}</p>
-        </div>
-        <div class="wx-guide-grid">
-          <article class="wx-panel pm-card">
-            <h3>How it works</h3>
-            {guide.what.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
-          </article>
-          <article class="wx-panel pm-card">
-            <h3>Key features</h3>
-            <dl class="wx-features">
-              {guide.features.map(([title, description]) => (
-                <div>
-                  <dt>{title}</dt>
-                  <dd>{description}</dd>
-                </div>
-              ))}
-            </dl>
-            <a class="pm-link" href="/landing-page-design/">
-              Campaign and landing pages →
-            </a>
-          </article>
-          <article class="wx-panel pm-card">
-            <h3>Who it suits</h3>
-            <ul class="wx-ticks">
-              {guide.bestFor.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </article>
-          <article class="wx-panel pm-card">
-            <h3>What to consider</h3>
-            <ul class="wx-ticks">
-              {guide.consider.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-  )}
+  {guide && <PlatformGuidePanels guide={guide} id={id('guide')} link={service.guideLink} />}
 
   <section
     class:list={['rx-section', guide && 'rx-cloud']}
-    aria-labelledby="wix-enquiry-title"
-    id="wix-quote"
+    aria-labelledby={id('enquiry-title')}
+    id={id('quote')}
   >
     <div class="rx-wrap wx-quote">
       <div class="wx-quote__costs pm-card">
         <p class="rx-eyebrow">COST AND TIMING</p>
         <h2>What affects the quote and timeline?</h2>
-        <p>{plan.costs}</p>
+        <p>{service.costs}</p>
         <p>
           The proposal sets out the agreed deliverables, dependencies and timing. Include any fixed
           launch date and who will approve the work.
@@ -404,8 +347,8 @@ const updated = page.updated
       </div>
       <div class="wx-quote__send pm-dark" data-theme-artwork>
         <p class="rx-eyebrow">GET A PROPOSAL</p>
-        <h2 id="wix-enquiry-title">What to send for a proposal</h2>
-        <p>{details.enquiry} I’ll use that to discuss the scope, dependencies and next steps.</p>
+        <h2 id={id('enquiry-title')}>What to send for a proposal</h2>
+        <p>{service.enquiry} I’ll use that to discuss the scope, dependencies and next steps.</p>
         <div class="rx-actions">
           <a class="rx-btn" href="/proposal/">
             Request a project proposal
@@ -446,7 +389,7 @@ const updated = page.updated
             />
           </a>
           <div class="wx-project__body">
-            <p class="rx-eyebrow">RELATED WIX PROJECT</p>
+            <p class="rx-eyebrow">RELATED {hub.eyebrow} PROJECT</p>
             <span class="pm-num">{project.tag}</span>
             <h2 id="wx-project-title">{project.title}</h2>
             <p>{project.description}</p>
@@ -459,12 +402,12 @@ const updated = page.updated
     </section>
   )}
 
-  <section class:list={['rx-section', !project && 'rx-cloud']} aria-labelledby="wix-faq-title">
+  <section class:list={['rx-section', !project && 'rx-cloud']} aria-labelledby={id('faq-title')}>
     <div class="rx-wrap">
       <FaqBlock
-        id="wix-faq"
+        id={id('faq')}
         title={`Questions about ${service.title}`}
-        faqs={[...details.faqs, ...((guide?.faqs ?? []) as [string, string][])]}
+        faqs={[...service.faqs, ...((guide?.faqs ?? []) as [string, string][])]}
       />
     </div>
   </section>
@@ -473,23 +416,23 @@ const updated = page.updated
     <div class="rx-wrap">
       <div class="pm-split-head">
         <div>
-          <p class="rx-eyebrow">MORE WIX SERVICES</p>
+          <p class="rx-eyebrow">MORE {hub.eyebrow} SERVICES</p>
           <h2 id="wx-related-title">
             Explore the <span class="pm-grad">other options.</span>
           </h2>
         </div>
         <div>
           <p>{group.intro}</p>
-          <a class="pm-link" href={wixHub}>
-            All Wix services →
+          <a class="pm-link" href={hubHref}>
+            {hub.allLabel} →
           </a>
         </div>
       </div>
-      <nav class="wx-mini" aria-label={`Other Wix ${group.eyebrow.toLowerCase()}`}>
+      <nav class="wx-mini" aria-label={`Other ${hub.name} ${group.eyebrow.toLowerCase()}`}>
         {siblings.map((item) => (
-          <a class="wx-mini__card pm-card" href={wixServiceHref(item.slug)}>
+          <a class="wx-mini__card pm-card" href={hubChildHref(hub, item)}>
             <span class="wx-card__icon">
-              <WixIcon slug={item.slug} />
+              <HubIcon slug={item.icon} />
             </span>
             <span>
               <b>{item.title}</b>
@@ -517,7 +460,7 @@ const updated = page.updated
 
   <ClosingCta
     eyebrow="READY WHEN YOU ARE"
-    title={`Planning ${service.noun.startsWith('a ') ? service.noun : `a ${service.name} project`}?`}
+    title={`Planning ${service.noun.startsWith('a ') ? service.noun : `${article} ${ctaName} project`}?`}
     highlight="Let’s scope it properly."
     text="Enter your website for a tailored proposal, or book a free call if you are starting from scratch."
   />

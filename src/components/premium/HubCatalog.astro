@@ -1,0 +1,153 @@
+---
+// Hub catalogue on a parent service page (/platforms/wix/, /platforms/wordpress/,
+// /workflow-automation/): where to start, each group of child pages, the comparison table and
+// the guides. Styles: src/styles/sections/wix.css.
+import HubIcon from './HubIcon.astro';
+import wixCss from '../../styles/sections/wix.css?url';
+import { hubChildHref, type Hub } from '../../data/hubs';
+
+interface Props {
+  hub: Hub;
+}
+const { hub } = Astro.props;
+const id = (part: string) => `${hub.key}-${part}`;
+const childHref = (slug: string) => {
+  const child = hub.children.find((item) => item.slug === slug);
+  return child ? hubChildHref(hub, child) : `/${hub.path}/${slug}/`;
+};
+---
+
+<link rel="stylesheet" href={wixCss} />
+
+<section class="rx-section rx-cloud" id={id('services')} aria-labelledby={id('start-title')}>
+  <div class="rx-wrap">
+    <div class="pm-split-head">
+      <div>
+        <p class="rx-eyebrow">START HERE</p>
+        <h2 id={id('start-title')}>
+          Where should I start with <span class="pm-grad">{hub.startAccent}</span>
+        </h2>
+      </div>
+      <p>{hub.startIntro}</p>
+    </div>
+    <nav class="wx-routes" aria-label="Where to start">
+      {hub.routes.map((route, index) => (
+        <a class:list={['wx-route', index === 0 ? 'pm-dark' : 'pm-card']} href={route.href}>
+          <span class="wx-route__icon">
+            <HubIcon slug={route.icon} />
+          </span>
+          <span class="wx-route__q">{route.question}</span>
+          <b>{route.label}</b>
+          <i aria-hidden="true">→</i>
+        </a>
+      ))}
+    </nav>
+  </div>
+</section>
+
+{hub.groups.map((group, groupIndex) => {
+  const items = hub.children.filter((item) => item.group === group.key);
+  const compare = hub.compare?.group === group.key ? hub.compare : undefined;
+  return (
+    <section
+      class:list={['rx-section', groupIndex % 2 === 1 && 'rx-cloud']}
+      id={id(group.key)}
+      aria-labelledby={id(`${group.key}-title`)}
+    >
+      <div class="rx-wrap">
+        <div class="pm-split-head">
+          <div>
+            <p class="rx-eyebrow">{group.eyebrow}</p>
+            <h2 id={id(`${group.key}-title`)}>{group.title}</h2>
+          </div>
+          <p>
+            {group.intro} <span class="wx-count">{items.length} services</span>
+          </p>
+        </div>
+        <ul class:list={['wx-cards', `is-${items.length}`]}>
+          {items.map((item) => (
+            <li class="wx-card pm-card">
+              <span class="wx-card__top">
+                <span class="wx-card__icon">
+                  <HubIcon slug={item.icon} />
+                </span>
+                <span class="wx-badge">{item.badge}</span>
+              </span>
+              <h3>
+                <a href={hubChildHref(hub, item)}>{item.title}</a>
+              </h3>
+              <p>{item.intro}</p>
+              <span class="wx-card__more" aria-hidden="true">
+                Explore <i>→</i>
+              </span>
+            </li>
+          ))}
+        </ul>
+        {compare && (
+          <div class="wx-compare" id={id('compare')}>
+            <div class="wx-compare__head">
+              <h3>{compare.title}</h3>
+              <p>{compare.intro}</p>
+            </div>
+            <div class="wx-compare__scroll" tabindex="0" role="region" aria-label={compare.label}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      <span class="visually-hidden">Feature</span>
+                    </th>
+                    {compare.columns.map(([slug, label]) => (
+                      <th scope="col">
+                        <a href={childHref(slug)}>{label}</a>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {compare.rows.map(([label, ...cells]) => (
+                    <tr>
+                      <th scope="row">{label}</th>
+                      {cells.map((cell) => (
+                        <td>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="wx-caps__note">{compare.note}</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+})}
+
+<section
+  class:list={['rx-section', hub.groups.length % 2 === 1 && 'rx-cloud']}
+  id={id('platform-guide')}
+  aria-labelledby={id('about-title')}
+>
+  <div class="rx-wrap wx-about">
+    <div class="wx-about__copy">
+      <p class="rx-eyebrow">{hub.about.eyebrow}</p>
+      <h2 id={id('about-title')}>
+        {hub.about.title} <span class="pm-grad">{hub.about.accent}</span>
+      </h2>
+      {hub.about.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+    <ul class="wx-guides">
+      {hub.guides.map((guide) => (
+        <li>
+          <a class="wx-guide pm-card" href={guide.href}>
+            <small>{guide.note}</small>
+            <b>{guide.title}</b>
+            <i aria-hidden="true">→</i>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

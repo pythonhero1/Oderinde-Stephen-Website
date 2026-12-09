@@ -1,0 +1,77 @@
+---
+// "What is {platform}?" explainer from a platform guide (platforms.ts): how it works, key
+// features, who it suits and what to consider. Used on hub child pages (Wix Studio, Elementor,
+// Divi, n8n) and on service pages that took over a guide page (WordPress, WooCommerce, Wix).
+// Styles: src/styles/sections/wix.css.
+import type { PlatformGuide } from '../../data/platforms';
+import wixCss from '../../styles/sections/wix.css?url';
+
+interface Props {
+  guide: PlatformGuide;
+  id: string;
+  /** Extra link under the key features. */
+  link?: readonly [label: string, href: string];
+  /** Leave out "How it works" when the page already shows the guide's explanation. */
+  what?: boolean;
+  cloud?: boolean;
+}
+const { guide, id, link, what = true, cloud = false } = Astro.props;
+---
+
+<link rel="stylesheet" href={wixCss} />
+
+<section class:list={['rx-section', cloud && 'rx-cloud']} id={id} aria-labelledby={`${id}-title`}>
+  <div class="rx-wrap">
+    <div class="pm-split-head">
+      <div>
+        <p class="rx-eyebrow">PLATFORM GUIDE</p>
+        <h2 id={`${id}-title`}>
+          What is <span class="pm-grad">{guide.name}?</span>
+        </h2>
+      </div>
+      <p>{guide.intro}</p>
+    </div>
+    <div class:list={['wx-guide-grid', !what && 'is-3']}>
+      {what && (
+        <article class="wx-panel pm-card">
+          <h3>How it works</h3>
+          {guide.what.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </article>
+      )}
+      <article class="wx-panel pm-card">
+        <h3>Key features</h3>
+        <dl class="wx-features">
+          {guide.features.map(([title, description]) => (
+            <div>
+              <dt>{title}</dt>
+              <dd>{description}</dd>
+            </div>
+          ))}
+        </dl>
+        {link && (
+          <a class="pm-link" href={link[1]}>
+            {link[0]} →
+          </a>
+        )}
+      </article>
+      <article class="wx-panel pm-card">
+        <h3>Who it suits</h3>
+        <ul class="wx-ticks">
+          {guide.bestFor.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+      <article class="wx-panel pm-card">
+        <h3>What to consider</h3>
+        <ul class="wx-ticks">
+          {guide.consider.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

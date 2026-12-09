@@ -4,6 +4,7 @@
 // Facts only: no rankings, revenue or speed figures are promised.
 import { servicePages } from './service-pages';
 import { formatPrice, priceFor } from './pricing';
+import { platformGuideOn } from './platforms';
 
 export type ServiceSeo = {
   /** The search phrase the page is built around, in sentence case. */
@@ -41,7 +42,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
     meta: 'Business website design and development for owners, creators and agencies worldwide: clear pages, responsive design, search-ready structure and an easy CMS. From £450.',
   },
-  'wordpress-development': {
+  'platforms/wordpress': {
     keyword: 'WordPress website design and development',
     noun: 'a WordPress website',
     answer:
@@ -421,7 +422,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
     meta: 'Website analytics dashboards: tracking and consent set up correctly, conversions defined and a clear Looker Studio dashboard of the numbers that matter. From £700.',
   },
-  'woocommerce-development': {
+  'platforms/wordpress/woocommerce': {
     keyword: 'WooCommerce store development',
     noun: 'a WooCommerce store',
     answer:
@@ -500,26 +501,6 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [agencies, 'Figma designs ready for your developers.'],
     ],
     meta: 'Figma website design: layouts for every screen, a design system and a clickable prototype, approved before build and ready for any developer or platform. From £300.',
-  },
-  'elementor-divi-development': {
-    keyword: 'Elementor and Divi website development',
-    noun: 'an Elementor or Divi website',
-    answer:
-      'Elementor and Divi development is building or repairing WordPress websites with these visual page builders. Done well, it means global styles and reusable templates instead of one-off layouts, a lean plugin setup, responsive settings for every device and good loading speed, so the site stays consistent and easy for the owner to edit.',
-    get: [
-      'Global colours, fonts and reusable templates',
-      'New pages or a full rebuild in Elementor or Divi',
-      'Responsive settings for every device',
-      'Speed fixes for builder-heavy pages',
-      'Repairs to broken layouts and sections',
-      'Training on editing without breaking the design',
-    ],
-    forWho: [
-      [owners, 'A cleaner, faster page-builder site you can edit.'],
-      [creators, 'Fix or extend an existing Elementor or Divi site.'],
-      [agencies, 'Elementor and Divi builds under your brand.'],
-    ],
-    meta: 'Elementor and Divi website development and repairs: global styles, reusable templates, responsive settings and speed fixes for WordPress page-builder sites. From £400.',
   },
   'seo-ready-websites': {
     keyword: 'SEO-ready website structure',
@@ -611,5 +592,9 @@ export function faqsFor(path: string): [string, string][] {
     'Do you work with clients in other countries?',
     'Yes. Every project runs online, with video calls arranged around your time zone, written updates and a private preview link, so clients can be anywhere in the world.',
   ]);
-  return [...extra.slice(0, 2), ...own, ...extra.slice(2)];
+  // A platform guide shown on this page (e.g. WordPress, WooCommerce) brings its questions too.
+  const guide = platformGuideOn(`/${path}/`)?.faqs ?? [];
+  const known = new Set(own.map(([question]) => question));
+  const fromGuide = guide.filter(([question]) => !known.has(question));
+  return [...extra.slice(0, 2), ...own, ...fromGuide, ...extra.slice(2)];
 }

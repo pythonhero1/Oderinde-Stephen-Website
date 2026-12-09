@@ -293,7 +293,7 @@ export const caseStudies: CaseStudy[] = [
       [
         'WordPress development',
         'Editable WordPress sites built around the sale.',
-        '/wordpress-development/',
+        '/platforms/wordpress/',
       ],
       [
         'Wix to WordPress migration',
@@ -451,7 +451,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     services: [
       ['Landing page design', 'One focused page with a clear next step.', '/landing-page-design/'],
-      ['WordPress development', 'Sites you can edit and grow yourself.', '/wordpress-development/'],
+      ['WordPress development', 'Sites you can edit and grow yourself.', '/platforms/wordpress/'],
       [
         'Business website development',
         'Full websites for growing projects.',
@@ -818,7 +818,7 @@ export const caseStudies: CaseStudy[] = [
       [
         'WordPress development',
         'Editable WordPress sites with a clear structure.',
-        '/wordpress-development/',
+        '/platforms/wordpress/',
       ],
       [
         'Business website development',
@@ -1045,7 +1045,7 @@ export const caseStudies: CaseStudy[] = [
       [
         'WordPress development',
         'Editable sites around clear conversion paths.',
-        '/wordpress-development/',
+        '/platforms/wordpress/',
       ],
       ['Website migration', 'Move to production without surprises.', '/website-migration/'],
       [
@@ -1212,7 +1212,7 @@ export const caseStudies: CaseStudy[] = [
         'Simplify a dated site without losing what works.',
         '/website-redesign/',
       ],
-      ['WordPress development', 'Sites you can update yourself.', '/wordpress-development/'],
+      ['WordPress development', 'Sites you can update yourself.', '/platforms/wordpress/'],
       [
         'Landing page design',
         'Compact one-page sites with a clear story.',
