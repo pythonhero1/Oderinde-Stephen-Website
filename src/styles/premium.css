@@ -1121,6 +1121,11 @@ a.pm-tile:hover .pm-arrow {
   top: 12%;
   left: 0;
 }
+.pm-globe__tag.is-c {
+  top: 4%;
+  right: 4%;
+  animation-delay: -1.8s;
+}
 .pm-globe__tag.is-b {
   right: 0;
   bottom: 14%;
@@ -1156,6 +1161,24 @@ a.pm-tile:hover .pm-arrow {
   .pm-globe {
     max-width: 380px;
     margin-inline: auto;
+  }
+}
+@media (max-width: 640px) {
+  .pm-globe__tag {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+  .pm-globe__tag.is-a {
+    top: 6%;
+  }
+  .pm-globe__tag.is-c {
+    top: auto;
+    right: auto;
+    bottom: 3%;
+    left: 0;
+  }
+  .pm-globe__tag.is-b {
+    bottom: 20%;
   }
 }
 @media (max-width: 520px) {
