@@ -137,7 +137,7 @@
   text-anchor: middle;
 }
 .fw-hub__tag {
-  fill: #1f9d63;
+  fill: #18774b;
   font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -241,7 +241,7 @@
   height: 40px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--c) 13%, transparent);
-  color: var(--c);
+  color: var(--t);
   font-size: 14px;
   font-weight: 800;
   transition:
@@ -257,7 +257,7 @@
   stroke-width: 2;
 }
 .fw-call__no {
-  color: var(--c);
+  color: var(--t);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -301,7 +301,7 @@
 }
 .fw-call__out small {
   display: block;
-  color: #2f8a5c;
+  color: #24784e;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -322,7 +322,7 @@
     0 24px 46px -30px var(--c);
 }
 .fw-call.is-on .fw-call__badge {
-  background: var(--c);
+  background: var(--t);
   color: #fff;
 }
 

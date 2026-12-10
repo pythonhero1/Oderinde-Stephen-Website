@@ -189,6 +189,9 @@
   font-weight: 700;
   line-height: 1;
 }
+.sv-sign__num::before {
+  content: attr(data-n);
+}
 .pm-dark .sv-sign__num {
   color: rgb(255 255 255 / 14%);
 }
@@ -843,7 +846,7 @@ html.motion-off .sv-glance__glow {
 }
 .sv-topics span {
   margin-right: 4px;
-  color: #6b7690;
+  color: #667089;
   font-size: 13.5px;
   font-weight: 600;
 }

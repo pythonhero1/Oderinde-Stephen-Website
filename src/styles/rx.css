@@ -5304,6 +5304,7 @@ body.portfolio-preview-open {
 .tg-author-facts a,
 .tg-byline a {
   color: var(--rx-blue);
+  text-decoration: underline;
 }
 .tg-author-links {
   display: flex;
