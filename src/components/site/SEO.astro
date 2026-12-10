@@ -265,9 +265,10 @@ const robots = site.indexable
 <meta name="description" content={description} />
 <meta name="author" content={site.name} />
 <meta name="robots" content={robots} />
-{page.path === '' && site.googleSiteVerification && (
-  <meta name="google-site-verification" content={site.googleSiteVerification} />
-)}
+{page.path === '' &&
+  Object.entries(site.siteVerification).map(([name, content]) => (
+    <meta name={name} content={content} />
+  ))}
 <link rel="canonical" href={canonical} />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:locale" content="en_GB" />
