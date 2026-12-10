@@ -3317,32 +3317,6 @@ a.rx-rating:hover {
   aspect-ratio: 1;
   pointer-events: none;
 }
-.lx-motion {
-  position: fixed;
-  bottom: 18px;
-  left: 18px;
-  z-index: 900;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--rx-line);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: var(--rx-shadow-lg);
-  color: var(--rx-blue);
-  font-size: 13px;
-  cursor: pointer;
-}
-@media (max-width: 640px) {
-  .lx-motion {
-    bottom: 10px;
-    left: 10px;
-    width: 34px;
-    height: 34px;
-    font-size: 11px;
-    opacity: 0.85;
-  }
-}
 .motion-off *,
 .motion-off *::before,
 .motion-off *::after {

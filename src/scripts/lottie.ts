@@ -1,14 +1,10 @@
 // Decorative illustrations. Art that is not already in the page ([data-art], or [data-lottie]
 // for the older name-only boxes) is fetched from /art/ and inlined when it comes near the
-// screen, so its parts can animate, react to hover and lean with the pointer. Also holds the
-// button that lets visitors stop all moving parts.
+// screen, so its parts can animate, react to hover and lean with the pointer.
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-let paused = reduced;
-try {
-  paused ||= localStorage.getItem('site-motion') === 'off';
-} catch {}
+const paused = reduced;
 
 // Only real paths are fetched: the menu's feature cards use bare data-art names ("grid") as a
 // style hook.
@@ -66,22 +62,9 @@ if (finePointer)
     });
   }
 
-// Visitors can stop all moving parts.
-const button = document.createElement('button');
-button.type = 'button';
-button.className = 'lx-motion';
-const apply = () => {
-  root.classList.toggle('motion-off', paused);
-  button.setAttribute('aria-label', paused ? 'Play page motion' : 'Pause page motion');
-  button.title = button.getAttribute('aria-label')!;
-  button.textContent = paused ? '▶' : '❚❚';
-};
-button.addEventListener('click', () => {
-  paused = !paused;
-  try {
-    localStorage.setItem('site-motion', paused ? 'off' : 'on');
-  } catch {}
-  apply();
-});
-if (!reduced) document.body.append(button);
-apply();
+// Motion stays off for visitors whose device asks for reduced motion. The old pause button is
+// gone, so a pause saved by it is cleared.
+root.classList.toggle('motion-off', paused);
+try {
+  localStorage.removeItem('site-motion');
+} catch {}
