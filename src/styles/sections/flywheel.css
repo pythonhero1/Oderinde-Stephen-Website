@@ -379,6 +379,29 @@
     width: auto;
     transform: none;
   }
+  .is-one .fw-stage {
+    display: contents;
+  }
+  .is-one .fw-call {
+    grid-area: 3/1;
+  }
+  .is-one .fw-call:not(.is-on) {
+    visibility: hidden;
+  }
+  .fw-dots {
+    text-align: center;
+  }
+  .fw-dots * {
+    padding: 5px;
+    border: 8px solid transparent;
+    border-radius: 13px;
+    background: var(--c) padding-box;
+    opacity: 0.3;
+  }
+  .fw-dots .is-on {
+    padding: 5px 12px;
+    opacity: 1;
+  }
 }
 @media (max-width: 720px) {
   .fw-call.is-grow {
