@@ -1,7 +1,11 @@
 {
   "origin": "https://oderindestephen.com",
   "indexable": true,
-  "googleSiteVerification": "JYTj4Kuu43qLaqvnTXw-qO3XrejptaEpXrbtiToPkRw",
+  "siteVerification": {
+    "google-site-verification": "JYTj4Kuu43qLaqvnTXw-qO3XrejptaEpXrbtiToPkRw",
+    "msvalidate.01": "6E6167C06D3C85F169C6F4F56DF0EB32",
+    "yandex-verification": "6a2123cfd5f68078"
+  },
   "name": "Oderinde Stephen",
   "email": "Contact@oderindestephen.com",
   "booking": "https://cal.com/oderinde/free",
