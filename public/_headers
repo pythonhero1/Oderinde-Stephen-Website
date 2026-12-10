@@ -19,3 +19,10 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# The Cloudflare preview addresses stay out of search results; only oderindestephen.com is listed.
+https://oderinde-stephen-preview.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.oderinde-stephen-preview.pages.dev/*
+  X-Robots-Tag: noindex
