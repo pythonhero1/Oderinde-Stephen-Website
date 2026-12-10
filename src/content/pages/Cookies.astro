@@ -9,7 +9,7 @@ import site from '../../config/site.json';
     eyebrow="COOKIE POLICY"
     title="What this website"
     highlight="stores."
-    lead="This website does not use advertising or analytics cookies."
+    lead="Learn about browser storage and choose whether to allow analytics cookies."
     art="shield"
     primary={['Get a proposal', '/proposal/']}
   />
@@ -31,6 +31,13 @@ import site from '../../config/site.json';
         from WordPress.com or the live project website. These services may use their own storage
         when you use or load them.
       </p>
+      <h2>Optional analytics</h2>
+      <p>
+        If you allow analytics, Google Analytics 4 uses cookies to measure visits and page views.
+        You can change your choice at any time. Your browser stores your preference so the website
+        can remember it.
+      </p>
+      <button type="button" data-analytics-settings hidden>Change analytics settings</button>
       <h2>Your control</h2>
       <p>
         You can delete saved website data in your browser settings. Your display choices will then
@@ -40,7 +47,7 @@ import site from '../../config/site.json';
       <p>
         Email <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
-      <p>Last updated: 3 December 2026.</p>
+      <p>Last updated: 11 December 2026.</p>
     </div>
   </section>
 </article>
