@@ -53,7 +53,7 @@ html:not([data-theme='dark']) {
   --rx-ink: var(--tm-ink);
   --rx-text: #2e3b52;
   --rx-mute: var(--tm-ink-soft);
-  --rx-faint: #7c879b;
+  --rx-faint: #677081;
   --rx-blue: var(--tm-electric-ink);
   --rx-blue-d: #1d47c2;
   --rx-blue-50: #eef3ff;

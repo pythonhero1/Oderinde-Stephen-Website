@@ -40,6 +40,8 @@ const steps = [
   ],
 ];
 const colours = ['#3d63f5', '#7a5cf0', '#12a89f', '#2fb36f'];
+// Darker shade of each colour for small text and badges, so it reaches 4.5:1 contrast.
+const inks = ['#385be1', '#6b51d3', '#0c726c', '#1f7649'];
 
 // Geometry, in an 800 × 540 drawing with the wheel centred at (400, 270).
 const cx = 400;
@@ -198,7 +200,7 @@ const stops = [225, 315, 45, 135, 180];
         class:list={['fw-call', sides[index], { 'is-on': index === 0 }]}
         data-fw-i={index}
         aria-pressed={index === 0 ? 'true' : 'false'}
-        style={`--c:${colours[index]};--y:${(((lines[index].y - 70) / 400) * 100).toFixed(1)}%`}
+        style={`--c:${colours[index]};--t:${inks[index]};--y:${(((lines[index].y - 70) / 400) * 100).toFixed(1)}%`}
       >
         <span class="fw-call__head">
           <span class="fw-call__badge" aria-hidden="true">
@@ -227,7 +229,7 @@ const stops = [225, 315, 45, 135, 180];
     class="fw-call is-grow"
     data-fw-i="4"
     aria-pressed="false"
-    style="--c:#1f9d63"
+    style="--c:#1f9d63;--t:#18774b"
   >
     <span class="fw-call__badge" aria-hidden="true">
       <svg viewBox="0 0 24 24">

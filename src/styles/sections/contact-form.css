@@ -46,7 +46,7 @@
 .cf-step__no {
   display: block;
   margin-bottom: 6px;
-  color: #4d6bfe;
+  color: #4560e5;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -69,7 +69,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #8a94ab;
+  color: #697082;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -245,7 +245,7 @@
 .cf-sub em,
 .cf-field label em {
   margin-left: 6px;
-  color: #8a94ab;
+  color: #697082;
   font-size: 12.5px;
   font-style: normal;
   font-weight: 500;
@@ -335,7 +335,7 @@
   position: absolute;
   right: 16px;
   bottom: 10px;
-  color: #8a94ab;
+  color: #697082;
   font-size: 12px;
 }
 .cf-pair {

@@ -271,7 +271,7 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
             class:list={['sv-sign', index === 0 ? 'pm-dark' : 'pm-card']}
             data-theme-artwork={index === 0 ? '' : undefined}
           >
-            <span class="sv-sign__num">{String(index + 1).padStart(2, '0')}</span>
+            <span class="sv-sign__num" data-n={String(index + 1).padStart(2, '0')}></span>
             <span class="sv-sign__icon" aria-hidden="true">
               <LottieArt name={['discover', 'chat', 'speed'][index % 3]} />
             </span>
