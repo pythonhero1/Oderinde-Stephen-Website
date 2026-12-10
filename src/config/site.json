@@ -1,6 +1,6 @@
 {
   "origin": "https://oderindestephen.com",
-  "indexable": false,
+  "indexable": true,
   "name": "Oderinde Stephen",
   "email": "Contact@oderindestephen.com",
   "booking": "https://cal.com/oderinde/free",

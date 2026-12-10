@@ -76,7 +76,9 @@ test('all native pages have public canonical URLs and review indexing protection
         find(document, (node) => node.tagName === 'meta' && attribute(node, 'name') === 'robots'),
         'content',
       ),
-      site.indexable ? 'index, follow' : 'noindex, follow',
+      site.indexable
+        ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        : 'noindex, follow',
     );
     assert.equal(
       attribute(
