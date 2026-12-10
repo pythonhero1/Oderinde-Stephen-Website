@@ -3,7 +3,8 @@
 // "Grow" sits in the hub, because care and improvements keep the wheel turning. Each quadrant has a
 // connector line to its callout. A small script highlights one step at a time, advances on its own
 // while the section is in view, and stops as soon as the visitor clicks, hovers or focuses.
-// Without the script every callout and its text is still shown.
+// Without the script every callout and its text is still shown. On narrow screens the script shows
+// one card at a time, chosen from the wheel or the dots under it.
 import flywheelCss from '../../styles/sections/flywheel.css?url';
 
 interface Props {
@@ -179,6 +180,18 @@ const stops = [225, 315, 45, 135, 180];
         </svg>
       </a>
     </div>
+    <div class="fw-dots" hidden>
+      {steps.map(([name], index) => (
+        <button
+          type="button"
+          class:list={{ 'is-on': index === 0 }}
+          data-fw-i={index}
+          aria-label={`Step ${index + 1}: ${name}`}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          style={`--c:${colours[index] ?? '#1f9d63'}`}
+        ></button>
+      ))}
+    </div>
     {steps.slice(0, 4).map(([name, text, output], index) => (
       <button
         type="button"
@@ -242,6 +255,13 @@ const stops = [225, 315, 45, 135, 180];
   const root = document.querySelector<HTMLElement>('[data-fw]');
   const timer = root?.querySelector<SVGGElement>('[data-fw-timer]');
   if (root && timer) {
+    // One card at a time on narrow screens, with dots to choose a step.
+    root.classList.add('is-one');
+    const dots = root.querySelector<HTMLElement>('.fw-dots')!;
+    const narrow = matchMedia('(max-width: 1080px)');
+    const fit = () => (dots.hidden = !narrow.matches);
+    narrow.addEventListener('change', fit);
+    fit();
     const nodes = [...root.querySelectorAll<HTMLElement>('[data-fw-i]')];
     // Pointer angle (degrees) at which each step is active: middle of each quadrant, then the gap.
     const stops = [225, 315, 45, 135, 180];
