@@ -17,8 +17,8 @@ import site from '../../config/site.json';
     <div class="rx-wrap rx-prose rx-prose-card">
       <h2>Your display choices</h2>
       <p>
-        Your browser saves your language and paused motion choices. This helps the website remember
-        them on your next visit.
+        Your browser saves your language choice. This helps the website remember it on your next
+        visit.
       </p>
       <h2>Translated text</h2>
       <p>
@@ -31,14 +31,40 @@ import site from '../../config/site.json';
         from WordPress.com or the live project website. These services may use their own storage
         when you use or load them.
       </p>
-      <h2>Optional analytics</h2>
+      <h2>Your privacy choices</h2>
       <p>
-        If you allow analytics, Google Analytics 4 uses cookies to measure visits and page views.
-        You can change your choice at any time. Your browser stores your preference so the website
-        can remember it.
+        The first time you visit, a banner asks whether you allow analytics cookies. Accepting and
+        rejecting are equally easy, and nothing optional is used until you choose. Your choice is
+        saved for 12 months, then you are asked again. If your browser sends a Global Privacy
+        Control signal, analytics stays off unless you switch it on yourself.
       </p>
-      <button type="button" data-analytics-settings hidden>
-        Change analytics settings
+      <h2>Cookies and storage used</h2>
+      <ul>
+        <li>
+          <strong>oderinde_consent</strong> (cookie, strictly necessary, 12 months): remembers your
+          privacy choice. A copy is also kept in your browser's local storage.
+        </li>
+        <li>
+          <strong>Language and translations</strong> (local and session storage, strictly
+          necessary): remember your language and speed up translated pages.
+        </li>
+        <li>
+          <strong>_ga and _ga_*</strong> (cookies, analytics, up to 2 years, only if you allow
+          analytics): set by Google Analytics 4 to count visits and page views. Google may process
+          this data in the United States under the EU–US Data Privacy Framework.
+        </li>
+      </ul>
+      <p>
+        Google Analytics is set up without advertising features or Google signals, and it is not
+        used for advertising.
+      </p>
+      <h2>Change or withdraw your consent</h2>
+      <p>
+        You can change your choice at any time with the button below or the Cookie settings link at
+        the bottom of every page. If you withdraw consent, the analytics cookies are deleted.
+      </p>
+      <button type="button" data-consent-open hidden>
+        Cookie settings
       </button>
       <h2>Your control</h2>
       <p>
