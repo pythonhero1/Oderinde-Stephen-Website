@@ -1,87 +1,78 @@
-<section id="analytics-consent" role="region" aria-labelledby="analytics-consent-title" hidden>
-  <p class="ac-title" id="analytics-consent-title">
-    Analytics cookies
+---
+// Cookie consent (UK GDPR / PECR, EU GDPR / ePrivacy, US state privacy laws, LGPD, PIPEDA).
+// Analytics stays off until a visitor opts in. Accept and reject carry equal weight, choices can
+// be changed at any time from the footer or the cookie policy, and a Global Privacy Control
+// signal keeps analytics off. The logic and styles live in /analytics-consent.js, loaded on its
+// own so it adds nothing to the page's script budget.
+---
+
+<section id="consent-banner" class="cc" aria-labelledby="consent-title" hidden>
+  <p class="cc-title" id="consent-title">
+    Your privacy choices
   </p>
-  <p>Allow Google Analytics cookies to help me understand how visitors use this site?</p>
-  <div class="ac-actions">
-    <button type="button" class="ac-allow" data-analytics-choice="allow">
-      Allow analytics
+  <p>
+    This site uses essential storage to work. With your permission, I'd also like to use Google
+    Analytics cookies to see how visitors use it. You can change your choice at any time. See the{' '}
+    <a href="/cookies/">cookie policy</a> and <a href="/privacy/">privacy policy</a>.
+  </p>
+  <div class="cc-actions">
+    <button type="button" class="cc-btn" data-consent="accept">
+      Accept all
     </button>
-    <button type="button" data-analytics-choice="decline">
-      Decline
+    <button type="button" class="cc-btn" data-consent="reject">
+      Reject all
+    </button>
+    <button type="button" class="cc-link" data-consent="manage">
+      Manage preferences
     </button>
   </div>
-  <a href="/cookies/">Cookie policy</a>
 </section>
 
-<style is:inline>
-  #analytics-consent {
-    position: fixed;
-    z-index: 1001;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    left: max(16px, env(safe-area-inset-left));
-    box-sizing: border-box;
-    width: min(400px, calc(100% - 32px));
-    padding: 18px 20px;
-    border: 1px solid var(--pm-line, #e2e8f4);
-    border-radius: 20px;
-    background: var(--pm-surface, #fff);
-    box-shadow: 0 24px 60px -24px rgb(11 20 48 / 45%);
-    color: var(--pm-soft, #44536c);
-    font-size: 14.5px;
-    line-height: 1.5;
-  }
-  #analytics-consent p {
-    margin: 0;
-  }
-  #analytics-consent .ac-title {
-    margin-bottom: 4px;
-    color: var(--pm-ink, #0b1430);
-    font-size: 16px;
-    font-weight: 750;
-  }
-  #analytics-consent .ac-actions {
-    display: flex;
-    gap: 10px;
-    margin: 14px 0 10px;
-  }
-  #analytics-consent button,
-  [data-analytics-settings] {
-    flex: 1;
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1px solid #3d5ce6;
-    border-radius: 12px;
-    background: transparent;
-    color: #3d5ce6;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  #analytics-consent .ac-allow {
-    background: #3d5ce6;
-    color: #fff;
-  }
-  #analytics-consent a {
-    color: var(--pm-ink, #0b1430);
-    font-size: 13.5px;
-    text-decoration: underline;
-  }
-  html[data-theme='dark'] #analytics-consent button:not(.ac-allow),
-  html[data-theme='dark'] [data-analytics-settings] {
-    border-color: #8fa3ff;
-    color: #b8c6ff;
-  }
-  @media (max-width: 640px) {
-    #analytics-consent {
-      right: 12px;
-      bottom: max(12px, env(safe-area-inset-bottom));
-      left: 12px;
-      width: auto;
-    }
-  }
-</style>
+<dialog id="consent-preferences" class="cc-dialog" aria-labelledby="consent-prefs-title">
+  <form method="dialog">
+    <p class="cc-title" id="consent-prefs-title">
+      Privacy preferences
+    </p>
+    <p>Choose which cookies this site may use. Your choice is saved for 12 months.</p>
+    <div class="cc-cat">
+      <div class="cc-cat__head">
+        <strong>Strictly necessary</strong>
+        <span class="cc-always">Always on</span>
+      </div>
+      <p>
+        Remember your language and these privacy choices, and keep forms working. They do not track
+        you.
+      </p>
+    </div>
+    <div class="cc-cat">
+      <label class="cc-cat__head" for="consent-analytics">
+        <strong>Analytics</strong>
+        <input type="checkbox" id="consent-analytics" class="cc-switch" />
+      </label>
+      <p>
+        Google Analytics 4 counts visits and page views so I can improve the site. It sets the _ga
+        and _ga_* cookies, which last up to 2 years. Google may process this data in the United
+        States under the EU–US Data Privacy Framework.
+      </p>
+    </div>
+    <p class="cc-gpc" hidden>
+      Your browser sent a Global Privacy Control signal, so analytics stays off unless you switch it
+      on here.
+    </p>
+    <div class="cc-actions">
+      <button type="button" class="cc-btn" data-consent="save">
+        Save choices
+      </button>
+      <button type="button" class="cc-btn" data-consent="reject">
+        Reject all
+      </button>
+      <button type="button" class="cc-btn" data-consent="accept">
+        Accept all
+      </button>
+    </div>
+  </form>
+</dialog>
 
 <script is:inline type="module">
-  if (location.origin === 'https://oderindestephen.com') import('/analytics-consent.js');
+  import('/analytics-consent.js');
 </script>
