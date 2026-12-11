@@ -73,6 +73,16 @@
   </form>
 </dialog>
 
+<style is:inline>
+  /* The base stylesheet sets section{display:block}, which overrides the browser's own rule for
+     [hidden]. Without this, the banner would show even when hidden and could not be dismissed. */
+  #consent-banner[hidden],
+  [data-consent-open][hidden],
+  .cc-gpc[hidden] {
+    display: none !important;
+  }
+</style>
+
 <script is:inline type="module">
   import('/analytics-consent.js');
 </script>
