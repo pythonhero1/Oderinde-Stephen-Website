@@ -15,6 +15,18 @@ if (panel && window.location.origin === 'https://oderindestephen.com') {
     // Keep analytics off until the visitor opts in on this page.
   }
 
+  // Keep campaign tags (utm_*, gclid) so visits from ads and links are attributed, and drop
+  // any other query values, which could carry personal details typed into forms.
+  function campaignLocation() {
+    const url = new URL(window.location.href);
+    const kept = new URLSearchParams();
+    for (const [key, value] of url.searchParams) {
+      if (key.startsWith('utm_') || key === 'gclid') kept.set(key, value);
+    }
+    const query = kept.toString();
+    return url.origin + url.pathname + (query ? `?${query}` : '');
+  }
+
   function enableAnalytics() {
     if (loaded) return;
     loaded = true;
@@ -32,7 +44,7 @@ if (panel && window.location.origin === 'https://oderindestephen.com') {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_domain: window.location.hostname,
-      page_location: window.location.origin + window.location.pathname,
+      page_location: campaignLocation(),
       page_referrer: document.referrer ? new URL(document.referrer).origin : '',
     });
 
