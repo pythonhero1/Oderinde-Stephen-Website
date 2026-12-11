@@ -1,51 +1,84 @@
-<section id="analytics-consent" aria-label="Analytics cookies" hidden>
+<section id="analytics-consent" role="region" aria-labelledby="analytics-consent-title" hidden>
+  <p class="ac-title" id="analytics-consent-title">
+    Analytics cookies
+  </p>
   <p>Allow Google Analytics cookies to help me understand how visitors use this site?</p>
-  <div class="actions">
-    <button type="button" data-analytics-choice="allow">Allow analytics</button>
-    <button type="button" data-analytics-choice="decline">Decline</button>
-    <a href="/cookies/">Cookie policy</a>
+  <div class="ac-actions">
+    <button type="button" class="ac-allow" data-analytics-choice="allow">
+      Allow analytics
+    </button>
+    <button type="button" data-analytics-choice="decline">
+      Decline
+    </button>
   </div>
+  <a href="/cookies/">Cookie policy</a>
 </section>
 
 <style is:inline>
   #analytics-consent {
     position: fixed;
-    z-index: 1000;
-    inset-inline-start: 1rem;
-    inset-block-end: 1rem;
-    width: min(25rem, calc(100% - 2rem));
-    padding: 1rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 1rem;
-    background: #fff;
-    color: #172554;
-    box-shadow: 0 0.75rem 2rem #17255426;
+    z-index: 1001;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: max(16px, env(safe-area-inset-left));
+    box-sizing: border-box;
+    width: min(400px, calc(100% - 32px));
+    padding: 18px 20px;
+    border: 1px solid var(--pm-line, #e2e8f4);
+    border-radius: 20px;
+    background: var(--pm-surface, #fff);
+    box-shadow: 0 24px 60px -24px rgb(11 20 48 / 45%);
+    color: var(--pm-soft, #44536c);
+    font-size: 14.5px;
+    line-height: 1.5;
   }
-
   #analytics-consent p {
-    margin: 0 0 0.75rem;
+    margin: 0;
   }
-
-  #analytics-consent .actions {
+  #analytics-consent .ac-title {
+    margin-bottom: 4px;
+    color: var(--pm-ink, #0b1430);
+    font-size: 16px;
+    font-weight: 750;
+  }
+  #analytics-consent .ac-actions {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
+    gap: 10px;
+    margin: 14px 0 10px;
   }
-
-  #analytics-consent button {
-    padding: 0.45rem 0.7rem;
-    border: 1px solid #1e40af;
-    border-radius: 0.5rem;
-    background: #fff;
-    color: #1e40af;
+  #analytics-consent button,
+  [data-analytics-settings] {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid #3d5ce6;
+    border-radius: 12px;
+    background: transparent;
+    color: #3d5ce6;
     font: inherit;
+    font-weight: 700;
     cursor: pointer;
   }
-
+  #analytics-consent .ac-allow {
+    background: #3d5ce6;
+    color: #fff;
+  }
   #analytics-consent a {
-    color: #1e40af;
+    color: var(--pm-ink, #0b1430);
+    font-size: 13.5px;
     text-decoration: underline;
+  }
+  html[data-theme='dark'] #analytics-consent button:not(.ac-allow),
+  html[data-theme='dark'] [data-analytics-settings] {
+    border-color: #8fa3ff;
+    color: #b8c6ff;
+  }
+  @media (max-width: 640px) {
+    #analytics-consent {
+      right: 12px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 12px;
+      width: auto;
+    }
   }
 </style>
 
