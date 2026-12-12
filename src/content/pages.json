@@ -726,6 +726,28 @@
     "seoTitle": "Author Website Case Study: Samuel Edmond Stone"
   },
   {
+    "path": "case-studies/midwife-divi-template-system",
+    "title": "A reusable Divi 5 website template for midwives",
+    "description": "A reusable Divi 5 website template for German midwives: availability by month, service area tags, a DSGVO-ready contact form, header and footer variants and self-hosted fonts.",
+    "type": "project",
+    "updated": "2026-12-12",
+    "component": "CaseStudyMidwifeDiviTemplateSystem",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Divi 5 Template Case Study: A Website System for Midwives"
+  },
+  {
+    "path": "case-studies/glowbeat-women-fitness-studio-homepage",
+    "title": "Glowbeat: a new homepage for a women-only training studio in Verona",
+    "description": "A new Elementor homepage for Glowbeat, a personal training studio for women in Verona: a gym comparison, swipeable testimonials, real studio photos, a separate Holos page and SEO fixes.",
+    "type": "project",
+    "updated": "2026-12-12",
+    "component": "CaseStudyGlowbeatWomenFitnessStudioHomepage",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Elementor Homepage Case Study: Glowbeat Fitness Studio, Verona"
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",

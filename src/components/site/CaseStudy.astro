@@ -46,7 +46,7 @@ const cross = 'M7 7l10 10M17 7L7 17';
         </ul>
         <div class="rx-actions">
           <a class="rx-btn" href={study.url} {...external}>
-            Visit the live website
+            {study.live?.button ?? 'Visit the live website'}
           </a>
           <a class="rx-btn rx-btn-line" href="/proposal/">
             Get a proposal
@@ -443,7 +443,7 @@ const cross = 'M7 7l10 10M17 7L7 17';
     <div class="rx-wrap">
       <SplitHead
         eyebrow="KEEP EXPLORING"
-        lead="The services behind this project, practical guides on the same problems and the live website."
+        lead={`The services behind this project, practical guides on the same problems and the ${study.live ? 'template demo' : 'live website'}.`}
       >
         From this project <span class="pm-grad">to your next step.</span>
       </SplitHead>
@@ -471,11 +471,11 @@ const cross = 'M7 7l10 10M17 7L7 17';
           ))}
         </div>
         <div class="cs-explore__col">
-          <p class="cs-tag">See it live</p>
+          <p class="cs-tag">{study.live?.tag ?? 'See it live'}</p>
           <a class="pm-dark cs-live rx-reveal" href={study.url} data-theme-artwork {...external}>
             <span class="cs-live__pulse" aria-hidden="true"></span>
             <b>{study.domain}</b>
-            <span>Open the live {study.client} website in a new tab.</span>
+            <span>{study.live?.text ?? `Open the live ${study.client} website in a new tab.`}</span>
             <i aria-hidden="true">↗</i>
           </a>
           <a class="pm-card cs-link is-next rx-reveal" href={`/case-studies/${next.slug}/`}>

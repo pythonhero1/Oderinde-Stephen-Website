@@ -1,4 +1,4 @@
-// The six client case studies: page copy, the summary card on /case-studies/ and SEO fields.
+// The client case studies: page copy, the summary card on /case-studies/ and SEO fields.
 // Every fact here comes from the project records (Fiverr orders, reviews, delivery notes). Do not
 // add traffic, sales or ranking numbers that are not documented.
 
@@ -109,6 +109,8 @@ export type CaseStudy = {
   badges: [string, string];
   url: string;
   domain: string;
+  // Optional wording for projects whose link is a demo rather than the client's live website.
+  live?: { button: string; tag: string; text: string };
   image: string;
   alt: string;
   card: {
@@ -1234,6 +1236,477 @@ export const caseStudies: CaseStudy[] = [
         'Navigation that confuses visitors',
         'Content that is hard to edit',
         'A site out of step with the business',
+      ],
+    },
+  },
+  {
+    slug: 'midwife-divi-template-system',
+    client: 'Janine H.',
+    industry: 'Website templates for midwives',
+    accent: '#c2562f',
+    accent2: '#5b8a63',
+    layout: 'split',
+    seoTitle: 'Divi 5 Template Case Study: A Website System for Midwives',
+    description:
+      'A reusable Divi 5 website template for German midwives: availability by month, service area tags, a DSGVO-ready contact form, header and footer variants and self-hosted fonts.',
+    title: 'A reusable Divi 5 website template for midwives',
+    eyebrow: 'CASE STUDY · TEMPLATE SYSTEM · WORDPRESS + DIVI 5',
+    h1: ['A website template for midwives:', 'one design, ready for every client.'],
+    lead: 'Janine was starting a business building websites for self-employed people in the social sector, beginning with midwives. She worked in WordPress and Divi 5 but could not find a template that fit. I designed and built a reusable one-page template in German, refined it with her over three rounds of feedback, and then fixed it on her own installation so it imports cleanly for every new client.',
+    chips: ['WordPress', 'Divi 5', 'Reusable layouts', 'Responsive design'],
+    facts: [
+      ['Client', 'Janine H., Germany'],
+      ['Project', 'Reusable website template'],
+      ['Format', 'Divi 5 one-page template'],
+      ['Review', '4.3 / 5 on Fiverr'],
+    ],
+    badges: ['3 feedback rounds', 'Built for reuse'],
+    url: 'https://site.rankingfy.com/',
+    domain: 'site.rankingfy.com',
+    live: {
+      button: 'View the template demo',
+      tag: 'See the demo',
+      text: 'Open the template demo, with placeholder content, in a new tab.',
+    },
+    image: 'midwife-divi-template-system-hebamme-homepage-1024x512.avif',
+    alt: 'Demo homepage of the Divi 5 midwife template, with a green availability badge, a warm brown serif headline, a terracotta booking button and a portrait photo.',
+    card: {
+      title: 'A reusable Divi 5 website template for midwives',
+      summary:
+        'A German one-page template with monthly availability, service area tags and a DSGVO-ready contact form, saved as Divi layouts so each new midwife website starts from the same design.',
+      challenge: 'No Divi 5 template fitted midwives, and the client was not a web designer.',
+      solution:
+        'A modular one-page template with header and footer variants, refined in three rounds.',
+      stats: [
+        { value: '4.3/5', label: 'Fiverr review' },
+        { value: '3', label: 'feedback rounds' },
+        { value: '5', label: 'Divi layout files' },
+      ],
+      tags: ['Divi 5', 'WordPress', 'Template system'],
+      proof: 'The client said she will definitely keep working with me on the next template.',
+    },
+    sections: [
+      {
+        type: 'brief',
+        eyebrow: 'THE BRIEF',
+        title: 'A template she could reuse for every midwife she signs.',
+        text: 'Janine wanted to offer websites to one target group, starting with midwives. Instead of designing each site from scratch, she needed reusable Divi layouts in her WordPress library that share one look, so her websites read as a single product line.',
+        goal: [
+          'Project goal',
+          'A calm, trustworthy template in soft sand and terracotta tones, with an availability section that is easy to change and sits where visitors see it straight away.',
+        ],
+        delivered: [
+          'What I delivered',
+          'A German one-page Divi 5 template, five JSON layout files, three header and three footer styles, and guides for importing the template and keeping it in light mode.',
+        ],
+        stack: ['WordPress', 'Divi 5', 'Divi Library', 'Fraunces + Montserrat'],
+      },
+      {
+        type: 'sitemap',
+        eyebrow: 'PAGE STRUCTURE',
+        title: 'Everything a parent looks for, on one scrolling page.',
+        text: 'The sections follow the questions an expectant parent has: who is this midwife, what does she offer, does she have space for me, and how do I reach her.',
+        root: 'One-page template',
+        pages: [
+          { label: '01', title: 'Hero', text: 'Name, area, availability badge and booking button' },
+          {
+            label: '02',
+            title: 'Services',
+            text: 'Service cards that take more cards as offers grow',
+          },
+          { label: '03', title: 'About', text: 'Story, qualifications and what sets her apart' },
+          {
+            label: '04',
+            title: 'Availability',
+            text: 'Monthly overview with a traffic-light status',
+          },
+          {
+            label: '05',
+            title: 'Testimonials',
+            text: 'Distinct parents, expanding as reviews arrive',
+          },
+          { label: '06', title: 'FAQ', text: 'Questions that open and close as expected' },
+          { label: '07', title: 'Contact', text: 'Subject dropdown, DSGVO consent, tap-to-call' },
+          {
+            label: '08',
+            title: 'Footer',
+            text: 'Service area, legal links and a partner logo slot',
+          },
+        ],
+        extras: ['Service area tags', 'Slim closing call to action', 'Personal “du” throughout'],
+      },
+      {
+        type: 'hub',
+        eyebrow: 'THE TEMPLATE SYSTEM',
+        title: 'One core layout, with parts to swap for each client.',
+        text: 'Not every midwife wants the same website, so the template is a kit: the core page stays the same and the parts around it change.',
+        core: {
+          label: 'DIVI 5 ONE-PAGE TEMPLATE',
+          title: 'Midwife website',
+          text: 'Saved to the Divi Library, so a new site starts from a finished design.',
+          tags: ['Divi 5', 'German', 'Responsive'],
+        },
+        nodes: [
+          {
+            label: 'HEADERS',
+            title: 'Three header styles',
+            text: 'Saved and ready to swap in the Theme Builder.',
+          },
+          {
+            label: 'FOOTERS',
+            title: 'Three footer styles',
+            text: 'Each with a partner logo slot that can be hidden.',
+          },
+          {
+            label: 'AVAILABILITY',
+            title: 'Traffic-light months',
+            text: 'Red, yellow or green per month, quick to update.',
+          },
+          {
+            label: 'LOCAL',
+            title: 'Service area tags',
+            text: 'The districts she covers, which parents search by.',
+          },
+        ],
+        flow: ['Import', 'Swap parts', 'Add content', 'Launch'],
+      },
+      {
+        type: 'timeline',
+        eyebrow: 'HOW IT WAS REFINED',
+        title: 'Desktop first, then three rounds of feedback.',
+        text: 'I shared the desktop design early so Janine could judge the direction before I worked on tablet and mobile. She tested each version with other people and on several devices.',
+        steps: [
+          {
+            label: 'Draft',
+            title: 'Desktop preview',
+            text: 'Structure, colours and section order agreed before the mobile work started.',
+          },
+          {
+            label: 'Round 1',
+            title: 'Fit it to midwives',
+            text: 'Warmer brown, a softer heading font, service area tags, reworked availability and the personal “du”.',
+          },
+          {
+            label: 'Round 2',
+            title: 'Polish every detail',
+            text: 'Consistent buttons and wording, German form messages, a lighter closing panel and no dark mode.',
+          },
+          {
+            label: 'Round 3',
+            title: 'Final touches',
+            text: 'Fourteen points on mobile type, menu behaviour, contact links and the form confirmation.',
+          },
+        ],
+      },
+      {
+        type: 'shift',
+        eyebrow: 'AFTER DELIVERY',
+        title: 'Making the template import cleanly on her own site.',
+        text: 'When Janine imported the layouts, they picked up the global colours already set on her WordPress site, and her heading font did not load because she had turned off Google Fonts for privacy. I fixed both directly on her installation.',
+        before: {
+          title: 'What happened on import',
+          items: [
+            'Layouts picked up the site’s existing global colours',
+            'Heading font missing with Google Fonts turned off',
+            'Phones in dark mode could invert the warm palette',
+          ],
+        },
+        after: {
+          title: 'What the template does now',
+          items: [
+            'Its own colours and fonts, separate from the site’s settings',
+            'Fraunces and Montserrat hosted on her own site',
+            'Light mode forced in the template, whatever the phone setting',
+          ],
+        },
+        steps: ['Detach', 'Self-host fonts', 'Test'],
+      },
+      {
+        type: 'quote',
+        quote:
+          'I really appreciate working with [Stephen]. [He] is very competent and costumer oriented. I will definetely continiue working with [him].',
+        name: 'Janine H.',
+        role: 'Client, Germany',
+        scores: [
+          ['Communication', '4 / 5'],
+          ['Quality', '4 / 5'],
+          ['Value', '5 / 5'],
+        ],
+        note: 'Her review on Fiverr, quoted as written. Words in square brackets are the only change.',
+      },
+      {
+        type: 'outcome',
+        eyebrow: 'THE OUTCOME',
+        title: 'A template she is now using to build websites.',
+        text: 'Janine received a tested, responsive Divi 5 template in her library and started building her own homepage with it. A second, multi-page template is planned on the same design.',
+        headline: {
+          value: '4.3 / 5',
+          label: 'Fiverr review',
+          text: 'Five stars for value, and a clear plan to keep working together on the next template.',
+        },
+        items: [
+          ['Reuse', 'Saved to the Divi Library'],
+          ['Language', 'German, in the personal “du”'],
+          ['Privacy', 'DSGVO consent and local fonts'],
+          ['Mobile', 'Tested on iOS and Android'],
+        ],
+      },
+    ],
+    services: [
+      ['WordPress development', 'Sites you can edit and grow yourself.', '/platforms/wordpress/'],
+      ['Landing page design', 'One focused page with a clear next step.', '/landing-page-design/'],
+      [
+        'WordPress maintenance',
+        'Support and fixes after launch.',
+        '/platforms/wordpress/maintenance/',
+      ],
+    ],
+    guides: [
+      'how-to-structure-appointment-pages-for-a-healthcare-practice',
+      'landing-page-or-full-website',
+      'why-wordpress-is-still-a-game-changer-for-small-businesses-in-2026',
+    ],
+    cta: {
+      eyebrow: 'BUILDING WEBSITES FOR CLIENTS?',
+      title: 'Start each new site from a template you trust.',
+      text: 'If you sell websites to one kind of business, I can design and build reusable layouts in your page builder, with variants to swap and guides to follow, so each new site starts finished.',
+      button: 'Plan a template system',
+      fit: [
+        'Reusable Divi or WordPress layouts',
+        'One design across a product line',
+        'Header, footer and section variants',
+        'Support after delivery',
+      ],
+    },
+  },
+  {
+    slug: 'glowbeat-women-fitness-studio-homepage',
+    client: 'Glowbeat',
+    industry: 'Personal training studio for women',
+    accent: '#a8742a',
+    accent2: '#c4574a',
+    layout: 'split',
+    seoTitle: 'Elementor Homepage Case Study: Glowbeat Fitness Studio, Verona',
+    description:
+      'A new Elementor homepage for Glowbeat, a personal training studio for women in Verona: a gym comparison, swipeable testimonials, real studio photos, a separate Holos page and SEO fixes.',
+    title: 'Glowbeat: a new homepage for a women-only training studio in Verona',
+    eyebrow: 'CASE STUDY · HOMEPAGE REBUILD · WORDPRESS + ELEMENTOR',
+    h1: ['Glowbeat:', 'a welcoming homepage for a women-only studio.'],
+    lead: 'Glowbeat is a personal training studio for women in Verona. The owner, Alessandro, had written the copy for a new homepage. I built it in Elementor on his WordPress site, made it work on phones, and refined it with his team over five rounds of feedback.',
+    chips: ['WordPress', 'Elementor', 'Responsive design', 'On-page SEO'],
+    facts: [
+      ['Client', 'Glowbeat, Verona (Italy)'],
+      ['Project', 'Homepage rebuild'],
+      ['Builder', 'WordPress + Elementor'],
+      ['Review', '5 / 5 on Fiverr'],
+    ],
+    badges: ['5 feedback rounds', 'Live at glowbeat.it'],
+    url: 'https://glowbeat.it/',
+    domain: 'glowbeat.it',
+    image: 'glowbeat-women-fitness-studio-homepage-1024x512.avif',
+    alt: 'Glowbeat homepage hero: a cream panel with the serif headline “Lo studio di personal training solo per donne a Verona” in dark brown and gold, two gold booking buttons, and two smiling women holding dumbbells in a training studio.',
+    card: {
+      title: 'A new homepage for a women-only training studio in Verona',
+      summary:
+        'An Elementor homepage built from the owner’s own copy: plans, method, a Glowbeat-versus-gym comparison, swipeable testimonials and real studio photos, with booking and WhatsApp buttons throughout.',
+      challenge:
+        'A finished brief and copy, but stock photos and layouts that did not match a calm, women-only studio.',
+      solution:
+        'Built the page in Elementor, then refined images, type, mobile layout and SEO over five rounds.',
+      stats: [
+        { value: '5/5', label: 'Fiverr review' },
+        { value: '5', label: 'feedback rounds' },
+        { value: '2', label: 'pages built' },
+      ],
+      tags: ['Elementor', 'WordPress', 'Homepage'],
+      proof: 'The client called the work very professional and gave five stars in every category.',
+    },
+    sections: [
+      {
+        type: 'brief',
+        eyebrow: 'THE BRIEF',
+        title: 'His structure and copy, built as a homepage that works.',
+        text: 'Alessandro sent a document with every section and line of text for the new homepage. The studio was already on WordPress with Elementor. The job was to turn that document into a polished, responsive page without losing what makes Glowbeat different from a regular gym.',
+        goal: [
+          'Project goal',
+          'A homepage that makes women feel welcome before they visit, explains the plans clearly and leads to a free assessment or a WhatsApp message.',
+        ],
+        delivered: [
+          'What I delivered',
+          'The new homepage, live at glowbeat.it, plus a separate Glowbeat Holos page, fixes to the menu and contact form, and corrected page titles for Google.',
+        ],
+        stack: ['WordPress', 'Elementor', 'Elementor popups', 'WhatsApp links'],
+      },
+      {
+        type: 'sitemap',
+        eyebrow: 'PAGE STRUCTURE',
+        title: 'From “is this for me?” to a free assessment.',
+        text: 'The homepage follows the questions a woman has before joining: does this studio understand me, how does it work, what does it cost me in time, and what do other women say.',
+        root: 'Glowbeat homepage',
+        pages: [
+          {
+            label: '01',
+            title: 'Hero',
+            text: 'Women-only studio in Verona, with two booking buttons',
+          },
+          { label: '02', title: 'Ti riconosci?', text: 'Three doubts visitors have, answered' },
+          { label: '03', title: 'Why Glowbeat exists', text: 'Four promises with matching icons' },
+          { label: '04', title: 'The method', text: 'Four steps, from first meeting to progress' },
+          { label: '05', title: 'The plans', text: 'Glow Start, Evolution and Elite cards' },
+          { label: '06', title: 'The studio', text: 'Real photos of the space' },
+          { label: '07', title: 'Testimonials', text: 'Six reviews, swipeable on mobile' },
+          { label: '08', title: 'Glowbeat vs gyms', text: 'A side-by-side comparison' },
+          {
+            label: '09',
+            title: 'FAQ and map',
+            text: 'Common questions and how to find the studio',
+          },
+        ],
+        extras: [
+          'Free assessment button after most sections',
+          'WhatsApp contact button',
+          'Glowbeat Holos on its own page',
+        ],
+      },
+      {
+        type: 'compare',
+        eyebrow: 'THE KEY SECTION',
+        title: 'Showing why Glowbeat is not a regular gym.',
+        text: 'The comparison is the heart of the page. I set it up as two columns, with green ticks for Glowbeat and red crosses for traditional gyms, so it reads at a glance on any screen.',
+        left: {
+          label: 'TRADITIONAL GYMS',
+          title: 'Classic gyms',
+          items: [
+            'Mixed spaces, stares and comparisons',
+            'The same programme for everyone',
+            'Training on your own',
+            'Crowded rooms',
+          ],
+        },
+        right: {
+          label: 'GLOWBEAT',
+          title: 'Personal training studio',
+          items: [
+            'Only for women, always',
+            'A plan built around you',
+            'A trainer at every session',
+            'Small groups of up to three',
+          ],
+        },
+      },
+      {
+        type: 'timeline',
+        eyebrow: 'HOW IT WAS REFINED',
+        title: 'A preview first, then five rounds of feedback.',
+        text: 'I shared a preview page before anything went live, so Alessandro and his team could check it on their own phones. He sent feedback as screenshots and documents, which made every change easy to track.',
+        steps: [
+          {
+            label: 'Round 1',
+            title: 'Fix the look on mobile',
+            text: 'Larger text and logo, smaller icons, clearer photos and a gallery that no longer repeated one image.',
+          },
+          {
+            label: 'Round 2',
+            title: 'Copy and SEO checklist',
+            text: 'Revised copy and buttons, a new testimonials section, and Holos moved to its own page so the homepage stays on fitness.',
+          },
+          {
+            label: 'Round 3',
+            title: 'Real photos and reviews',
+            text: 'Six testimonials, three per row on desktop and one at a time on mobile, plus the studio’s own photos.',
+          },
+          {
+            label: 'Rounds 4–5',
+            title: 'Final details',
+            text: 'Images that fit the studio, ticks and crosses in the comparison, and better text contrast on the Holos page.',
+          },
+        ],
+      },
+      {
+        type: 'shift',
+        eyebrow: 'GETTING THE FEEL RIGHT',
+        title: 'Every image had to say “you are welcome here”.',
+        text: 'Some placeholder photos sent the wrong message. One showed a muscular man lifting weights, which is the opposite of a calm, judgement-free space for women. We replaced them with the studio’s own photos and fixed the small things visitors notice.',
+        before: {
+          title: 'In the first preview',
+          items: [
+            'Some generic stock photos, including a bodybuilder',
+            'The same photo repeated across the gallery',
+            'Holos services competing with fitness on the homepage',
+            'A typo in the page title shown in Google',
+          ],
+        },
+        after: {
+          title: 'On the live page',
+          items: [
+            'The studio’s own photos in place of generic ones',
+            'A varied gallery of the real space',
+            'Holos on its own page, linked from the menu',
+            'A clean title and social preview title',
+          ],
+        },
+        steps: ['Replace', 'Simplify', 'Check on phones'],
+      },
+      {
+        type: 'quote',
+        quote: '[Stephen] è [un] professionista [serio] e molto competente. Super [consigliato]!',
+        translation:
+          '“[Stephen] is a serious and very competent professional. Highly recommended!”',
+        name: 'Alessandro',
+        role: 'Owner, Glowbeat, Verona',
+        scores: [
+          ['Communication', '5 / 5'],
+          ['Quality', '5 / 5'],
+          ['Value', '5 / 5'],
+        ],
+        note: 'His review on Fiverr, in Italian. Words in square brackets are the only change.',
+      },
+      {
+        type: 'outcome',
+        eyebrow: 'THE OUTCOME',
+        title: 'A live homepage that matches the studio.',
+        text: 'The new page went live as the homepage of glowbeat.it, with Glowbeat Holos on its own page. Alessandro accepted the order while the last detail was being fixed, and I finished it the same day.',
+        headline: {
+          value: '5 / 5',
+          label: 'Fiverr review',
+          text: 'Five stars for communication, quality and value, and “very professional” in his own words.',
+        },
+        items: [
+          ['Builder', 'Elementor, editable by the client'],
+          ['Language', 'Italian'],
+          ['Mobile', 'Swipeable testimonials and checked on phones'],
+          ['SEO', 'Corrected page and social titles'],
+        ],
+      },
+    ],
+    services: [
+      [
+        'Elementor development',
+        'Pages built and fixed in Elementor.',
+        '/platforms/wordpress/elementor/',
+      ],
+      [
+        'WordPress website redesign',
+        'A fresh look on the site you already have.',
+        '/platforms/wordpress/website-redesign/',
+      ],
+      ['WordPress SEO', 'Titles, structure and on-page fixes.', '/platforms/wordpress/seo/'],
+    ],
+    guides: [
+      'responsive-mobile-comparison-tables',
+      'where-to-find-business-website-images',
+      'website-redesign-checklist-signs-your-business-site-needs-an-update',
+    ],
+    cta: {
+      eyebrow: 'HAVE THE COPY BUT NOT THE PAGE?',
+      title: 'Turn your plan into a homepage that books visits.',
+      text: 'If you already know what your homepage should say, I can build it in Elementor or WordPress, make it work on phones, and refine it with you until it feels right.',
+      button: 'Plan your homepage',
+      fit: [
+        'Elementor or WordPress builds',
+        'Studios, clinics and local services',
+        'Mobile layouts that convert',
+        'Rounds of feedback included',
       ],
     },
   },

@@ -22,6 +22,8 @@ export const projects: Project[] = (
     ['bau-helden-construction-website-redesign', 'Redesign · construction'],
     ['samuel-edmond-stone-author-website', 'Author website'],
     ['pipe-patch-pro-product-website', 'Product website'],
+    ['midwife-divi-template-system', 'Template system · Divi 5'],
+    ['glowbeat-women-fitness-studio-homepage', 'Homepage · Elementor'],
   ] as const
 ).map(([slug, type]) => {
   const card = projectCard(slug);
