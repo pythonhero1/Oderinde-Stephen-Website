@@ -327,7 +327,7 @@ export const caseStudies: CaseStudy[] = [
     industry: 'Author and book launch',
     accent: '#b7791f',
     accent2: '#4c51bf',
-    layout: 'stage',
+    layout: 'split',
     seoTitle: 'Author Website Case Study: Samuel Edmond Stone',
     description:
       'An author website built before the book was published: a WordPress landing page for Samuel Edmond Stone with hosting, book presentation and room for a trilogy.',
@@ -669,7 +669,7 @@ export const caseStudies: CaseStudy[] = [
     industry: 'Construction and renovation',
     accent: '#ea6a12',
     accent2: '#334155',
-    layout: 'stage',
+    layout: 'split',
     seoTitle: 'Construction Website Redesign Case Study: Bau-Helden',
     description:
       'A three-page WordPress redesign for a German renovation company that started as a direct order, was planned in a pre-design and won the client’s next project.',
@@ -1080,7 +1080,7 @@ export const caseStudies: CaseStudy[] = [
     industry: 'Voice-over agency',
     accent: '#0e9f9a',
     accent2: '#1e3a8a',
-    layout: 'stage',
+    layout: 'split',
     seoTitle: 'Agency Website Redesign Case Study: Agentur Ostwest',
     description:
       'A German voice-over agency’s outdated site redesigned as a one-page German and English WordPress portfolio with nine portfolio areas the owner edits himself.',
