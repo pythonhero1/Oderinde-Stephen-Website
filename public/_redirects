@@ -11,7 +11,6 @@
 /case-study/bau-helden-website-redesign-case-study /case-studies/bau-helden-construction-website-redesign/ 301
 /case-study/born-accelerators-case-study-website/ /case-studies/born-accelerators-bilingual-website/ 301
 /case-study/born-accelerators-case-study-website /case-studies/born-accelerators-bilingual-website/ 301
-/case-study/* /case-studies/ 301
 
 # The Wix Studio guide is now part of the Wix Studio service.
 /platforms/wix-studio /platforms/wix/wix-studio/ 301
@@ -20,7 +19,6 @@
 # Wix services now live under Platforms.
 /wix-website-development /platforms/wix/ 301
 /wix-website-development/ /platforms/wix/ 301
-/wix-website-development/* /platforms/wix/:splat 301
 
 # WordPress services now live under Platforms, with page builders as child pages.
 /wordpress-development /platforms/wordpress/ 301
@@ -152,6 +150,11 @@
 /Portfolio/noorishment-website /portfolio/ 301
 /blog/ /insights/ 301
 /blog /insights/ 301
+
+# Wildcard rules. Keep every rule with * or :placeholder below this line: Cloudflare counts
+# every rule after the first wildcard as dynamic and allows only 100 of those.
+/case-study/* /case-studies/ 301
+/wix-website-development/* /platforms/wix/:splat 301
 /blog/em_services/* /services/ 301
 /blog/em_portfolios/* /portfolio/ 301
 /blog/em_testimonial/* /testimonials/ 301

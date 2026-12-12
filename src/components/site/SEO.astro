@@ -19,9 +19,9 @@ import { breadcrumbParents } from '../../lib/breadcrumbs';
 
 const { page } = Astro.props;
 // seoTitle / seoDescription (pages.json) are search-only overrides: they change what search
-// results show without changing the visible page text.
-const title =
-  page.seoTitle ?? (page.title.includes(site.name) ? page.title : `${page.title} | ${site.name}`);
+// results show without changing the visible page text. Titles carry no name suffix: the
+// space goes to search terms, and og:site_name plus the WebSite schema name the site.
+const title = page.seoTitle ?? page.title;
 const description = page.seoDescription ?? page.description;
 const canonical = `${site.origin}/${page.path ? `${page.path}/` : ''}`;
 const image = `${site.origin}/social-preview.jpg`;

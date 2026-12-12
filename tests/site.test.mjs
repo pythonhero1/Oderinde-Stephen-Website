@@ -181,3 +181,19 @@ test('project count is rendered from real local projects without an animation li
     String(pages.filter((page) => page.type === 'project').length),
   );
 });
+
+test('wildcard redirects come last so Cloudflare keeps every static rule', async () => {
+  const rules = (await readFile('public/_redirects', 'utf8'))
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => line.split(/\s+/)[0]);
+  const isDynamic = (from) => from.includes('*') || /:[A-Za-z]/.test(from);
+  const firstDynamic = rules.findIndex(isDynamic);
+  const counted = firstDynamic === -1 ? 0 : rules.length - firstDynamic;
+  assert.ok(
+    counted <= 100,
+    `${counted} rules follow the first wildcard; Cloudflare drops those past 100`,
+  );
+  assert.equal(rules.slice(firstDynamic).filter((from) => !isDynamic(from)).length, 0);
+});
