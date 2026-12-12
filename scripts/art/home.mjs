@@ -865,6 +865,7 @@ export const clientPlaces = [
   ['us', -98, 39],
   ['ca', -106, 57],
   ['au', 134, -25],
+  ['it', 15.5, 40.4],
 ];
 const star = (x, y, r, points = 5) =>
   `<path d="${Array.from({ length: points * 2 }, (_, i) => {
@@ -906,6 +907,10 @@ const flags = {
     '<rect x="-9" y="-9" width="18" height="18" fill="#d52b1e"/>' +
     '<rect x="-4.6" y="-9" width="9.2" height="18" fill="#fff"/>' +
     '<path d="M0-4.6l.9 1.9 1.5-.6-.5 2.3 1.8-.7-.6 1.7.9.5-3 1 .3 1.5-1-.7V4.4h-.6V2.3l-1 .7.3-1.5-3-1 .9-.5-.6-1.7 1.8.7-.5-2.3 1.5.6z" fill="#d52b1e"/>',
+  it:
+    '<rect x="-9" y="-9" width="6" height="18" fill="#009246"/>' +
+    '<rect x="-3" y="-9" width="6" height="18" fill="#fff"/>' +
+    '<rect x="3" y="-9" width="6" height="18" fill="#ce2b37"/>',
   au:
     '<rect x="-9" y="-9" width="18" height="18" fill="#012169"/>' +
     `<g transform="translate(-4.5 -4.5) scale(.5)">${unionJack}</g>` +

@@ -1638,10 +1638,17 @@ html[data-theme] #site-root .cs-outcome__main p {
 html[data-theme] #site-root .cs-outcome__main .cs-tag {
   color: rgb(255 255 255 / 82%) !important;
 }
+/* The site-wide line button sets dark text with !important, so the dark CTA panel must too */
 html[data-theme] #site-root .cs-cta .rx-btn-line {
   border-color: rgb(255 255 255 / 30%);
   background: rgb(255 255 255 / 6%);
-  color: #fff;
+  color: #fff !important;
+}
+html[data-theme] #site-root .cs-cta .rx-btn-line:hover,
+html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
+  border-color: #fff;
+  background: #fff;
+  color: var(--rx-ink) !important;
 }
 .cs-hero h1 {
   font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem);
