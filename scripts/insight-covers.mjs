@@ -4,6 +4,28 @@
 import sharp from 'sharp';
 
 const covers = {
+  'wordpress-success-stories': ['Pick the goal', 'Build the system', 'Keep improving'],
+  'wordpress-tips-and-tricks': ['Secure the basics', 'Keep it fast', 'Maintain monthly'],
+  'elementor-pro': ['Get it officially', 'Update on staging', 'Go live safely'],
+  'top-1-divi-5-new-features-for-wordpress-designer-2025': [
+    'Test on staging',
+    'Migrate from Divi 4',
+    'Build with presets',
+  ],
+  'free-shopify-themes': ['Start free', 'Test with products', 'Upgrade if needed'],
+  'wordpress-google-drive': ['Choose file home', 'Protect the link', 'Set an expiry'],
+  'ultimate-guide-build-domain-authority-fast': [
+    'Fix foundations',
+    'Publish useful pages',
+    'Earn real links',
+  ],
+  'wordpress-marketing-strategy': ['Attract visitors', 'Convert them', 'Follow up'],
+  'wordpress-conversion-rate-optimisation': [
+    'Measure conversions',
+    'Find the friction',
+    'Test one change',
+  ],
+  'free-wordpress-themes-and-plugins': ['Official source', 'Recent updates', 'Real need'],
   'how-to-calculate-business-website-roi': ['£3,000 cost', '£4,000 contribution', '£1,000 net'],
   'first-72-hours-after-website-launch': ['Launch day', 'Day one', 'Days two and three'],
   'wordpress-backup-restore-rehearsal': [
