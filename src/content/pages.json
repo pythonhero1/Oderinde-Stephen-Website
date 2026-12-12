@@ -8,7 +8,7 @@
     "component": "Pricing",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Design & Development Pricing | Oderinde Stephen"
+    "seoTitle": "Website Design Cost & Pricing: Packages From £450"
   },
   {
     "path": "case-studies",
@@ -19,7 +19,7 @@
     "component": "CaseStudies",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Case Studies & Client Projects | Oderinde Stephen"
+    "seoTitle": "Website Design Case Studies: WordPress, Redesign & E-commerce"
   },
   {
     "path": "portfolio",
@@ -29,7 +29,8 @@
     "updated": "2026-11-17",
     "component": "Portfolio",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Web Design Portfolio: Business Websites & Online Stores"
   },
   {
     "path": "contact",
@@ -40,7 +41,7 @@
     "component": "Contact",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Contact Oderinde Stephen | Book a Free Website Consultation"
+    "seoTitle": "Hire a Website Designer | Free Website Consultation"
   },
   {
     "path": "business-website-development",
@@ -51,7 +52,8 @@
     "component": "BusinessWebsiteDevelopment",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoDescription": "Business website design and development for owners, creators and agencies worldwide: clear pages, responsive design, search-ready structure and an easy CMS. From £450."
+    "seoDescription": "Business website design and development for owners, creators and agencies worldwide: clear pages, responsive design, search-ready structure and an easy CMS. From £450.",
+    "seoTitle": "Business Website Development | Small Business Web Design"
   },
   {
     "path": "business-website-solutions",
@@ -61,7 +63,8 @@
     "updated": "2026-10-21",
     "component": "BusinessWebsiteSolutions",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Business Website Solutions: Websites, Stores & Systems"
   },
   {
     "path": "platforms/wordpress",
@@ -72,7 +75,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "WordPress Website Design & Development Services | Oderinde Stephen",
+    "seoTitle": "WordPress Website Design & Development Services",
     "seoDescription": "WordPress website design and development: compare Elementor, Divi, Bricks, Oxygen and the Block Editor, plus WooCommerce, bookings, events, memberships and more."
   },
   {
@@ -83,7 +86,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Block Editor (Gutenberg) & Block Theme Development"
   },
   {
     "path": "platforms/wordpress/elementor",
@@ -93,7 +97,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Elementor Website Design & Development | Elementor Pro"
   },
   {
     "path": "platforms/wordpress/divi",
@@ -103,7 +108,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Divi Website Design & Development | Divi 5 Expert"
   },
   {
     "path": "platforms/wordpress/bricks",
@@ -113,7 +119,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Bricks Builder Developer | Fast WordPress Websites"
   },
   {
     "path": "platforms/wordpress/beaver-builder",
@@ -123,7 +130,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Beaver Builder Developer | Beaver Builder Website Design"
   },
   {
     "path": "platforms/wordpress/oxygen",
@@ -133,7 +141,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Oxygen Builder Developer | Oxygen WordPress Websites"
   },
   {
     "path": "platforms/wordpress/breakdance",
@@ -143,7 +152,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Breakdance Builder Developer | WordPress & WooCommerce"
   },
   {
     "path": "platforms/wordpress/website-design",
@@ -153,7 +163,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Website Design Services | Custom WordPress Design"
   },
   {
     "path": "platforms/wordpress/website-redesign",
@@ -163,7 +174,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Website Redesign Services"
   },
   {
     "path": "platforms/wordpress/custom-theme-development",
@@ -173,7 +185,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Custom WordPress Theme Development | WordPress Theme Developer"
   },
   {
     "path": "platforms/wordpress/custom-plugin-development",
@@ -183,7 +196,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Custom WordPress Plugin Development | Plugin Developer"
   },
   {
     "path": "platforms/wordpress/speed-optimisation",
@@ -193,7 +207,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Speed Optimisation | Fix a Slow WordPress Site"
   },
   {
     "path": "platforms/wordpress/seo",
@@ -203,7 +218,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress SEO Services | Technical SEO for WordPress"
   },
   {
     "path": "platforms/wordpress/maintenance",
@@ -213,7 +229,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Maintenance & Support | Updates, Backups, Security"
   },
   {
     "path": "platforms/wordpress/migration",
@@ -223,7 +240,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Migration Service | Move Your Site to WordPress"
   },
   {
     "path": "platforms/wordpress/multilingual-website",
@@ -233,7 +251,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Multilingual WordPress Website | WPML & Polylang Setup"
   },
   {
     "path": "platforms/wordpress/business-website",
@@ -243,7 +262,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Business Website Design | Small Business Sites"
   },
   {
     "path": "platforms/wordpress/booking-website",
@@ -253,7 +273,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Booking Website | Appointment Booking Plugin Setup"
   },
   {
     "path": "platforms/wordpress/event-website",
@@ -263,7 +284,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Event Website | Event Calendar & Ticketing"
   },
   {
     "path": "platforms/wordpress/membership-website",
@@ -273,7 +295,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Membership Website Development"
   },
   {
     "path": "platforms/wordpress/learning-platform",
@@ -283,7 +306,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress LMS Development | Online Course Website"
   },
   {
     "path": "platforms/wordpress/blog-website",
@@ -293,7 +317,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Blog Website Design & Setup"
   },
   {
     "path": "platforms/wordpress/directory-website",
@@ -303,7 +328,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "WordPress Directory Website | Listing Site Development"
   },
   {
     "path": "platforms/shopify",
@@ -315,7 +341,7 @@
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoDescription": "Shopify design and development: themes, custom builds, headless and checkout, plus B2B wholesale, subscriptions, Markets, migrations, SEO and speed.",
-    "seoTitle": "Shopify Store Design & Development Services | Oderinde Stephen"
+    "seoTitle": "Shopify Store Design & Development Services | Shopify Expert"
   },
   {
     "path": "platforms/shopify/theme-customisation",
@@ -325,7 +351,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify Theme Customisation | Shopify Theme Developer"
   },
   {
     "path": "platforms/shopify/custom-theme-development",
@@ -335,7 +362,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Custom Shopify Theme Development | Liquid Developer"
   },
   {
     "path": "platforms/shopify/headless",
@@ -345,7 +373,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Headless Shopify Development | Hydrogen & Storefront API"
   },
   {
     "path": "platforms/shopify/custom-app-development",
@@ -355,7 +384,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify App Development & Integrations | Custom Apps"
   },
   {
     "path": "platforms/shopify/checkout-customisation",
@@ -365,7 +395,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify Checkout Customisation | Checkout Extensions"
   },
   {
     "path": "platforms/shopify/store-setup",
@@ -375,7 +406,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify Store Setup Service | Shopify Store Design"
   },
   {
     "path": "platforms/shopify/store-redesign",
@@ -385,7 +417,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify Store Redesign Services"
   },
   {
     "path": "platforms/shopify/speed-optimisation",
@@ -395,7 +428,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify Speed Optimisation | Faster Shopify Store"
   },
   {
     "path": "platforms/shopify/seo",
@@ -405,7 +439,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify SEO Services | SEO for Shopify Stores"
   },
   {
     "path": "platforms/shopify/migration",
@@ -415,7 +450,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify Migration Service | Migrate Your Store to Shopify"
   },
   {
     "path": "platforms/shopify/international",
@@ -425,7 +461,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify Markets Setup | International & Multi-Currency Store"
   },
   {
     "path": "platforms/shopify/maintenance",
@@ -435,7 +472,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify Maintenance & Support | Monthly Store Care"
   },
   {
     "path": "platforms/shopify/b2b-wholesale",
@@ -445,7 +483,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify B2B & Wholesale Store Development"
   },
   {
     "path": "platforms/shopify/subscription-store",
@@ -455,7 +494,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify Subscription Store Setup | Subscribe & Save"
   },
   {
     "path": "platforms/shopify/pos-retail",
@@ -465,7 +505,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify POS Setup | Retail Store & Online Inventory"
   },
   {
     "path": "platforms/shopify/digital-products",
@@ -475,7 +516,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Sell Digital Products on Shopify | Downloads & Services"
   },
   {
     "path": "platforms/wix",
@@ -486,7 +528,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Wix Website Development Services | Oderinde Stephen",
+    "seoTitle": "Wix Website Design & Development Services | Wix Expert",
     "seoDescription": "Wix website design, development and redesign: compare Wix editors from Harmony to Wix Studio and get help with bookings, stores, events, restaurants, SEO and more."
   },
   {
@@ -497,7 +539,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Editor Website Design | Classic Wix Editor Expert"
   },
   {
     "path": "platforms/wix/harmony",
@@ -507,7 +550,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Harmony Website Design | Finish Your Wix AI Website"
   },
   {
     "path": "platforms/wix/wix-studio",
@@ -517,7 +561,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Studio Developer | Wix Studio Website Design"
   },
   {
     "path": "platforms/wix/studio-two",
@@ -527,7 +572,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Studio Two Website Development"
   },
   {
     "path": "platforms/wix/velo-development",
@@ -537,7 +583,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Velo Developer | Custom Code & Wix Development"
   },
   {
     "path": "platforms/wix/headless",
@@ -547,7 +594,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Headless Development | Custom Frontend on Wix"
   },
   {
     "path": "platforms/wix/website-design",
@@ -557,7 +605,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Website Design Services | Professional Wix Designer"
   },
   {
     "path": "platforms/wix/website-redesign",
@@ -567,7 +616,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Website Redesign Services"
   },
   {
     "path": "platforms/wix/seo",
@@ -577,7 +627,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix SEO Services | SEO for Wix Websites"
   },
   {
     "path": "platforms/wix/multilingual-website",
@@ -587,7 +638,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Multilingual Website Setup | Translate Your Wix Site"
   },
   {
     "path": "platforms/wix/website-maintenance",
@@ -597,7 +649,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Website Maintenance & Support"
   },
   {
     "path": "platforms/wix/booking-website",
@@ -607,7 +660,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Booking Website | Wix Bookings Setup"
   },
   {
     "path": "platforms/wix/event-website",
@@ -617,7 +671,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Event Website | Wix Events & Ticketing Setup"
   },
   {
     "path": "platforms/wix/online-store",
@@ -627,7 +682,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Online Store Design | Wix eCommerce Setup"
   },
   {
     "path": "platforms/wix/restaurant-website",
@@ -637,7 +693,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Restaurant Website | Menus & Online Ordering"
   },
   {
     "path": "platforms/wix/blog-website",
@@ -647,7 +704,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Blog Website Design & Setup"
   },
   {
     "path": "platforms/wix/cms-website",
@@ -657,7 +715,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix CMS & Dynamic Pages Development"
   },
   {
     "path": "platforms/wix/membership-website",
@@ -667,7 +726,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Membership Website | Members Area Setup"
   },
   {
     "path": "wix-to-wordpress-migration",
@@ -678,7 +738,8 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoDescription": "Wix to WordPress migration: rebuild your site in WordPress with content, metadata and URLs carried over, 301 redirects planned and a safe domain switch. From £400."
+    "seoDescription": "Wix to WordPress migration: rebuild your site in WordPress with content, metadata and URLs carried over, 301 redirects planned and a safe domain switch. From £400.",
+    "seoTitle": "Wix to WordPress Migration Service | Keep Your SEO"
   },
   {
     "path": "woocommerce-shopify-migration",
@@ -689,7 +750,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "WooCommerce & Shopify Store Migration | Oderinde Stephen",
+    "seoTitle": "WooCommerce to Shopify Migration (and Shopify to WooCommerce)",
     "seoDescription": "WooCommerce to Shopify (and Shopify to WooCommerce) migration: products, customers and orders mapped, storefront rebuilt, redirects planned and a controlled cutover. From £450."
   },
   {
@@ -701,7 +762,7 @@
     "component": "Home",
     "style": "home",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Designer & Developer | Oderinde Stephen"
+    "seoTitle": "Freelance Website Designer & Developer | WordPress & Shopify"
   },
   {
     "path": "case-studies/pipe-patch-pro-product-website",
@@ -798,7 +859,8 @@
     "type": "page",
     "component": "Privacy",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Privacy Policy: How Enquiry Data Is Handled"
   },
   {
     "path": "website-redesign",
@@ -809,7 +871,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Redesign Services | Oderinde Stephen",
+    "seoTitle": "Website Redesign Services | Redesign Without Losing SEO",
     "seoDescription": "Website redesign services that keep what works: content and SEO audit, clearer structure, modern responsive design, 301 redirects and a tested launch. From £400."
   },
   {
@@ -821,7 +883,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "E-commerce Website Development | Oderinde Stephen",
+    "seoTitle": "E-commerce Website Development | Online Store Design",
     "seoDescription": "E-commerce website development on Shopify or WooCommerce: product structure, clear product pages, payments, shipping and a mobile checkout customers trust. From £250."
   },
   {
@@ -833,7 +895,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Landing Page Design & Development | Oderinde Stephen",
+    "seoTitle": "Landing Page Design Services | High-Converting Landing Pages",
     "seoDescription": "Landing page design and development for campaigns, launches and offers: one clear message, proof, a single call to action and tracking set up. From £250."
   },
   {
@@ -845,7 +907,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Maintenance & Support | Oderinde Stephen",
+    "seoTitle": "Website Maintenance Services: Updates, Backups & Support",
     "seoDescription": "Website maintenance and support: updates, backups, security checks, fixes and small changes on a monthly care plan or as one-off help. From £60 a month."
   },
   {
@@ -857,7 +919,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Speed & Performance Optimisation | Oderinde Stephen",
+    "seoTitle": "Website Speed Optimisation | Core Web Vitals Fixes",
     "seoDescription": "Website speed optimisation: Core Web Vitals audit, image and script fixes, caching and loading improvements, measured before and after. From £150."
   },
   {
@@ -869,7 +931,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "SEO-Ready Website Structure | Oderinde Stephen",
+    "seoTitle": "SEO-Friendly Website Design | Technical SEO Structure",
     "seoDescription": "SEO-ready website structure: page and keyword plan, headings, clean URLs, internal links, titles and technical basics built into your site. No ranking promises, just solid foundations."
   },
   {
@@ -881,7 +943,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Answer-Ready Content for Search & AI | Oderinde Stephen",
+    "seoTitle": "AI Search Optimisation: Content for Google & AI Answers",
     "seoDescription": "Answer-ready content for search and AI assistants: question research, answer-first service pages, useful FAQs and matching structured data. Clear writing, no guarantees about AI results."
   },
   {
@@ -893,7 +955,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Structured Data & Schema Markup | Oderinde Stephen",
+    "seoTitle": "Schema Markup Services | Structured Data for SEO",
     "seoDescription": "Structured data and schema markup: JSON-LD for your business, services, FAQs, articles and products, tested and matched to your pages. Rich results are never guaranteed."
   },
   {
@@ -905,7 +967,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Migration Services | Oderinde Stephen",
+    "seoTitle": "Website Migration Services | Platform & Hosting Migration",
     "seoDescription": "Website migration to a new host, domain or platform: full backup, URL map, 301 redirects, safe DNS switch and post-launch checks of search, forms and email. From £250."
   },
   {
@@ -917,7 +979,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Lead Generation Websites & Systems | Oderinde Stephen",
+    "seoTitle": "Lead Generation Website Design | Forms & Follow-Up",
     "seoDescription": "Lead generation website systems: offer-led pages, qualifying forms, instant follow-up and CRM routing, with tracking that shows which pages bring enquiries. From £700."
   },
   {
@@ -929,7 +991,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Online Booking System Setup | Oderinde Stephen",
+    "seoTitle": "Online Booking System for Websites | Appointment Booking",
     "seoDescription": "Online booking system setup for appointments, classes and consultations: availability rules, deposits, reminders and calendar sync, embedded in your website. From £700."
   },
   {
@@ -941,7 +1003,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Membership Website Development | Oderinde Stephen",
+    "seoTitle": "Membership Website Development | Paid Member Sites",
     "seoDescription": "Membership website development: membership levels, recurring payments, member accounts, protected content and onboarding emails, easy to run day to day."
   },
   {
@@ -953,7 +1015,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Online Course & Learning Platforms | Oderinde Stephen",
+    "seoTitle": "Online Course Website & LMS Development",
     "seoDescription": "Online course and learning platform development: LMS setup, lessons and modules, enrolment and payments, progress tracking and a clean student dashboard."
   },
   {
@@ -965,7 +1027,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Client Portal Development | Oderinde Stephen",
+    "seoTitle": "Client Portal Development | Secure Customer Portal",
     "seoDescription": "Client portal development: secure logins, a dashboard for updates, files, tasks and invoices, and notifications, replacing scattered emails with one private place."
   },
   {
@@ -977,7 +1039,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "CRM & Email Marketing Integrations | Oderinde Stephen",
+    "seoTitle": "CRM Integration & Email Marketing Setup for Websites",
     "seoDescription": "CRM and email marketing integrations: website forms, stores and bookings connected to your CRM and email tool, with clean data and timely follow-up. From £700."
   },
   {
@@ -989,7 +1051,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Business Workflow Automation | Oderinde Stephen",
+    "seoTitle": "Business Workflow Automation Services | n8n, Make, Zapier",
     "seoDescription": "Workflow automation with n8n, Make, Zapier or Power Automate: CRM and lead follow-up, email, AI agents, store orders, documents and reports, with error alerts. From £700."
   },
   {
@@ -1000,7 +1062,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "n8n Automation Expert | n8n Workflow Development"
   },
   {
     "path": "workflow-automation/make",
@@ -1010,7 +1073,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Make.com Automation Expert | Make Scenario Development"
   },
   {
     "path": "workflow-automation/zapier",
@@ -1020,7 +1084,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Zapier Automation Expert | Zapier Workflow Setup"
   },
   {
     "path": "workflow-automation/power-automate",
@@ -1030,7 +1095,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Power Automate Developer | Microsoft 365 Automation"
   },
   {
     "path": "workflow-automation/crm-automation",
@@ -1040,7 +1106,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "CRM Automation & Lead Management Workflows"
   },
   {
     "path": "workflow-automation/email-automation",
@@ -1050,7 +1117,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Email Marketing Automation | Automated Email Sequences"
   },
   {
     "path": "workflow-automation/ai-agents",
@@ -1060,7 +1128,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "AI Automation Services | AI Agents & AI Workflows"
   },
   {
     "path": "workflow-automation/ecommerce-automation",
@@ -1070,7 +1139,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "E-commerce Automation | Shopify & WooCommerce Workflows"
   },
   {
     "path": "workflow-automation/document-automation",
@@ -1080,7 +1150,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Invoice & Document Automation | Automated Data Entry"
   },
   {
     "path": "workflow-automation/reporting-automation",
@@ -1090,7 +1161,8 @@
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Automated Reporting & Data Sync Between Business Tools"
   },
   {
     "path": "analytics-dashboards",
@@ -1101,7 +1173,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Analytics Dashboards | Oderinde Stephen",
+    "seoTitle": "Website Analytics Dashboards | Looker Studio Reporting",
     "seoDescription": "Website analytics dashboards: tracking and consent set up correctly, conversions defined and a clear Looker Studio dashboard of the numbers that matter. From £700."
   },
   {
@@ -1113,7 +1185,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "WooCommerce Store Development | Oderinde Stephen",
+    "seoTitle": "WooCommerce Development | WooCommerce Store Design",
     "seoDescription": "WooCommerce store development on WordPress: flexible products, payments, shipping and tax rules, a fast theme and essential extensions, with full ownership. From £300."
   },
   {
@@ -1125,7 +1197,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Squarespace Website Design & Development | Oderinde Stephen",
+    "seoTitle": "Squarespace Website Design & Development | Squarespace Expert",
     "seoDescription": "Squarespace website design and development: Fluid Engine, 7.1 upgrades, stores, Acuity bookings, member sites, restaurants, portfolios, SEO and care."
   },
   {
@@ -1136,7 +1208,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Fluid Engine Design | Custom Layouts"
   },
   {
     "path": "platforms/squarespace/version-upgrade",
@@ -1146,7 +1219,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace 7.0 to 7.1 Upgrade Service"
   },
   {
     "path": "platforms/squarespace/custom-code",
@@ -1156,7 +1230,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Custom CSS & Code | Squarespace Developer"
   },
   {
     "path": "platforms/squarespace/website-design",
@@ -1166,7 +1241,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Website Design Services | Squarespace Designer"
   },
   {
     "path": "platforms/squarespace/website-redesign",
@@ -1176,7 +1252,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Website Redesign Services"
   },
   {
     "path": "platforms/squarespace/seo",
@@ -1186,7 +1263,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace SEO Services | SEO for Squarespace"
   },
   {
     "path": "platforms/squarespace/migration",
@@ -1196,7 +1274,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Migration | Move to or From Squarespace"
   },
   {
     "path": "platforms/squarespace/maintenance",
@@ -1206,7 +1285,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Website Maintenance & Support"
   },
   {
     "path": "platforms/squarespace/online-store",
@@ -1216,7 +1296,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Online Store Design | Squarespace Commerce"
   },
   {
     "path": "platforms/squarespace/booking-website",
@@ -1226,7 +1307,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Booking Website | Acuity Scheduling Setup"
   },
   {
     "path": "platforms/squarespace/member-site",
@@ -1236,7 +1318,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Member Site & Online Course Setup"
   },
   {
     "path": "platforms/squarespace/restaurant-website",
@@ -1246,7 +1329,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Restaurant Website Design | Menus & Bookings"
   },
   {
     "path": "platforms/squarespace/portfolio-website",
@@ -1256,7 +1340,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Portfolio Website Design"
   },
   {
     "path": "platforms/framer",
@@ -1267,7 +1352,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Framer Website Design & Development | Oderinde Stephen",
+    "seoTitle": "Framer Website Design & Development | Framer Expert",
     "seoDescription": "Framer website design and development: Figma to Framer, CMS, localization, animations, migration from WordPress or Webflow, SEO and landing pages."
   },
   {
@@ -1278,7 +1363,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer Website Designer | Custom Framer Websites"
   },
   {
     "path": "platforms/framer/figma-to-framer",
@@ -1288,7 +1374,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Figma to Framer Development | Convert Figma to Framer"
   },
   {
     "path": "platforms/framer/cms-website",
@@ -1298,7 +1385,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer CMS Website Development | Framer Blog & Collections"
   },
   {
     "path": "platforms/framer/multilingual-website",
@@ -1308,7 +1396,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer Localization | Multilingual Framer Website"
   },
   {
     "path": "platforms/framer/animations",
@@ -1318,7 +1407,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer Animations & Interactions | Scroll Effects"
   },
   {
     "path": "platforms/framer/website-redesign",
@@ -1328,7 +1418,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer Website Redesign Services"
   },
   {
     "path": "platforms/framer/seo",
@@ -1338,7 +1429,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer SEO Services | SEO for Framer Websites"
   },
   {
     "path": "platforms/framer/migration",
@@ -1348,7 +1440,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer Migration | Move From Webflow or WordPress to Framer"
   },
   {
     "path": "platforms/framer/saas-website",
@@ -1358,7 +1451,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer SaaS Website Design | Startup Websites in Framer"
   },
   {
     "path": "platforms/framer/portfolio-website",
@@ -1368,7 +1462,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer Portfolio Website Design"
   },
   {
     "path": "platforms/framer/landing-page",
@@ -1378,7 +1473,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer Landing Page Design | Campaign Pages"
   },
   {
     "path": "platforms/figma",
@@ -1389,7 +1485,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Figma Website Design & Development | Oderinde Stephen",
+    "seoTitle": "Figma Website Design & Development | Figma to Website",
     "seoDescription": "Figma website design: design systems, clickable prototypes, Figma Sites, and approved Figma designs built in WordPress, Shopify, Wix Studio or Framer."
   },
   {
@@ -1400,7 +1496,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Figma Design System Development | Variables & Components"
   },
   {
     "path": "platforms/figma/prototyping",
@@ -1410,7 +1507,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Figma Prototyping & UX Design | Clickable Prototypes"
   },
   {
     "path": "platforms/figma/figma-sites",
@@ -1420,7 +1518,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Figma Sites Website Development | Publish From Figma"
   },
   {
     "path": "platforms/figma/figma-to-wordpress",
@@ -1430,7 +1529,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Figma to WordPress Development | Convert Figma to WordPress"
   },
   {
     "path": "platforms/figma/figma-to-shopify",
@@ -1440,7 +1540,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Figma to Shopify Development | Convert Figma to Shopify"
   },
   {
     "path": "platforms/figma/figma-to-wix-studio",
@@ -1450,7 +1551,8 @@
     "updated": "2026-12-10",
     "component": "HubService",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Figma to Wix Studio Development | Figma to Wix"
   },
   {
     "path": "services",
@@ -1460,7 +1562,8 @@
     "updated": "2026-12-03",
     "component": "Services",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Web Design & Development Services | Websites & Online Stores"
   },
   {
     "path": "about",
@@ -1471,7 +1574,7 @@
     "component": "About",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "About Oderinde Stephen, Website Designer & Developer"
+    "seoTitle": "About: Freelance Web Designer & Developer for Businesses"
   },
   {
     "path": "how-i-work",
@@ -1482,7 +1585,7 @@
     "component": "HowIWork",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "How I Work: A 4-Step Website Process | Oderinde Stephen"
+    "seoTitle": "Website Design Process: 4 Steps From Brief to Launch"
   },
   {
     "path": "testimonials",
@@ -1493,7 +1596,7 @@
     "component": "Testimonials",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Client Testimonials & Reviews | Oderinde Stephen",
+    "seoTitle": "Web Designer Reviews & Client Testimonials",
     "seoDescription": "Read real feedback from clients of website developer Oderinde Stephen, with a link to the case study behind every quote."
   },
   {
@@ -1505,7 +1608,7 @@
     "component": "Results",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Results From Real Client Projects | Oderinde Stephen",
+    "seoTitle": "Website Redesign Results From Real Client Projects",
     "seoDescription": "See the outcomes of real website projects by Oderinde Stephen, with the case study behind each result and what changed after launch."
   },
   {
@@ -1517,7 +1620,7 @@
     "component": "Faq",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Design & Development FAQ | Oderinde Stephen",
+    "seoTitle": "Website Design FAQ: Cost, Timeline, Platforms & SEO",
     "seoDescription": "Clear answers about website cost, timelines, platforms, content, SEO and support from website developer Oderinde Stephen."
   },
   {
@@ -1528,7 +1631,8 @@
     "updated": "2026-12-03",
     "component": "Checklist",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Free Website Audit Checklist: 12-Point Website Health Check"
   },
   {
     "path": "terms",
@@ -1538,7 +1642,8 @@
     "updated": "2026-12-03",
     "component": "Terms",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Terms of Use"
   },
   {
     "path": "cookies",
@@ -1548,7 +1653,8 @@
     "updated": "2026-12-11",
     "component": "Cookies",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Cookie Policy & Cookie Settings"
   },
   {
     "path": "accessibility",
@@ -1558,7 +1664,8 @@
     "updated": "2026-12-03",
     "component": "Accessibility",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Accessibility Statement"
   },
   {
     "path": "sitemap",
@@ -1568,7 +1675,8 @@
     "updated": "2026-12-03",
     "component": "Sitemap",
     "style": "studio",
-    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page"
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "HTML Sitemap: All Website Design Services & Guides"
   },
   {
     "path": "insights",
@@ -1578,7 +1686,8 @@
     "component": "Insights",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoDescription": "Practical guides on business websites, e-commerce, SEO, website speed and choosing a platform, written by website developer Oderinde Stephen."
+    "seoDescription": "Practical guides on business websites, e-commerce, SEO, website speed and choosing a platform, written by website developer Oderinde Stephen.",
+    "seoTitle": "Web Design Blog: WordPress, Shopify, SEO & Website Guides"
   },
   {
     "path": "platforms",
@@ -1601,7 +1710,7 @@
     "component": "Proposal",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Get a Free Website Proposal | Oderinde Stephen"
+    "seoTitle": "Free Website Proposal & Quote for Your Business"
   },
   {
     "path": "white-label-website-development",
@@ -1612,6 +1721,6 @@
     "component": "WhiteLabel",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "White-Label Web Development for Agencies | Oderinde Stephen"
+    "seoTitle": "White-Label Web Development for Agencies | WordPress & Shopify"
   }
 ]

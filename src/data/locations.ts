@@ -88,7 +88,7 @@ export const locationLinks = publishedLocations.map((location) => ({
 export const locationManifest = publishedLocations.map((location) => ({
   path: locationPath(location),
   title: `Website Developer in ${location.city}`,
-  seoTitle: `Website Developer in ${location.city} | Oderinde Stephen`,
+  seoTitle: `Freelance Website Designer & Developer in ${location.city}`,
   description: location.description,
   type: 'location',
   updated: location.updated,
