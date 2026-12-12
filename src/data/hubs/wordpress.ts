@@ -132,7 +132,7 @@ const children: HubChild[] = [
     handover:
       'Edit a real page with your team using the global kit and templates, then check it on a phone. Agree which add-ons are allowed so the site stays fast.',
     enquiry:
-      'Share your current site, any Elementor Pro licence you hold and the pages you want to build or improve.',
+      'Share your current site and the pages you want to build or improve. If you need Elementor Pro and do not have a licence, ask and I will install and activate it through my agency plan.',
     faqs: [
       [
         'Should I use the new Elementor V4 editor?',
@@ -144,7 +144,11 @@ const children: HubChild[] = [
       ],
       [
         'Do I need Elementor Pro?',
-        'You need Pro for the Theme Builder, built-in forms and some widgets. A small brochure site can work with the free version and a lightweight theme.',
+        'You need Pro for the Theme Builder, built-in forms and some widgets. A small brochure site can work with the free version and a lightweight theme. If your site needs Pro, you do not have to buy it yourself: I can install and activate genuine Elementor Pro through my Elementor agency plan.',
+      ],
+      [
+        'Can you provide the Elementor Pro licence?',
+        'Yes. I hold an Elementor Pro agency plan for client projects, so on request I install and activate Elementor Pro on your site, with official updates. If you prefer a licence in your own name, buy one from Elementor and I will activate that instead.',
       ],
     ],
     deliverables: [
@@ -166,7 +170,7 @@ const children: HubChild[] = [
       'Bauhelden GmbH ordered a redesign with no WordPress access at first. A short pre-design step set the direction, then the three-page site was rebuilt in WordPress and Elementor with mobile layouts in mind. It became the style the client asked for on their next, larger website.',
     ],
     check:
-      'Check whether you have an Elementor Pro licence, which add-ons are installed and whether the site uses V3 or V4 elements.',
+      'Check which add-ons are installed and whether the site uses V3 or V4 elements. No Elementor Pro licence? I can provide and activate one through my agency plan.',
     costs:
       'The quote depends on the number of templates, whether Pro is needed, how many add-ons must be replaced and how much content is moved.',
     source: [
@@ -177,6 +181,7 @@ const children: HubChild[] = [
     related: ['Website redesign', '/website-redesign/'],
     project: workLibrary.bauhelden,
     guide: 'elementor',
+    guideLink: ['Elementor Pro guide: what it adds and how to update safely', '/elementor-pro/'],
     priceKey: 'wordpress-page-builders',
     capabilities: {
       can: [
@@ -265,6 +270,10 @@ const children: HubChild[] = [
     pairs: ['elementor', 'maintenance', 'website-redesign'],
     related: ['Website redesign', '/website-redesign/'],
     guide: 'divi',
+    guideLink: [
+      'Divi 5 new features for WordPress designers',
+      '/top-1-divi-5-new-features-for-wordpress-designer-2025/',
+    ],
     priceKey: 'wordpress-page-builders',
     capabilities: {
       can: [
