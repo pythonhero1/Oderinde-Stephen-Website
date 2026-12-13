@@ -4,8 +4,8 @@ slug: 'free-shopify-themes'
 description: "The best free Shopify themes from Shopify's own Theme Store, how to choose one, when a premium theme is worth paying for, and why free downloads of paid themes are a risk."
 category: 'Shopify'
 readingTime: 8
-image: free-shopify-themes-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing an online theme store with free and paid storefront themes, beside a paper shopping bag and a price tag'
+image: free-shopify-themes-photo-editorial.webp
+imageAlt: "A laptop in a ceramics shop comparing three online storefront layouts."
 updated: '2026-12-12'
 draft: false
 ---

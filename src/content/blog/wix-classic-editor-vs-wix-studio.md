@@ -4,8 +4,8 @@ slug: wix-classic-editor-vs-wix-studio
 description: Compare responsive layouts, team editing and the effort of rebuilding an existing Wix site before choosing between Classic Editor and Wix Studio.
 category: Website Strategy
 readingTime: 5
-image: wix-studio-platform-icon.png
-imageAlt: Wix Studio platform artwork
+image: wix-classic-editor-vs-wix-studio-photo-editorial.webp
+imageAlt: "Two visual site editors on one monitor show desktop and mobile layouts side by side."
 updated: 2026-12-09
 draft: false
 ---

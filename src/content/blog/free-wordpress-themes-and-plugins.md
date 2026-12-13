@@ -4,8 +4,8 @@ slug: 'free-wordpress-themes-and-plugins'
 description: 'Trusted free WordPress themes and plugins from the official directory, how to judge whether a free plugin is safe, and why "free GPL" premium downloads are a risk.'
 category: 'WordPress'
 readingTime: 8
-image: free-wordpress-themes-and-plugins-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a WordPress plugin and theme directory with star ratings and recent updates, beside a security shield and a magnifying glass'
+image: free-wordpress-themes-and-plugins-photo-editorial.webp
+imageAlt: "A developer reviewing plugin listings and theme previews on a desktop monitor."
 updated: '2026-12-12'
 draft: false
 ---

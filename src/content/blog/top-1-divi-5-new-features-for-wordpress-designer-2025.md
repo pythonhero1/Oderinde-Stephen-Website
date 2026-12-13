@@ -4,8 +4,8 @@ slug: 'top-1-divi-5-new-features-for-wordpress-designer-2025'
 description: 'The most useful Divi 5 new features for WordPress designers: the rebuilt framework, design variables, presets, nested modules, loops and flexbox, plus how to move from Divi 4.'
 category: 'WordPress'
 readingTime: 8
-image: top-1-divi-5-new-features-for-wordpress-designer-2025-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop running a visual WordPress builder with modules and a presets panel of colour swatches and toggles, beside a fan of colour swatches'
+image: top-1-divi-5-new-features-for-wordpress-designer-2025-photo-editorial.webp
+imageAlt: "An overhead view of a visual page builder on a tablet, with printed wireframes and colour swatches on the desk."
 updated: '2026-12-12'
 draft: false
 ---
