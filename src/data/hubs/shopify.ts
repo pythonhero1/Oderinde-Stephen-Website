@@ -43,6 +43,14 @@ const children: HubChild[] = [
     enquiry: 'Share your store address, your theme and the pages that are not working.',
     faqs: [
       [
+        'What can I customise in a Shopify theme without code?',
+        'In the theme editor you can change colours, fonts, images and text, reorder and add sections on Online Store 2.0 templates, create separate templates for different products, and show metafields through dynamic sources. New section types, custom product logic and layouts the editor does not offer need code changes.',
+      ],
+      [
+        'What do Shopify theme customisation services include?',
+        'Typically: a review of the current theme and apps, design changes in the editor, new or adjusted sections in code, product page improvements, mobile checks and work on a duplicate theme so the live store stays untouched until you approve the changes.',
+      ],
+      [
         'Will customising my theme affect theme updates?',
         'Code changes are not carried over automatically when a theme updates, so I keep them documented and minimal. Changes made in the theme editor are usually kept.',
       ],
@@ -119,6 +127,18 @@ const children: HubChild[] = [
     enquiry: 'Share your design files or references and the templates you need.',
     faqs: [
       [
+        'What does a Shopify theme developer do?',
+        'A Shopify theme developer writes and changes the code that controls how a store looks and behaves: Liquid templates, sections and blocks, CSS and JavaScript. For a custom theme, that means turning your design into an Online Store 2.0 theme your team can edit in the theme editor, then testing it with real products, collections and devices before it goes live.',
+      ],
+      [
+        'What is the difference between Shopify theme customisation and custom theme development?',
+        'Theme customisation adapts an existing theme, free or paid, with new sections, styling and small code changes. Custom theme development builds the theme around your own design, so it contains only the templates and sections your store needs. Customisation is faster and cheaper; a custom theme makes sense when your design, catalogue or content cannot fit an existing theme without heavy rewrites.',
+      ],
+      [
+        'Should a custom Shopify theme be built from scratch?',
+        'Rarely from a blank file. Starting from Dawn, Shopify’s reference theme, or a clean starter keeps the theme aligned with Shopify’s current theme architecture, while the templates, sections and styling are written for your design. A completely blank start only pays off when the store departs a long way from standard shopping patterns.',
+      ],
+      [
         'Is a custom theme worth it compared with a paid theme?',
         'Only when the design or product experience needs it. A well-chosen theme with customisation is faster and cheaper for many stores.',
       ],
@@ -192,6 +212,22 @@ const children: HubChild[] = [
       'Walk through deployments, content editing and monitoring with the team that will maintain the frontend.',
     enquiry: 'Describe what a theme cannot do for you, and who will maintain the frontend.',
     faqs: [
+      [
+        'What is headless Shopify development?',
+        'Headless Shopify development builds a separate storefront, usually in React, that reads products, collections and carts from Shopify’s Storefront API. Shopify still runs the catalogue, orders and checkout; the developer owns the design, content and performance of the frontend.',
+      ],
+      [
+        'Hydrogen or Next.js for a headless Shopify store?',
+        'Hydrogen is Shopify’s own React framework, with Shopify-specific components and hosting on Oxygen, which is included with most paid Shopify plans. Next.js is a general framework with a wider ecosystem, hosted elsewhere. Choose Hydrogen for the most direct Shopify fit, or Next.js when the storefront shares a codebase or CMS with other sites.',
+      ],
+      [
+        'When is headless Shopify not worth it?',
+        'When a theme can already deliver the design and content you need. Headless adds a second codebase to host, maintain and pay a developer for, and apps that rely on the theme, such as many review, search and upsell apps, need replacing. It suits content-led brands, several storefronts on one catalogue or requirements a theme cannot meet.',
+      ],
+      [
+        'What should I look for in a headless Shopify developer?',
+        'Experience with the Storefront API and the framework you choose, a plan for the apps that need theme integration, search engine basics handled in code (metadata, structured data, sitemaps and redirects), and a written agreement on who hosts and maintains the frontend after launch.',
+      ],
       [
         'Is headless Shopify faster?',
         'It can be, but speed depends on how it is built. A well-built theme is often fast enough.',
@@ -335,6 +371,10 @@ const children: HubChild[] = [
     handover: 'Place test orders with each payment method and review what was changed and why.',
     enquiry: 'Tell me your Shopify plan and what you want to change in checkout.',
     faqs: [
+      [
+        'What is a custom Shopify checkout?',
+        'A Shopify checkout adjusted beyond the default: branding such as colours, fonts and logo, plus checkout extensions that add fields, messages, upsells or delivery options, and Shopify Functions that change discounts, payment or delivery rules. Shopify keeps checkout itself secure and hosted, so changes happen through these supported tools rather than editing the checkout code.',
+      ],
       [
         'Can I fully redesign the Shopify checkout?',
         'No. Checkout follows Shopify’s structure. You can brand it and add extensions and rules, with more options on Shopify Plus.',
@@ -648,6 +688,14 @@ const children: HubChild[] = [
     handover: 'Check priority URLs and orders after launch and review the first weeks of traffic.',
     enquiry: 'Tell me your current platform, product count and essential integrations.',
     faqs: [
+      [
+        'How do I migrate my store to Shopify?',
+        'Inventory and clean your products, customers and pages; test-import a sample with Shopify’s Store Migration app or CSV files; build the theme; import everything; set up payments, shipping and taxes; add 301 redirects in Shopify’s URL redirects; place test orders; then switch the domain. Orders and other data the app cannot move may need a third-party tool.',
+      ],
+      [
+        'Why do my URLs change when I move to Shopify?',
+        'Shopify uses fixed paths such as /products/, /collections/, /pages/ and /blogs/news/, so most addresses from WooCommerce, Wix or Squarespace change. Every page that brings visitors needs a redirect to its new address, set up before the domain switches, so links and search results keep working.',
+      ],
       [
         'Will customer passwords move to Shopify?',
         'Usually not. Customers are invited to activate their accounts on the new store.',

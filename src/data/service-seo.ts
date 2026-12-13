@@ -140,7 +140,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Moving a growing shop without losing products or customers.'],
       [agencies, 'Store migrations handled quietly for your clients.'],
     ],
-    meta: 'WooCommerce to Shopify (and Shopify to WooCommerce) migration: products, customers and orders mapped, storefront rebuilt, redirects planned and a controlled cutover. From £450.',
+    meta: 'WooCommerce migration to or from Shopify and other platforms: products, customers and orders mapped, storefront rebuilt, redirects planned and a tested cutover. From £450.',
   },
   'website-redesign': {
     keyword: 'Website redesign',

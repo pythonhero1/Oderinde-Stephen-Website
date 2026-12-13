@@ -188,6 +188,14 @@ const children: HubChild[] = [
     enquiry: 'Describe what you want to change that the editor will not let you do.',
     faqs: [
       [
+        'Where do I add custom CSS in Squarespace?',
+        'In Squarespace 7.1, custom CSS lives in the Custom Code settings, reached from Website Tools in the Pages panel, and applies across the site. Scripts go in Code Injection, and code for one spot on a page goes in a code block. Code injection and code blocks need a plan that supports them.',
+      ],
+      [
+        'Do I need a developer for Squarespace coding?',
+        'Not for small styling changes, which are a few lines of custom CSS. A developer helps when the code must work across templates and screen sizes, load scripts safely, connect another service, or keep working after Squarespace updates, and when you want it documented for whoever edits the site next.',
+      ],
+      [
         'Does Squarespace support custom code?',
         'It allows custom CSS, code blocks and code injection on supported plans, but Squarespace support does not help with custom code.',
       ],
@@ -602,6 +610,10 @@ const children: HubChild[] = [
     handover: 'Make, change and cancel a test booking together.',
     enquiry: 'List your services, staff and booking rules.',
     faqs: [
+      [
+        'What is the best booking system for Squarespace?',
+        'Acuity Scheduling, which Squarespace owns, is built in through the scheduling block and handles services, staff calendars, intake forms, payments and reminders. Other booking tools can be embedded with a code block, but they will not be managed from the Squarespace dashboard.',
+      ],
       [
         'Is scheduling included in Squarespace?',
         'Acuity Scheduling is a separate subscription, and embedding it needs a paid Acuity plan.',

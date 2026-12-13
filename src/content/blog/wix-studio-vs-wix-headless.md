@@ -12,6 +12,10 @@ draft: false
 
 Wix Studio fits a managed website whose team wants to design and edit in the Wix visual editor. Wix Headless fits a project that needs a separately built frontend while using Wix business tools behind it. Confirm who will maintain the frontend before choosing.
 
+## What is Wix Headless?
+
+Wix Headless lets developers use Wix business tools, such as Stores, Bookings, Events, Members and the CMS, through APIs and SDKs from a frontend built outside the Wix editor, for example in Next.js, Astro or a mobile app. Wix runs the data, payments and business logic; the developer builds, deploys and maintains the frontend.
+
 ## Compare the responsibilities
 
 | Decision             | Wix Studio                                                    | Wix Headless                                                                                             |

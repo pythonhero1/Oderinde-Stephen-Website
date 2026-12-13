@@ -43,6 +43,10 @@ Agree what counts as complete. “Looks like Figma” depends on the reviewer's 
 
 A clearly named file, annotated states, approved assets, typography and spacing specifications, plus a short walkthrough of the difficult decisions. Confirm which design information the developer can actually access. A reassuring handoff is one they can use with their permissions on the day the project changes hands.
 
+## How do I get out of Dev Mode in Figma?
+
+Click the Dev Mode toggle in the toolbar, or press Shift+D, to switch back to Design Mode. If the toggle is missing or switching does not let you edit, your seat or file permissions only allow viewing, so ask the file owner for edit access.
+
 ## Do I need a separate design frame for every possible width?
 
 Usually a few representative frames plus explicit layout rules are more informative. Include the widths or content conditions where behaviour changes, and test an intermediate size during implementation.
