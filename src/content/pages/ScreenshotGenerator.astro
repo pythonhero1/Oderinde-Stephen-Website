@@ -6,7 +6,13 @@ import PageHero from '../../components/premium/PageHero.astro';
 import FaqBlock from '../../components/premium/FaqBlock.astro';
 import PageCta from '../../components/site/PageCta.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
-import { screenshotFaqs } from '../../data/screenshot-tool';
+import {
+  screenshotAudiences,
+  screenshotFaqs,
+  screenshotLimits,
+  screenshotReasons,
+  screenshotTips,
+} from '../../data/screenshot-tool';
 import screenshotCss from '../../styles/sections/screenshot.css?url';
 
 const steps = [
@@ -22,7 +28,28 @@ const steps = [
     'Compare and download',
     'Review both screenshots, then select Download PNG on the desktop or mobile preview you want to save, or download the device mockup.',
   ],
+  [
+    'Use the device mockup',
+    'Select Download mockup PNG for a laptop and phone image showing the top of both captures, ready for a proposal, portfolio, report or social post.',
+  ],
 ];
+
+const related = [
+  ['Website checklist', '/website-checklist/'],
+  ['Website redesign', '/website-redesign/'],
+  ['Website maintenance', '/website-maintenance/'],
+  [
+    'How to audit a website before a proposal',
+    '/how-to-audit-a-prospects-website-before-writing-a-proposal/',
+  ],
+  [
+    'Signs your website needs a redesign',
+    '/website-redesign-checklist-signs-your-business-site-needs-an-update/',
+  ],
+];
+
+const icon = (path: string) =>
+  `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 ---
 
 <link rel="stylesheet" href={screenshotCss} />
@@ -31,7 +58,7 @@ const steps = [
     eyebrow="FREE TOOL · NO SIGN-UP"
     title="Website screenshot"
     highlight="generator"
-    lead="Capture the same webpage on desktop and mobile. Compare both views and download each as a PNG, or as a ready-made laptop and phone mockup."
+    lead="Capture the same webpage on desktop and mobile in one go, with cookie banners hidden. Compare both views and download each as a PNG, or as a ready-made laptop and phone mockup. Free for business owners, designers, agencies and marketers."
     art="browser"
     primary={['Capture a website', '#capture']}
     secondary={['How it works', '#how-to']}
@@ -149,11 +176,64 @@ const steps = [
     </div>
   </section>
 
+  <section class="rx-section rx-cloud" aria-labelledby="ss-who-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="WHO IT’S FOR"
+        lead="Anyone who needs to see, share or keep a record of how a webpage looks on desktop and mobile."
+        id="ss-who-title"
+      >
+        Who needs a website <span>screenshot generator</span>
+      </SectionHead>
+      <div class="rx-grid rx-cols-3 ss-who">
+        {screenshotAudiences.map(([path, title, text]) => (
+          <article class="rx-card">
+            <span class="rx-icon" set:html={icon(path)} />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="ss-why-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="WHY IT MATTERS"
+        lead="A screenshot is the simplest way to check, share and keep proof of what your website shows people."
+        id="ss-why-title"
+      >
+        Why website screenshots <span>matter</span>
+      </SectionHead>
+      <ol class="ss-why">
+        {screenshotReasons.map(([title, text]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+      <nav class="ss-related" aria-labelledby="ss-related-title">
+        <h3 id="ss-related-title">Found something to fix?</h3>
+        <ul>
+          {related.map(([label, href]) => (
+            <li>
+              <a class="rx-link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
   <section class="rx-section rx-cloud" id="how-to" aria-labelledby="ss-how-title">
     <div class="rx-wrap">
       <SectionHead
         eyebrow="HOW IT WORKS"
-        lead="Three steps, no account and nothing to install."
+        lead="Four steps, no account and nothing to install."
         id="ss-how-title"
       >
         How to generate <span>snapshots</span>
@@ -166,6 +246,24 @@ const steps = [
           </li>
         ))}
       </ol>
+      <div class="rx-grid rx-cols-2 ss-guide">
+        <div class="rx-card is-flat">
+          <h3>Tips for clean screenshots</h3>
+          <ul class="rx-checks">
+            {screenshotTips.map((tip) => (
+              <li>{tip}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="rx-card is-flat">
+          <h3>What it cannot capture</h3>
+          <ul class="ss-limits">
+            {screenshotLimits.map((limit) => (
+              <li>{limit}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
       <a class="ss-link" href="#capture">
         Enter a website address →
       </a>
@@ -381,20 +479,23 @@ const steps = [
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url, device, mode: captureMode }),
-      signal: AbortSignal.timeout(50000),
+      signal: AbortSignal.timeout(60000),
     });
 
   async function capture(url: string, device: Device, captureMode: string) {
     status.textContent = `Capturing ${device} view…`;
     let response = await requestCapture(url, device, captureMode);
-    if (response.status === 429) {
-      const seconds = Number(response.headers.get('Retry-After')) || 10;
-      if (seconds > 0 && seconds <= 12) {
-        await response.body?.cancel();
-        status.textContent = 'Waiting for the screenshot service…';
-        await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
-        response = await requestCapture(url, device, captureMode);
+    // The service allows only a few captures a minute; when it is busy, wait as long as it
+    // asks (up to 15 seconds) and try again, twice at most.
+    for (let retry = 1; response.status === 429 && retry <= 2; retry++) {
+      const seconds = Math.min(Math.max(Number(response.headers.get('Retry-After')) || 10, 2), 15);
+      await response.body?.cancel();
+      for (let left = seconds; left > 0; left--) {
+        status.textContent = `The screenshot service is busy. Trying again in ${left}s…`;
+        await new Promise((resolve) => setTimeout(resolve, 1000));
       }
+      status.textContent = `Capturing ${device} view…`;
+      response = await requestCapture(url, device, captureMode);
     }
     if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/png')) {
       const error = await response.json().catch(() => null);

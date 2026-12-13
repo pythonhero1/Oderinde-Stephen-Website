@@ -1637,7 +1637,7 @@
   {
     "path": "website-screenshot-generator",
     "title": "Website Screenshot Generator",
-    "description": "Free website screenshot generator: capture any public webpage on desktop and mobile, compare the views and download PNGs or a laptop and phone mockup.",
+    "description": "Free website screenshot generator: capture any public page on desktop and mobile with cookie banners hidden, then download PNGs or a laptop and phone mockup.",
     "type": "page",
     "updated": "2026-12-14",
     "component": "ScreenshotGenerator",
