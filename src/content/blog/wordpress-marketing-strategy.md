@@ -4,8 +4,8 @@ slug: 'wordpress-marketing-strategy'
 description: 'A practical WordPress marketing strategy for small businesses: goals, content, SEO, email, analytics and conversion habits that turn a WordPress website into a source of leads.'
 category: 'WordPress'
 readingTime: 9
-image: wordpress-marketing-strategy-cover.webp
-imageAlt: 'Three steps of a WordPress marketing strategy: attract visitors, convert them, follow up'
+image: wordpress-marketing-strategy-editorial.webp
+imageAlt: 'Paper-craft illustration of a laptop showing a marketing funnel from attract to convert to follow up, with an enquiry form and a follow-up email schedule, beside a megaphone and an envelope'
 updated: '2026-12-12'
 draft: false
 ---

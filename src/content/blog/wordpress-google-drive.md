@@ -4,8 +4,8 @@ slug: 'wordpress-google-drive'
 description: 'How to share Google Drive files on a WordPress website, why Google Drive links stop working, and how to create WordPress download links that expire after a time or a number of downloads.'
 category: 'WordPress'
 readingTime: 8
-image: wordpress-google-drive-cover.webp
-imageAlt: 'Three steps for sharing files from WordPress: choose where files live, protect the link, set an expiry'
+image: wordpress-google-drive-editorial.webp
+imageAlt: 'Paper-craft illustration of a laptop showing shared client folders and a share-link window set to expire in seven days, beside a paper cloud, a padlock and a clock'
 updated: '2026-12-12'
 draft: false
 ---
