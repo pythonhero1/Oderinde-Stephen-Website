@@ -5,7 +5,7 @@ description: 'A practical guide to moving a website from WordPress to Wix: what 
 category: 'Website Migration'
 readingTime: 7
 image: wordpress-to-wix-migration-photo-editorial.webp
-imageAlt: "A designer compares a bakery website in a content editor and a rebuilt page layout while holding a printed page plan."
+imageAlt: 'A designer compares a bakery website in a content editor and a rebuilt page layout while holding a printed page plan.'
 updated: '2026-12-13'
 draft: false
 ---

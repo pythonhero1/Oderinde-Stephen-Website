@@ -1,0 +1,459 @@
+---
+// Free website screenshot generator, ported from the owner's Snapshot Studio project into the
+// site's design. Captures go through /api/screenshot (functions/api/screenshot.js); until that
+// is configured, the sample previews and the mockup still work.
+import PageHero from '../../components/premium/PageHero.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
+import PageCta from '../../components/site/PageCta.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import { screenshotFaqs } from '../../data/screenshot-tool';
+import screenshotCss from '../../styles/sections/screenshot.css?url';
+
+const steps = [
+  [
+    'Paste a webpage URL',
+    'Enter the public address of the exact page you want to capture. You can use a homepage, landing page or individual article.',
+  ],
+  [
+    'Choose the capture area',
+    'Use Visible screen for the first screen or Full page for the entire scrollable page, then select Generate snapshots.',
+  ],
+  [
+    'Compare and download',
+    'Review both screenshots, then select Download PNG on the desktop or mobile preview you want to save, or download the device mockup.',
+  ],
+];
+---
+
+<link rel="stylesheet" href={screenshotCss} />
+<article id="page-entry" class="rx platform-service-page ss-page">
+  <PageHero
+    eyebrow="FREE TOOL · NO SIGN-UP"
+    title="Website screenshot"
+    highlight="generator"
+    lead="Capture the same webpage on desktop and mobile. Compare both views and download each as a PNG, or as a ready-made laptop and phone mockup."
+    art="browser"
+    primary={['Capture a website', '#capture']}
+    secondary={['How it works', '#how-to']}
+  />
+
+  <section class="rx-section rx-cloud" aria-labelledby="ss-tool-title">
+    <div class="rx-wrap">
+      <h2 id="ss-tool-title" class="ss-visually-hidden">
+        Capture a website
+      </h2>
+      <form class="ss-controls" id="capture" data-ss-form novalidate>
+        <label class="ss-label" for="ss-url">
+          Website address
+        </label>
+        <div class="ss-row">
+          <input
+            type="text"
+            id="ss-url"
+            inputmode="url"
+            autocomplete="url"
+            maxlength="2048"
+            placeholder="https://example.com"
+            required
+            data-ss-url
+          />
+          <button class="rx-btn ss-generate" data-ss-generate>
+            Generate snapshots
+          </button>
+        </div>
+        <div class="ss-settings">
+          <label class="ss-mode">
+            Capture area
+            <select data-ss-mode>
+              <option value="viewport">Visible screen</option>
+              <option value="full">Full page</option>
+            </select>
+          </label>
+          <button type="button" class="rx-btn rx-btn-line ss-sample" data-ss-sample>
+            Try sample
+          </button>
+        </div>
+      </form>
+
+      <div class="ss-results">
+        <div class="ss-results__head">
+          <h3>Snapshots</h3>
+          <p role="status" data-ss-status>
+            Sample previews
+          </p>
+        </div>
+        <div class="ss-grid">
+          {[
+            ['desktop', 'Desktop', '1440 px viewport'],
+            ['mobile', 'Mobile', '390 px viewport'],
+          ].map(([device, name, size]) => (
+            <section class="ss-card" aria-label={`${name} screenshot`}>
+              <div class="ss-card__head">
+                <div>
+                  <h4>{name}</h4>
+                  <small>{size}</small>
+                </div>
+                <a
+                  class="rx-btn rx-btn-soft ss-download"
+                  data-ss-download={device}
+                  download={`sample-${device}.png`}
+                  aria-label={`Download ${name.toLowerCase()} PNG`}
+                >
+                  Download PNG
+                </a>
+              </div>
+              <div class="ss-stage" data-ss-stage={device}>
+                <div class:list={['ss-device', { 'is-mobile': device === 'mobile' }]}>
+                  <img data-ss-image={device} alt={`${name} preview of the sample site`} />
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="ss-mockup-title">
+    <div class="rx-wrap">
+      <div class="ss-mockup">
+        <div class="ss-mockup__head">
+          <div>
+            <h2 id="ss-mockup-title">
+              Device <span>mockup</span>
+            </h2>
+            <p>
+              Preview both screenshots in a laptop and phone template, ready for a proposal,
+              portfolio or social post.
+            </p>
+          </div>
+          <button type="button" class="rx-btn" data-ss-mockup-download disabled>
+            Download mockup PNG
+          </button>
+        </div>
+        <div class="ss-mockup__stage">
+          <canvas
+            width="1800"
+            height="1120"
+            role="img"
+            aria-label="Desktop and mobile screenshots in a laptop and phone mockup"
+            data-ss-canvas
+          ></canvas>
+        </div>
+        <p class="ss-note">
+          The mockup shows the top of each page. Download full-length captures from the Snapshots
+          section.
+        </p>
+        <p class="ss-note" role="status" data-ss-mockup-status></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" id="how-to" aria-labelledby="ss-how-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="HOW IT WORKS"
+        lead="Three steps, no account and nothing to install."
+        id="ss-how-title"
+      >
+        How to generate <span>snapshots</span>
+      </SectionHead>
+      <ol class="ss-steps">
+        {steps.map(([title, text]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+      <a class="ss-link" href="#capture">
+        Enter a website address →
+      </a>
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="ss-faq-title">
+    <div class="rx-wrap">
+      <FaqBlock faqs={screenshotFaqs} title="Common questions" id="ss-faq" />
+    </div>
+  </section>
+
+  <PageCta title="Does your website look right on every screen?" />
+</article>
+
+<script>
+  const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
+  const form = $<HTMLFormElement>('[data-ss-form]');
+  const address = $<HTMLInputElement>('[data-ss-url]');
+  const mode = $<HTMLSelectElement>('[data-ss-mode]');
+  const status = $<HTMLElement>('[data-ss-status]');
+  const sample = $<HTMLButtonElement>('[data-ss-sample]');
+  const generate = $<HTMLButtonElement>('[data-ss-generate]');
+  const canvas = $<HTMLCanvasElement>('[data-ss-canvas]');
+  const mockupDownload = $<HTMLButtonElement>('[data-ss-mockup-download]');
+  const mockupStatus = $<HTMLElement>('[data-ss-mockup-status]');
+  const objects = new Map<string, string>();
+  let showingSample = true;
+  let mockupVersion = 0;
+  let mockupName = 'fieldwork-mockup.png';
+  type Device = 'desktop' | 'mobile';
+
+  const roundedRect = (
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    radius: number | number[],
+    fill: string | CanvasGradient,
+  ) => {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  };
+
+  // Fill the screen area, keeping proportions and the top of tall captures in view.
+  const screen = (
+    ctx: CanvasRenderingContext2D,
+    image: HTMLImageElement,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    radius: number,
+  ) => {
+    const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight);
+    const imageWidth = image.naturalWidth * scale;
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.clip();
+    ctx.drawImage(image, x + (w - imageWidth) / 2, y, imageWidth, image.naturalHeight * scale);
+    ctx.restore();
+  };
+
+  function drawMockup(desktop: HTMLImageElement, mobile: HTMLImageElement) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas is unavailable');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const metal = ctx.createLinearGradient(120, 0, 1460, 0);
+    metal.addColorStop(0, '#6b7481');
+    metal.addColorStop(0.08, '#d7dce3');
+    metal.addColorStop(0.48, '#a5aeb9');
+    metal.addColorStop(0.92, '#e3e7ed');
+    metal.addColorStop(1, '#69727f');
+    ctx.save();
+    ctx.shadowColor = '#0b143033';
+    ctx.shadowBlur = 40;
+    ctx.shadowOffsetY = 24;
+    roundedRect(ctx, 160, 158, 1250, 800, 49, metal);
+    ctx.restore();
+    roundedRect(ctx, 165, 163, 1240, 790, 45, '#151920');
+    roundedRect(ctx, 173, 171, 1224, 774, 39, '#080a0e');
+    screen(ctx, desktop, 193, 188, 1184, 740, 19);
+    roundedRect(ctx, 779, 174, 12, 6, 3, '#3c4652');
+    const edge = ctx.createLinearGradient(0, 930, 0, 982);
+    edge.addColorStop(0, '#eef1f6');
+    edge.addColorStop(0.44, '#b5bdc8');
+    edge.addColorStop(1, '#424951');
+    roundedRect(ctx, 74, 930, 1430, 52, [5, 5, 31, 31], edge);
+    roundedRect(ctx, 690, 930, 193, 18, [0, 0, 13, 13], '#717b89');
+    ctx.save();
+    ctx.shadowColor = '#0b143055';
+    ctx.shadowBlur = 30;
+    ctx.shadowOffsetY = 14;
+    roundedRect(ctx, 1290, 298, 357, 733, 63, metal);
+    ctx.restore();
+    roundedRect(ctx, 1295, 303, 347, 723, 59, '#11151a');
+    roundedRect(ctx, 1302, 310, 333, 709, 53, '#07090c');
+    screen(ctx, mobile, 1313, 321, 311, 674, 44);
+    roundedRect(ctx, 1437, 333, 63, 14, 7, '#0a0b0e');
+  }
+
+  async function updateMockup(name: string) {
+    const version = ++mockupVersion;
+    mockupDownload.disabled = true;
+    mockupStatus.textContent = '';
+    const desktop = $<HTMLImageElement>('[data-ss-image="desktop"]');
+    const mobile = $<HTMLImageElement>('[data-ss-image="mobile"]');
+    try {
+      await Promise.all([desktop.decode(), mobile.decode()]);
+      if (version !== mockupVersion) return;
+      drawMockup(desktop, mobile);
+      mockupName = `${name}-mockup.png`;
+      mockupDownload.disabled = false;
+    } catch {
+      if (version === mockupVersion)
+        mockupStatus.textContent = 'The device mockup could not be prepared.';
+    }
+  }
+
+  mockupDownload.addEventListener('click', () => {
+    const filename = mockupName;
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        mockupStatus.textContent = 'The mockup could not be saved. Try again.';
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }, 'image/png');
+  });
+
+  function showImage(device: Device, source: string, name: string, alt: string, full: boolean) {
+    const image = $<HTMLImageElement>(`[data-ss-image="${device}"]`);
+    const download = $<HTMLAnchorElement>(`[data-ss-download="${device}"]`);
+    const previous = objects.get(device);
+    if (previous) URL.revokeObjectURL(previous);
+    if (source.startsWith('blob:')) objects.set(device, source);
+    else objects.delete(device);
+    image.src = source;
+    image.alt = alt;
+    download.href = source;
+    download.download = name;
+    $(`[data-ss-stage="${device}"]`).classList.toggle('is-full', full);
+  }
+
+  // A drawn sample site, so the previews and mockup work before any capture.
+  function sampleImage(width: number, height: number, mobile: boolean, full: boolean) {
+    const c = document.createElement('canvas');
+    c.width = width;
+    c.height = full ? Math.round(height * 1.55) : height;
+    const ctx = c.getContext('2d')!;
+    const margin = mobile ? 28 : 84;
+    const heroHeight = mobile ? 630 : 665;
+    const gradient = ctx.createLinearGradient(0, 0, width, heroHeight);
+    gradient.addColorStop(0, '#173c34');
+    gradient.addColorStop(1, '#0d211e');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, heroHeight);
+    ctx.fillStyle = '#e5f5db';
+    ctx.font = mobile ? 'bold 22px Georgia' : 'bold 32px Georgia';
+    ctx.fillText('Fieldwork', margin, mobile ? 52 : 80);
+    ctx.font = mobile ? 'bold 54px Georgia' : 'bold 116px Georgia';
+    ctx.fillText('Made for', margin, mobile ? 280 : 340);
+    ctx.fillText('the outdoors.', margin, mobile ? 340 : 475);
+    ctx.fillStyle = '#b4e5ac';
+    ctx.font = mobile ? '16px system-ui' : '24px system-ui';
+    ctx.fillText('Gear for the long way home.', margin, mobile ? 394 : 543);
+    ctx.fillStyle = '#e5f5db';
+    ctx.fillRect(0, heroHeight, width, c.height - heroHeight);
+    ctx.fillStyle = '#173c34';
+    ctx.font = mobile ? 'bold 24px Georgia' : 'bold 48px Georgia';
+    ctx.fillText('Explore the collection', margin, heroHeight + (mobile ? 75 : 120));
+    if (full) {
+      const cardWidth = (width - margin * 2 - 18) / 2;
+      ctx.fillStyle = '#c0d9b7';
+      ctx.fillRect(margin, heroHeight + 158, cardWidth, 190);
+      ctx.fillRect(margin + cardWidth + 18, heroHeight + 158, cardWidth, 190);
+    }
+    return c.toDataURL('image/png');
+  }
+
+  function showSample() {
+    const full = mode.value === 'full';
+    showingSample = true;
+    for (const [device, width, height] of [
+      ['desktop', 1440, 900],
+      ['mobile', 390, 844],
+    ] as const) {
+      showImage(
+        device,
+        sampleImage(width, height, device === 'mobile', full),
+        `fieldwork-${device}${full ? '-full' : ''}.png`,
+        `${device} preview of the sample site`,
+        full,
+      );
+    }
+    status.textContent = full ? 'Full-page sample' : 'Sample previews';
+    updateMockup('fieldwork');
+  }
+
+  const requestCapture = (url: string, device: Device, captureMode: string) =>
+    fetch('/api/screenshot', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, device, mode: captureMode }),
+      signal: AbortSignal.timeout(50000),
+    });
+
+  async function capture(url: string, device: Device, captureMode: string) {
+    status.textContent = `Capturing ${device} view…`;
+    let response = await requestCapture(url, device, captureMode);
+    if (response.status === 429) {
+      const seconds = Number(response.headers.get('Retry-After')) || 10;
+      if (seconds > 0 && seconds <= 12) {
+        await response.body?.cancel();
+        status.textContent = 'Waiting for the screenshot service…';
+        await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+        response = await requestCapture(url, device, captureMode);
+      }
+    }
+    if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/png')) {
+      const error = await response.json().catch(() => null);
+      throw new Error(error?.message || 'The screenshot service is unavailable.');
+    }
+    return response.blob();
+  }
+
+  const parseAddress = (value: string) => {
+    try {
+      return new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `https://${value}`);
+    } catch {
+      return null;
+    }
+  };
+
+  sample.addEventListener('click', showSample);
+  mode.addEventListener('change', () => {
+    if (showingSample) showSample();
+  });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (generate.disabled) return;
+    const url = parseAddress(address.value.trim());
+    if (!url || !['http:', 'https:'].includes(url.protocol) || !url.hostname.includes('.')) {
+      status.textContent = 'Enter a public website address, such as example.com.';
+      address.focus();
+      return;
+    }
+    const captureMode = mode.value;
+    const full = captureMode === 'full';
+    generate.disabled = address.disabled = mode.disabled = sample.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    try {
+      const desktop = await capture(url.href, 'desktop', captureMode);
+      const mobile = await capture(url.href, 'mobile', captureMode);
+      for (const [device, blob] of [
+        ['desktop', desktop],
+        ['mobile', mobile],
+      ] as const) {
+        showImage(
+          device,
+          URL.createObjectURL(blob),
+          `${url.hostname}-${device}${full ? '-full' : ''}.png`,
+          `${device} screenshot of ${url.hostname}`,
+          full,
+        );
+      }
+      showingSample = false;
+      status.textContent = 'Snapshots ready';
+      updateMockup(url.hostname);
+    } catch (error) {
+      const failure = error as Error;
+      status.textContent =
+        failure.name === 'TimeoutError' ? 'Capture timed out. Try again.' : failure.message;
+    } finally {
+      generate.disabled = address.disabled = mode.disabled = sample.disabled = false;
+      form.removeAttribute('aria-busy');
+    }
+  });
+  showSample();
+</script>
