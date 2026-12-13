@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { altFor } from '../../data/image-alt';
 
 interface Props {
   source: string;
@@ -24,7 +25,7 @@ const className = ['responsive-image', attributes.class].filter(Boolean).join(' 
 const common = {
   ...attributes,
   class: className,
-  alt: String(attributes.alt || ''),
+  alt: String(attributes.alt || altFor(source)),
   loading: priority ? ('eager' as const) : ('lazy' as const),
   decoding: 'async' as const,
   fetchpriority: priority ? ('high' as const) : ('auto' as const),

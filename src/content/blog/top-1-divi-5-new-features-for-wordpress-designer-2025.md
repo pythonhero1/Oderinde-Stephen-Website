@@ -5,7 +5,7 @@ description: 'The most useful Divi 5 new features for WordPress designers: the r
 category: 'WordPress'
 readingTime: 8
 image: top-1-divi-5-new-features-for-wordpress-designer-2025-photo-editorial.webp
-imageAlt: "An overhead view of a visual page builder on a tablet, with printed wireframes and colour swatches on the desk."
+imageAlt: 'An overhead view of a visual page builder on a tablet, with printed wireframes and colour swatches on the desk.'
 updated: '2026-12-12'
 draft: false
 ---

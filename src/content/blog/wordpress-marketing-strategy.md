@@ -5,7 +5,7 @@ description: 'A practical WordPress marketing strategy for small businesses: goa
 category: 'WordPress'
 readingTime: 9
 image: wordpress-marketing-strategy-photo-editorial.webp
-imageAlt: "A small team reviews a website and maps the steps a visitor takes before making an enquiry."
+imageAlt: 'A small team reviews a website and maps the steps a visitor takes before making an enquiry.'
 updated: '2026-12-12'
 draft: false
 ---

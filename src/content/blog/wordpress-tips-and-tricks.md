@@ -5,7 +5,7 @@ description: 'Practical WordPress tips and tricks for business owners: security,
 category: 'WordPress'
 readingTime: 9
 image: wordpress-tips-and-tricks-photo-editorial.webp
-imageAlt: "A developer reviews a site health dashboard with a maintenance checklist on the desk."
+imageAlt: 'A developer reviews a site health dashboard with a maintenance checklist on the desk.'
 updated: '2026-12-12'
 draft: false
 ---
