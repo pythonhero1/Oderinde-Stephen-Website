@@ -4,8 +4,8 @@ slug: 'wordpress-tips-and-tricks'
 description: 'Practical WordPress tips and tricks for business owners: security, speed, plugins, content, SEO and maintenance habits that keep a WordPress website healthy.'
 category: 'WordPress'
 readingTime: 9
-image: wordpress-tips-and-tricks-cover.webp
-imageAlt: 'Three WordPress habits: secure the basics, keep it fast, maintain it every month'
+image: wordpress-tips-and-tricks-editorial.webp
+imageAlt: 'Paper-craft illustration of a laptop showing a WordPress dashboard with a site speed gauge, completed updates and daily backups, beside gears, a wrench and a coffee mug'
 updated: '2026-12-12'
 draft: false
 ---

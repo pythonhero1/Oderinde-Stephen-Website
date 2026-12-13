@@ -4,8 +4,8 @@ slug: 'wordpress-success-stories'
 description: 'Real WordPress success stories, from NASA and Salesforce to small business launches, and the lessons any business can copy when planning its own WordPress website.'
 category: 'WordPress'
 readingTime: 8
-image: wordpress-success-stories-cover.webp
-imageAlt: 'Three steps from a WordPress success story: pick the goal, build the system, keep improving'
+image: wordpress-success-stories-editorial.webp
+imageAlt: 'Paper-craft illustration of a laptop showing a polished business website homepage, beside a gold trophy, a potted plant and a coffee mug'
 updated: '2026-12-12'
 draft: false
 ---
