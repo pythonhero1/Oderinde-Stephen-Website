@@ -4,8 +4,8 @@ slug: 'wordpress-conversion-rate-optimisation'
 description: 'WordPress conversion rate optimisation made practical: how to measure conversions, find what stops visitors, and test changes to headlines, calls to action, forms and speed.'
 category: 'WordPress'
 readingTime: 8
-image: wordpress-conversion-rate-optimisation-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop comparing two versions of a landing page in an A/B test, with clicks gathering on the winning call-to-action button, beside a target and a checklist'
+image: wordpress-conversion-rate-optimisation-photo-editorial.webp
+imageAlt: "Two landing-page variants appear side by side on a desktop monitor, with a mobile preview next to them."
 updated: '2026-12-12'
 draft: false
 ---

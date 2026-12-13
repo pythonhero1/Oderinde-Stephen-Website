@@ -4,8 +4,8 @@ slug: wix-studio-vs-wix-headless
 description: Compare Wix Studio and Wix Headless by editing workflow, frontend ownership, hosting and the work required to maintain customer journeys.
 category: Website Strategy
 readingTime: 5
-image: wix-studio-neon-badge-e1786964662327.avif
-imageAlt: Wix Studio brand artwork
+image: wix-studio-vs-wix-headless-photo-editorial.webp
+imageAlt: "A visual site editor on a desktop monitor beside a laptop with a code editor and a web preview."
 updated: 2026-12-09
 draft: false
 ---

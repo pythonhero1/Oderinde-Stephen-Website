@@ -4,8 +4,8 @@ slug: 'ultimate-guide-build-domain-authority-fast'
 description: 'What domain authority really is, why Google does not use it, and the practical steps that build a stronger, more trusted website for search from zero.'
 category: 'SEO'
 readingTime: 9
-image: ultimate-guide-build-domain-authority-fast-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing search results with the top result highlighted beside a map of links pointing to a website, with a gold chain link, books and a magnifying glass'
+image: ultimate-guide-build-domain-authority-fast-photo-editorial.webp
+imageAlt: "A small business owner marking up printed website pages and search research at a desk."
 updated: '2026-12-12'
 draft: false
 ---
