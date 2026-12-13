@@ -1,17 +1,29 @@
 ---
-title: How Can I Fix No-Results Searches on an Ecommerce Website?
+title: 'No Results Found: How to Fix Zero-Result Searches on an Ecommerce Website'
 slug: fix-website-search-no-results
-description: Classify zero-result queries, distinguish a missing product from a vocabulary problem and build a small relevance test before changing store search.
+description: 'Why ecommerce search returns no results, what a good no-results page should show, and how to find, test and reduce zero-result searches in your store.'
 category: 'Design and Development'
-readingTime: 3
+readingTime: 6
 image: fix-website-search-no-results-editorial.webp
-imageAlt: 'Editorial illustration for How Can I Fix No-Results Searches on an Ecommerce Website?'
+imageAlt: 'Editorial illustration of an online store search that returns no results and the routes that help a shopper recover'
 draft: false
 ---
 
 A store stocks sofas, but a shopper types “couch” and reaches a page with no products and no way forward. Another shopper searches for “replacement covers”, which the store genuinely does not sell. Both searches return zero results. Only one calls for changing the catalogue's search vocabulary.
 
 Improve a no-results page by preserving the query, offering a clear recovery route and investigating why the search failed. Classify a sample of queries before adding synonyms or changing navigation. A spelling issue, an active filter and missing stock require different fixes.
+
+## Why does ecommerce search return no results?
+
+Most zero-result searches come from a handful of causes. Check them in this order before buying a new search tool:
+
+- **Different vocabulary.** The shopper says “couch”, “trainers” or “hoodie” and the catalogue says “sofa”, “sneakers” or “sweatshirt”. Synonyms fix this.
+- **Typos and plurals.** “Sofas”, “sofa” and “sofaa” should reach the same products. Many built-in searches handle plurals and small typos poorly.
+- **Fields the search does not read.** Colours, materials, sizes and model numbers often sit in variants, tags or metafields that the search index ignores.
+- **Identifier formats.** A buyer types “AX 17” and the SKU is “AX-17”. Part numbers need their spacing and punctuation normalised.
+- **Hidden products.** Out-of-stock, draft or unpublished items are excluded, so a search that worked last month returns nothing today.
+- **Over-narrow filters.** A search for “blue chair under £50” is fine on its own but fails once the price filter removes every match.
+- **The product is genuinely not sold.** This is the only case where the answer is a better message, not a better search.
 
 ## Diagnose the failed search
 
@@ -28,6 +40,19 @@ Use the store's search logs or the platform's reporting where available. Strip p
 
 Repeat the query so the visitor can recognise a typo. Keep it editable. Show active filters and offer a clear way to remove them without losing the original search. Suggest a relevant category, spelling correction or support route when there is a genuine match. A wall of unrelated best sellers can disguise the fact that the site failed to answer the question. Baymard maintains an example library of no-results page designs. Use it to compare recovery patterns and then test them with your own store's queries. [Baymard no-results page examples](https://baymard.com/ecommerce-design-examples/35-no-search-results-page)
 
+### What should a no-results page include?
+
+Use this as a checklist for the empty state:
+
+1. The query repeated in an editable search box, so a typo is easy to spot and fix.
+2. A spelling suggestion when a close match exists (“Did you mean sofa?”).
+3. Any active filters, each with a one-click way to remove it.
+4. Two or three relevant categories, based on the words in the query, not generic best sellers.
+5. A short, honest line when the item is not stocked, with a route to ask about it.
+6. Contact or help options for searches that look like support questions, such as an order number.
+
+Never show only “0 results” with nothing else on the page. That is the point where shoppers leave.
+
 For the replacement-cover shopper, “We do not currently list replacement covers. Contact the parts team with your sofa model” is useful if that team actually handles such enquiries. Showing a cushion simply because both items use fabric may produce a click but leave the buyer frustrated.
 
 <figure class="insight-example">
@@ -40,6 +65,12 @@ For the replacement-cover shopper, “We do not currently list replacement cover
 Write down a sample of real, nonpersonal queries, the intended meaning and a few results that should or should not appear. Include singular and plural, everyday vocabulary, model numbers, misspellings and an intentionally unavailable item. After changing a synonym, rerun the whole set. A rule that treats all “covers” as sofa covers might damage searches for table covers.
 
 Prioritise failures by both frequency and consequence. Ten identical misspellings can justify a quick correction. A rare high-value part number may also deserve attention even if it barely appears in the logs. In a service directory, the equivalent might be a high-stakes support query that must lead to the correct help page.
+
+## How do I find searches that return no results?
+
+Start with the reports your platform already provides. Shopify’s analytics include reports on online store searches, including searches that returned no results. On WooCommerce and most other platforms, send a custom analytics event when the results page is empty, with the search term and result count, so you can list zero-result terms in GA4. Many dedicated search apps also report failed searches.
+
+Review the list monthly. Group the terms by cause using the list above, fix the largest group first and keep the rest in your relevance test set.
 
 ## How do I measure a better result?
 

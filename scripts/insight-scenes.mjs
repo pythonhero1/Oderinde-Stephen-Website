@@ -587,6 +587,97 @@ const covers = {
   },
 };
 
+// ---------- December 13 additions ----------
+const box = (x, y, w = 170, h = 120, label = '') =>
+  shadow(`<path d="M${x} ${y - h} L${x + w} ${y - h} L${x + w} ${y} L${x} ${y} Z" fill="#d8c3a0" ${edge}/>
+<path d="M${x + w} ${y - h} L${x + w + 34} ${y - h - 24} L${x + w + 34} ${y - 24} L${x + w} ${y} Z" fill="#b99f78"/>
+<path d="M${x} ${y - h} L${x + 34} ${y - h - 24} L${x + w + 34} ${y - h - 24} L${x + w} ${y - h} Z" fill="#e6d4b4"/>
+${r(x + w / 2 - 16, y - h, 32, h, 0, '#c9ad80')}<path d="M${x + w / 2 - 16} ${y - h} L${x + w / 2 + 18} ${y - h - 24} L${x + w / 2 + 50} ${y - h - 24} L${x + w / 2 + 16} ${y - h} Z" fill="#d3b98e"/>
+${label ? `${r(x + 16, y - h + 26, 56, 34, 4, c.cream)}${r(x + 24, y - h + 36, 40, 5, 2, c.dusk)}${r(x + 24, y - h + 46, 28, 5, 2, c.dusk)}` : ''}`);
+
+const calendar = (x, y) =>
+  shadow(`${r(x, y, 190, 170, 14, 'url(#creamG)', edge)}${r(x, y, 190, 44, 14, c.navy)}${r(x, y + 30, 190, 14, 0, c.navy)}
+${r(x + 40, y - 14, 12, 32, 6, c.gold)}${r(x + 138, y - 14, 12, 32, 6, c.gold)}
+${Array.from({ length: 12 }, (_, i) => {
+  const cx = x + 22 + (i % 4) * 42;
+  const cy = y + 62 + Math.floor(i / 4) * 34;
+  return i === 6
+    ? `${circle(cx + 12, cy + 10, 15, c.gold)}${tick(cx + 12, cy + 11, 0.8, c.night, 2.5)}`
+    : r(cx, cy, 26, 20, 4, i % 5 === 0 ? c.haze : '#e2d8c4');
+}).join('')}`);
+
+const wateringCan = (x, y) =>
+  shadow(`<path d="M${x + 40} ${y - 50} L${x + 150} ${y - 150} L${x + 162} ${y - 136} L${x + 60} ${y - 22} Z" fill="#33476d"/>
+<ellipse cx="${x + 160}" cy="${y - 148}" rx="26" ry="14" transform="rotate(-42 ${x + 160} ${y - 148})" fill="url(#goldG)"/>
+<path d="M${x - 70} ${y - 96} Q${x - 70} ${y - 120} ${x - 40} ${y - 120} L${x + 40} ${y - 120} Q${x + 70} ${y - 120} ${x + 70} ${y - 96} L${x + 70} ${y - 10} Q${x + 70} ${y} ${x + 58} ${y} L${x - 58} ${y} Q${x - 70} ${y} ${x - 70} ${y - 10} Z" fill="url(#navyG)" ${edge}/>
+<path d="M${x - 70} ${y - 100} q-56 0 -56 46 q0 40 56 40" fill="none" stroke="#33476d" stroke-width="14"/>
+<path d="M${x - 40} ${y - 120} q40 -64 80 0" fill="none" stroke="${c.gold}" stroke-width="12"/>${r(x - 56, y - 74, 112, 12, 6, c.gold)}`);
+
+screens['wordpress-to-wix-migration'] = (x, y, w, h) => {
+  const col = (cx, title, fill, items, done) =>
+    `${r(cx, y + 70, 250, 300, 14, c.cream, 'stroke="#e1d7c4"')}${r(cx, y + 70, 250, 50, 14, fill)}${r(cx, y + 106, 250, 14, 0, fill)}${t(cx + 125, y + 102, 16, title, { fill: c.cream, weight: 800, anchor: 'middle' })}
+${items.map((it, i) => `${r(cx + 18, y + 140 + i * 54, 214, 42, 10, '#ece4d4')}${t(cx + 34, y + 167 + i * 54, 13, it, { weight: 700 })}${done ? `${circle(cx + 210, y + 161 + i * 54, 11, c.navy)}${tick(cx + 210, y + 162 + i * 54, 0.7, c.cream, 2.5)}` : ''}`).join('')}`;
+  const items = ['Pages', 'Blog posts', 'Images', 'Redirects'];
+  return `${chrome(x, y, w, 'Migration plan')}
+${col(x + 40, 'WordPress', c.steel, items, false)}${col(x + w - 290, 'Wix', c.navy, items, true)}
+${[0, 1, 2, 3].map((i) => `<path d="M${x + 306} ${y + 161 + i * 54} L${x + w - 312} ${y + 161 + i * 54}" stroke="${c.gold}" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/><path d="M${x + w - 318} ${y + 153 + i * 54} l12 8 l-12 8 Z" fill="${c.gold}"/>`).join('')}`;
+};
+
+screens['wix-website-maintenance-checklist'] = (x, y, w, h) => {
+  const groups = [
+    ['Forms &amp; bookings', 3, 3],
+    ['Content', 3, 2],
+    ['Links &amp; SEO', 3, 1],
+  ];
+  return `${chrome(x, y, w, 'Monthly checklist')}
+${t(x + 30, y + 78, 22, 'Website care', { weight: 800 })}${r(x + 30, y + 88, 120, 6, 3, c.gold)}
+${r(x + w - 210, y + 56, 180, 34, 17, c.navy)}${t(x + w - 120, y + 78, 12, 'This month', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${groups
+  .map(([title, n, done], gi) => {
+    const gx = x + 30 + gi * 230;
+    return `${r(gx, y + 112, 214, 260, 14, c.cream, 'stroke="#e1d7c4"')}${t(gx + 18, y + 142, 14, title, { weight: 800 })}
+${Array.from({ length: n }, (_, i) => `${r(gx + 18, y + 162 + i * 64, 178, 50, 10, '#ece4d4')}${i < done ? `${circle(gx + 40, y + 187 + i * 64, 12, c.navy)}${tick(gx + 40, y + 188 + i * 64, 0.75, c.cream, 2.5)}` : circle(gx + 40, y + 187 + i * 64, 11, 'none', `stroke="${c.steel}" stroke-width="2.5"`)}${r(gx + 62, y + 178 + i * 64, 110 - i * 14, 8, 4, '#cfc6b4')}${r(gx + 62, y + 192 + i * 64, 70, 6, 3, '#ddd3c0')}`).join('')}`;
+  })
+  .join('')}`;
+};
+
+screens['migrate-online-store-to-woocommerce'] = (x, y, w, h) => {
+  const cards = [
+    ['Products', 0.9, c.navy],
+    ['Customers', 0.7, c.steel],
+    ['Orders', 0.5, c.gold],
+  ];
+  return `${chrome(x, y, w, 'Store migration')}
+${cards
+  .map(([label, p, f], i) => {
+    const cy = y + 70 + i * 100;
+    return `${r(x + 30, cy, 330, 84, 14, c.cream, 'stroke="#e1d7c4"')}${r(x + 48, cy + 18, 48, 48, 10, f)}${t(x + 112, cy + 38, 15, label, { weight: 800 })}${r(x + 112, cy + 52, 220, 10, 5, '#e2d8c4')}${r(x + 112, cy + 52, 220 * p, 10, 5, f)}
+<path d="M${x + 372} ${cy + 42} C${x + 420} ${cy + 42} ${x + 410} ${y + 220} ${x + 452} ${y + 220}" fill="none" stroke="${c.gold}" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/>`;
+  })
+  .join('')}
+${r(x + 460, y + 92, w - 490, 280, 16, c.cream, 'stroke="#e1d7c4"')}${r(x + 460, y + 92, w - 490, 54, 16, '#3b4f77')}${r(x + 460, y + 130, w - 490, 16, 0, '#3b4f77')}${t(x + 480, y + 126, 15, 'New store', { fill: c.cream, weight: 800 })}
+${[0, 1, 2, 3].map((i) => `${r(x + 480 + (i % 2) * 118, y + 164 + Math.floor(i / 2) * 100, 104, 86, 10, ['#c9d3e3', '#e3d6bd', '#dccfb4', '#b7c4da'][i])}${r(x + 492 + (i % 2) * 118, y + 230 + Math.floor(i / 2) * 100, 56, 7, 3, c.cream)}`).join('')}`;
+};
+
+covers['wordpress-to-wix-migration'] = {
+  seed: 1.7,
+  alt: 'Paper-craft illustration of a laptop showing a WordPress to Wix migration plan with pages, posts and redirects checked off, beside a moving box and a checklist',
+  back: () => `${plant(170, 600, 1)}${box(1200, 600, 180, 130, 'label')}`,
+  front: () => `${notepad(1060, 650, 240, 140, 3)}${pen(150, 760, 200, -20)}`,
+};
+covers['wix-website-maintenance-checklist'] = {
+  seed: 2.8,
+  alt: 'Paper-craft illustration of a laptop showing a Wix website maintenance checklist with forms, bookings and SEO checks ticked, beside a calendar and a watering can',
+  back: () => `${plant(170, 600, 1)}${calendar(1180, 400)}`,
+  front: () => `${wateringCan(1150, 770)}${mug(210, 760)}`,
+};
+covers['migrate-online-store-to-woocommerce'] = {
+  seed: 4.0,
+  alt: 'Paper-craft illustration of a laptop showing products, customers and orders moving into a WooCommerce store, beside shipping boxes and a price tag',
+  back: () => `${box(1190, 600, 170, 120, 'label')}${box(1210, 480, 130, 100)}${vase(170, 600)}`,
+  front: () => `${tagCard(1130, 720, 'Sale', 10)}${box(90, 780, 150, 100)}`,
+};
+
 const only = process.argv.slice(2);
 for (const [slug, cover] of Object.entries(covers)) {
   if (only.length && !only.includes(slug)) continue;

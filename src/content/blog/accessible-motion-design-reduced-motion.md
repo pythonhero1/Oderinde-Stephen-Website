@@ -1,17 +1,28 @@
 ---
 title: How to Add Website Motion That Respects Reduced-Motion Preferences
 slug: accessible-motion-design-reduced-motion
-description: Audit animations by purpose, build a static fallback and test menus and SVGs with reduced motion enabled. Includes a compact CSS example.
+description: 'How to create responsive, accessible web animations: audit motion by purpose, use prefers-reduced-motion for a static fallback and test menus and SVGs. Includes CSS.'
 category: 'Design and Development'
-readingTime: 3
+readingTime: 5
 image: accessible-motion-design-reduced-motion-editorial.webp
-imageAlt: 'Editorial illustration for How to Add Website Motion That Respects Reduced-Motion Preferences'
+imageAlt: 'Editorial illustration of website cards and a diagram that move gently, with a calm static version for reduced motion'
 draft: false
 ---
 
 A hero opens with a headline that slides into view, the product cards tilt under the pointer and an illustration follows the scroll. When motion is reduced, the same page should still explain the offer, reveal the cards and allow every action. Turning off an animation while leaving its content at zero opacity is a surprisingly easy design mistake.
 
 Start with a complete static experience. Add motion where it explains a transition, gives feedback or helps someone orient themselves. Respect the user's reduced-motion preference and replace nonessential movement with a stable or simpler treatment.
+
+## How do I create responsive and accessible web animations?
+
+Six rules cover most websites:
+
+1. **Animate `transform` and `opacity`.** They run smoothly on phones; animating width, height or position causes jank on slower devices.
+2. **Scale motion to the screen.** A slide of 200 pixels is subtle on a desktop and dramatic on a phone. Use relative distances and shorter durations on small screens.
+3. **Honour `prefers-reduced-motion`.** This CSS media query reports when someone has asked their device for less motion. [MDN’s prefers-reduced-motion reference](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) lists the values and browser support.
+4. **Give long motion a pause control.** WCAG asks for a way to pause, stop or hide anything that moves automatically for more than five seconds alongside other content.
+5. **Never flash.** Content must not flash more than three times in any one second.
+6. **Keep meaning without motion.** Every state the animation shows, such as open, selected or loading, must also be visible without it.
 
 ## Audit motion by its job
 

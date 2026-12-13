@@ -15,6 +15,8 @@ import site from '../../config/site.json';
 import { platformGuides } from '../../data/platforms';
 import { formatPrice, priceFor } from '../../data/pricing';
 import { hubChildForPath, hubChildHref } from '../../data/hubs';
+import { getCollection } from 'astro:content';
+import { guideLinks } from '../../data/insight-links';
 import serviceCss from '../../styles/sections/service.css?url';
 import wixCss from '../../styles/sections/wix.css?url';
 
@@ -61,8 +63,19 @@ const steps = [
   ['Hand over', service.handover, 'Walkthrough and next steps'],
 ] as const;
 
+// Insight articles listed for this page in insight-links.ts come first among the guides.
+const published = await getCollection('blog', ({ data }) => !data.draft);
+const articleGuides = (guideLinks[page.path] ?? [])
+  .map((slug) => published.find((entry) => entry.data.slug === slug))
+  .filter((entry) => entry !== undefined)
+  .map((entry) => ({
+    title: entry.data.title,
+    href: `/${entry.data.slug}/`,
+    note: 'Practical guide',
+  }));
 const guides = [
   ...(broader ? [{ title: broader[0], href: broader[1], note: 'Related service' }] : []),
+  ...articleGuides,
   ...hub.childGuides,
 ];
 const screenshotUrl = (url: string) =>

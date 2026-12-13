@@ -233,6 +233,10 @@ const children: HubChild[] = [
       'Share your site, your Divi version and any third-party Divi modules or child theme it uses.',
     faqs: [
       [
+        'What does a Divi developer do?',
+        'Builds and maintains Divi websites: global presets and Theme Builder templates for consistent design, custom CSS or code where the builder stops, Divi 5 upgrades tested on staging, and speed and accessibility fixes for existing Divi sites.',
+      ],
+      [
         'Should I upgrade my site to Divi 5?',
         'Upgrade on a staging copy first. Check third-party modules and custom code, then compare pages before switching the live site. Elegant Themes said Divi 4 would stay supported for at least six months after Divi 5’s release.',
       ],
@@ -566,6 +570,10 @@ const children: HubChild[] = [
     enquiry: 'Share your pages, whether you sell online and any existing theme or builder you use.',
     faqs: [
       [
+        'Is Breakdance better than Elementor?',
+        'Neither is better for every site. Breakdance produces lean markup and handles the whole site, including headers, footers and WooCommerce templates, without a separate theme. Elementor has a far larger ecosystem of add-ons, templates and developers. Choose Breakdance for performance-focused builds, Elementor when the team or plugins you rely on are built around it.',
+      ],
+      [
         'Is Breakdance good for WooCommerce?',
         'Yes. It includes elements for designing product, cart, checkout and account pages, so the store matches the rest of the site.',
       ],
@@ -895,6 +903,14 @@ const children: HubChild[] = [
       'Compare before-and-after results for each key page and list any remaining hosting or plugin limits.',
     enquiry: 'Share your site, hosting provider and the pages that matter most.',
     faqs: [
+      [
+        'What does a WordPress speed optimisation service include?',
+        'A measured audit of real-user and lab data, then fixes in order of impact: images resized and served in modern formats, caching configured, unused plugins and scripts removed or delayed, fonts and CSS trimmed, and hosting reviewed. The same pages are measured again afterwards so the improvement is documented.',
+      ],
+      [
+        'How do I choose a WordPress speed optimisation expert?',
+        'Ask how they measure before and after, which pages they will test, whether they fix causes or only add a caching plugin, and how they make sure forms, checkout and tracking still work after changes. Avoid anyone who promises a fixed score, because scores depend on content, hosting and third-party scripts.',
+      ],
       [
         'Can you make my Elementor or Divi site faster?',
         'Usually, yes, by reducing add-ons, optimising images, loading scripts only where needed and caching. Very heavy builds may need partial rebuilding.',
@@ -1425,6 +1441,10 @@ const children: HubChild[] = [
     enquiry: 'Send your plans, prices, gated content and any existing member list.',
     faqs: [
       [
+        'What does a membership website developer do?',
+        'Plans the membership levels and what each can access, sets up the membership plugin and payments, builds the sign-up, account and member pages, and tests renewals, failed payments, cancellations and access rules with real test accounts before members join.',
+      ],
+      [
         'Which membership plugin is best?',
         'It depends on whether you sell other products, need courses or communities and how complex your rules are.',
       ],
@@ -1485,6 +1505,14 @@ const children: HubChild[] = [
       'Enrol as a test learner, complete a course and check progress, quizzes and the certificate.',
     enquiry: 'Share your courses, lesson formats, pricing and how learners should progress.',
     faqs: [
+      [
+        'What do WordPress e-learning services include?',
+        'Choosing and setting up an LMS plugin, structuring courses into lessons, quizzes and certificates, connecting payments or memberships, designing the course and learner dashboard pages, and testing enrolment, progress and emails as a real learner before launch.',
+      ],
+      [
+        'Which LMS plugin is best for WordPress?',
+        'It depends on the courses and how you sell them. LearnDash is widely used for structured courses, quizzes and certificates; LifterLMS and Tutor LMS include more selling and membership features out of the box. Compare them against your quiz, drip, certificate and payment needs before building.',
+      ],
       [
         'WordPress LMS or a hosted course platform?',
         'Hosted platforms are quicker to start. WordPress gives you ownership, design freedom and no platform fees, but needs maintenance.',

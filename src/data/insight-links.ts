@@ -48,7 +48,6 @@ export const guideLinks: Record<string, string[]> = {
   ],
   'learning-platforms': ['course-website-or-membership'],
   platforms: ['test-a-cms-before-you-buy'],
-  'platforms/shopify': ['shopify-collections-vs-filters-seo'],
   portfolio: ['freelance-portfolio-case-study-without-metrics'],
   pricing: [
     'how-to-set-a-website-budget-for-year-two',
@@ -61,6 +60,7 @@ export const guideLinks: Record<string, string[]> = {
     'how-to-build-a-buying-guide-that-connects-readers-to-products',
   ],
   'platforms/shopify': [
+    'shopify-collections-vs-filters-seo',
     'shopify-checkout-abandonment-audit',
     'b2b-wholesale-website-catalogue-pricing',
     'how-to-communicate-stock-and-back-order-timelines',
@@ -76,6 +76,8 @@ export const guideLinks: Record<string, string[]> = {
     'when-should-two-corporate-websites-merge',
     'what-should-an-enterprise-website-launch-rehearsal-cover',
     'how-to-test-website-redirects-before-deployment',
+    'wordpress-to-wix-migration',
+    'migrate-online-store-to-woocommerce',
   ],
   'website-performance': [
     'why-hero-image-lcp-is-still-slow',
@@ -87,8 +89,27 @@ export const guideLinks: Record<string, string[]> = {
     'can-i-improve-my-website-without-rebuilding-it',
   ],
   'white-label-website-development': ['white-label-website-development-handoff'],
-  'wix-to-wordpress-migration': ['what-moves-wix-to-wordpress'],
-  'woocommerce-shopify-migration': ['woocommerce-to-shopify-redirect-map'],
+  'wix-to-wordpress-migration': ['what-moves-wix-to-wordpress', 'wordpress-to-wix-migration'],
+  'woocommerce-shopify-migration': [
+    'migrate-online-store-to-woocommerce',
+    'woocommerce-to-shopify-redirect-map',
+  ],
+  'platforms/wix/website-maintenance': ['wix-website-maintenance-checklist'],
+  'platforms/wix/website-redesign': ['wordpress-to-wix-migration'],
+  'platforms/shopify/migration': ['woocommerce-to-shopify-redirect-map'],
+  'platforms/shopify/custom-theme-development': ['free-shopify-themes'],
+  'platforms/shopify/theme-customisation': ['free-shopify-themes'],
+  'platforms/wordpress/woocommerce': ['migrate-online-store-to-woocommerce'],
+  'platforms/wordpress/migration': [
+    'what-moves-wix-to-wordpress',
+    'migrate-online-store-to-woocommerce',
+  ],
+  'platforms/wordpress/learning-platform': ['course-website-or-membership'],
+  'platforms/wordpress/membership-website': ['course-website-or-membership'],
+  'platforms/wordpress/speed-optimisation': [
+    'why-hero-image-lcp-is-still-slow',
+    'why-website-speed-matters-for-seo-conversions-and-customer-trust',
+  ],
   'platforms/wordpress': ['bilingual-website-language-switcher-hreflang'],
   'workflow-automation': [
     'enterprise-website-content-approval-workflow',

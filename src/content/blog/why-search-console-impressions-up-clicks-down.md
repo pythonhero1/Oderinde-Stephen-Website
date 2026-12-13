@@ -1,16 +1,28 @@
 ---
 title: 'Why Are Google Search Impressions Up but Clicks Down?'
 slug: 'why-search-console-impressions-up-clicks-down'
-description: 'Use Search Console page, query and device breakdowns to diagnose falling clicks and choose a change backed by evidence.'
+description: 'Why your website gets impressions but no clicks: how to read position, query and device data in Search Console and choose a change backed by evidence.'
 category: 'SEO and Analytics'
-readingTime: 2
+readingTime: 4
 image: why-search-console-impressions-up-clicks-down-editorial.webp
-imageAlt: 'Editorial illustration for Why Are Google Search Impressions Up but Clicks Down?'
-updated: '2026-12-06'
+imageAlt: 'Editorial illustration of a Search Console chart where impressions rise while clicks fall'
+updated: '2026-12-13'
 draft: false
 ---
 
 A business website appears in more search results this month but gets fewer clicks. The first thing to check is whether the extra impressions came from the same pages, searches and devices. The sitewide numbers can combine continuing demand for one offer with thousands of new views for something else.
+
+## Why is my website not getting clicks?
+
+If Search Console shows impressions but no clicks, one of these is usually the reason:
+
+- **The average position is too low.** Below the first page, impressions are counted but very few people scroll that far. Check the position column for each query before anything else.
+- **The site is new.** In its first weeks, Google tests a new site at different positions for many searches. Impressions with no clicks are normal at this stage and say little about the final result.
+- **The title and description do not match the search.** If someone searches for a price, a checklist or a fix, and your result promises something else, they skip it.
+- **The search is answered on the results page.** Definitions, conversions and quick facts are often answered by Google’s own features or an AI overview, so fewer people click any result.
+- **The searcher wants a different kind of page.** A product page shown for an informational question, or a long guide shown for a “near me” search, rarely earns the click.
+
+Fix them in that order: improve the content that is close to the first page, then rewrite titles and descriptions for the queries those pages actually appear for.
 
 ## Split the total before changing a title
 

@@ -753,6 +753,10 @@ export const wixPageDetails: Record<
     project: 'Blu Blu',
     faqs: [
       [
+        'Should I redesign my Wix site or start a new one?',
+        'Redesign when the content, apps and domain still serve the business and the problem is mainly layout, message or mobile use. Start a new site, on Wix Studio or another platform, when the structure, editor or features no longer fit. Either way, keep the URLs that bring visitors or redirect them.',
+      ],
+      [
         'Can I redesign Wix and keep my existing domain?',
         'Usually, the design can change while the domain is retained. The launch plan should identify any changes to the domain connection, important URLs and redirects.',
       ],
@@ -768,6 +772,10 @@ export const wixPageDetails: Record<
     enquiry:
       'Share your Wix site, the services or areas you want to be found for and access to Search Console if it is connected.',
     faqs: [
+      [
+        'What do Wix SEO services include?',
+        'A review of how Google sees the site, then fixes: page structure and headings, unique SEO titles and descriptions, image alt text, clean URLs with redirects for any changes, structured data, connecting Google Search Console and submitting the sitemap, and content that answers the questions your customers search for.',
+      ],
       [
         'Is Wix bad for SEO?',
         'No. Wix provides the settings search engines need, including editable titles, descriptions, URL slugs, redirects, structured data and an automatic sitemap. Results depend on structure, content and links, as on any platform.',
@@ -808,6 +816,18 @@ export const wixPageDetails: Record<
     enquiry:
       'Share your Wix site, the apps and forms it relies on, and roughly how often content changes.',
     faqs: [
+      [
+        'What does Wix website maintenance include?',
+        'A regular round of checks and updates: test every form, booking and checkout path; update content, prices and images; review installed apps and remove unused ones; fix broken links and redirect removed pages; check SEO settings and indexing in Wix and Google Search Console; and note anything that needs a decision. You get a short report of what was checked and changed.',
+      ],
+      [
+        'How often should a Wix website be maintained?',
+        'Monthly suits most business websites. A site that takes bookings or orders benefits from a quick weekly check of those journeys, while a simple brochure site can be reviewed quarterly, as long as someone updates content whenever the business changes.',
+      ],
+      [
+        'Can I maintain my Wix site myself?',
+        'Yes, if someone on the team has time each month. Use a written checklist so nothing is skipped, and save a version in Site History before larger edits. Outside help is useful when the site depends on bookings, orders or forms that must not quietly break.',
+      ],
       [
         'Does a Wix site need maintenance if Wix hosts it?',
         'Wix maintains the servers, security and software. Your content, forms, bookings, apps, links and search settings still need someone to check them.',

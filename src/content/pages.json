@@ -109,7 +109,7 @@
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Divi Website Design & Development | Divi 5 Expert"
+    "seoTitle": "Divi Developer & Divi Website Designer | Divi 5 Expert"
   },
   {
     "path": "platforms/wordpress/bricks",
@@ -208,7 +208,7 @@
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "WordPress Speed Optimisation | Fix a Slow WordPress Site"
+    "seoTitle": "WordPress Speed Optimisation Service | Fix a Slow WordPress Site"
   },
   {
     "path": "platforms/wordpress/seo",
@@ -296,7 +296,7 @@
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "WordPress Membership Website Development"
+    "seoTitle": "Membership Website Developer | WordPress Membership Sites"
   },
   {
     "path": "platforms/wordpress/learning-platform",
@@ -307,7 +307,7 @@
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "WordPress LMS Development | Online Course Website"
+    "seoTitle": "WordPress LMS Development | E-learning & Online Course Sites"
   },
   {
     "path": "platforms/wordpress/blog-website",
@@ -352,7 +352,7 @@
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Shopify Theme Customisation | Shopify Theme Developer"
+    "seoTitle": "Shopify Theme Customisation Services | Theme Customization"
   },
   {
     "path": "platforms/shopify/custom-theme-development",
@@ -363,7 +363,7 @@
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Custom Shopify Theme Development | Liquid Developer"
+    "seoTitle": "Custom Shopify Theme Development Services | Theme Developer"
   },
   {
     "path": "platforms/shopify/headless",
@@ -374,7 +374,7 @@
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Headless Shopify Development | Hydrogen & Storefront API"
+    "seoTitle": "Headless Shopify Development | Hydrogen & Next.js Developer"
   },
   {
     "path": "platforms/shopify/custom-app-development",
@@ -451,7 +451,7 @@
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Shopify Migration Service | Migrate Your Store to Shopify"
+    "seoTitle": "Shopify Migration Services | Migrate Your Store to Shopify"
   },
   {
     "path": "platforms/shopify/international",
@@ -644,13 +644,13 @@
   {
     "path": "platforms/wix/website-maintenance",
     "title": "Wix Website Maintenance",
-    "description": "Keep a Wix site accurate and working after launch, with regular checks of forms, bookings and checkout, content updates and fixes before small problems cost enquiries.",
+    "description": "Wix website maintenance services: monthly checks of forms, bookings and checkout, content and app updates, broken-link fixes and a clear report of what changed.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Wix Website Maintenance & Support"
+    "seoTitle": "Wix Website Maintenance Services | Monthly Wix Care & Support"
   },
   {
     "path": "platforms/wix/booking-website",
@@ -750,7 +750,7 @@
     "component": "PlatformServicePage",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "WooCommerce to Shopify Migration (and Shopify to WooCommerce)",
+    "seoTitle": "WooCommerce Migration Services | To and From Shopify",
     "seoDescription": "WooCommerce to Shopify (and Shopify to WooCommerce) migration: products, customers and orders mapped, storefront rebuilt, redirects planned and a controlled cutover. From £450."
   },
   {
@@ -1231,7 +1231,7 @@
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Squarespace Custom CSS & Code | Squarespace Developer"
+    "seoTitle": "Squarespace Custom CSS & Coding | Squarespace Developer"
   },
   {
     "path": "platforms/squarespace/website-design",
@@ -1308,7 +1308,7 @@
     "component": "HubService",
     "style": "studio",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Squarespace Booking Website | Acuity Scheduling Setup"
+    "seoTitle": "Squarespace Booking System | Acuity Scheduling Setup"
   },
   {
     "path": "platforms/squarespace/member-site",

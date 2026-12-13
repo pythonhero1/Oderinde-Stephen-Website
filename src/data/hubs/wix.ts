@@ -100,6 +100,16 @@ export const wix: Hub = {
       href: '/wix-to-wordpress-migration/',
       note: 'When a site has outgrown Wix',
     },
+    {
+      title: 'Moving from WordPress to Wix',
+      href: '/wordpress-to-wix-migration/',
+      note: 'What transfers and what is rebuilt',
+    },
+    {
+      title: 'Wix website maintenance checklist',
+      href: '/wix-website-maintenance-checklist/',
+      note: 'Monthly, quarterly and yearly checks',
+    },
   ],
   childGuides: [
     ...wixComparisons.map(([title, href]) => ({ title, href, note: 'Comparison guide' })),

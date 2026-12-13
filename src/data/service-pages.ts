@@ -977,6 +977,16 @@ export const servicePages: Record<string, ServicePageData> = {
       'The best recommendation depends on what is broken today and what the business will need over the next few years.',
     faqs: [
       {
+        question: 'Can I move from WordPress to Wix instead?',
+        answer:
+          'Yes, though no tool recreates a WordPress site in Wix. Wix can import WordPress blog posts into Wix Blog, which is worth testing on your site; pages, design, plugins and forms are rebuilt with Wix tools and apps, and every old WordPress URL needs a 301 redirect in Wix’s URL Redirect Manager. The guide on moving from WordPress to Wix covers what transfers and what must be rebuilt.',
+      },
+      {
+        question: 'Is Wix or WordPress better for a small business website?',
+        answer:
+          'Wix suits owners who want hosting, security and updates handled for them and an editor anyone can use. WordPress suits sites that need more control over content structure, plugins, hosting and code. Both can rank and convert well; the better choice is the one your team will keep up to date.',
+      },
+      {
         question: 'Can a Wix website be transferred directly to WordPress?',
         answer:
           'Not as a complete editable design. Content and media can be migrated using a mix of feeds, tools and manual work, but the Wix layout and Wix-specific apps normally need to be rebuilt in WordPress.',
@@ -1181,6 +1191,21 @@ export const servicePages: Record<string, ServicePageData> = {
     relatedIntro:
       'I can review the current store and compare the real operating implications before you commit to Shopify or WooCommerce.',
     faqs: [
+      {
+        question: 'I want to migrate my online store to WooCommerce. What are my options?',
+        answer:
+          'There are three common routes. For a small or simple catalogue, use WooCommerce’s built-in CSV product importer, with an import extension for customers and orders. For a larger store on Shopify, Wix, Squarespace or another platform, a paid automated migration service can copy products, customers and orders. For complex data, a custom migration through the source platform’s API gives the most control. In every case the storefront is rebuilt in a WordPress theme, payments, shipping and taxes are set up again and old URLs are redirected.',
+      },
+      {
+        question: 'What does a WooCommerce migration include?',
+        answer:
+          'It depends on what is moving. A platform migration, from WooCommerce to Shopify or from another platform to WooCommerce, maps and imports the store data and rebuilds the storefront. A WooCommerce site migration to new hosting moves the whole WordPress site, database and files as they are; it is simpler, but still needs a short order freeze or final sync so no orders are lost during the switch.',
+      },
+      {
+        question: 'How is WooCommerce data migrated to Shopify?',
+        answer:
+          'Export and clean the data, map WooCommerce fields to Shopify fields (variations become variants, categories usually become collections), test-import a sample and check it against the live store, then run the full import. Orders placed while the new store is being built are brought across in a final sync just before the domain switches.',
+      },
       {
         question: 'What can be migrated from WooCommerce to Shopify?',
         answer:
