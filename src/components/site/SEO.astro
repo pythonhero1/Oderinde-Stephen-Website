@@ -15,6 +15,7 @@ import { locations, locationPath } from '../../data/locations';
 import { priceFor } from '../../data/pricing';
 import { homeFaqs, faqGroups, agencyFaqs, aboutFaqs } from '../../data/faqs';
 import { hubChildForPath } from '../../data/hubs';
+import { screenshotFaqs } from '../../data/screenshot-tool';
 import { breadcrumbParents } from '../../lib/breadcrumbs';
 
 const { page } = Astro.props;
@@ -162,6 +163,17 @@ if (page.path === 'contact') extra.push(faqPage(contactFaqs));
 if (page.path === 'about') extra.push(faqPage(aboutFaqs));
 if (page.path === 'business-website-solutions') extra.push(faqPage(solutionFaqs));
 if (page.path === 'how-i-work') extra.push(faqPage(processFaqs));
+if (page.path === 'website-screenshot-generator')
+  extra.push(faqPage(screenshotFaqs), {
+    '@type': 'WebApplication',
+    name: 'Website Screenshot Generator',
+    url: canonical,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+    author: { '@id': id.person },
+  });
 const serviceData = page.type === 'service' ? servicePages[page.path] : undefined;
 const hubService = page.type === 'service' ? hubChildForPath(page.path) : undefined;
 if (serviceData) {

@@ -5,7 +5,7 @@ description: 'A practical Wix website maintenance checklist: the monthly, quarte
 category: 'Website Maintenance'
 readingTime: 6
 image: wix-website-maintenance-checklist-photo-editorial.webp
-imageAlt: "A printed website maintenance checklist beside a desk calendar and a phone showing a booking page."
+imageAlt: 'A printed website maintenance checklist beside a desk calendar and a phone showing a booking page.'
 updated: '2026-12-13'
 draft: false
 ---

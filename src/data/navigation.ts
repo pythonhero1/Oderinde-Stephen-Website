@@ -87,6 +87,11 @@ export const insightLinks: NavLink[] = [
     note: 'Why fast pages matter',
   },
   { label: 'Free Website Checklist', href: '/website-checklist/', note: 'Score your site' },
+  {
+    label: 'Website Screenshot Generator',
+    href: '/website-screenshot-generator/',
+    note: 'Desktop and mobile captures',
+  },
 ];
 export const policyLinks: NavLink[] = [
   { label: 'Privacy', href: '/privacy/' },

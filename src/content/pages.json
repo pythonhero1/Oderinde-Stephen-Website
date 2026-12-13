@@ -1635,6 +1635,17 @@
     "seoTitle": "Free Website Audit Checklist: 12-Point Website Health Check"
   },
   {
+    "path": "website-screenshot-generator",
+    "title": "Website Screenshot Generator",
+    "description": "Free website screenshot generator: capture any public webpage on desktop and mobile, compare the views and download PNGs or a laptop and phone mockup.",
+    "type": "page",
+    "updated": "2026-12-14",
+    "component": "ScreenshotGenerator",
+    "style": "studio",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Free Website Screenshot Generator | Desktop & Mobile Screenshots"
+  },
+  {
     "path": "terms",
     "title": "Website Terms",
     "description": "Simple terms for using the Oderinde Stephen website and its free information.",
