@@ -4,8 +4,8 @@ slug: 'wix-website-maintenance-checklist'
 description: 'A practical Wix website maintenance checklist: the monthly, quarterly and yearly checks that keep forms, bookings, checkout, content and SEO working on a Wix site.'
 category: 'Website Maintenance'
 readingTime: 6
-image: wix-website-maintenance-checklist-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a Wix website maintenance checklist with forms, bookings and SEO checks ticked, beside a calendar and a watering can'
+image: wix-website-maintenance-checklist-photo-editorial.webp
+imageAlt: "A printed website maintenance checklist beside a desk calendar and a phone showing a booking page."
 updated: '2026-12-13'
 draft: false
 ---

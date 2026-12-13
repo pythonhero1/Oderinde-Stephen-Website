@@ -4,8 +4,8 @@ slug: 'migrate-online-store-to-woocommerce'
 description: 'Want to migrate your online store to WooCommerce? Compare the three migration routes, see what data moves from Shopify, Wix or Squarespace, and follow a safe step-by-step plan.'
 category: 'E-commerce'
 readingTime: 7
-image: migrate-online-store-to-woocommerce-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing products, customers and orders moving into a WooCommerce store, beside shipping boxes and a price tag'
+image: migrate-online-store-to-woocommerce-photo-editorial.webp
+imageAlt: "A shop owner scans a parcel beside a shipping scale and a screen showing the store catalogue."
 updated: '2026-12-13'
 draft: false
 ---
