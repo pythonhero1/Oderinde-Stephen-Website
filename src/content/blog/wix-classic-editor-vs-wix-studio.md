@@ -5,7 +5,7 @@ description: Compare responsive layouts, team editing and the effort of rebuildi
 category: Website Strategy
 readingTime: 5
 image: wix-classic-editor-vs-wix-studio-photo-editorial.webp
-imageAlt: "Two visual site editors on one monitor show desktop and mobile layouts side by side."
+imageAlt: 'Two visual site editors on one monitor show desktop and mobile layouts side by side.'
 updated: 2026-12-09
 draft: false
 ---

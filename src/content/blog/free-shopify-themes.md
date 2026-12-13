@@ -5,7 +5,7 @@ description: "The best free Shopify themes from Shopify's own Theme Store, how t
 category: 'Shopify'
 readingTime: 8
 image: free-shopify-themes-photo-editorial.webp
-imageAlt: "A laptop in a ceramics shop comparing three online storefront layouts."
+imageAlt: 'A laptop in a ceramics shop comparing three online storefront layouts.'
 updated: '2026-12-12'
 draft: false
 ---

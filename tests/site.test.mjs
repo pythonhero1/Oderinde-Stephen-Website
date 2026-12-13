@@ -197,3 +197,17 @@ test('wildcard redirects come last so Cloudflare keeps every static rule', async
   );
   assert.equal(rules.slice(firstDynamic).filter((from) => !isDynamic(from)).length, 0);
 });
+
+test('every image on every built page has alt text', async () => {
+  const files = (await readdir('dist', { recursive: true })).filter((file) =>
+    file.endsWith('.html'),
+  );
+  const missing = [];
+  for (const file of files) {
+    const html = await readFile(path.join('dist', file), 'utf8');
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+      if (!/\balt="[^"]*\S[^"]*"/.test(tag)) missing.push(`${file}: ${tag.slice(0, 120)}`);
+    }
+  }
+  assert.deepEqual(missing.slice(0, 10), []);
+});

@@ -226,7 +226,11 @@ const latest = posts.slice(0, 3);
           {latest.map((post) => (
             <a class="rx-card tm-cover-card" href={`/${post.path}/`}>
               <span class="tm-cover-card__art">
-                <ResponsiveImage source={post.image} alt="" sizes="(max-width: 800px) 90vw, 30vw" />
+                <ResponsiveImage
+                  source={post.image}
+                  alt={post.imageAlt}
+                  sizes="(max-width: 800px) 90vw, 30vw"
+                />
                 <span class="tm-cover-card__tag">
                   {post.category} · {post.readingTime} min read
                 </span>

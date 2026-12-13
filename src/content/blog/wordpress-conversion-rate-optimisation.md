@@ -5,7 +5,7 @@ description: 'WordPress conversion rate optimisation made practical: how to meas
 category: 'WordPress'
 readingTime: 8
 image: wordpress-conversion-rate-optimisation-photo-editorial.webp
-imageAlt: "Two landing-page variants appear side by side on a desktop monitor, with a mobile preview next to them."
+imageAlt: 'Two landing-page variants appear side by side on a desktop monitor, with a mobile preview next to them.'
 updated: '2026-12-12'
 draft: false
 ---
