@@ -5,6 +5,8 @@ import { projectCard } from './case-studies';
 
 type Pair = [string, string];
 type Triple = [string, string, string];
+// A scope item may end with a contextual guide link, rendered after its description.
+type ScopeItem = Triple | [string, string, string, { lead: string; text: string; href: string }];
 type ServiceGroup = 'websites' | 'systems' | 'platforms';
 
 export type CompactService = {
@@ -21,7 +23,7 @@ export type CompactService = {
   benefits: string[];
   problem: string;
   pains: Pair[];
-  scope: Triple[];
+  scope: ScopeItem[];
   fitTitle: string;
   fitCopy: string[];
   fit: string[];
@@ -480,7 +482,16 @@ export const compactServices: CompactService[] = [
         'Measure key pages on phone and desktop and record the starting point.',
         'A fair baseline',
       ],
-      ['Image work', 'Resize, compress and load images at the right time.', 'Lighter pages'],
+      [
+        'Image work',
+        'Resize, compress and load images at the right time.',
+        'Lighter pages',
+        {
+          lead: 'The worked LCP example shows how to',
+          text: 'diagnose a slow hero image after compression',
+          href: '/why-hero-image-lcp-is-still-slow/',
+        },
+      ],
       [
         'Script clean-up',
         'Remove or delay tools that are not needed straight away.',
@@ -2009,7 +2020,12 @@ export function buildService(s: CompactService): ServicePageData {
     challenges: s.pains.map(([title, description]) => ({ title, description })),
     scopeTitle: 'Choose the parts your project needs.',
     scopeIntro: 'Choose the parts you need. Your quote will list exactly what is included.',
-    services: s.scope.map(([title, description, outcome]) => ({ title, description, outcome })),
+    services: s.scope.map(([title, description, outcome, guide]) => ({
+      title,
+      description,
+      outcome,
+      ...(guide && { guide }),
+    })),
     portfolioTitle: 'Real projects with related work.',
     portfolioIntro:
       'These are real website projects. They show related design and development skills; read each case study for the exact platform and work delivered.',

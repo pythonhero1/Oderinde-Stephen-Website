@@ -1,0 +1,231 @@
+/* Hero image LCP calculator (src/components/insights/LcpCalculator.astro). Loaded only on the
+   article that uses it. Selectors start with .lcp-calc so the article prose styles do not reach in. */
+.lcp-calc {
+  margin-top: 1.6em;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid rgb(37 86 204 / 16%);
+  border-radius: 24px;
+  background:
+    radial-gradient(24rem 12rem at 100% 0%, rgb(86 138 255 / 14%), transparent 60%),
+    radial-gradient(22rem 12rem at 0% 100%, rgb(97 227 186 / 14%), transparent 60%), #f4f7fd;
+}
+.lcp-calc > * + * {
+  margin-top: 14px;
+}
+.lcp-calc .lcp-calc__title {
+  margin: 0;
+}
+.lcp-calc p {
+  margin-bottom: 0;
+}
+.lcp-calc .lcp-calc__intro {
+  font-size: 16px !important;
+}
+.lcp-calc .lcp-calc__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lcp-calc .lcp-calc__preset {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgb(37 86 204 / 35%);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--tm-electric-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.lcp-calc .lcp-calc__preset[aria-pressed='true'] {
+  border-color: var(--tm-electric-ink);
+  background: var(--tm-electric-ink);
+  color: #fff;
+}
+.lcp-calc .lcp-calc__preset:focus-visible,
+.lcp-calc input:focus-visible {
+  outline: 3px solid rgb(37 86 204 / 45%);
+  outline-offset: 2px;
+}
+.lcp-calc .lcp-calc__inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.lcp-calc .lcp-calc__field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.lcp-calc .lcp-calc__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tm-ink);
+  font-size: 15px;
+  font-weight: 650;
+}
+.lcp-calc i {
+  flex: none;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+.lcp-calc .lcp-calc__control {
+  position: relative;
+  display: block;
+}
+.lcp-calc input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 44px 0 14px;
+  border: 1px solid #b9c6dc;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--tm-ink);
+  font: inherit;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.lcp-calc input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+.lcp-calc .lcp-calc__unit {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  color: #5b6880;
+  font-size: 14px;
+  pointer-events: none;
+}
+.lcp-calc .lcp-calc__hint {
+  color: #5b6880;
+  font-size: 13px !important;
+}
+.lcp-calc .lcp-calc__error {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fef3f2;
+  color: #b42318 !important;
+  font-size: 15px !important;
+  font-weight: 600;
+}
+.lcp-calc .lcp-calc__result {
+  padding: clamp(16px, 2.5vw, 22px);
+  border: 1px solid rgb(25 37 58 / 8%);
+  border-radius: 18px;
+  background: #fff;
+}
+.lcp-calc .lcp-calc__result > * + * {
+  margin-top: 14px;
+}
+.lcp-calc .lcp-calc__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+}
+.lcp-calc .lcp-calc__total strong {
+  color: var(--tm-ink);
+  font-family: var(--tm-display);
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.lcp-calc .lcp-calc__total > span {
+  color: #5b6880;
+  font-size: 15px;
+}
+.lcp-calc .lcp-calc__bar {
+  display: flex;
+  overflow: hidden;
+  height: 18px;
+  border-radius: 6px;
+  background: #e8edf6;
+}
+.lcp-calc .lcp-calc__bar span {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+.lcp-calc .lcp-calc__key,
+.lcp-calc .lcp-calc__largest {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lcp-calc .lcp-calc__key li,
+.lcp-calc .lcp-calc__largest li {
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.lcp-calc .lcp-calc__key li::before,
+.lcp-calc .lcp-calc__largest li::before {
+  content: none;
+}
+.lcp-calc .lcp-calc__key li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto 3.6rem;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.lcp-calc .lcp-calc__key b {
+  color: var(--tm-ink);
+  font-weight: 650;
+  text-align: right;
+}
+.lcp-calc .lcp-calc__share {
+  color: #5b6880;
+  text-align: right;
+}
+.lcp-calc .lcp-calc__findings {
+  padding-top: 14px;
+  border-top: 1px solid rgb(25 37 58 / 8%);
+}
+.lcp-calc .lcp-calc__findings > * + * {
+  margin-top: 10px;
+}
+.lcp-calc .lcp-calc__findings p,
+.lcp-calc .lcp-calc__largest li {
+  font-size: 15px !important;
+}
+.lcp-calc .lcp-calc__finding-title {
+  margin: 0;
+  color: var(--tm-ink) !important;
+  font-weight: 700;
+}
+.lcp-calc .lcp-calc__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lcp-calc .lcp-calc__note {
+  color: #5b6880 !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+@media (max-width: 560px) {
+  .lcp-calc .lcp-calc__inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lcp-calc .lcp-calc__key li {
+    grid-template-columns: 12px minmax(0, 1fr) auto;
+  }
+  .lcp-calc .lcp-calc__share {
+    grid-column: 2 / -1;
+    margin-top: -6px;
+    text-align: left;
+  }
+}

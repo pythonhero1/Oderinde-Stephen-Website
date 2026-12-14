@@ -7,6 +7,7 @@ import Insights from '../components/site/Insights.astro';
 import ResponsiveImage from '../components/content/ResponsiveImage.astro';
 import ArticleToc from '../components/insights/ArticleToc.astro';
 import RankingfyPromo from '../components/insights/RankingfyPromo.astro';
+import LcpCalculator from '../components/insights/LcpCalculator.astro';
 import articleCss from '../styles/sections/insight-article.css?url';
 
 export async function getStaticPaths() {
@@ -46,6 +47,7 @@ export async function getStaticPaths() {
         bodyClass: articleTheme.bodyClass,
         Content: rendered.Content,
         headings: rendered.headings,
+        html: entry.rendered?.html,
       };
     }),
   );
@@ -65,6 +67,14 @@ export async function getStaticPaths() {
 const { page, posts, Component, stylesheet } = Astro.props;
 const Article = page.Content;
 const relatedPosts = Article ? posts.filter((post) => post.path !== page.path).slice(0, 3) : [];
+// Interactive tools inside an article: the Markdown holds one empty marker,
+// <div data-insight-tool="name"></div>, where the tool's component is rendered. Articles
+// without a marker render exactly as before.
+const tools = { 'lcp-calculator': LcpCalculator };
+const toolMarker = page.html?.match(/<div data-insight-tool="([a-z0-9-]+)"><\/div>/);
+const Tool = toolMarker ? tools[toolMarker[1] as keyof typeof tools] : undefined;
+if (toolMarker && !Tool) throw new Error(`Unknown insight tool: ${toolMarker[1]}`);
+const [beforeTool, afterTool] = Tool ? page.html.split(toolMarker![0]) : [];
 const sectionCount = page.headings?.filter((heading) => heading.depth === 2).length ?? 0;
 ---
 
@@ -171,7 +181,15 @@ const sectionCount = page.headings?.filter((heading) => heading.depth === 2).len
           </aside>
           <div class="tm-article-main" data-article-body>
             <div class="rx-prose insight-article-content tm-prose">
-              <Article />
+              {Tool ? (
+                <>
+                  <Fragment set:html={beforeTool} />
+                  <Tool />
+                  <Fragment set:html={afterTool} />
+                </>
+              ) : (
+                <Article />
+              )}
             </div>
             <section class="tm-next insight-article-aside" aria-labelledby="next-step-title">
               <div>
