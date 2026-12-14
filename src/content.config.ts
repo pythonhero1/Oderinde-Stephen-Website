@@ -13,6 +13,18 @@ const blog = defineCollection({
     imageAlt: z.string().min(1),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
+    // Optional, per article. seoTitle: the search and social title when it should differ from
+    // the visible headline. summary: the visible intro under the headline (defaults to the
+    // description). published: the original publication date. socialImage: a 1200 × 630
+    // image in public/ for link previews (defaults to the site-wide preview).
+    seoTitle: z.string().min(1).optional(),
+    summary: z.string().min(20).optional(),
+    published: z.coerce.date().optional(),
+    socialImage: z
+      .string()
+      .regex(/^\/[^\s]+\.(?:jpe?g|png|webp)$/)
+      .optional(),
+    socialImageAlt: z.string().min(1).optional(),
   }),
 });
 

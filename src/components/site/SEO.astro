@@ -26,6 +26,21 @@ const title = page.seoTitle ?? page.title;
 const description = page.seoDescription ?? page.description;
 const canonical = `${site.origin}/${page.path ? `${page.path}/` : ''}`;
 const image = `${site.origin}/social-preview.jpg`;
+// An article can supply its own 1200 × 630 preview (frontmatter socialImage); everything else
+// keeps the site-wide preview. The person and business keep the site-wide image either way.
+const share = page.socialImage
+  ? {
+      url: `${site.origin}${page.socialImage}`,
+      width: '1200',
+      height: '630',
+      alt: page.socialImageAlt ?? page.title,
+    }
+  : {
+      url: image,
+      width: '1024',
+      height: '768',
+      alt: 'Oderinde Stephen, website developer, with the platforms he builds on',
+    };
 const id = {
   person: `${site.origin}/#stephen`,
   business: `${site.origin}/#business`,
@@ -115,7 +130,7 @@ const webPage = {
   inLanguage: 'en',
   isPartOf: { '@id': id.website },
   breadcrumb: { '@id': id.breadcrumb },
-  primaryImageOfPage: { '@type': 'ImageObject', url: image },
+  primaryImageOfPage: { '@type': 'ImageObject', url: share.url },
   ...(page.updated && { dateModified: page.updated }),
   ...(page.path === '' || page.path === 'about'
     ? { about: { '@id': id.person }, mainEntity: { '@id': id.person } }
@@ -258,7 +273,10 @@ if (serviceData) {
     description: description,
     author: { '@id': id.person },
     publisher: { '@id': id.business },
-    image,
+    image: page.socialImage
+      ? { '@type': 'ImageObject', url: share.url, width: 1200, height: 630 }
+      : image,
+    ...(page.published && { datePublished: page.published }),
     ...(page.updated && { dateModified: page.updated }),
     mainEntityOfPage: { '@id': id.page },
   });
@@ -288,17 +306,16 @@ const robots = site.indexable
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta property="og:image" content={image} />
-<meta property="og:image:width" content="1024" />
-<meta property="og:image:height" content="768" />
-<meta
-  property="og:image:alt"
-  content="Oderinde Stephen, website developer, with the platforms he builds on"
-/>
+<meta property="og:image" content={share.url} />
+<meta property="og:image:width" content={share.width} />
+<meta property="og:image:height" content={share.height} />
+<meta property="og:image:alt" content={share.alt} />
+{page.published && <meta property="article:published_time" content={page.published} />}
 {page.updated && <meta property="article:modified_time" content={page.updated} />}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={image} />
+<meta name="twitter:image" content={share.url} />
+{page.socialImage && <meta name="twitter:image:alt" content={share.alt} />}
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for AI assistants" />
 <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />

@@ -326,7 +326,15 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
                 Part {index + 1} of {data.services.length}
               </span>
               <h3>{service.title}</h3>
-              <p>{service.description}</p>
+              <p>
+                {service.description}
+                {service.guide && (
+                  <>
+                    {' '}
+                    {service.guide.lead} <a href={service.guide.href}>{service.guide.text}</a>.
+                  </>
+                )}
+              </p>
               <p class="sv-scope__outcome">
                 <svg viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M5 10.5l3 3 7-7"></path>
