@@ -1,0 +1,189 @@
+---
+// Hero image LCP calculator for /why-hero-image-lcp-is-still-slow/. Ported from the owner's
+// lcp-diagnosis.html reference into the site's design. The first worked example is rendered here
+// at build time, so the result is readable without JavaScript and the script never shifts the
+// layout on load. The script recalculates locally as visitors type: nothing is sent, stored or
+// reported to analytics.
+import { analyse, examples, ms, phases, seconds, share } from '../../lib/lcp-calculator';
+import calculatorCss from '../../styles/sections/lcp-calculator.css?url';
+
+const initial = analyse(examples.slow);
+if (!initial.ok) throw new Error('The LCP calculator example must be valid.');
+---
+
+<link rel="stylesheet" href={calculatorCss} />
+<section class="lcp-calc" aria-labelledby="calculate-your-hero-image-lcp" data-lcp-calc>
+  <h3 class="lcp-calc__title" id="calculate-your-hero-image-lcp">
+    Calculate your hero image LCP
+  </h3>
+  <p class="lcp-calc__intro">
+    Enter the four durations from one image LCP trace in milliseconds. Use durations, not
+    timestamps. The starting figures are the 4.4 second example above.
+  </p>
+  <div class="lcp-calc__presets">
+    <button type="button" class="lcp-calc__preset" data-preset="slow" aria-pressed="true">
+      4.4 s example
+    </button>
+    <button type="button" class="lcp-calc__preset" data-preset="fast" aria-pressed="false">
+      2.4 s example
+    </button>
+  </div>
+  <div class="lcp-calc__inputs">
+    {phases.map((phase, index) => (
+      <label class="lcp-calc__field">
+        <span class="lcp-calc__label">
+          <i style={`background:${phase.colour}`} aria-hidden="true" />
+          {phase.name}
+        </span>
+        <span class="lcp-calc__control">
+          <input
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="any"
+            value={examples.slow[index]}
+            data-phase={index}
+            aria-describedby="lcp-calc-unit"
+          />
+          <span class="lcp-calc__unit" aria-hidden="true">
+            ms
+          </span>
+        </span>
+      </label>
+    ))}
+  </div>
+  <p class="lcp-calc__hint" id="lcp-calc-unit">
+    All four values are in milliseconds.
+  </p>
+
+  <p class="lcp-calc__error" role="alert" data-error hidden></p>
+  <div class="lcp-calc__result" data-result>
+    <p class="lcp-calc__total">
+      <strong data-total>{ms(initial.total)}</strong>
+      <span>
+        LCP in this trace (<span data-total-s>{seconds(initial.total)}</span>)
+      </span>
+    </p>
+    <div class="lcp-calc__bar" aria-hidden="true">
+      {phases.map((phase, index) => (
+        <span
+          data-bar={index}
+          style={`width:${initial.shares[index]}%;background:${phase.colour}`}
+        />
+      ))}
+    </div>
+    <ul class="lcp-calc__key">
+      {phases.map((phase, index) => (
+        <li>
+          <i style={`background:${phase.colour}`} aria-hidden="true" />
+          <span>{phase.name}</span>
+          <b data-key-ms={index}>{ms(initial.values[index])}</b>
+          <span class="lcp-calc__share" data-key-share={index}>
+            {share(initial.shares[index])}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <div class="lcp-calc__findings">
+      <p class="lcp-calc__finding-title" data-largest-title>
+        {initial.largest.length > 1 ? 'Largest phases' : 'Largest phase'}
+      </p>
+      <ul class="lcp-calc__largest" data-largest>
+        {initial.largest.map((index) => (
+          <li>
+            <b>{phases[index].name}.</b> {phases[index].tip}{' '}
+            <a href={phases[index].anchor}>See the checks</a>
+          </li>
+        ))}
+      </ul>
+      <p data-transfer>
+        Halving the transfer time would save {ms(initial.values[2] / 2)} and give{' '}
+        {ms(initial.halfTransfer)}. Even a zero duration transfer would leave{' '}
+        {ms(initial.zeroTransfer)}.
+      </p>
+      <p data-target>{initial.target}</p>
+    </div>
+  </div>
+  <p class="lcp-calc__status" role="status" aria-live="polite" data-status></p>
+  <p class="lcp-calc__note">
+    One lab run cannot establish a Core Web Vitals pass, so check field data separately. The model
+    treats the phases as sequential and holds the others fixed. Everything is calculated in your
+    browser: nothing you enter is sent or saved.
+  </p>
+  <noscript>
+    <p class="lcp-calc__note">
+      Turn on JavaScript to enter your own timings. The result above shows the 4.4 second example.
+    </p>
+  </noscript>
+</section>
+
+<script>
+  import { analyse, examples, ms, phases, seconds, share } from '../../lib/lcp-calculator';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-lcp-calc]')) {
+    const $ = <T extends Element>(selector: string) => root.querySelector<T>(selector)!;
+    const inputs = [...root.querySelectorAll<HTMLInputElement>('[data-phase]')];
+    const presets = [...root.querySelectorAll<HTMLButtonElement>('[data-preset]')];
+    const result = $<HTMLElement>('[data-result]');
+    const error = $<HTMLElement>('[data-error]');
+    const status = $<HTMLElement>('[data-status]');
+    let announce = 0;
+
+    const render = () => {
+      const outcome = analyse(inputs.map((input) => input.valueAsNumber));
+      for (const input of inputs) input.removeAttribute('aria-invalid');
+      if (!outcome.ok) {
+        result.hidden = true;
+        error.hidden = false;
+        error.textContent = outcome.message;
+        inputs
+          .filter((input) => !Number.isFinite(input.valueAsNumber) || input.valueAsNumber < 0)
+          .forEach((input) => input.setAttribute('aria-invalid', 'true'));
+        return;
+      }
+      error.hidden = true;
+      result.hidden = false;
+      $('[data-total]').textContent = ms(outcome.total);
+      $('[data-total-s]').textContent = seconds(outcome.total);
+      phases.forEach((_, index) => {
+        $<HTMLElement>(`[data-bar="${index}"]`).style.width = `${outcome.shares[index]}%`;
+        $(`[data-key-ms="${index}"]`).textContent = ms(outcome.values[index]);
+        $(`[data-key-share="${index}"]`).textContent = share(outcome.shares[index]);
+      });
+      $('[data-largest-title]').textContent =
+        outcome.largest.length > 1 ? 'Largest phases' : 'Largest phase';
+      $('[data-largest]').replaceChildren(
+        ...outcome.largest.map((index) => {
+          const item = document.createElement('li');
+          const name = document.createElement('b');
+          name.textContent = `${phases[index].name}.`;
+          const link = document.createElement('a');
+          link.href = phases[index].anchor;
+          link.textContent = 'See the checks';
+          item.append(name, ` ${phases[index].tip} `, link);
+          return item;
+        }),
+      );
+      $('[data-transfer]').textContent =
+        `Halving the transfer time would save ${ms(outcome.values[2] / 2)} and give ${ms(outcome.halfTransfer)}. Even a zero duration transfer would leave ${ms(outcome.zeroTransfer)}.`;
+      $('[data-target]').textContent = outcome.target;
+      // A short summary for screen readers, once typing pauses.
+      clearTimeout(announce);
+      announce = window.setTimeout(() => (status.textContent = outcome.summary), 600);
+    };
+
+    root.addEventListener('input', (event) => {
+      if (!(event.target as Element).matches('[data-phase]')) return;
+      for (const button of presets) button.setAttribute('aria-pressed', 'false');
+      render();
+    });
+    for (const button of presets) {
+      button.addEventListener('click', () => {
+        const values = examples[button.dataset.preset as keyof typeof examples];
+        inputs.forEach((input, index) => (input.value = String(values[index])));
+        for (const other of presets) other.setAttribute('aria-pressed', String(other === button));
+        render();
+      });
+    }
+  }
+</script>
