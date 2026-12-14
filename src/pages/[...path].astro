@@ -36,6 +36,11 @@ export async function getStaticPaths() {
         image: entry.data.image,
         imageAlt: entry.data.imageAlt,
         updated: entry.data.updated?.toISOString().slice(0, 10),
+        published: entry.data.published?.toISOString().slice(0, 10),
+        seoTitle: entry.data.seoTitle,
+        summary: entry.data.summary,
+        socialImage: entry.data.socialImage,
+        socialImageAlt: entry.data.socialImageAlt,
         type: 'post',
         style: 'studio',
         bodyClass: articleTheme.bodyClass,
@@ -74,7 +79,7 @@ const sectionCount = page.headings?.filter((heading) => heading.depth === 2).len
               {page.category} · {page.readingTime} min read
             </p>
             <h1>{page.title}</h1>
-            <p class="rx-lead">{page.description}</p>
+            <p class="rx-lead">{page.summary ?? page.description}</p>
             <ul class="tm-meta" aria-label="Article details">
               {page.updated && (
                 <li>

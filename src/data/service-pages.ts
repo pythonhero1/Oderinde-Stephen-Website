@@ -29,7 +29,13 @@ export type ServicePageData = {
   challenges: { title: string; description: string }[];
   scopeTitle: string;
   scopeIntro: string;
-  services: { title: string; description: string; outcome: string }[];
+  // guide: an optional contextual link that finishes the description's paragraph.
+  services: {
+    title: string;
+    description: string;
+    outcome: string;
+    guide?: { lead: string; text: string; href: string };
+  }[];
   portfolioTitle: string;
   portfolioIntro: string;
   projects: ServiceProject[];
@@ -1096,6 +1102,11 @@ export const servicePages: Record<string, ServicePageData> = {
         title: 'SEO and redirect plan',
         description:
           'Map product, category, page and blog URLs, then validate priority redirects after launch.',
+        guide: {
+          lead: 'The step-by-step guide shows how to',
+          text: 'build a WooCommerce to Shopify redirect map',
+          href: '/woocommerce-to-shopify-redirect-map/',
+        },
         outcome: 'Protected discovery paths',
       },
       {

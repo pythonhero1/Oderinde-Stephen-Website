@@ -333,6 +333,17 @@
   position: relative;
   display: grid;
 }
+.sv-scope__panel p a {
+  color: var(--tm-electric-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(37 86 204 / 35%);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+.sv-scope__panel p a:hover {
+  text-decoration-color: currentColor;
+}
 .sv-scope__panel {
   position: relative;
   grid-area: 1 / 1;

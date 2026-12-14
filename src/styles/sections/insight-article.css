@@ -530,3 +530,87 @@
     border: 0;
   }
 }
+
+/* ───────── Insight articles: downloadable resource card (e.g. a CSV template) ───────── */
+.insight-article-content.tm-prose .tm-download {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 18px;
+  margin-top: 1.6em;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid rgb(37 86 204 / 16%);
+  border-radius: 24px;
+  background:
+    radial-gradient(22rem 12rem at 100% 0%, rgb(97 227 186 / 18%), transparent 60%),
+    radial-gradient(24rem 12rem at 0% 100%, rgb(86 138 255 / 14%), transparent 60%), #f4f7fd;
+}
+.tm-download__icon {
+  display: grid;
+  grid-row: span 3;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--tm-electric-ink);
+  box-shadow: 0 10px 24px -16px rgb(25 37 58 / 55%);
+}
+.insight-article-content.tm-prose .tm-download__title {
+  margin: 0;
+  color: var(--tm-ink);
+  font-family: var(--tm-display);
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.insight-article-content.tm-prose .tm-download__meta {
+  margin: 0;
+  color: #5b6880;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.insight-article-content.tm-prose .tm-download__note {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.tm-download__actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: 10px 18px;
+  align-items: center;
+  margin-top: 10px;
+}
+.insight-article-content.tm-prose .tm-download__actions .rx-btn {
+  color: #fff;
+  text-decoration: none;
+}
+.insight-article-content.tm-prose .tm-download__actions .rx-btn svg {
+  flex: none;
+}
+.insight-article-content.tm-prose .tm-download__actions small {
+  color: #5b6880;
+  font-size: 13px;
+}
+/* Long URL paths in tables and inline code wrap instead of widening the page. */
+.insight-article-content.tm-prose td code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .insight-article-content.tm-prose .tm-download {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tm-download__icon {
+    grid-row: auto;
+    width: 46px;
+    height: 46px;
+  }
+  .tm-download__actions {
+    grid-column: 1;
+  }
+  .insight-article-content.tm-prose .tm-download__actions .rx-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
