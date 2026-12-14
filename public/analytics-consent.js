@@ -157,6 +157,89 @@ document.addEventListener('click', (event) => {
 
 for (const opener of document.querySelectorAll('[data-consent-open]')) opener.hidden = false;
 
+// Proposal tracking. proposal_click: a link, button or website form that leads to /proposal/.
+// generate_lead: the proposal page confirms a request was received (it dispatches
+// 'proposal:submitted' only after the form service accepts it). Both are sent only while the
+// visitor has accepted analytics, and never include anything typed into a form.
+const consented = () => live && loaded && read()?.analytics === true;
+const clean = (text) => (text || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+const isProposal = (url) => url.origin === location.origin && /^\/proposal\/?$/.test(url.pathname);
+
+// Where on the page the control sits, from the page structure: no design hooks needed.
+function locationOf(element) {
+  if (element.closest('[data-site-header]')) return 'header';
+  if (element.closest('#mobile-menu')) return 'mobile_menu';
+  if (element.closest('footer.nx-footer')) return 'footer';
+  if (element.closest('.tm-next')) return 'article_next_step';
+  if (element.closest('.insight-article-content')) return 'article_body';
+  if (element.closest('[class*="hero"]')) return 'hero';
+  const section = element.closest('section, aside, article, nav');
+  const label = section?.getAttribute('aria-labelledby') || section?.id;
+  return clean(label || 'main').replace(/[^\w-]/g, '_') || 'main';
+}
+
+const lastSent = new WeakMap();
+function proposalClick(control, text) {
+  if (!consented()) return;
+  // One event per control per second: double clicks and click-plus-submit count once.
+  const now = Date.now();
+  if (now - (lastSent.get(control) || 0) < 1000) return;
+  lastSent.set(control, now);
+  gtag('event', 'proposal_click', {
+    page_path: location.pathname,
+    page_title: clean(document.title),
+    link_text: clean(text) || '(no text)',
+    // The address only: query values (such as a typed website) are never sent.
+    link_url: `${location.origin}/proposal/`,
+    button_location: locationOf(control),
+    transport_type: 'beacon',
+  });
+}
+
+function onProposalLink(event) {
+  if (event.type === 'auxclick' && event.button !== 1) return;
+  const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+  if (!link) return;
+  let url;
+  try {
+    url = new URL(link.getAttribute('href'), location.href);
+  } catch {
+    return;
+  }
+  if (isProposal(url) && !(url.pathname === location.pathname && url.hash)) {
+    proposalClick(link, link.getAttribute('aria-label') || link.textContent);
+  }
+}
+document.addEventListener('click', onProposalLink, true);
+document.addEventListener('auxclick', onProposalLink, true);
+
+// Website forms whose action is /proposal/ (the "Get my proposal" launchers). The browser only
+// fires submit once the required field is filled, so empty attempts are not counted.
+document.addEventListener('submit', (event) => {
+  const form = event.target;
+  if (!(form instanceof HTMLFormElement) || event.defaultPrevented) return;
+  let url;
+  try {
+    url = new URL(form.getAttribute('action') || '', location.href);
+  } catch {
+    return;
+  }
+  if (!isProposal(url) || form.method.toLowerCase() !== 'get') return;
+  const button = event.submitter || form.querySelector('[type="submit"]');
+  proposalClick(form, button?.textContent || button?.value);
+});
+
+let leadSent = false;
+document.addEventListener('proposal:submitted', () => {
+  if (leadSent || !consented()) return;
+  leadSent = true;
+  gtag('event', 'generate_lead', {
+    page_path: location.pathname,
+    page_title: clean(document.title),
+    form_name: 'proposal',
+  });
+});
+
 const saved = read();
 if (saved) {
   // An explicit opt-in made here takes priority over a Global Privacy Control signal.

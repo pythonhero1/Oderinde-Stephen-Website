@@ -453,6 +453,9 @@ import RelatedGuides from '../../components/insights/RelatedGuides.astro';
           headers: { Accept: 'application/json' },
         });
         if (!response.ok) throw new Error(String(response.status));
+        // Confirmed by the form service: analytics-consent.js records a generate_lead event
+        // if the visitor has accepted analytics. No form data is passed.
+        document.dispatchEvent(new CustomEvent('proposal:submitted'));
         form.hidden = true;
         done.hidden = false;
         done.focus();
