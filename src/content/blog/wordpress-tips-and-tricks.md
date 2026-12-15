@@ -7,6 +7,7 @@ readingTime: 9
 image: wordpress-tips-and-tricks-photo-editorial.webp
 imageAlt: 'A developer reviews a site health dashboard with a maintenance checklist on the desk.'
 updated: '2026-12-12'
+published: '2026-12-12'
 draft: false
 ---
 

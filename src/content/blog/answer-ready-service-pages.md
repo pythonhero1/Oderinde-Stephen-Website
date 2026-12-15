@@ -6,6 +6,7 @@ category: 'SEO and AI Search'
 readingTime: 6
 image: answer-ready-service-pages-editorial.webp
 imageAlt: 'Editorial illustration for How to Write a Service Page That Answers Buyer Questions'
+published: '2026-12-06'
 draft: false
 ---
 

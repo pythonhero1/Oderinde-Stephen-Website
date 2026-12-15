@@ -7,6 +7,7 @@ readingTime: 12
 image: why-wordpress-is-still-a-game-changer-for-small-businesses-in-2026-editorial.webp
 imageAlt: 'Editorial illustration for Why WordPress Is Still a Game Changer for Small Businesses in 2026'
 updated: '2026-08-18'
+published: '2026-08-18'
 draft: false
 ---
 

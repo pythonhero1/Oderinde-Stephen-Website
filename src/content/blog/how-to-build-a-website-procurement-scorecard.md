@@ -6,6 +6,7 @@ category: 'Business Systems'
 readingTime: 1
 image: how-to-build-a-website-procurement-scorecard-editorial.webp
 imageAlt: 'Editorial illustration for How to Build a Website Procurement Scorecard'
+published: '2026-12-06'
 draft: false
 ---
 

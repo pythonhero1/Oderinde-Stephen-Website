@@ -6,6 +6,7 @@ category: 'Agency and Freelance'
 readingTime: 3
 image: figma-developer-handoff-component-states-editorial.webp
 imageAlt: 'Editorial illustration for How to Hand Off Figma Components So Developers Can Build Every State'
+published: '2026-12-06'
 draft: false
 ---
 

@@ -7,6 +7,7 @@ readingTime: 8
 image: elementor-pro-photo-editorial.webp
 imageAlt: 'A developer reviewing a page layout in a visual builder with a widget panel and an update dialog.'
 updated: '2026-12-12'
+published: '2026-12-12'
 draft: false
 ---
 

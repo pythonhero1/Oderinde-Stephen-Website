@@ -7,6 +7,7 @@ readingTime: 8
 image: free-shopify-themes-photo-editorial.webp
 imageAlt: 'A laptop in a ceramics shop comparing three online storefront layouts.'
 updated: '2026-12-12'
+published: '2026-12-12'
 draft: false
 ---
 

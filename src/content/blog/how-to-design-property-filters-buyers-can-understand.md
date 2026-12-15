@@ -6,6 +6,7 @@ category: 'Industry Websites'
 readingTime: 1
 image: how-to-design-property-filters-buyers-can-understand-editorial.webp
 imageAlt: 'Editorial illustration for How to Design Property Filters Buyers Can Understand'
+published: '2026-12-06'
 draft: false
 ---
 

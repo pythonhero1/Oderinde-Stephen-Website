@@ -6,6 +6,7 @@ category: 'Industry Websites'
 readingTime: 3
 image: hotel-direct-booking-website-handoff-editorial.webp
 imageAlt: 'Editorial illustration for How to Improve Direct Hotel Bookings Across Your Website and Booking Engine'
+published: '2026-12-06'
 draft: false
 ---
 

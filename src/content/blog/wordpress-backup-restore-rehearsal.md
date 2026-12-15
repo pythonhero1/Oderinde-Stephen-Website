@@ -7,6 +7,7 @@ readingTime: 3
 image: wordpress-backup-restore-rehearsal-editorial.webp
 imageAlt: 'Editorial illustration for How Do I Know My WordPress Backup Can Actually Be Restored?'
 updated: '2026-12-06'
+published: '2026-12-06'
 draft: false
 ---
 

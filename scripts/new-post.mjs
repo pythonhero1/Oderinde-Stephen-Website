@@ -22,7 +22,7 @@ const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).format
 const output = path.join(directory, slug + '.md');
 await writeFile(
   output,
-  `---\ntitle: ${JSON.stringify(title)}\nslug: ${JSON.stringify(slug)}\ndescription: "Add a short search description for this article."\nupdated: "${date}"\ndraft: true\n---\n\nWrite your introduction here.\n\n## Your first section\n\nWrite the article here. Add images with ![Description](/assets/your-image.jpg).\n`,
+  `---\ntitle: ${JSON.stringify(title)}\nslug: ${JSON.stringify(slug)}\ndescription: "Add a short search description for this article."\npublished: "${date}"\nupdated: "${date}"\ndraft: true\n---\n\nWrite your introduction here.\n\n## Your first section\n\nWrite the article here. Add images with ![Description](/assets/your-image.jpg).\n`,
   { flag: 'wx' },
 );
 console.log(`Created draft: ${output}\nEdit it, then change draft to false when ready to publish.`);

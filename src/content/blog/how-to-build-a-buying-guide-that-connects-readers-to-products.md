@@ -6,6 +6,7 @@ category: 'E-commerce'
 readingTime: 1
 image: how-to-build-a-buying-guide-that-connects-readers-to-products-editorial.webp
 imageAlt: 'Editorial illustration for How to Build a Buying Guide That Connects Readers to Products'
+published: '2026-12-06'
 draft: false
 ---
 

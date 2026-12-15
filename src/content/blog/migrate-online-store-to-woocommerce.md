@@ -7,6 +7,7 @@ readingTime: 7
 image: migrate-online-store-to-woocommerce-photo-editorial.webp
 imageAlt: 'A shop owner scans a parcel beside a shipping scale and a screen showing the store catalogue.'
 updated: '2026-12-13'
+published: '2026-12-13'
 draft: false
 ---
 

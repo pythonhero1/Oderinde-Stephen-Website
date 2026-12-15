@@ -6,6 +6,7 @@ category: 'Design and Development'
 readingTime: 5
 image: accessible-motion-design-reduced-motion-editorial.webp
 imageAlt: 'Editorial illustration of website cards and a diagram that move gently, with a calm static version for reduced motion'
+published: '2026-12-06'
 draft: false
 ---
 

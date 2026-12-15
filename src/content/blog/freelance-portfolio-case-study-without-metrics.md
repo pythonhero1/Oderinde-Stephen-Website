@@ -6,6 +6,7 @@ category: 'Agency and Freelance'
 readingTime: 3
 image: freelance-portfolio-case-study-without-metrics-editorial.webp
 imageAlt: 'Editorial illustration for How to Write a Freelance Case Study Without Revenue or Analytics Data'
+published: '2026-12-06'
 draft: false
 ---
 

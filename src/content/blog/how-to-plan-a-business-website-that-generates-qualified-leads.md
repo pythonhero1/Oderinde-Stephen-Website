@@ -7,6 +7,7 @@ readingTime: 10
 image: how-to-plan-a-business-website-that-generates-qualified-leads-editorial.webp
 imageAlt: 'Editorial illustration for How to Plan a Business Website That Generates Qualified Leads'
 updated: '2026-11-17'
+published: '2026-11-17'
 draft: false
 ---
 

@@ -6,6 +6,7 @@ category: 'Design and Development'
 readingTime: 6
 image: fix-website-search-no-results-editorial.webp
 imageAlt: 'Editorial illustration of an online store search that returns no results and the routes that help a shopper recover'
+published: '2026-12-06'
 draft: false
 ---
 

@@ -6,6 +6,7 @@ category: 'Industry Websites'
 readingTime: 1
 image: how-to-organise-a-school-website-around-parent-tasks-editorial.webp
 imageAlt: 'Editorial illustration for How to Organise a School Website Around Parent Tasks'
+published: '2026-12-06'
 draft: false
 ---
 

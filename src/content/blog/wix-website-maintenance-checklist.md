@@ -7,6 +7,7 @@ readingTime: 6
 image: wix-website-maintenance-checklist-photo-editorial.webp
 imageAlt: 'A printed website maintenance checklist beside a desk calendar and a phone showing a booking page.'
 updated: '2026-12-13'
+published: '2026-12-13'
 draft: false
 ---
 

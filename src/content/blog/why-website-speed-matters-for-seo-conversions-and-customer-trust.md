@@ -7,6 +7,7 @@ readingTime: 9
 image: why-website-speed-matters-for-seo-conversions-and-customer-trust-editorial.webp
 imageAlt: 'Editorial illustration for Why Website Speed Matters for SEO, Conversions and Customer Trust'
 updated: '2026-11-14'
+published: '2026-11-14'
 draft: false
 ---
 

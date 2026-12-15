@@ -7,6 +7,7 @@ readingTime: 5
 image: wix-studio-vs-wix-headless-photo-editorial.webp
 imageAlt: 'A visual site editor on a desktop monitor beside a laptop with a code editor and a web preview.'
 updated: 2026-12-09
+published: '2026-12-08'
 draft: false
 ---
 

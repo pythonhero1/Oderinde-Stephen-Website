@@ -7,6 +7,7 @@ readingTime: 7
 image: wordpress-to-wix-migration-photo-editorial.webp
 imageAlt: 'A designer compares a bakery website in a content editor and a rebuilt page layout while holding a printed page plan.'
 updated: '2026-12-13'
+published: '2026-12-13'
 draft: false
 ---
 

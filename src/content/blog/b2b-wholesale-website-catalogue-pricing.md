@@ -6,6 +6,7 @@ category: 'Business Systems'
 readingTime: 3
 image: b2b-wholesale-website-catalogue-pricing-editorial.webp
 imageAlt: 'Editorial illustration for How to Set Up a B2B Website for Trade Pricing and Wholesale Orders'
+published: '2026-12-06'
 draft: false
 ---
 

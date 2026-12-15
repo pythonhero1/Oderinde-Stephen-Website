@@ -6,6 +6,7 @@ category: 'Website Planning'
 readingTime: 1
 image: can-i-improve-my-website-without-rebuilding-it-editorial.webp
 imageAlt: 'Editorial illustration for Can I Improve My Website Without Rebuilding It?'
+published: '2026-12-06'
 draft: false
 ---
 
