@@ -7,6 +7,7 @@ readingTime: 10
 image: how-much-does-a-professional-business-website-cost-in-2026-editorial.webp
 imageAlt: 'Editorial illustration for How Much Does a Professional Business Website Cost in 2026?'
 updated: '2026-11-13'
+published: '2026-11-13'
 draft: false
 ---
 

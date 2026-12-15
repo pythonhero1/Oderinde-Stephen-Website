@@ -7,6 +7,7 @@ readingTime: 3
 image: ecommerce-product-page-specification-checklist-editorial.webp
 imageAlt: 'Editorial illustration for What Information Should an Ecommerce Product Page Include?'
 updated: '2026-12-06'
+published: '2026-12-06'
 draft: false
 ---
 

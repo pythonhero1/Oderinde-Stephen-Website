@@ -7,6 +7,7 @@ readingTime: 2
 image: how-to-calculate-business-website-roi-editorial.webp
 imageAlt: 'Editorial illustration for How Can I Calculate the ROI of My Business Website?'
 updated: '2026-12-06'
+published: '2026-12-06'
 draft: false
 ---
 

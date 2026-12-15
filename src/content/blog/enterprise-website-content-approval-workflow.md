@@ -6,6 +6,7 @@ category: 'Agency and Freelance'
 readingTime: 3
 image: enterprise-website-content-approval-workflow-editorial.webp
 imageAlt: 'Editorial illustration for How to Set Up Website Content Ownership and Approvals Across Teams'
+published: '2026-12-06'
 draft: false
 ---
 

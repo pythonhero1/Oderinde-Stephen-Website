@@ -6,6 +6,7 @@ category: 'Agency and Freelance'
 readingTime: 1
 image: how-to-price-a-website-discovery-phase-editorial.webp
 imageAlt: 'Editorial illustration for How to Price a Website Discovery Phase'
+published: '2026-12-06'
 draft: false
 ---
 

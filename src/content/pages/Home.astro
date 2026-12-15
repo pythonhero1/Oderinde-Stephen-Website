@@ -20,7 +20,11 @@ import AuthorCard from '../../components/trust/AuthorCard.astro';
 import { homeFaqs } from '../../data/faqs';
 
 const { posts = [] } = Astro.props;
-const latest = posts.slice(0, 3);
+// Latest Insights: the three most recently published articles by original publication date,
+// ties broken by title, so updating an older article never moves it onto the homepage.
+const latest = [...posts]
+  .sort((a, b) => b.published.localeCompare(a.published) || a.title.localeCompare(b.title))
+  .slice(0, 3);
 ---
 
 <div class="rx">

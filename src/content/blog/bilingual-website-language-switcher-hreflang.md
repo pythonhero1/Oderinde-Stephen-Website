@@ -6,6 +6,7 @@ category: 'Business Systems'
 readingTime: 3
 image: bilingual-website-language-switcher-hreflang-editorial.webp
 imageAlt: 'Editorial illustration for How Should English and German Pages Connect on a Bilingual Website?'
+published: '2026-12-06'
 draft: false
 ---
 

@@ -7,6 +7,7 @@ readingTime: 4
 image: why-search-console-impressions-up-clicks-down-editorial.webp
 imageAlt: 'Editorial illustration of a Search Console chart where impressions rise while clicks fall'
 updated: '2026-12-13'
+published: '2026-12-06'
 draft: false
 ---
 

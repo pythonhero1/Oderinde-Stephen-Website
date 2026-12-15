@@ -7,6 +7,7 @@ readingTime: 2
 image: small-business-website-accessibility-check-editorial.webp
 imageAlt: 'Editorial illustration for How Can I Run a First Accessibility Check on My Business Website?'
 updated: '2026-12-06'
+published: '2026-12-06'
 draft: false
 ---
 

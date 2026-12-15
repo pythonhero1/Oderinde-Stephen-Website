@@ -6,6 +6,7 @@ category: 'Agency and Freelance'
 readingTime: 3
 image: collect-actionable-website-design-feedback-editorial.webp
 imageAlt: 'Editorial illustration for How to Collect Website Design Feedback a Developer Can Act On'
+published: '2026-12-06'
 draft: false
 ---
 

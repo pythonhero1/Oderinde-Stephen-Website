@@ -6,6 +6,7 @@ category: 'Agency and Freelance'
 readingTime: 1
 image: how-to-audit-a-prospects-website-before-writing-a-proposal-editorial.webp
 imageAlt: "Editorial illustration for How to Audit a Prospect's Website Before Writing a Proposal"
+published: '2026-12-06'
 draft: false
 ---
 

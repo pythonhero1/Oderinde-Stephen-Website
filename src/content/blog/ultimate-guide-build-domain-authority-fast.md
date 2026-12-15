@@ -7,6 +7,7 @@ readingTime: 9
 image: ultimate-guide-build-domain-authority-fast-photo-editorial.webp
 imageAlt: 'A small business owner marking up printed website pages and search research at a desk.'
 updated: '2026-12-12'
+published: '2026-12-12'
 draft: false
 ---
 

@@ -7,6 +7,7 @@ readingTime: 8
 image: free-wordpress-themes-and-plugins-photo-editorial.webp
 imageAlt: 'A developer reviewing plugin listings and theme previews on a desktop monitor.'
 updated: '2026-12-12'
+published: '2026-12-12'
 draft: false
 ---
 

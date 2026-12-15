@@ -7,6 +7,7 @@ readingTime: 8
 image: wordpress-google-drive-photo-editorial.webp
 imageAlt: 'A laptop showing the expiration settings for a shared folder link.'
 updated: '2026-12-12'
+published: '2026-12-12'
 draft: false
 ---
 

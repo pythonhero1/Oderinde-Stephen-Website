@@ -6,6 +6,7 @@ category: 'Agency and Freelance'
 readingTime: 1
 image: how-to-give-a-client-a-website-they-can-maintain-editorial.webp
 imageAlt: 'Editorial illustration for How to Give a Client a Website They Can Maintain'
+published: '2026-12-06'
 draft: false
 ---
 
