@@ -1,0 +1,11 @@
+﻿Scenario,Stage,Expected behaviour,Product or SKU,Destination,Shown amount,Arrival estimate,Return message,Policy link,Actual result,Owner,Retest
+Standard lamp,Product,Show dispatch and return cost,,,,,,,,,
+Eligible total 52 GBP,Cart,8 GBP short of threshold,,,,,,,,,
+Eligible total 62 GBP,Cart,Free standard delivery,,,,,,,,,
+After discount 57 GBP,Cart,3 GBP short and 4.95 GBP shipping,,,,,,,,,
+Remote postcode,Checkout,Recalculate before payment,,,,,,,,,
+Bulky item,Variant,Show surcharge before adding,,,,,,,,,
+Mixed basket,Checkout,Explain separate deliveries,,,,,,,,,
+Guest,Order email,Return path without sign in,,,,,,,,,
+Policy,Footer,Direct links available,,,,,,,,,
+Feed,Google listings,Match actual destination rules,,,,,,,,,

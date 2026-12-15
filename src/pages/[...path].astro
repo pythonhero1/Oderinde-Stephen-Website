@@ -42,6 +42,7 @@ export async function getStaticPaths() {
         summary: entry.data.summary,
         socialImage: entry.data.socialImage,
         socialImageAlt: entry.data.socialImageAlt,
+        related: entry.data.related,
         type: 'post',
         style: 'studio',
         bodyClass: articleTheme.bodyClass,
@@ -66,7 +67,18 @@ export async function getStaticPaths() {
 }
 const { page, posts, Component, stylesheet } = Astro.props;
 const Article = page.Content;
-const relatedPosts = Article ? posts.filter((post) => post.path !== page.path).slice(0, 3) : [];
+// Related cards: the article's own related list when it has one, otherwise the most recently
+// updated articles.
+const relatedPosts = !Article
+  ? []
+  : page.related?.length
+    ? page.related.map((slug: string, index: number) => {
+        const post = posts.find((item) => item.path === slug);
+        if (!post || slug === page.path || page.related.indexOf(slug) !== index)
+          throw new Error(`Related article must be another, unrepeated article: ${slug}`);
+        return post;
+      })
+    : posts.filter((post) => post.path !== page.path).slice(0, 3);
 // Interactive tools inside an article: the Markdown holds one empty marker,
 // <div data-insight-tool="name"></div>, where the tool's component is rendered. Articles
 // without a marker render exactly as before.

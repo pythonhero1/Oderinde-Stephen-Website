@@ -1,0 +1,11 @@
+﻿Area,Question,Evidence,Provider,Authorised role,Deputy,Date checked,Outcome,Next action
+Registrar,Who sponsors registration?,Public lookup,,,,,,
+Reseller,Where is it billed?,Renewal invoice,,,,,,
+Account,Is the exact domain listed?,Authorised dashboard,,,,,,
+Contact,Who is registered?,Private registration view,,,,,,
+Renewal,When is the charge due?,Billing schedule,,,,,,
+Recovery,Is recovery possible without domain mail?,Approved recovery method,,,,,,
+DNS,Who can approve a change?,Active zone and permissions,,,,,,
+Hosting,Which site is served?,Provider dashboard,,,,,,
+Email,Who manages mail records?,Administrator confirmation,,,,,,
+Cutover,How will site and mail be tested?,Named test owners,,,,,,
