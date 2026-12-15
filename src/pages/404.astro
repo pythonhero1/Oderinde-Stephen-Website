@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import pages from '../content/pages.json';
-import stylesheet from '../styles/pages/studio.css?url';
 
 const page = {
   path: '404',
@@ -11,7 +10,7 @@ const page = {
 };
 ---
 
-<SiteLayout page={page} stylesheet={stylesheet} bodyClass={pages[0].bodyClass}>
+<SiteLayout page={page} bodyClass={pages[0].bodyClass}>
   <article id="page-entry" class="platform-service-page">
     <section class="service-hero st-hero st-hero-center">
       <div class="service-container">

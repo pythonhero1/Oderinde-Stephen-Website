@@ -40,10 +40,12 @@ Header, footer, search and sitemap links live in `src/data/navigation.ts`. Servi
 ## Add a page
 
 1. Create a component in `src/content/pages/`, for example `MyPage.astro`.
-2. Add a record to `src/content/pages.json` with a unique `path`, `title`, `description`, `type: "page"`, `component: "MyPage"`, `style: "article"` and the same `bodyClass` as the Insights page.
+2. Add a record to `src/content/pages.json` with a unique `path`, `title`, `description`, `type: "page"`, `component: "MyPage"` and the same `bodyClass` as the Insights page.
 3. Add a navigation link if the page should appear in the menu.
 
-The page is generated automatically and included in the sitemap. For a new visual layout, add its stylesheet under `src/styles/pages/` and use its filename without `.css` as the record's `style` value.
+The page is generated automatically and included in the sitemap. For styles only this page needs, import a stylesheet from `src/styles/sections/` with `?url` and link it in the component, as the existing pages do.
+
+After each build, `scripts/optimise-css.mjs` joins the global stylesheets into one file per page group (`article`, `service`, `home` or `page`, chosen in `src/pages/[...path].astro`). Each file keeps only the shared rules its pages can use, in their original order. A class that only scripts add must appear as a whole word in the script, or start with `is-` or `has-`, to keep its styles.
 
 ## Write an article
 
