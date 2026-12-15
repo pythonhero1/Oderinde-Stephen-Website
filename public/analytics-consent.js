@@ -30,8 +30,31 @@ style.textContent = `
 .cc-switch{width:44px;height:24px;margin:0;accent-color:#3d5ce6;cursor:pointer}
 .cc-gpc{padding:10px 12px;border-radius:12px;background:#eef2ff;color:#253b93}
 [data-consent-open]{flex:none;min-height:0;padding:0;border:0;background:none;color:inherit;font-weight:inherit;text-decoration:underline}
-@media (max-width:640px){.cc{right:12px;left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto}}`;
+@media (max-width:640px){.cc{right:12px;left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto}}
+html.cc-on{scroll-padding-bottom:var(--cc-space)}
+html.cc-on .nx-footer::after{content:"";display:block;height:var(--cc-space)}
+@media (max-width:640px){html.cc-on .chat-launch{bottom:var(--cc-space)}}`;
 document.head.append(style);
+
+// While the banner shows, nothing essential sits underneath it: the footer gains space equal to
+// the banner's height so every part of the page can be scrolled clear of it, and on phones (where
+// the banner spans the width) the chat button moves up above it.
+const root = document.documentElement;
+function trackBanner() {
+  if (!banner || banner.hidden) {
+    root.classList.remove('cc-on');
+    root.style.removeProperty('--cc-space');
+    return;
+  }
+  const space = Math.ceil(innerHeight - banner.getBoundingClientRect().top + 12);
+  root.style.setProperty('--cc-space', `${Math.max(space, 0)}px`);
+  root.classList.add('cc-on');
+}
+if (banner) {
+  new MutationObserver(trackBanner).observe(banner, { attributes: true, attributeFilter: ['hidden'] });
+  if ('ResizeObserver' in window) new ResizeObserver(trackBanner).observe(banner);
+  addEventListener('resize', trackBanner);
+}
 
 function read() {
   let saved = null;
