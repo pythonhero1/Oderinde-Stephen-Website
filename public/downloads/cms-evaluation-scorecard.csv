@@ -1,0 +1,6 @@
+﻿Platform,Task,Role,Monthly count,Minutes per task,Monthly minutes,Outcome,Evidence,Follow up
+A,Hours,Editor,8,12,96,Assisted,20 locations updated,Measure wait
+A,Profile,Editor,2,4,8,Independent,Profile visible,Check mobile
+B,Hours,Editor,8,3,24,Independent,Shared record,Check all branches
+B,Profile,Editor,2,9,18,Independent,Profile visible,Review training
+B,Approval bypass,Contributor,,,,Pending,Must prevent publish,Verify tier
