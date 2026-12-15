@@ -1,0 +1,6 @@
+﻿Month,Area,Status,Evidence,Impact,Action,Owner,Due,Priority
+November,Form connector,Passed,One test record,Enquiries reach sales,Retest next release,Developer,Next release,Routine
+November,Notifications,Monitoring,09:08 to 09:20,Three delayed,Investigate queue,Developer,1 December,High
+November,Backups,Complete,30 copies,Separate storage,Confirm retention,Hosting lead,2 December,Routine
+November,Restore,Untested,No rehearsal,Recovery uncertain,Approve rehearsal,Owner,3 December,High
+November,Price change,Resolved,Fresh confirmation,Correct fee,Review next fee change,Sales,Next change,Routine

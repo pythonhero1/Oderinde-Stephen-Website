@@ -1,0 +1,3 @@
+﻿Period,Segment,Cart sessions,Checkout sessions,Completed sessions,Checkout exits,Checkout abandonment percent,Observation,Next test
+Before,Mobile UK,400,240,144,96,40,Delivery visible late,Show fee earlier
+After,Mobile UK,,250,160,90,36,Different traffic possible,Compare returning share

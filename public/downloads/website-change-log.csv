@@ -1,0 +1,3 @@
+﻿ID,Version,Requester,Requested,Approved scope,Change,Reason,Hours,Rate GBP,Extra GBP,Launch before,Launch after,Dependency,Decision,Approver,Evidence,Acceptance
+CR-07,2,Sales,2 June,Catalogue,Connect five products,Buy directly,6,50,300,10 June,12 June,Details by 5 June,Approved,Sponsor,Written CR-07 v2,Test order received
+CR-08,1,Sales,3 June,Catalogue,New checkout provider,More payment options,,,,10 June,,Provider review,Deferred,Sponsor,Review next phase,Payment test pending

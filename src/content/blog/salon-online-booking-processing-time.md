@@ -1,17 +1,38 @@
 ---
 title: How to Set Up Salon Booking Around Staff, Chairs and Processing Time
 slug: salon-online-booking-processing-time
-description: Model a colour appointment, processing time and chair use. Test the calendar before offering overlapping slots or promising a treatment time online.
+description: 'Plan a salon booking calendar around stylist availability, processing time, chairs and basins. Test overlapping appointments with a sample colour schedule.'
 category: 'Industry Websites'
-readingTime: 3
+readingTime: 5
 image: salon-online-booking-processing-time-editorial.webp
-imageAlt: 'Editorial illustration for How to Set Up Salon Booking Around Staff, Chairs and Processing Time'
+imageAlt: 'A salon booking board with coloured appointment blocks, stylist figures and model chairs, beside an hourglass, a colour bowl, a brush and hair swatches'
 draft: false
+seoTitle: 'Salon Online Booking for Processing Time and Chairs'
+summary: 'A stylist has 35 minutes free. Compare two requests that look almost identical until you allow time to reset the chair.'
+published: '2026-12-06'
+updated: '2026-12-15'
+socialImage: /images/salon-resource-schedule-social.jpg
+socialImageAlt: 'A salon booking board with coloured appointment blocks, stylist figures and model chairs, next to an hourglass and a colour bowl'
+related:
+  - how-to-structure-appointment-pages-for-a-healthcare-practice
+  - test-a-cms-before-you-buy
+  - local-business-location-pages
 ---
 
 A salon can have an apparently empty 30-minute slot that nobody can actually fulfil. A colour treatment may leave the stylist free while the colour develops, yet the client still needs a chair and a timed finishing step. A calendar that represents only the total appointment length misses the operating detail.
 
 To design online salon booking, model active staff time, eligible processing gaps, room or equipment requirements, and clean-up separately. Then offer only the appointment combinations the team can deliver. Treat the confirmation as a promise to the customer.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Salon resource schedule</p>
+  <p class="tm-download__meta">CSV · 7 columns · 6 example rows for an illustrative colour appointment</p>
+  <p class="tm-download__note">The times and resources are examples. Replace them with your salon’s own treatment times, stations and reset allowances before changing the booking settings.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/salon-resource-schedule.csv" download="salon-resource-schedule.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the salon resource schedule</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Break the service into a real timeline
 
@@ -24,18 +45,39 @@ Take an illustrative 90-minute colour treatment. Application takes 25 minutes, d
 | 11:00–11:30       | Finish      | Occupied              | Wash station and styling chair         |
 | After the service | Leaves      | Reset if needed       | Clean-up allowance                     |
 
-Square documents processing time as a distinct appointment feature. Other systems expose different rules and plan options. Verify how the provider treats those gaps and staff availability in your setup before offering overlapping bookings. [Square processing-time documentation](https://squareup.com/help/us/en/article/6756-add-gap-times-to-your-square-appointments-services)
+Square documents processing time as a distinct appointment feature on its Appointments Plus and Premium plans. Other systems expose different rules and plan options. Verify how the provider treats those gaps and staff availability in your setup before offering overlapping bookings. [Square processing-time documentation](https://squareup.com/help/us/en/article/6756-add-gap-times-to-your-square-appointments-services)
 
 <figure class="insight-example">
   <img src="/images/insight-examples/salon-online-booking-processing-time.avif" alt="A booking calendar example distinguishes processing time from the time the stylist and chair are occupied." width="720" height="500" loading="lazy" decoding="async" />
   <figcaption>A booking calendar example distinguishes processing time from the time the stylist and chair are occupied.</figcaption>
 </figure>
 
+### Can a trim fit at 10:25?
+
+The processing window lasts 35 minutes. Suppose the salon permits another appointment during this particular service and the stylist can still meet every check required for the first client.
+
+| Request                        | Time needed                | Earliest finish including reset | Decision                            |
+| ------------------------------ | -------------------------- | ------------------------------- | ----------------------------------- |
+| Trim in chair two at 10:25     | 20 minutes plus 5 to reset | 10:50                           | Leaves 10 minutes before the finish |
+| Same trim at 10:40             | 20 minutes plus 5 to reset | 11:05                           | Conflicts with the 11:00 return     |
+| First trim with only one chair | 20 minutes plus 5 to reset | No chair available              | Keep the slot closed                |
+
+Now add an 11:00 basin booking for another stylist. Even the first timetable fails if both clients need the only basin then. Check the whole appointment before offering the earliest start. These figures illustrate calendar rules. The salon sets treatment times and supervision requirements.
+
 ## Write the service choices for a new client
 
 A person may know they want “roots refreshed” and have no idea which stylist category or technical code to select. Use plain names, show the expected total visit length and add a short explanation of who should book. If a first appointment needs a consultation before a service can be confirmed, build that route into the choices. Avoid treating an unreviewed enquiry as a booked treatment.
 
-Put cancellation, rescheduling and any deposit information where the customer makes the decision. Check the exact wording against the salon's own policy and booking settings. If a customer reschedules online, staff should know how the original time is released and whether the payment arrangement carries across.
+Put cancellation, rescheduling and any deposit information where the customer makes the decision. Check the exact wording against the salon’s own policy and booking settings. If a customer reschedules online, staff should know how the original time is released and whether the payment arrangement carries across.
+
+### Configure the calendar in this order
+
+1. Enter each stylist’s shifts, breaks and services. Check that a staff member who only cuts hair cannot receive a colour booking.
+2. List chairs, basins and rooms separately. Reserve each one for the part of the visit that needs it. Where the booking software cannot represent this, reserve the whole slot or require manual confirmation.
+3. Add setup and cleaning time based on what staff actually do. Check how much time the client sees and how long the station stays occupied.
+4. Enter a phone booking, then open the public calendar. Try a walk-in, a reschedule and a cancellation. Confirm that the right staff and resources become available together.
+
+Keep corrections and unusually long services on request until the team can estimate the time. Review the last few overruns with reception before changing every appointment length.
 
 ## Test the schedule from both sides
 
@@ -49,7 +91,7 @@ Yes. Start with the services whose duration and staffing are predictable, and us
 
 ## Is processing time the same as clean-up time?
 
-No. Processing can be part of the customer's service while the stylist may be available. Clean-up prepares the resource for the next booking. Model each according to who and what are actually occupied.
+No. Processing can be part of the customer’s service while the stylist may be available. Clean-up prepares the resource for the next booking. Model each according to who and what are actually occupied.
 
 Use [a task-based software trial](/test-a-cms-before-you-buy/) with your receptionist before choosing the booking setup.
 
