@@ -1,0 +1,8 @@
+﻿Scenario,Practice rule to verify,Patient sees,Staff check,Result,Owner
+New registration,Review first,Request received,Pending queue,,Reception
+In person,Room and clinician available,Correct branch and time,One reservation,,Scheduler
+Video,Supported appointment type,Joining instructions,Right format,,Scheduler
+Paperwork,Administrative route,Acknowledgement,No slot used,,Admin
+Slot taken,Recheck availability,Choose another time,No duplicate,,QA
+Reschedule,Change window,Updated time,Old reminder withdrawn,,Reception
+Provider unavailable,Fallback,Contact and hours,No false confirmation,,QA

@@ -1,0 +1,10 @@
+﻿Field,Example,Required when,Estimator check,Owner,Status
+Contact,Buyer team,All enquiries,Can reply,Sales,Ready
+Reference,DS-14,Pricing,Matches both files,Estimator,Ready
+Drawing,C,Specified,Brushed finish,Estimator,Hold
+Model,B,Attached,Revision mismatch,Buyer,Clarify
+Quantity tiers,50 and 200,Pricing,Separate prices,Estimator,Ready
+Forecast,1000 per year,Optional,Exclude from initial order,Sales,Ready
+Quote by,6 May,Deadline stated,Confirm after clarification,Sales,Hold
+Delivery,18 June to Leeds,Delivered price,Check freight,Logistics,Review
+Confidentiality,Agreement requested,When needed,Private route first,Sales,Hold

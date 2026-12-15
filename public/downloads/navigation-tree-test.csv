@@ -1,0 +1,6 @@
+﻿Round,Participant,Task,First choice,Final destination,Backtracked,Direct success,Eventual success,Notes
+A,P1,Bath,Services,Coverage,No,Yes,Yes,
+A,P2,Bath,Services,Coverage,No,Yes,Yes,
+A,P3,Bath,Contact,Coverage,Yes,No,Yes,
+A,P4,Bath,Contact,Coverage,Yes,No,Yes,
+A,P5,Bath,Contact,General enquiries,No,No,No,No coverage information
