@@ -252,6 +252,38 @@ document.addEventListener('submit', (event) => {
   proposalClick(form, button?.textContent || button?.value);
 });
 
+// file_download: a click on one of this site's downloadable files (the guides' CSV templates). It
+// follows GA4's recommended parameters, is sent only while the visitor has accepted analytics,
+// and counts once per link per second, so a double click is one download. Keep GA4's own
+// Enhanced Measurement file-download setting off so the same click is not counted twice.
+const lastDownload = new WeakMap();
+function onDownloadLink(event) {
+  if (event.type === 'auxclick' && event.button !== 1) return;
+  const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+  if (!link || !consented()) return;
+  let url;
+  try {
+    url = new URL(link.getAttribute('href'), location.href);
+  } catch {
+    return;
+  }
+  const extension = url.pathname.match(/\.(csv|xlsx?|pdf|docx?|zip)$/i)?.[1].toLowerCase();
+  if (url.origin !== location.origin || !extension) return;
+  const now = Date.now();
+  if (now - (lastDownload.get(link) || 0) < 1000) return;
+  lastDownload.set(link, now);
+  gtag('event', 'file_download', {
+    file_extension: extension,
+    file_name: url.pathname.split('/').pop(),
+    link_text: clean(link.getAttribute('aria-label') || link.textContent) || '(no text)',
+    link_url: url.origin + url.pathname,
+    page_path: location.pathname,
+    transport_type: 'beacon',
+  });
+}
+document.addEventListener('click', onDownloadLink, true);
+document.addEventListener('auxclick', onDownloadLink, true);
+
 let leadSent = false;
 document.addEventListener('proposal:submitted', () => {
   if (leadSent || !consented()) return;
