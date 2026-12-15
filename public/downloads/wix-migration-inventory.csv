@@ -1,0 +1,13 @@
+﻿Asset or task,Method to test,Evidence required,Wix count,Destination count,Unresolved count,Old URL,New URL,SEO reviewed,Owner,Last sync,Result,Fallback
+Page templates,Sample import or rebuild,Editable on mobile and desktop,,,,,,,,,,
+Blog,Inventory before RSS,Oldest and newest posts match,,,,,,,,,,
+Media,Local upload,Original rights and working URLs,,,,,,,,,,
+Forms,Rebuild,Correct inbox receives once,,,,,,,,,,
+Physical products,Map CSV,Variants prices images and stock,,,,,,,,,,
+Digital goods,Plan separately,Entitled user gets file,,,,,,,,,,
+Bookings,Reconcile calendar,No double booking,,,,,,,,,,
+Members,Activation plan,Correct role and private content,,,,,,,,,,
+Subscriptions,Provider review,No duplicate billing,,,,,,,,,,
+Domain,Separate decision,Website and mail pass,,,,,,,,,,
+Redirects,Match changed URLs,Final relevant destination,,,,,,,,,,
+Last changes,Final sync,Count differences signed off,,,,,,,,,,

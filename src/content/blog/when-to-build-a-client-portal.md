@@ -1,53 +1,91 @@
 ---
 title: When Should a Business Replace Email Approvals with a Client Portal?
 slug: when-to-build-a-client-portal
-description: Pilot one approval workflow, define client roles and test file visibility. Decide when shared documents are enough and a client portal earns its cost.
+description: Compare email and client portals for file approvals. Test version control, reviewer access and sign off times with a one client pilot before buying software.
 category: 'Business Systems'
-readingTime: 3
+readingTime: 5
 image: when-to-build-a-client-portal-editorial.webp
-imageAlt: 'Editorial illustration for When Should a Business Replace Email Approvals with a Client Portal?'
+imageAlt: 'A stack of emails with sticky notes beside three wooden reviewer figures under view, edit and approve icons, and a row of design versions on paper with one marked approved'
 draft: false
+seoTitle: 'Client Portal vs Email for Approvals: When to Switch'
+summary: Compare staff effort, version mistakes and client access problems before committing to a portal.
+published: '2026-12-06'
+updated: '2026-12-15'
+socialImage: /images/approval-pilot-social.jpg
+socialImageAlt: 'A pile of emails beside wooden figures under view, edit and approve icons and a sequence of design versions with one approved'
+related:
+  - collect-actionable-website-design-feedback
+  - white-label-website-development-handoff
+  - enterprise-website-content-approval-workflow
 ---
 
-A client writes “Which file am I supposed to approve?” The designer replies with a link. The account manager later replies from an older email with another link. The problem is easy to recognise, but a new portal will help only if it changes where the authoritative decision lives.
+Switch from email approvals to a client portal when your team repeatedly has to reconstruct who approved which version, chase missing decisions or correct work started from an old file. Pilot one recurring approval before committing to a new platform.
 
-Introduce a client portal when people repeatedly need to find a current deliverable, see a decision, upload material or check a status. Keep email useful for notifications and discussion. Choose one system as the record of the outcome so the client always knows where to act.
+A client asks which homepage to review. A designer sends version three. An account manager replies from an older email with version two attached. Both links work. The expensive part comes tomorrow when somebody has to decide which comments still apply.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Approval pilot log</p>
+  <p class="tm-download__meta">CSV · 13 columns · 2 example approvals and 2 rows for your own baseline and trial</p>
+  <p class="tm-download__note">The two filled rows are fictional. Replace them with a comparable group of your own email approvals, then log the same work during a small portal trial.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/approval-pilot.csv" download="approval-pilot.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the approval pilot log</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Start with a single recurring exchange
 
-For a website agency, “approve the homepage design” is a useful first task. The client needs the current version, what is being approved, the deadline and the effect of approval. A portal containing 40 files and three statuses still fails if the client cannot tell which file requires a response.
+Choose a task that happens often enough to compare, such as approving a product page before publication. Write down the file name, current version, authorised approver, deadline and where the final decision belongs. If nobody knows who can approve, settle that first.
 
-| Portal item         | Client can do                        | Agency can do                              |
-| ------------------- | ------------------------------------ | ------------------------------------------ |
-| Current deliverable | View the correct version             | Publish and label a replacement            |
-| Decision            | Approve or request a specific change | Record the outcome and its scope           |
-| Required input      | Provide a logo or copy               | Identify what is still missing             |
-| Progress            | Read the next milestone              | Update it without exposing internal drafts |
+| If this keeps happening                  | Try this in email first               | What a portal should add                     |
+| ---------------------------------------- | ------------------------------------- | -------------------------------------------- |
+| People review old attachments            | Send one link to the current file     | Mark older versions as superseded            |
+| Replies contain conflicting instructions | Name one final approver               | Separate comments from a recorded decision   |
+| Staff forward status requests all day    | Send a regular status summary         | Show the next action and who owns it         |
+| Reviewers see unrelated files            | Restrict the folder to the project    | Give each role a tested view of its own work |
+| Nobody can reconstruct approval          | Record the date and approved revision | Export the decision history for that version |
+
+An email invitation can still be helpful. “The revised pricing page is ready. Please review version three by Thursday” tells the client what to do. The link should open the actual decision with a visible deadline and a confirmation after they act. A portal containing 40 files and three statuses still fails if the client cannot tell which one needs a response.
 
 ## Design access around real roles
 
-A client owner may approve a budget. A reviewer may comment on copy. An external photographer may only need to deliver images for one project. Give each role the view and actions it needs. Test using those roles instead of assuming that an administrator preview represents the client's experience.
+A client owner can authorise a budget. A reviewer can comment on the page. A finance contact might only need the invoice. An external photographer may only need to deliver images for one project. The delivery team needs a private working area for estimates and internal notes.
 
-Basecamp's client visibility controls illustrate an important distinction: a team can work on some items privately and deliberately expose others to the client. Decide how your system handles an item that changes visibility after comments, files or notifications already exist. Use dummy projects and test accounts when checking those rules. [Basecamp client visibility guidance](https://5.basecamp-help.com/article/1082-what-clients-can-see-and-do)
+Use separate test profiles for two fictional clients before sharing real files. Confirm a reviewer can see the correct draft, cannot approve on behalf of the owner and cannot access the other project. Check email notifications and file previews as well as the main dashboard. Confirm what happens to an old link when access is withdrawn. An administrator preview does not show you the client’s experience.
+
+[Basecamp’s client visibility guide](https://5.basecamp-help.com/article/1082-what-clients-can-see-and-do) offers a useful test case. Items start private, and when one is made visible to a client, its existing comments become visible too. Check what your own system reveals about earlier comments and attachments before sharing an internal item.
+
+For sensitive files, agree storage, retention, recovery and access requirements with the people responsible for the data. A portal still depends on its configuration and daily use.
 
 ## Work through an ordinary disagreement
 
-Suppose the client approves homepage version two, then a manager emails a change to the approved headline. The project lead records the request against the approved version and identifies whether it is a correction or new scope. The next revision points back to that decision. This makes the history useful without requiring the client to reconstruct an email chain.
+The client approved homepage version two on Monday. A manager emails a different hero image on Tuesday. Keep Monday’s decision against version two. Log the image as a change request, decide whether it is a correction or new scope, identify the effect on timing and create version three if the change is accepted.
 
-Set a rule for notifications. “There is one decision waiting on the homepage” is actionable. An email for every internal task risks teaching clients to ignore the system. Provide a simple support route for clients who cannot sign in, and a way to export or hand over final deliverables when the engagement ends.
+The new decision might read “Homepage v3, approved for publication by the marketing lead on Wednesday. Pricing page still under review.” This prevents a single approval being applied to an entire website. For design work, [collect feedback against a specific version](/collect-actionable-website-design-feedback/).
+
+Set a rule for notifications too. “There is one decision waiting on the homepage” is actionable. An email for every internal task teaches clients to ignore the system.
+
+### How much time could a portal save?
+
+Consider a fictional agency handling 24 approvals a month. If chasing each decision takes 12 minutes in email and five minutes in a portal, the gross saving is 168 minutes, or 2 hours 48 minutes. Subtract 45 minutes for access support and account maintenance. The net saving is 123 minutes.
+
+At an illustrative £40 per hour, the recovered capacity is worth £82 a month. A £60 subscription leaves £22 before setup and training. A £600 setup would take about 27.3 months to recover on those assumptions. If the staff time cannot be used elsewhere, the cash saving may be smaller still.
 
 ## When is a portal too much?
 
-For a single short project with one deliverable, a shared folder, one approvals document and a named contact may be sufficient. Measure the pain first: repeated requests for links, missed approvals, time spent locating final files. Pilot the most common task with one willing client. If they still email because approving asks for too much effort, improve that task before adding invoicing, chat or more dashboard widgets.
+For one occasional project, one approver and a shared document, email may work well. Keep it if decisions are easy to find and the client does not need another login. A disagreement about scope needs a clearer brief, not new software.
+
+Try an existing tool when standard file sharing, comments and approvals cover the work. Consider a custom build when the same decision needs to update several systems, permissions vary by contract or a required history cannot be exported. Test these gaps with a working example before commissioning development. If clients still email during the pilot, improve the approval step before adding invoicing, chat or more dashboard widgets.
 
 ## Does every client need the same portal access?
 
-No. Match access to tasks. A reviewer may need project files and comments, while an account owner may also approve commercial changes. Verify both views using separate test identities.
-
-For design approvals, [collect feedback on a specific version](/collect-actionable-website-design-feedback/) before marking a deliverable accepted.
+No. Start with the smallest set of actions each person needs. Provide a named alternative approver for absences and a simple support route for anyone who cannot sign in. If someone replies “approved” by email after signing in, ask them to show where they expected to confirm. The button or success message may be unclear.
 
 ## Pilot one client portal workflow
 
-Send the approval or file exchange your team repeats most often, including who can make the final decision. For the implementation scope, see [client portal development](/client-portals/).
+Record a comparable group of email approvals, then trial the same work with one willing client. Track elapsed time separately from staff effort, reminders, wrong version incidents and login help. Include the cost of onboarding. At the end, ask the client to find the last approved file without help.
 
-[Request an implementation proposal](/proposal/)
+Expand only if the team can reconstruct decisions, access tests pass and the benefit justifies the added effort. Plan how final deliverables will be exported or handed over when an engagement ends. If delivery passes to a partner, make the approval record part of the [agency handoff](/white-label-website-development-handoff/).
+
+[Discuss a client portal pilot](/client-portals/) or [request a proposal](/proposal/).

@@ -25,6 +25,12 @@ const blog = defineCollection({
       .regex(/^\/[^\s]+\.(?:jpe?g|png|webp)$/)
       .optional(),
     socialImageAlt: z.string().min(1).optional(),
+    // Optional: up to three article slugs for the related cards. Without it the cards show
+    // the most recently updated articles.
+    related: z
+      .array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/))
+      .max(3)
+      .optional(),
   }),
 });
 

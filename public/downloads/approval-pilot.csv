@@ -1,0 +1,5 @@
+﻿Channel,Example reference,Version,Approver role,Requested time,Decision time,Staff minutes,Reminders,Wrong version incidents,Login help minutes,Decision,Evidence location,Notes
+Email,Example A,2,Marketing lead,,,12,1,1,0,Changes requested,,
+Portal,Example B,3,Marketing lead,,,5,0,0,2,Approved,,
+Email,Replace with baseline,,,,,,,,,,,
+Portal,Replace with trial,,,,,,,,,,,

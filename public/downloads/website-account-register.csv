@@ -1,0 +1,13 @@
+﻿Service,Proof to request,Responsible role,Deputy,Supplier permission,Renewal date,Recovery route checked,Evidence location,Last review,Open action
+Domain registrar,See expiry and renewal contact,Operations,,,,,,,
+DNS,Confirm active zone and change approver,IT,,,,,,,
+Hosting,Restore an isolated copy,Technical lead,,,,,,,
+CMS,Review named administrators,Editor,,,,,,,
+Email,Verify admin recovery,IT,,,,,,,
+GA4,Verify property and parent roles,Marketing,,,,,,,
+Search Console,Confirm business verification,Marketing,,,,,,,
+Business Profile,Confirm primary ownership,Operations,,,,,,,
+Ad accounts,Review billing and agency roles,Finance,,,,,,,
+Payment gateway,Confirm payout destination privately,Finance,,,,,,,
+Booking tool,Trace a synthetic appointment,Operations,,,,,,,
+Code and licences,Check repository and renewal rights,Technical lead,,,,,,,

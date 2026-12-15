@@ -1,0 +1,10 @@
+﻿Minutes,Exercise,Lead role,Acceptance evidence,Named lead,Deputy,Build,Test reference,Observed result,Hold or go,Recovery step,Retest owner,Closed at
+0 to 5,Isolate staging,Platform,Test endpoints and restore verified,,,,,,,,,
+5 to 15,Normal regional enquiry,QA,One record in correct test queue,,,,,,,,,
+5 to 15,Mobile form validation,QA,Actionable error and retained fields,,,,,,,,,
+5 to 15,SEO and redirects,Platform,Correct production URL targets,,,,,,,,,
+15 to 25,Wrong region scenario,Regional sales,Mismatch captured with reference,,,,,,,,,
+15 to 25,Deputy takes over,Release lead,Decision communicated,,,,,,,,,
+25 to 35,Restore routing in preview,Platform,Both regions pass,,,,,,,,,
+35 to 45,Reconcile records,Sales,No missing or duplicate requests,,,,,,,,,
+35 to 45,Decision and communications,Release lead,Outcome and follow up recorded,,,,,,,,,
