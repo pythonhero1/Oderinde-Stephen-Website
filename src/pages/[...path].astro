@@ -16,11 +16,6 @@ export async function getStaticPaths() {
     eager: true,
     import: 'default',
   });
-  const styles = import.meta.glob('../styles/pages/*.css', {
-    eager: true,
-    query: '?url',
-    import: 'default',
-  });
   const articleTheme = pageManifest.find((page) => page.type === 'collection');
   const published = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     (a, b) => (b.data.updated?.getTime() || 0) - (a.data.updated?.getTime() || 0),
@@ -44,7 +39,6 @@ export async function getStaticPaths() {
         socialImageAlt: entry.data.socialImageAlt,
         related: entry.data.related,
         type: 'post',
-        style: 'studio',
         bodyClass: articleTheme.bodyClass,
         Content: rendered.Content,
         headings: rendered.headings,
@@ -61,11 +55,17 @@ export async function getStaticPaths() {
       page,
       posts,
       Component: components[`../content/pages/${page.component}.astro`],
-      stylesheet: styles[`../styles/pages/${page.style}.css`],
     },
   }));
 }
-const { page, posts, Component, stylesheet } = Astro.props;
+const { page, posts, Component } = Astro.props;
+const cssGroup = page.Content
+  ? 'article'
+  : page.component === 'Home'
+    ? 'home'
+    : ['HubService', 'PlatformServicePage', 'LocationPage'].includes(page.component)
+      ? 'service'
+      : 'page';
 const Article = page.Content;
 // Related cards: the article's own related list when it has one, otherwise the most recently
 // updated articles.
@@ -90,7 +90,7 @@ const [beforeTool, afterTool] = Tool ? page.html.split(toolMarker![0]) : [];
 const sectionCount = page.headings?.filter((heading) => heading.depth === 2).length ?? 0;
 ---
 
-<SiteLayout page={page} stylesheet={stylesheet} bodyClass={page.bodyClass}>
+<SiteLayout page={page} bodyClass={page.bodyClass} cssGroup={cssGroup}>
   {Article && <link rel="stylesheet" href={articleCss} />}
   {Article ? (
     <article class="rx insight-article tm-article">
