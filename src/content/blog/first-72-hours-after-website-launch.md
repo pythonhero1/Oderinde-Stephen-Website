@@ -36,12 +36,17 @@ A redesigned site looks fine on the homepage. Meanwhile, an old price guide send
 
 Pick a handful of representative old landing pages, one route from a live campaign, an order or enquiry flow, and the pages staff update regularly. Keep the original URL, expected result and business owner in the same record. For a move with changed URLs, compare the list with Google's site-move guidance and the final redirect map.
 
-| When               | Test                                                      | Record                                                |
-| ------------------ | --------------------------------------------------------- | ----------------------------------------------------- |
-| Immediately        | Open high-priority old URLs and follow their destinations | Response, final page and whether the task still works |
-| Same day           | Submit a designated test enquiry or complete a test order | Confirmation and matching staff-side record           |
-| Day one            | Check indexing directives and production canonical paths  | Representative URL results and sitemap status         |
-| Days two and three | Review support reports and retest fixes                   | Issue, owner, decision and evidence                   |
+<table tabindex="0" aria-label="Launch checks: when to test and what to record">
+<thead>
+<tr><th>When</th><th>Test</th><th>Record</th></tr>
+</thead>
+<tbody>
+<tr><td>Immediately</td><td>Open high-priority old URLs and follow their destinations</td><td>Response, final page and whether the task still works</td></tr>
+<tr><td>Same day</td><td>Submit a designated test enquiry or complete a test order</td><td>Confirmation and matching staff-side record</td></tr>
+<tr><td>Day one</td><td>Check indexing directives and production canonical paths</td><td>Representative URL results and sitemap status</td></tr>
+<tr><td>Days two and three</td><td>Review support reports and retest fixes</td><td>Issue, owner, decision and evidence</td></tr>
+</tbody>
+</table>
 
 <div class="ia-tool ia-check" role="group" aria-labelledby="ia-check-title">
 <p class="ia-tool__title" id="ia-check-title">Launch checklist: tick each test and name its owner</p>
@@ -64,7 +69,7 @@ Pick a handful of representative old landing pages, one route from a live campai
 </fieldset>
 </div>
 <details class="ia-print"><summary>Printable text version</summary>
-<pre>LAUNCH CHECKLIST: FIRST 72 HOURS
+<pre tabindex="0" role="region" aria-label="Printable launch checklist">LAUNCH CHECKLIST: FIRST 72 HOURS
 ----------------------------------------------------------
 1. LAUNCH DAY                         Owner: ______________
 [ ] Open high-priority old URLs and follow their destinations
