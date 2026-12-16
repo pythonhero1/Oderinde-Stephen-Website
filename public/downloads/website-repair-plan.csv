@@ -1,0 +1,5 @@
+Symptom,Where,First change,Check,Fallback
+Coverage unclear,Service page,Add coverage rule,Boundary postcode explained,Restore copy
+Postcode lost,Quote form,Keep entry on error,Correct other field,Restore form version
+Repeated edits,40 pages,Shared coverage block,Check exceptions,Restore local blocks
+Missing access,CMS,Recover editing role,Publish preview,Escalate to owner

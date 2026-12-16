@@ -1,0 +1,5 @@
+Page,English,German,Switch,Owner
+Services,/en/services/,/de/leistungen/,Both directions,Editor
+Studio,/en/projects/studio/,/de/projekte/studio/,Both directions,Portfolio lead
+Workshop,/en/workshop/,Missing,Explain gap,Events lead
+Contact,/en/contact/,/de/kontakt/,Test errors too,Support

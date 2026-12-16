@@ -1,17 +1,25 @@
 ---
 title: 'How Much Does a Professional Business Website Cost in 2026?'
 slug: 'how-much-does-a-professional-business-website-cost-in-2026'
-description: 'Learn what shapes professional website pricing in 2026, which costs are often overlooked and how to compare proposals by scope and business value.'
+description: 'Compare business website quotes with worked examples in pounds and naira. Separate build fees, content, support and renewals to calculate a two year budget.'
 category: 'Website Planning'
-readingTime: 10
+readingTime: 7
 image: how-much-does-a-professional-business-website-cost-in-2026-editorial.webp
-imageAlt: 'Editorial illustration for How Much Does a Professional Business Website Cost in 2026?'
-updated: '2026-11-13'
+imageAlt: 'A miniature house with a website panel beside stacked coins, a balance scale, an hourglass, a calculator and a row of labelled binders'
+socialImage: /images/website-cost-two-years-social.jpg
+socialImageAlt: 'A miniature house with a website panel beside stacked coins, a balance scale, an hourglass, a calculator and a row of labelled binders'
 published: '2026-11-13'
 draft: false
+seoTitle: 'Business Website Cost in 2026 | Two Worked Budgets'
+summary: 'See how scope changes a quote and why a lower build fee can cost more over two years.'
+updated: '2026-12-16'
+related:
+  - how-to-write-a-website-brief
+  - how-to-build-a-website-procurement-scorecard
+  - how-to-set-a-website-budget-for-year-two
 ---
 
-The cost of a professional business website can range from a few hundred pounds to tens of thousands.
+The cost of a professional business website can range from a few hundred pounds to tens of thousands. In the five page example below, a £1,800 build costs £3,160 in its first year once copy, hosting, licences and support are included. A separate Nigerian example totals ₦1,120,000 in year one. Both are planning examples.
 
 That range is so wide because “a website” is not one standard product.
 
@@ -20,6 +28,17 @@ A five-page brochure site, an international e-commerce store and a client portal
 The useful question is not simply “How much does a website cost?”
 
 It is “What does this business need the website to accomplish, and what work is required to deliver that reliably?”
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Two year website cost comparison</p>
+  <p class="tm-download__meta">CSV · 9 columns · 3 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/website-cost-two-years.csv" download="website-cost-two-years.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the two year website cost comparison</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## The Main Factors That Shape Website Cost
 
@@ -73,6 +92,20 @@ Redesigning an existing website can involve content migration, URL mapping, redi
 
 Skipping this work may reduce the quotation while creating a much larger cost if search visibility or important content is lost.
 
+### What does the £1,800 build include?
+
+Assume a five page service site with two layouts, one enquiry form, mobile layouts, one review round and an editor handover. The business supplies photographs. The writer interviews the owner and prepares the copy separately. A booking calendar, payments and an archive migration are outside this example.
+
+| Cost for quote A             | First year | Second year |
+| ---------------------------- | ---------: | ----------: |
+| Design and build             |     £1,800 |          £0 |
+| Copywriting                  |       £400 |          £0 |
+| Hosting, domain and licences |       £240 |        £240 |
+| Support at £60 a month       |       £720 |        £720 |
+| Total                        |     £3,160 |        £960 |
+
+The two years together cost £4,120. A second supplier quotes £1,500 for the build and £85 a month for comparable support. Keep the other charges identical. The £300 saving disappears after twelve payments of the extra £25. By the end of year two, quote B costs £4,420. Check what each support plan actually covers before using that comparison.
+
 ## Typical Website Cost Categories
 
 The following categories are more useful than pretending every project has one correct price.
@@ -101,6 +134,12 @@ Portals, dashboards, marketplaces and workflow systems are software projects rat
 
 They require product planning, user roles, data architecture, security, testing and ongoing development. Pricing should reflect phases and risk, not page count.
 
+### A separate website budget in Nigerian naira
+
+Suppose a Nigerian business receives a ₦600,000 build quote. It allows ₦100,000 for copy, ₦120,000 a year for hosting, domain and tools, and ₦25,000 a month for support. Twelve support payments add ₦300,000. That brings year one to ₦1,120,000 and year two to ₦420,000 if renewals stay flat.
+
+The two year total is ₦1,540,000. These are fictional quotes in their own markets. No exchange rate connects the two examples. Both exclude taxes, advertising and transaction charges. For subscriptions billed in another currency, record the invoice currency and renewal month so you can revise the estimate when the supplier bills you.
+
 ## Costs That Are Often Overlooked
 
 Budget for more than the build itself:
@@ -115,6 +154,12 @@ Budget for more than the build itself:
 - Future content and optimisation
 
 These costs may come from different providers, but they still belong to the website's operating budget.
+
+### Ask for the price of one extra page
+
+“Please price one additional service page using an existing layout, then show the extra cost if it needs a new calculator. Who supplies the words, tests the calculation and maintains it after launch?”
+
+That question exposes what a supplier means by a page. Add the answer to your [website brief](/how-to-write-a-website-brief/). Compare the scope with the [pricing page](/pricing/) or [request a proposal](/proposal/) with your page list and the features you want priced separately.
 
 ## How to Compare Website Proposals
 
