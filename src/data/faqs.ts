@@ -39,6 +39,14 @@ export const homeFaqs: Faq[] = [
     'Can I update the website myself?',
     'Yes. Sites are built on editable platforms and you get a handover guide showing how to change text, images and pages without a developer.',
   ],
+  [
+    'What do affordable website design services include?',
+    `My business websites start from ${price('business-website-development')} for up to five responsive pages, a contact form and SEO foundations. Every proposal lists the pages, features and launch checks it covers, with a fixed price agreed in writing before work starts.`,
+  ],
+  [
+    'Why hire a freelance web designer instead of an agency?',
+    'You work with the person who designs and builds your site, from the first call to launch, with no account managers or hand-offs. That keeps communication direct and avoids paying for layers of project management. Agencies can also hire me on a white-label basis.',
+  ],
 ];
 
 export const faqGroups: [title: string, faqs: Faq[]][] = [

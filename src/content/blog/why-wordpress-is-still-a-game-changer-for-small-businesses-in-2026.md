@@ -148,7 +148,7 @@ At the same time, the business is not limited to staying with its initial setup 
 
 ### Think About Total Value, Not Just Launch Price
 
-The cheapest website is not automatically the most affordable website.
+The cheapest website is not automatically the most affordable website. When comparing [affordable small business website design](/) quotes, look past the launch price.
 
 Suppose one solution costs less initially but becomes difficult to expand.
 

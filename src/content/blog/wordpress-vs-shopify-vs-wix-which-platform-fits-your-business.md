@@ -176,7 +176,7 @@ There is no benefit in overbuilding for possibilities that may never happen. But
 
 WordPress offers control and flexibility. Shopify provides a mature managed commerce environment. Wix offers an accessible all-in-one website system.
 
-None is automatically right for every project.
+None is automatically right for every project. As a [freelance web designer and developer](/), I build on all three, so I can recommend the platform that fits your operating model rather than a favourite tool.
 
 Choose by comparing the customer journey, operational requirements, internal skills, integration needs and long-term cost of ownership.
 

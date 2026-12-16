@@ -179,7 +179,7 @@ Review what each proposal says about:
 - Licences and recurring costs
 - Maintenance after launch
 
-A cheaper proposal may be excellent value for a smaller scope. It may also omit work the business expects to be included.
+A cheaper proposal may be excellent value for a smaller scope. It may also omit work the business expects to be included. [Affordable website design services](/) should still name each of these items in writing, so you can see what the lower price covers.
 
 ## Set the Budget Around the Business Role
 

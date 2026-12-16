@@ -68,7 +68,7 @@ Use whole weight points totalling 100. Multiply each weight by the rating and di
 
 In the downloaded sheet, enter `=SUMPRODUCT(B2:B5,C2:C5)/5` in an empty cell for A. Substitute D2:D5 for C2:C5 for B. The points columns hold static examples. To automate them, enter `=B2*C2/5` in E2 and `=B2*D2/5` in F2, then fill both down to row five. Recalculate them after changing any rating. Check all four ratings are present before relying on the total.
 
-B leads by six points. If B still owes evidence for the mandatory integration, record the total as provisional. Compare both bids over the same ownership period, including support, renewals and any exit charges.
+B leads by six points. If B still owes evidence for the mandatory integration, record the total as provisional. Compare both bids over the same ownership period, including support, renewals and any exit charges. The same scorecard works when one bid comes from a [freelance website designer](/) rather than an agency: score the demonstration, not the size of the team.
 
 ## How should the result be used?
 
