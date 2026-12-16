@@ -70,7 +70,7 @@ Picture three service cards. They use the same accent colour, button shape and s
 | Padding, border and type on repeated buttons | Preset                                | Edit the shared style and check the seasonal exception     |
 | Service name and destination                 | Individual content or a dynamic field | Edit one service and check its neighbours                  |
 
-Use the [Elegant Themes feature overview](https://www.elegantthemes.com/blog/divi-resources/divi-5-exclusive-features-so-far) alongside your installed version. Before making a preset the default, try it on a second page with a different background. A button can inherit the right colour and still become difficult to read.
+Use the [official Divi 5 documentation](https://help.elegantthemes.com/en/collections/10650977-divi-5) from Elegant Themes alongside your installed version. Before making a preset the default, try it on a second page with a different background. A button can inherit the right colour and still become difficult to read.
 
 ## 5. Nested Modules
 

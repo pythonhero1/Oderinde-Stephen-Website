@@ -66,7 +66,7 @@ Agree how mixed baskets, volume breaks, back orders and taxes are represented fo
 
 ### What happens when the fifth carton is removed?
 
-Suppose the minimum is three cartons. Buyers can add one carton at a time. At five or more, every carton on this line costs £33. Five cartons cost £165 for 60 bottles, or £2.75 each. Remove one carton and the lower rate disappears. Four cartons cost £144, so the saving is £21. Explain that change beside the quantity control.
+Suppose the minimum is three cartons. Buyers can add one carton at a time. At five or more, every carton on this line costs £33. Five cartons cost £165 for 60 bottles, or £2.75 each. Remove one carton and the volume rate no longer applies, so all four remaining cartons return to the standard £36. Four cartons cost £144, only £21 less than five, even though the buyer receives 12 fewer bottles. The fifth carton effectively costs £21, or £1.75 a bottle, because it brings the other four down from £36 to £33. Explain that change beside the quantity control.
 
 Two cartons should prompt the buyer to add one more. Avoid quietly increasing the order. Check the [quantity rules and volume pricing documentation](https://help.shopify.com/en/manual/b2b/catalogs/quantity-pricing) if implementing this on Shopify. Confirm the selling unit in the actual catalogue before entering a threshold.
 
