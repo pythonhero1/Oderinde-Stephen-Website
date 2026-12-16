@@ -31,29 +31,28 @@ style.textContent = `
 .cc-gpc{padding:10px 12px;border-radius:12px;background:#eef2ff;color:#253b93}
 [data-consent-open]{flex:none;min-height:0;padding:0;border:0;background:none;color:inherit;font-weight:inherit;text-decoration:underline}
 @media (max-width:640px){.cc{right:12px;left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto}}
-html.cc-on{scroll-padding-bottom:var(--cc-space)}
+html.cc-on{--cc-space:calc(var(--cc-h) + max(16px,env(safe-area-inset-bottom)) + 12px);scroll-padding-bottom:var(--cc-space)}
 html.cc-on .nx-footer::after{content:"";display:block;height:var(--cc-space)}
-@media (max-width:640px){html.cc-on .chat-launch{bottom:var(--cc-space)}}`;
+@media (max-width:640px){html.cc-on{--cc-space:calc(var(--cc-h) + max(12px,env(safe-area-inset-bottom)) + 12px)}html.cc-on .chat-launch{bottom:var(--cc-space)}}`;
 document.head.append(style);
 
 // While the banner shows, nothing essential sits underneath it: the footer gains space equal to
 // the banner's height so every part of the page can be scrolled clear of it, and on phones (where
-// the banner spans the width) the chat button moves up above it.
+// the banner spans the width) the chat button moves up above it. The height comes from a
+// ResizeObserver, which reports after layout, so measuring never forces an extra layout pass.
 const root = document.documentElement;
-function trackBanner() {
-  if (!banner || banner.hidden) {
-    root.classList.remove('cc-on');
-    root.style.removeProperty('--cc-space');
-    return;
-  }
-  const space = Math.ceil(innerHeight - banner.getBoundingClientRect().top + 12);
-  root.style.setProperty('--cc-space', `${Math.max(space, 0)}px`);
-  root.classList.add('cc-on');
+let shownHeight = -1;
+function trackBanner(height) {
+  const h = banner && !banner.hidden ? Math.ceil(height) : 0;
+  if (h === shownHeight) return;
+  shownHeight = h;
+  root.style.setProperty('--cc-h', `${h}px`);
+  root.classList.toggle('cc-on', h > 0);
 }
-if (banner) {
-  new MutationObserver(trackBanner).observe(banner, { attributes: true, attributeFilter: ['hidden'] });
-  if ('ResizeObserver' in window) new ResizeObserver(trackBanner).observe(banner);
-  addEventListener('resize', trackBanner);
+if (banner && 'ResizeObserver' in window) {
+  new ResizeObserver(([entry]) =>
+    trackBanner(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height),
+  ).observe(banner);
 }
 
 function read() {
