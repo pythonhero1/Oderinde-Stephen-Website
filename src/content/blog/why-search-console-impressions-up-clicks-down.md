@@ -1,29 +1,48 @@
 ---
 title: 'Why Are Google Search Impressions Up but Clicks Down?'
 slug: 'why-search-console-impressions-up-clicks-down'
-description: 'Why your website gets impressions but no clicks: how to read position, query and device data in Search Console and choose a change backed by evidence.'
+description: 'Find out why Google impressions rose while clicks fell. Split brand and service queries, calculate CTR changes and identify which page deserves attention.'
 category: 'SEO and Analytics'
-readingTime: 4
+readingTime: 5
 image: why-search-console-impressions-up-clicks-down-editorial.webp
-imageAlt: 'Editorial illustration of a Search Console chart where impressions rise while clicks fall'
-updated: '2026-12-13'
+imageAlt: 'A balance scale weighing a rising bar chart against a falling one, beside a magnifying glass over search results and phone and tablet charts'
+socialImage: /images/search-console-ctr-social.jpg
+socialImageAlt: 'A balance scale weighing a rising bar chart against a falling one, beside a magnifying glass over search results and phone and tablet charts'
 published: '2026-12-06'
 draft: false
+seoTitle: 'Search Console Impressions Up but Clicks Down? Check CTR'
+summary: 'Use a worked Search Console example to separate changes in demand from changes in the share of searches that earn a click.'
+updated: '2026-12-16'
+related:
+  - ultimate-guide-build-domain-authority-fast
+  - wordpress-conversion-rate-optimisation
+  - ga4-form-submission-tracking
 ---
 
 A business website appears in more search results this month but gets fewer clicks. The first thing to check is whether the extra impressions came from the same pages, searches and devices. The sitewide numbers can combine continuing demand for one offer with thousands of new views for something else.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Search Console click change worksheet</p>
+  <p class="tm-download__meta">CSV · 11 columns · 3 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/search-console-ctr.csv" download="search-console-ctr.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the search console click change worksheet</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Why is my website not getting clicks?
 
 If Search Console shows impressions but no clicks, one of these is usually the reason:
 
-- **The average position is too low.** Below the first page, impressions are counted but very few people scroll that far. Check the position column for each query before anything else.
-- **The site is new.** In its first weeks, Google tests a new site at different positions for many searches. Impressions with no clicks are normal at this stage and say little about the final result.
+- **The average position is too low.** A result that appears far down the list can earn an impression without attracting a click. Check the position column for each query before anything else.
+- **The site is new.** A new site may appear for a changing set of queries. Impressions with no clicks are normal at this stage and say little about the final result.
 - **The title and description do not match the search.** If someone searches for a price, a checklist or a fix, and your result promises something else, they skip it.
 - **The search is answered on the results page.** Definitions, conversions and quick facts are often answered by Google’s own features or an AI overview, so fewer people click any result.
 - **The searcher wants a different kind of page.** A product page shown for an informational question, or a long guide shown for a “near me” search, rarely earns the click.
 
-Fix them in that order: improve the content that is close to the first page, then rewrite titles and descriptions for the queries those pages actually appear for.
+Check which query group changed first. If the result promises something the page does not deliver, align the title and the answer with the actual offer.
 
 ## Split the total before changing a title
 
@@ -49,11 +68,27 @@ Consider this fictional comparison. Each row describes a defined group of querie
 
 Overall click-through rate fell from 8.25% to 5.15%. The general service group added clicks while the name group lost more than that increase. The groups deserve separate investigations. A new title on an informational article is unlikely to settle the loss on business-name searches.
 
+### How many clicks did each change account for?
+
+Hold each group’s earlier click through rate steady and apply it to the new impressions. That gives you a comparison point for the clicks you actually received.
+
+1. **Business name.** At the previous 24% rate, 900 impressions would produce 216 clicks. Lower search exposure accounts for 24 fewer clicks than before. The change from 216 to 207 accounts for another nine.
+2. **General service questions.** At the previous 3% rate, 5,100 impressions would produce 153 clicks. The extra exposure adds 63 expected clicks. The lower rate removes 51, leaving a gain of twelve.
+3. **Together.** The old rates applied separately give 369 expected clicks. Compared with the original 330, exposure and the new mix add 39. The gap between 369 and the actual 309 removes 60. The net result is 21 fewer clicks.
+
+In the worksheet, add the two expected click counts for the combined row. Multiplying 6,000 by the old overall 8.25% would give 495. That calculation assumes the original mix of searches still applies, which is precisely what changed.
+
 ## Recreate a meaningful comparison
 
 Use equivalent dates and the same search type. Compare important pages, representative queries, devices and countries where useful. Review clicks, impressions and average position together. When the query mix changes, an overall average can move for reasons unrelated to the performance of a particular page. Search Console also withholds some query-level rows, so a grouped table may not reproduce the site total exactly.
 
 If one high-value page lost impressions, check coverage, demand and which URLs appear for the query. If impressions and position look similar for a close group but click-through rate fell, search results may have changed or the title may no longer communicate the offer clearly. Inspect the results in the relevant market and record what you can observe. One manual search is a snapshot.
+
+### Should you blame an AI Overview or rewrite the title?
+
+Start with the business name searches that lost clicks. Compare two complete periods of equal length with the same weekday mix. Filter by country, device and query, then open the Pages view. Did a different URL start appearing? Did the usual page lose visibility? Check the title and result shown to a searcher in that market.
+
+A current AI answer is useful context. It cannot establish what every searcher saw last month. Keep a dated example and record the other results competing for attention. For general queries, look for groups where visibility improved but the page answers only part of the question. Test a clearer answer or a more specific title on one page. Review [qualified enquiries](/how-to-plan-a-business-website-that-generates-qualified-leads/) alongside clicks before deciding whether to repeat the change.
 
 ## Choose an action with a measurable result
 

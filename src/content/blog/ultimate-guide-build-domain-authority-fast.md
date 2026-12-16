@@ -1,19 +1,38 @@
 ---
 title: 'How to Build Domain Authority: A Practical Guide for Small Business Websites'
 slug: 'ultimate-guide-build-domain-authority-fast'
-description: 'What domain authority really is, why Google does not use it, and the practical steps that build a stronger, more trusted website for search from zero.'
+description: 'Learn how DA and DR differ from Google rankings. Find a useful resource to publish, recover broken references and track which links bring relevant visitors.'
 category: 'SEO'
-readingTime: 9
+readingTime: 5
 image: ultimate-guide-build-domain-authority-fast-photo-editorial.webp
 imageAlt: 'A small business owner marking up printed website pages and search research at a desk.'
-updated: '2026-12-12'
+socialImage: /images/authority-outreach-social.jpg
+socialImageAlt: 'A small business owner marking up printed website pages and search research at a desk.'
 published: '2026-12-12'
 draft: false
+seoTitle: 'How to Build Domain Authority and Earn Relevant Links'
+summary: 'Give another publisher a reason to cite one useful page, then check whether readers follow the link.'
+updated: '2026-12-16'
+related:
+  - why-search-console-impressions-up-clicks-down
+  - wordpress-marketing-strategy
+  - how-to-build-a-buying-guide-that-connects-readers-to-products
 ---
 
 "Domain authority" is one of the most talked-about numbers in SEO, and one of the most misunderstood.
 
 Business owners are often sold quick ways to raise it. Most of them waste money, and some put the website at risk. This guide explains what domain authority actually measures, and the practical steps that build a website search engines and customers trust.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Editorial link opportunity log</p>
+  <p class="tm-download__meta">CSV · 5 columns · 4 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/authority-outreach.csv" download="authority-outreach.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the editorial link opportunity log</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## What is domain authority?
 
@@ -25,6 +44,12 @@ Two things are important:
 2. **They are comparative.** A score is useful for comparing your site with competitors, not as a goal in itself.
 
 So the real goal is not "raise DA". It is to become a website that deserves to rank: useful, technically sound and recommended by others. The scores tend to rise as a side effect.
+
+### Which authority number should you track?
+
+Moz Domain Authority, Ahrefs Domain Rating and Semrush Authority Score use different models. If a report shows DA 22 last month and DR 28 today, it has switched measuring tools. You cannot infer a six point gain. Choose one provider, record the date and compare the same group of relevant websites over time.
+
+A more immediate opportunity may be an old PDF that an industry association still recommends. Open the cited address. If it fails and the same information lives on a new page, restore the document or [test a redirect](/how-to-test-website-redirects-before-deployment/) to its closest replacement. Sending every retired resource to the homepage leaves the reader hunting for the answer.
 
 ## Why "build domain authority fast" usually fails
 
@@ -73,7 +98,15 @@ Good links come from real relationships and genuinely useful content:
 - **Guest articles** on respected sites, written to help their readers, not just to place a link.
 - **Broken link building:** find outdated resources in your field and offer your up-to-date guide.
 
-One relevant link from a respected site is worth more than hundreds of links from unrelated directories.
+Prioritise relevant editorial references over directory volume.
+
+### What could a small business publish that deserves a link?
+
+Imagine a cabinet maker whose customers keep ordering the wrong hinges. Publish an illustrated guide showing where to measure the old hinge, how to distinguish two similar fittings and when to ask for help. Name the person who checked the dimensions and date the last review. Put the explanation on the page so a reader can verify it before downloading the worksheet.
+
+Find a fitting guide that mentions the problem but lacks a diagram. A useful note might read “Your guide asks readers to measure the hinge cup. We drew a diagram showing exactly where that measurement starts and ends. You’re welcome to reference it if it helps.”
+
+Leave the decision and wording to the editor. Check [Google’s link spam policy](https://developers.google.com/search/docs/essentials/spam-policies) before accepting offers of guaranteed ranking links. A month later, review the referring page, relevant search queries and requests for fitting advice. A useful referral can arrive before any tool changes its score.
 
 ## Step 5: build trust signals
 
