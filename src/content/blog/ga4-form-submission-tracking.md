@@ -1,18 +1,38 @@
 ---
 title: How to Track Form Submissions and Real Leads in GA4
 slug: ga4-form-submission-tracking
-description: Track accepted form enquiries in GA4, test duplicate submissions, and reconcile your events with CRM records so your reports show which leads qualified.
+description: 'Track successful form submissions in GA4 with generate_lead. Compare GTM triggers, prevent duplicate events and reconcile accepted forms with CRM records.'
 category: 'Analytics and Automation'
-readingTime: 6
+readingTime: 8
 image: ga4-form-submission-tracking-editorial.webp
-imageAlt: 'Editorial illustration for How to Track Form Submissions and Real Leads in GA4'
+imageAlt: 'A laptop showing an analytics chart and a form-to-event flow, beside a screen of ticked form checks and a sand timer'
+socialImage: /images/ga4-form-tracking-tests-social.jpg
+socialImageAlt: 'A laptop showing an analytics chart and a form-to-event flow, beside a screen of ticked form checks and a sand timer'
 published: '2026-12-06'
 draft: false
+seoTitle: 'GA4 Form Submission Tracking for Confirmed Leads'
+summary: 'Follow an inline proposal form from a successful response to a qualified enquiry, then check which records belong in the conversion rate.'
+updated: '2026-12-16'
+related:
+  - how-to-set-a-third-party-script-budget-for-a-landing-page
+  - how-to-audit-a-prospects-website-before-writing-a-proposal
+  - shopify-checkout-abandonment-audit
 ---
 
 Your monthly report shows 28 enquiries. Your inbox shows 17. Before changing the ad budget or rebuilding the form, answer one question: what did the website count? A visitor can press Send twice, leave a required field blank or submit successfully after declining analytics. Each produces a different trail.
 
 In Google Analytics 4 (GA4), track a confirmed enquiry by sending the recommended `generate_lead` event after the form system accepts the submission. Keep form starts and submissions as diagnostic signals, then reconcile measured enquiries with accepted records and CRM outcomes. This lets a business see where people struggle and which enquiries its team can actually serve.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">GA4 form tracking test log</p>
+  <p class="tm-download__meta">CSV · 5 columns · 6 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/ga4-form-tracking-tests.csv" download="ga4-form-tracking-tests.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the ga4 form tracking test log</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Agree what a lead means before configuring a tag
 
@@ -27,6 +47,14 @@ A successful form submission also differs from a qualified lead. Sales might req
 | Accepted enquiry  | The application confirms the submission and keeps a record | A request reached the business system |
 | Qualified enquiry | Sales marks that request as a genuine fit                  | The request met the agreed criteria   |
 
+### Which event should count towards the enquiry target?
+
+Imagine a visitor clicks Get a quote, begins the form and receives a validation error. Marketing has evidence of interest. Sales has nothing to follow up yet. The tracking plan should let both statements be true.
+
+Keep a journey event such as `proposal_click` separate from the confirmed `generate_lead`. If the sales team later accepts the enquiry as a fit, a CRM integration can report `qualify_lead`. Reserve `close_convert_lead` for the agreed converted stage. A second stage describes the same opportunity. Adding every stage together would count the person repeatedly.
+
+Give each stage an owner and a written condition. A CRM status change can be audited against the sales record. A browser generally cannot see that later decision.
+
 ## Choose a success signal the form can support
 
 Google's enhanced measurement can collect `form_start` and `form_submit` for supported interactions. Inspect their behaviour on the actual website. A browser submission does not establish that the application accepted the data, created a CRM record or delivered a notification. Use those additional records to investigate the difference. [GA4 enhanced measurement events](https://support.google.com/analytics/answer/9216061)
@@ -35,11 +63,34 @@ For an inline form, ask the developer to use the form system's confirmed success
 
 Send `generate_lead` once from the integration you choose. Inspect existing plugins, the tag manager and custom code first. Two integrations can both be correctly configured in isolation and still count the same success twice. In GA4, verify whether the event is marked as a key event in the relevant property. Keep event names consistent, including case. [Google's recommended event definition](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#generate_lead) · [GA4 key events](https://support.google.com/analytics/answer/13128484)
 
+### Example GTM setup for an AJAX form
+
+Suppose an inline proposal form stays on the same URL. Ask the developer to publish a single internal message after the service confirms a new accepted request. The form integration must suppress repeated callbacks for that request. This example illustrates the message only.
+
+```js
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+  event: 'proposal_accepted',
+  form_name: 'proposal',
+});
+```
+
+1. In Google Tag Manager, create a Custom Event trigger for `proposal_accepted`. Read `form_name` using a Data Layer Variable.
+2. Configure one GA4 Event tag for the intended stream. Use `generate_lead` as the event name and pass the controlled form label. Apply the site’s consent requirements.
+3. In Preview, confirm one firing after an accepted test and none after a rejected one. Verify the resulting event in DebugView using an isolated test setup.
+4. If the form already sends `generate_lead` directly, keep a single implementation. Adding this example alongside it would duplicate the event.
+
+For a form inside another provider’s frame, ask for its documented completion signal. A visible thank-you message can help with diagnosis, but a message retained from an earlier attempt can appear twice.
+
 ## What information belongs in the event?
 
 A label such as `form_type = proposal` or `service_group = ecommerce` can distinguish forms without exposing the contents. Use a small approved list of values. Keep enquiry text, names, phone numbers and email addresses out of Analytics. Also check page URLs and titles. A confirmation URL containing an email address can pass personal data through ordinary page measurement. [Google Analytics guidance on personally identifiable information](https://support.google.com/analytics/answer/6366371)
 
 If you pass a monetary value, document what it represents and supply the currency as specified by Google. A £5,000 project budget entered in a form is a prospect's estimate. It does not make that submission worth £5,000 in revenue. A small team without a defensible valuation can start by counting accepted and qualified enquiries.
+
+Avoid copying the whole response into a data layer. Inspect the URL and page title as well as explicit event parameters. A form can omit the email field from the event yet expose it in a redirect URL. Use only an agreed, non-identifying label for the form.
+
+Read the CSV counts as totals for one logical test journey. A receipt refresh after one accepted request should leave the total at one. The consent example assumes the site blocks analytics until acceptance. Keep test records out of production and check that tag changes respect the existing [script and consent rules](/how-to-set-a-third-party-script-budget-for-a-landing-page/).
 
 ## Test the failures as carefully as the successful submission
 

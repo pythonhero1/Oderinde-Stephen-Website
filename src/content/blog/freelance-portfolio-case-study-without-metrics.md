@@ -1,18 +1,38 @@
 ---
 title: How to Write a Freelance Case Study Without Revenue or Analytics Data
 slug: freelance-portfolio-case-study-without-metrics
-description: Use approved screenshots, workflow evidence and a clear account of your role to write a credible case study when a client has no performance figures to share.
+description: 'Write a freelance portfolio case study without sales figures. Use a worked example, client approval questions and a free CSV to match claims to evidence.'
 category: 'Agency and Freelance'
-readingTime: 3
+readingTime: 6
 image: freelance-portfolio-case-study-without-metrics-editorial.webp
-imageAlt: 'Editorial illustration for How to Write a Freelance Case Study Without Revenue or Analytics Data'
+imageAlt: 'A laptop showing a project page beside ticked photo cards, a clipboard checklist and a crossed-out chart'
+socialImage: /images/portfolio-evidence-map-social.jpg
+socialImageAlt: 'A laptop showing a project page beside ticked photo cards, a clipboard checklist and a crossed-out chart'
 published: '2026-12-06'
 draft: false
+seoTitle: 'Freelance Case Study Template Without Client Metrics'
+summary: 'Turn a handover recording, a rejected design option and an approved screenshot into a story a prospective client can check.'
+updated: '2026-12-16'
+related:
+  - how-to-give-a-client-a-website-they-can-maintain
+  - where-to-find-business-website-images
+  - figma-developer-handoff-component-states
 ---
 
 A completed website can be strong portfolio material even when the client has never shared revenue or analytics. The mistake is filling that gap with a guessed conversion uplift. A buyer can still evaluate the work if you show the problem, your contribution, the decision you made and evidence of delivery.
 
 Build a freelance case study around a claim you can substantiate. Use an approved before-and-after detail, an observable workflow improvement or a verified client statement. Label what was measured and give collaborators credit for the parts they handled.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Portfolio evidence map</p>
+  <p class="tm-download__meta">CSV · 5 columns · 5 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/portfolio-evidence-map.csv" download="portfolio-evidence-map.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the portfolio evidence map</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Find the smallest decision worth explaining
 
@@ -27,11 +47,33 @@ Write a short evidence inventory before writing the story. It might contain an a
 | The work met a launch need       | Delivery record and client permission | The release scope and milestone            |
 | Sales improved                   | Client-approved comparable data       | Dates, metric definition and other changes |
 
+### Questions to ask when the client has no figures
+
+Ask the person who uses the work what they can do now. “What did you change yourself last week?” often produces a more useful answer than “Are you happy with the website?” Follow up with “What still needs someone else?” and “Which part may I show publicly?”
+
+A [client handover exercise](/how-to-give-a-client-a-website-they-can-maintain/) can supply evidence for an editing claim. Record whether the person completed the task alone or with prompts. That distinction changes the sentence you can publish.
+
 ## Write the story around cause and effect
 
 An effective sequence is context, obstacle, decision, implementation and observed result. For example: “A voice-over agency needed a compact bilingual portfolio. The redesign grouped the work into nine portfolio tiles and gave staff a way to manage final copy.” This is concrete enough for a reader to inspect. The [Agentur Ostwest case study](/case-studies/agentur-ostwest-agency-website-redesign/) provides the public project context.
 
 Explain one discarded option if it clarifies your judgment. Perhaps a large gallery would have looked impressive but made it harder for staff to maintain equal language versions. Only include that detail if it really occurred. A design rationale reconstructed after the fact should be described as a lesson or interpretation instead of a client decision.
+
+### A complete example without analytics
+
+The following is a fictional portfolio entry. It illustrates the writing approach and makes no claim about a real client.
+
+> **Giving a pottery studio one place to update class times**
+>
+> The studio listed Saturday classes on a timetable and repeated the times on each workshop page. When a tutor changed a session, the manager had to find both copies. The studio wanted to keep its existing booking provider.
+>
+> I mapped where each time appeared and designed one editable session record. A developer connected the workshop cards to that record. We considered putting the whole timetable into an image, but the manager would have needed a new export for every change.
+>
+> During handover, the manager moved a Saturday session to the afternoon. The timetable and workshop card showed the revised time after the page was published. The external booking calendar still required a separate update, so I added that step to the handover notes.
+>
+> The approved preview shows both places where the time changed. Booking totals were unavailable. If you update a schedule in several places, bring one recent change to our first call.
+
+The remaining manual step is worth keeping. It tells the next buyer exactly where the freelancer’s responsibility ended and which integration would need separate work.
 
 ## Choose images that make the claim visible
 
@@ -43,6 +85,12 @@ Write your role plainly. A freelancer who designed the component system and hand
   <img src="/images/insight-examples/freelance-portfolio-case-study-without-metrics.avif" alt="The redesigned Baumgaertner homepage shows the original red branding and a branded security van." width="960" height="480" loading="lazy" decoding="async" />
   <figcaption>Project example from Einbruchschutz Baumgaertner. The delivered homepage is visible evidence of how the redesign retained the established brand.</figcaption>
 </figure>
+
+### How to ask for permission to publish
+
+Send the draft and the actual images together. Try “May I publish the attached paragraph and these two cropped screens on my portfolio? Please confirm whether I can name the studio, credit the developer and quote your comment about editing. I can leave any of those details out.”
+
+Track each answer separately. A public website does not establish that a private admin screen is available for reuse. If approval is missing, leave the material out. If you build a demonstration with invented details, label it as a practice project beside the headline.
 
 ## What if the project is confidential?
 

@@ -1,0 +1,5 @@
+Criterion,Weight points,Agency A rating,Agency B rating,Agency A points,Agency B points,A evidence,B evidence
+Editor usability,35,5,4,35,28,Independent correction and preview,One prompt to find preview
+Migration,25,4,5,20,25,Correct mapping with manual check,Mapping and repeatable test
+Delivery,20,3,4,12,16,Owner but incomplete rehearsal,Deputy and rehearsal documented
+Ownership cost,20,3,4,12,16,Renewals partly estimated,Itemised renewals and exit costs

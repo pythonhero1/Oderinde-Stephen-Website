@@ -1,0 +1,7 @@
+Scenario,Form records,Expected generate_lead,Analytics choice,Check
+Invalid field,0,0,Allowed,Validation visible
+Accepted inline,1,1,Allowed,Callback once
+Repeated callback,1,1,Allowed,Same logical request
+Reload receipt,1,1,Allowed,No extra lead
+Service error,0,0,Allowed,No acceptance
+Accepted with analytics blocked,1,0,Declined,Basic consent setup

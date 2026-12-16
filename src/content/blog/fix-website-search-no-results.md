@@ -1,18 +1,38 @@
 ---
 title: 'No Results Found: How to Fix Zero-Result Searches on an Ecommerce Website'
 slug: fix-website-search-no-results
-description: 'Why ecommerce search returns no results, what a good no-results page should show, and how to find, test and reduce zero-result searches in your store.'
+description: 'Diagnose zero-result searches with a free query test sheet. Check synonyms, SKU formats and filters, then measure whether shoppers reach useful products.'
 category: 'Design and Development'
-readingTime: 6
+readingTime: 7
 image: fix-website-search-no-results-editorial.webp
 imageAlt: 'Editorial illustration of an online store search that returns no results and the routes that help a shopper recover'
+socialImage: /images/zero-result-search-tests-social.jpg
+socialImageAlt: 'Editorial illustration of an online store search that returns no results and the routes that help a shopper recover'
 published: '2026-12-06'
 draft: false
+seoTitle: 'Fix No Results Found in Ecommerce Site Search'
+summary: 'A search for couch and a search for replacement covers can both return nothing. Only one needs a synonym.'
+updated: '2026-12-16'
+related:
+  - how-to-improve-category-navigation-in-a-large-catalogue
+  - how-to-design-useful-empty-and-loading-states
+  - how-to-build-a-buying-guide-that-connects-readers-to-products
 ---
 
 A store stocks sofas, but a shopper types “couch” and reaches a page with no products and no way forward. Another shopper searches for “replacement covers”, which the store genuinely does not sell. Both searches return zero results. Only one calls for changing the catalogue's search vocabulary.
 
 Improve a no-results page by preserving the query, offering a clear recovery route and investigating why the search failed. Classify a sample of queries before adding synonyms or changing navigation. A spelling issue, an active filter and missing stock require different fixes.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Site search relevance tests</p>
+  <p class="tm-download__meta">CSV · 5 columns · 6 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/zero-result-search-tests.csv" download="zero-result-search-tests.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the site search relevance tests</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Why does ecommerce search return no results?
 
@@ -24,7 +44,13 @@ Most zero-result searches come from a handful of causes. Check them in this orde
 - **Identifier formats.** A buyer types “AX 17” and the SKU is “AX-17”. Part numbers need their spacing and punctuation normalised.
 - **Hidden products.** Out-of-stock, draft or unpublished items are excluded, so a search that worked last month returns nothing today.
 - **Over-narrow filters.** A search for “blue chair under £50” is fine on its own but fails once the price filter removes every match.
-- **The product is genuinely not sold.** This is the only case where the answer is a better message, not a better search.
+- **The product is genuinely not sold.** Offer a relevant alternative or an honest availability message.
+
+### Check a known product before changing matching rules
+
+Take a product the store definitely sells. Open the public product page, select the correct region and check whether the item can be bought in that channel. Search the full title, then the identifier, then the words a shopper would use.
+
+If the title works but “couch” fails, investigate vocabulary. If even the full title fails, check publication, market visibility and indexing first. If the item appears until a filter is selected, inspect the [category and attribute data](/how-to-improve-category-navigation-in-a-large-catalogue/) before rewriting the query.
 
 ## Diagnose the failed search
 
@@ -36,6 +62,12 @@ Most zero-result searches come from a handful of causes. Check them in this orde
 | Replacement covers   | Range genuinely absent         | Explain availability and offer a relevant next route  |
 
 Use the store's search logs or the platform's reporting where available. Strip personal information before sharing examples: some people type an email address, order number or support message into search. Report aggregate categories to the team. A dashboard of raw search strings can expose information the business never intended to circulate.
+
+### Pair every intended match with a wrong one
+
+For an identifier such as AX-17, test “AX 17” alongside “AX-170”. Allow the first variation only after confirming that the catalogue treats it as the same model. A replacement part for the second model may be incompatible. A partial text match can cost the shopper more than an honest empty result.
+
+Keep one query for a product you genuinely do not stock. If a rule makes “replacement covers” return whole sofas as exact matches, the test fails. Show alternatives in a separate section and say how they differ.
 
 ## Design the empty state as part of shopping
 
@@ -52,7 +84,7 @@ Use this as a checklist for the empty state:
 5. A short, honest line when the item is not stocked, with a route to ask about it.
 6. Contact or help options for searches that look like support questions, such as an order number.
 
-Never show only “0 results” with nothing else on the page. That is the point where shoppers leave.
+Never show only “0 results” with nothing else on the page. Give shoppers a way to continue.
 
 For the replacement-cover shopper, “We do not currently list replacement covers. Contact the parts team with your sofa model” is useful if that team actually handles such enquiries. Showing a cushion simply because both items use fabric may produce a click but leave the buyer frustrated.
 
@@ -60,6 +92,14 @@ For the replacement-cover shopper, “We do not currently list replacement cover
   <img src="/images/insight-examples/fix-website-search-no-results.avif" alt="A shop search example offers to remove one filter while keeping the original search and colour choice." width="720" height="500" loading="lazy" decoding="async" />
   <figcaption>A shop search example offers to remove one filter while keeping the original search and colour choice.</figcaption>
 </figure>
+
+### A worked zero-results report
+
+Imagine 1,000 submitted searches with 80 empty responses. The rate is 80 ÷ 1,000 × 100 = 8%. The next comparable period has 60 empty responses from 1,200 submissions, or 5%. That is a fall of three percentage points.
+
+Now inspect the same 20 previously difficult phrases. If 14 led to a suitable item before the change and just 11 do now, the better overall rate deserves investigation. Compare the actual products returned and check whether the mix of customer searches changed. A broad fallback can hide a decline in relevance.
+
+Use the [Shopify Search & Discovery reports](https://help.shopify.com/en/manual/online-store/storefront-search/search-and-discovery-analytics) where available. Decide whether suggestions, page changes and retries belong in the count before comparing your own figures with a platform report.
 
 ## Build a small relevance test set
 
@@ -69,7 +109,7 @@ Prioritise failures by both frequency and consequence. Ten identical misspelling
 
 ## How do I find searches that return no results?
 
-Start with the reports your platform already provides. Shopify’s analytics include reports on online store searches, including searches that returned no results. On WooCommerce and most other platforms, send a custom analytics event when the results page is empty, with the search term and result count, so you can list zero-result terms in GA4. Many dedicated search apps also report failed searches.
+Start with the reports your platform already provides. Shopify’s analytics include reports on online store searches, including searches that returned no results. If your platform lacks a report, consider counting empty responses by a controlled category and result count. Keep raw search text out of analytics. People may enter names, email addresses or order details. Review only appropriately redacted examples in an approved system. Many dedicated search apps also report failed searches.
 
 Review the list monthly. Group the terms by cause using the list above, fix the largest group first and keep the rest in your relevance test set.
 

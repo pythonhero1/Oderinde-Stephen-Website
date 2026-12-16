@@ -1,0 +1,8 @@
+Input,Trigger,Visible outcome,Focus or action,Test
+Default,Page ready,Title and action,Link reachable,Open service
+Focus,Tab to action,Visible focus indicator,Enter follows link,Keyboard only
+Long label,Translated text,Label wraps,Action visible,Narrow width
+Missing media,No image,Text layout,No empty target,Check spacing
+Expired,Offer ends,Expiry text,Valid alternative,No stale booking
+Loading,Fetch starts,Progress text,Retain context,Slow response
+Error,Request fails,Retry available,Reach retry,Repeat once

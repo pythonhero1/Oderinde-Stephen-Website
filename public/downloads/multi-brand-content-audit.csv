@@ -1,0 +1,5 @@
+Brand,Domain,Path,Purpose,Shared record,Local rule,Window,Search clicks,Outcome,Owner,Action,Next check
+Oak,oak.example,/collect/,Retail pickup,WH1,Order email,April,420,Pickup instructions viewed,Retail lead,Keep,Hours change
+Elm,elm.example,/trade/,Trade pickup,WH1,Desk B,April,12,Trade collections,Trade lead,Update,Desk move
+Ash,ash.example,/returns/,Returns,WH1,Returns desk,April,70,Returns started,Returns lead,Keep,Policy change
+Oak,oak.example,/old-pickup/,Retail pickup,WH1,Old instructions,April,5,Legacy visits,Retail lead,Consolidate,Successor verified

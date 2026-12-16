@@ -1,0 +1,7 @@
+Step,Expected,Example observation,Decision,Owner
+Itinerary,14 to 16 March for two adults,Tonight for one,Fail,Integration lead
+Rate,Flexible breakfast included,Room only,Fail,Revenue manager
+Total,GBP 300,GBP 300,Pass,Revenue manager
+Deposit,GBP 60 today,GBP 60,Pass,Reservations
+Unavailable,Keep dates and party,Offers alternate room,Review occupancy,Front desk
+Confirmed,Same reference in both systems,Awaiting check,Open,Reservations

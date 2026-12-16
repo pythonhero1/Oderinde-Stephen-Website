@@ -1,0 +1,5 @@
+Buyer situation,Constraint,Product,Link text,Expected destination,Recheck when
+Narrow desk,14 cm free,Compact 12,Check the 12 cm base,Compact variant dimensions,Variant change
+Wide desk,20 cm free,Studio 18,View the 18 cm lamp,Studio dimensions and stock,Model change
+Clear edge,3 cm thick,Edge clip,Check clamp fit,Clamp range 2 to 4 cm,Hardware revision
+Blocked underside,Drawer lip,Compact 12,Compare compact bases,Freestanding options,Range change
