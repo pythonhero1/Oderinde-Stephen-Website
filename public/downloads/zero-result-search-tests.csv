@@ -1,0 +1,7 @@
+Query,Context,Expected result,Exclude,Owner
+couch,All products,Sofas,Unrelated furniture,Catalogue
+sofaa,All products,Sofa suggestion,Unrelated categories,Search
+AX 17,All products,AX-17 if verified,AX-170,Search
+replacement covers,Not sold,No exact match,Whole sofa as exact hit,Merchandising
+blue chair,Price cap active,Show removable limit,Silent budget increase,Design
+returns,Help intent,Returns policy,Random products,Content
