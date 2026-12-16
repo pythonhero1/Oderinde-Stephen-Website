@@ -1,19 +1,38 @@
 ---
 title: 'WordPress Tips and Tricks: 20 Practical Habits for a Faster, Safer Website'
 slug: 'wordpress-tips-and-tricks'
-description: 'Practical WordPress tips and tricks for business owners: security, speed, plugins, content, SEO and maintenance habits that keep a WordPress website healthy.'
+description: 'Use 20 practical WordPress tips for editing, images, plugins and recovery. Download a maintenance checklist and learn how to check a change before publishing.'
 category: 'WordPress'
-readingTime: 9
+readingTime: 5
 image: wordpress-tips-and-tricks-photo-editorial.webp
 imageAlt: 'A developer reviews a site health dashboard with a maintenance checklist on the desk.'
-updated: '2026-12-12'
+socialImage: /images/wordpress-task-log-social.jpg
+socialImageAlt: 'A developer reviews a site health dashboard with a maintenance checklist on the desk.'
 published: '2026-12-12'
 draft: false
+seoTitle: '20 WordPress Tips and Tricks for Business Websites'
+summary: 'Pick the first task that makes your next edit easier to publish, check or undo.'
+updated: '2026-12-16'
+related:
+  - wordpress-backup-restore-rehearsal
+  - what-belongs-in-a-website-maintenance-report
+  - how-to-test-website-redirects-before-deployment
 ---
 
 Most WordPress problems do not come from WordPress itself. They come from small habits: an old plugin left installed, a missed update, an image uploaded at full camera size, a backup nobody has tested.
 
 The good news is that small habits fix them too. These WordPress tips and tricks are the ones I use on client websites. None of them need you to write code.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">WordPress task and maintenance log</p>
+  <p class="tm-download__meta">CSV · 4 columns · 5 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/wordpress-task-log.csv" download="wordpress-task-log.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the wordpress task and maintenance log</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Security tips
 
@@ -72,6 +91,18 @@ Mixing Elementor, Divi and the block editor on one site makes it harder to maint
 ### 13. Use reusable blocks and templates
 
 Reusable patterns, global sections and template parts keep pages consistent and make later edits much faster.
+
+### Try this on your next service page edit
+
+Open a draft in the [WordPress block editor](https://wordpress.org/documentation/article/wordpress-block-editor/). Use List View to find the group containing a heading, image and quote button. Select the group before moving it so the button travels with its explanation. Use the Outline view to check where the heading sits in the page.
+
+Before editing a repeated offer, establish whether it is a synced pattern. A shared booking instruction may need to change everywhere. A discount for a single branch belongs in a local copy. Preview another page that uses the same pattern before publishing.
+
+### What should you leave alone?
+
+Changing the headline rarely requires changing an established URL. Keep the address if it still describes the service. When a service genuinely moves, update the links you control and [verify the old address](/how-to-test-website-redirects-before-deployment/). A retired page without a relevant replacement may need a useful missing page instead of a redirect.
+
+When reviewing extensions, write down the job each one performs. A plugin with no visible page element might deliver form email or schedule backups. Confirm the dependency on a private copy before removal. Keep a [tested recovery point](/wordpress-backup-restore-rehearsal/) so routine housekeeping remains reversible.
 
 ## Content and SEO tips
 

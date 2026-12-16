@@ -1,14 +1,22 @@
 ---
 title: 'How to Plan a Business Website That Generates Qualified Leads'
 slug: 'how-to-plan-a-business-website-that-generates-qualified-leads'
-description: 'A practical framework for planning a business website that attracts the right visitors, builds trust and turns interest into qualified enquiries.'
+description: 'Define a qualified enquiry, plan service pages and write a short quote form. Compare lead quality with a worked example that follows enquiries through to sales.'
 category: 'Website Strategy'
-readingTime: 10
+readingTime: 7
 image: how-to-plan-a-business-website-that-generates-qualified-leads-editorial.webp
-imageAlt: 'Editorial illustration for How to Plan a Business Website That Generates Qualified Leads'
-updated: '2026-11-17'
+imageAlt: 'A model shopfront with trust badges and an enquiry panel, with wooden figures walking along a lit path towards it and a wireframe plan in the foreground'
+socialImage: /images/qualified-lead-plan-social.jpg
+socialImageAlt: 'A model shopfront with trust badges and an enquiry panel, with wooden figures walking along a lit path towards it and a wireframe plan in the foreground'
 published: '2026-11-17'
 draft: false
+seoTitle: 'How to Plan a Website That Generates Qualified Leads'
+summary: 'Work backwards from the enquiries your sales team can accept to the questions the website needs to answer.'
+updated: '2026-12-16'
+related:
+  - answer-ready-service-pages
+  - ga4-form-submission-tracking
+  - how-to-calculate-business-website-roi
 ---
 
 A business website should do more than confirm that a company exists.
@@ -20,6 +28,17 @@ That sounds simple, but many websites are planned in the opposite order. The pro
 The result may look polished while producing weak enquiries—or no enquiries at all.
 
 A lead-generating website begins with the business problem and the decisions a prospective customer needs to make.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Qualified lead planning sheet</p>
+  <p class="tm-download__meta">CSV · 6 columns · 3 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/qualified-lead-plan.csv" download="qualified-lead-plan.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the qualified lead planning sheet</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## 1. Define What a Qualified Lead Actually Means
 
@@ -35,6 +54,18 @@ For example, “more website enquiries” is too broad. A stronger goal might be
 - Product enquiries from distributors rather than individual consumers
 
 This definition affects the language, evidence, calls to action and form questions used throughout the site.
+
+### Turn a sales rule into a page and a form
+
+Imagine a contractor who installs shopfronts within a defined area but cannot take emergency glass repairs. A useful opening would be “We design and install new shopfronts for retail premises in Bristol and Bath. For urgent repairs, contact an emergency glazing service.” Put a completed installation beside that statement and explain what the contractor supplied.
+
+Ask for a name, a reply address, the site postcode and a short description of the work. If a visitor has no drawings yet, say whether a photograph will help later. The [quote request form](/trade-website-quote-request-form/) should collect enough to decide the next step. A survey can establish exact measurements.
+
+Agree who reviews each request and who covers absences. A WhatsApp tap shows interest. Count the enquiry when a message arrives and check whether the same person also filled in the form.
+
+### Would fewer forms be a good result?
+
+In two fictional periods of 1,000 visits each, enquiries fall from 40 to 30 while qualified requests rise from ten to fifteen. The share of enquiries that qualify doubles from 25% to 50%. Qualified enquiries per visit rise from 1% to 1.5%. The team wins three jobs in the first period and four in the second. Compare their contribution once both groups have had time to close before increasing campaign spend.
 
 ## 2. Map the Visitor's Main Questions
 

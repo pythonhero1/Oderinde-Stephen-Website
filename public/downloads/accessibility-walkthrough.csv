@@ -1,0 +1,5 @@
+Step,Method,Expected,Observed,Retest
+Open menu,Keyboard,Visible focus,Hidden outline,Pending
+Read pricing,Zoom,Text wraps,Pass,Repeat on tablet
+Correct email,Keyboard,Error linked,Focus lost,Pending
+Close dialog,Escape,Return to opener,Pass,Repeat after fix

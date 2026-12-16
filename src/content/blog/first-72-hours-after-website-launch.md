@@ -1,17 +1,36 @@
 ---
 title: 'What Should I Check in the First 72 Hours After a Website Redesign?'
 slug: 'first-72-hours-after-website-launch'
-description: 'Run a post-launch check for forms, redirects, indexing and customer journeys, with clear owners and retest evidence.'
+description: 'Check forms, redirects, campaign links and search settings after a redesign. Use a 72 hour launch log to assign urgent fixes and verify each recovery.'
 category: 'Website Delivery'
-readingTime: 3
+readingTime: 5
 image: first-72-hours-after-website-launch-editorial.webp
-imageAlt: 'Editorial illustration for What Should I Check in the First 72 Hours After a Website Redesign?'
-updated: '2026-12-06'
+imageAlt: 'A paper-craft scene with a launched rocket, an hourglass and a clipboard checklist for forms, redirects, crawling and location pages, beside a board of team members with ticks'
+socialImage: /images/launch-watch-social.jpg
+socialImageAlt: 'A paper-craft scene with a launched rocket, an hourglass and a clipboard checklist for forms, redirects, crawling and location pages, beside a board of team members with ticks'
 published: '2026-12-06'
 draft: false
+seoTitle: 'First 72 Hours After Website Launch | A Checklist'
+summary: 'Follow a missing quote from a confirmation screen to the right inbox and decide when to escalate.'
+updated: '2026-12-16'
+related:
+  - how-to-test-website-redirects-before-deployment
+  - wordpress-backup-restore-rehearsal
+  - ga4-form-submission-tracking
 ---
 
 A redesigned site looks fine on the homepage. Meanwhile, an old price guide sends customers to an error page and the proposal form delivers to a former employee. Launch checks should follow the routes that earn money, answer customer questions and keep old links useful. Start with real customer tasks and assign an owner to each failure.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Launch monitoring log</p>
+  <p class="tm-download__meta">CSV · 5 columns · 4 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/launch-watch.csv" download="launch-watch.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the launch monitoring log</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Build a launch watchlist before switching
 
@@ -62,6 +81,18 @@ Pick a handful of representative old landing pages, one route from a live campai
     Record: issue, owner, decision and evidence</pre>
 </details>
 </div>
+
+### Who should act when a quote goes missing?
+
+At 09:05 the customer sees a confirmation. At 09:10 sales reports an empty inbox. Start by checking whether the enquiry exists in the approved submission record. If it does, preserve the reference, give the assigned team access through its usual process and investigate notification routing. Asking the customer to submit again could create a duplicate.
+
+If no record exists, offer a working contact route and escalate immediately. Identify when delivery last worked and check the intervening requests. Before reverting a release, ask whether a rollback could overwrite orders received since launch. A routing correction may be safer.
+
+### What evidence closes a launch issue?
+
+For the old price guide, record the original address, response and final destination. Follow a tagged campaign link too. A successful response on the homepage still leaves a customer searching for the guide. Use the [redirect test procedure](/how-to-test-website-redirects-before-deployment/) to check the exact destination.
+
+For the form, record a successful controlled receipt at the intended destination and confirm that staff reviewed any missed requests. For search, check that public pages use production canonicals, allow intended crawling and have no accidental indexing exclusions. Hand over unresolved items at hour 72 with a named owner and next review date. A ranking change by itself cannot diagnose a failed release.
 
 ## Test what the visitor actually sees
 

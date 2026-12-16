@@ -1,0 +1,5 @@
+Model,Pack,Compatibility,Stock,Expected action
+FX-200,2,Yes,Available,Add two filters
+FX-210,6,Yes,Unavailable,Offer notification
+FX-200 Mini,2,No,Available,Explain exclusion
+Unknown,2,Unverified,Available,Ask for model

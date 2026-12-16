@@ -1,17 +1,36 @@
 ---
 title: 'What Information Should an Ecommerce Product Page Include?'
 slug: 'ecommerce-product-page-specification-checklist'
-description: 'Organise product specifications, variants, availability and delivery around the buyer’s decision and check that visible data matches markup.'
+description: 'Show buyers exactly what fits, what ships and which pack is available. Test product specifications, stock messages and basket details with a sample filter.'
 category: 'E-commerce'
-readingTime: 3
+readingTime: 4
 image: ecommerce-product-page-specification-checklist-editorial.webp
-imageAlt: 'Editorial illustration for What Information Should an Ecommerce Product Page Include?'
-updated: '2026-12-06'
+imageAlt: 'A laptop showing a headphone product page with colour options, specifications, a delivery line and a basket button, beside a checklist and material swatches'
+socialImage: /images/product-spec-tests-social.jpg
+socialImageAlt: 'A laptop showing a headphone product page with colour options, specifications, a delivery line and a basket button, beside a checklist and material swatches'
 published: '2026-12-06'
 draft: false
+seoTitle: 'Ecommerce Product Page Checklist for Specs and Variants'
+summary: 'Follow a replacement filter from a model number to a basket and catch conflicting product details.'
+updated: '2026-12-16'
+related:
+  - where-should-shipping-and-returns-information-appear
+  - how-to-communicate-stock-and-back-order-timelines
+  - fix-website-search-no-results
 ---
 
 A customer wants to know whether a replacement filter fits their appliance. Six photographs and a paragraph about premium quality will not answer that question. The page needs a reliable compatibility statement, a clear variant choice and the information required to judge delivery and returns.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Product specification checks</p>
+  <p class="tm-download__meta">CSV · 5 columns · 4 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/product-spec-tests.csv" download="product-spec-tests.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the product specification checks</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Identify the purchase risk
 
@@ -47,6 +66,18 @@ List the reasons a customer might buy the wrong item. For a filter, check model 
   <img src="/images/insight-examples/ecommerce-product-page-specification-checklist.avif" alt="The Pipe Patch Pro website shows the repair kit alongside labelled close-ups of its components." width="960" height="540" loading="lazy" decoding="async" />
   <figcaption>Project example from Pipe Patch Pro. The product image identifies physical details that matter before a buyer chooses a kit.</figcaption>
 </figure>
+
+### Write the buying information in the order it is needed
+
+For the example filter, put “Fits FX-200 and FX-210. Does not fit FX-200 Mini” beside the pack choice. Show where to find the model number on the appliance. A photograph of the label with an arrow can answer a question that a gallery of the packaging leaves open.
+
+Suppose a pack of two costs £18. Show £9 per filter alongside the pack total. A basket quantity of two packs means four filters and £36 before delivery. Use the same unit on the product page, basket and confirmation.
+
+### Try the unavailable pack and then go back
+
+Choose the six pack. The image and quantity should change together and the page should explain that this size is unavailable. Keep the two pack visible as an alternative. Never quietly substitute three smaller packs, because the total and delivery terms may differ.
+
+Switch back, add one available pack and revisit the page from the basket. Confirm the model exclusion is still visible. Check the [shipping and returns information](/where-should-shipping-and-returns-information-appear/) for the selected item. If stock differs between the page and the basket, identify which system supplied each value before rewriting the message. Check the same selection in the product feed and any offer markup.
 
 ## Test changes when a buyer selects a variant
 

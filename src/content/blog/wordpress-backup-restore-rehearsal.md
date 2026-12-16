@@ -1,23 +1,54 @@
 ---
 title: 'How Do I Know My WordPress Backup Can Actually Be Restored?'
 slug: 'wordpress-backup-restore-rehearsal'
-description: 'Rehearse restoring files and the database in a test environment, then verify logins, pages and a representative business task.'
+description: 'Test a WordPress backup away from the live site. Match files to the database, check recent orders and record recovery time and missing data separately.'
 category: 'Website Maintenance'
-readingTime: 3
+readingTime: 4
 image: wordpress-backup-restore-rehearsal-editorial.webp
-imageAlt: 'Editorial illustration for How Do I Know My WordPress Backup Can Actually Be Restored?'
-updated: '2026-12-06'
+imageAlt: 'A woman watching a laptop restore a WordPress shop site, with backup drives and server units on the desk and a checklist for users, pages and orders'
+socialImage: /images/restore-rehearsal-social.jpg
+socialImageAlt: 'A woman watching a laptop restore a WordPress shop site, with backup drives and server units on the desk and a checklist for users, pages and orders'
 published: '2026-12-06'
 draft: false
+seoTitle: 'WordPress Backup Restore Test | A Rehearsal Checklist'
+summary: 'Time the return of a working service and identify what changed after the backup was taken.'
+updated: '2026-12-16'
+related:
+  - what-belongs-in-a-website-maintenance-report
+  - wordpress-tips-and-tricks
+  - who-should-own-your-website-accounts
 ---
 
 A backup dashboard reports that last night's job succeeded. That shows the job ran. To know whether the backup is usable, restore a representative copy in a controlled test environment and verify the business tasks the website must support. A file archive and a database export need to belong to a coherent restore point.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">WordPress restore rehearsal log</p>
+  <p class="tm-download__meta">CSV · 5 columns · 5 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/restore-rehearsal.csv" download="restore-rehearsal.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the wordpress restore rehearsal log</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Define what you need back
 
 WordPress documents backups for both files and the database. Your inventory should identify the database, uploads, the theme, plugins and any deployment or configuration information necessary for the particular site. Ask where backup copies are stored, who can access them and whether a supplier must retrieve them.
 
 Write two practical requirements. The first is how much recent work the business could afford to lose. The second is how long it could operate without the site. A daily backup may suit a site publishing occasional articles. A busy store may need a recovery arrangement that accounts for orders since the last backup.
+
+### How long would recovery take and what would be missing?
+
+Suppose the latest usable backup is from 09:00. The rehearsal starts at 11:00. The homepage appears at 11:18 and the operator verifies the last expected order, product image and admin access at 11:42. Record 42 minutes to those checks. The two hours between the snapshot and the simulated incident describe a different risk.
+
+If the business allows an hour to restore service but only fifteen minutes of missing orders, the technical checks fit the first target. The snapshot alone cannot meet the second. Ask operations to identify later payments, cancellations and stock changes from independent records. Leave the recovery decision open until the team can reconcile them without fulfilling an order twice.
+
+### Set the boundary before starting the copy
+
+Confirm the test installation has a separate database and restricted access. Block outgoing customer email, scheduled jobs, live payment requests and fulfilment notifications before the restored application starts. Use an isolated mail viewer and test credentials. A search engine exclusion alone cannot protect customer records.
+
+Have a second operator locate the offsite copy without relying on the original hosting dashboard. Record how they found it in the [maintenance report](/what-belongs-in-a-website-maintenance-report/), leaving passwords and customer details out. Remove the temporary copy after recording the result.
 
 ## Run a representative rehearsal
 
