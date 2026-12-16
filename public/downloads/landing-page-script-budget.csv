@@ -1,0 +1,5 @@
+Service,Trigger,Requests,JS KB transferred,Main thread ms,Owner,Review
+Booking,Initial,4,42,85,Sales,Provider change
+Analytics,Prior consent,2,18,20,Marketing,Tag release
+Chat,Initial in baseline,3,19,110,Support,Move to chat open
+Testimonials,Initial in baseline,2,12,35,Content,Replace with text

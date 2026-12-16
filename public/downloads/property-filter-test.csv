@@ -1,0 +1,7 @@
+Office,District,Usable m2,Rent GBP,Basis,Status,Match
+A,Central,110,1800,Monthly,Available,Yes
+B,Central,100,1700,Monthly,Available,No area
+C,Central,,1500,Monthly,Available,Unknown area
+D,Central,125,21600,Annual,Available,Different basis
+E,Central,120,1750,Monthly,Under offer,No status
+F,Central,135,1950,Monthly,Available,No price

@@ -1,0 +1,6 @@
+Item,Source value,Base width cm,Eligible at 15 cm or less,Next action
+Lamp A,140 mm,14,Yes,Keep
+Lamp B,15 cm,15,Yes,Include boundary
+Lamp C,16 cm,16,No,Keep outside results
+Lamp D,Unknown,,Unverified,Ask supplier
+Lamp E,Shade 12 cm,,Unverified,Obtain base width
