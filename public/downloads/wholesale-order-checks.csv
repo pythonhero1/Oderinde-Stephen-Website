@@ -1,0 +1,6 @@
+Account,Cartons,Bottles,Rate GBP,Subtotal GBP,Expected
+A,2,24,,,Below minimum
+A,3,36,36,108,Accept
+A,4,48,36,144,Standard
+A,5,60,33,165,Volume rate
+B,5,60,,,Check own agreement

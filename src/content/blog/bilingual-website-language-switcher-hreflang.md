@@ -1,18 +1,38 @@
 ---
 title: How Should English and German Pages Connect on a Bilingual Website?
 slug: bilingual-website-language-switcher-hreflang
-description: Pair English and German pages, plan missing translations and test a language switch from service page to enquiry. Includes a worked pairing sheet.
+description: 'Pair English and German URLs, copy a reciprocal hreflang example and check the language switcher, canonicals and form messages before publishing translations.'
 category: 'Business Systems'
-readingTime: 3
+readingTime: 5
 image: bilingual-website-language-switcher-hreflang-editorial.webp
-imageAlt: 'Editorial illustration for How Should English and German Pages Connect on a Bilingual Website?'
+imageAlt: 'Two miniature houses flying British and German flags linked by a path, above a plan that pairs matching pages in each language'
+socialImage: /images/language-pairs-social.jpg
+socialImageAlt: 'Two miniature houses flying British and German flags linked by a path, above a plan that pairs matching pages in each language'
 published: '2026-12-06'
 draft: false
+seoTitle: 'Bilingual Website SEO | Language Switcher and hreflang'
+summary: 'Follow one visitor from an English service page to a German enquiry and check what happens when a translation is missing.'
+updated: '2026-12-16'
+related:
+  - how-to-test-website-redirects-before-deployment
+  - enterprise-website-content-approval-workflow
+  - answer-ready-service-pages
 ---
 
 On the English page, a buyer is reading about a specific engineering service. They switch to German and arrive at the German homepage. The language has changed, but the buyer has lost the answer they were evaluating.
 
 For a bilingual website, give each published language version a stable URL and pair pages that genuinely serve the same purpose. Use a visible language switcher that leads to the equivalent page, then implement consistent alternate-language annotations for search engines. Navigation and search annotations have different jobs and both deserve testing.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Bilingual page pairing sheet</p>
+  <p class="tm-download__meta">CSV · 5 columns · 4 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/language-pairs.csv" download="language-pairs.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the bilingual page pairing sheet</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Build a pairing sheet
 
@@ -25,11 +45,30 @@ For a bilingual website, give each published language version a stable URL and p
 
 The addresses are illustrative. A translated slug does not need to be a literal translation, but it should remain associated with the correct underlying page. Assign a shared content identifier in the CMS or pairing sheet so editors can find both versions when one changes.
 
+### What should Deutsch do on an untranslated page?
+
+On the workshop page, offer a clearly labelled route such as “Zur deutschen Startseite” if a German starting point is useful. Explain that the workshop details are currently available in English. Keep that fallback out of the workshop’s alternate set. A German homepage and an English workshop answer different questions.
+
+Use ordinary links with language names. Let someone using a German browser stay on the English page if they choose it. Preview the page by opening its address directly and check that a stored preference does not bounce the reader back.
+
 ## What does hreflang actually do?
 
 Hreflang tells Google about equivalent language or regional versions of a page. For an HTML implementation, use valid language tags and fully qualified alternate URLs. Each set should reference itself and the other versions, with reciprocal links. A language tag such as `en` is appropriate when the content targets English speakers generally. A regional tag such as `en-GB` has a different meaning. Choose it for a real regional distinction. [Google's localised versions guide](https://developers.google.com/search/docs/specialty/international/localized-versions)
 
 Check canonicals separately. When English and German pages are genuine translated versions you want indexed, each typically identifies its own canonical URL. Pointing every translation's canonical to the English page while declaring the German page an alternative sends conflicting signals. A default selector or fallback can use `x-default` where it fits the actual setup.
+
+### A complete pair for the services pages
+
+Place the same two alternate links in the head of both documents.
+
+```html
+<link rel="alternate" hreflang="en" href="https://example.com/en/services/" />
+<link rel="alternate" hreflang="de" href="https://example.com/de/leistungen/" />
+```
+
+The canonical changes between documents. Use `https://example.com/en/services/` for the English version and `https://example.com/de/leistungen/` for German. Set the document language to `en` or `de` respectively. An optional `x-default` can point to the intended fallback for unmatched languages. This example needs only the two translations.
+
+If a slug changes, update both documents and [check the redirect](/how-to-test-website-redirects-before-deployment/) from the old address. The alternate link should already point to the final page.
 
 ## Translate the next action
 
@@ -41,6 +80,10 @@ On the Agentur Ostwest project, the public case study describes a DE/EN WordPres
   <img src="/images/insight-examples/bilingual-website-language-switcher-hreflang.avif" alt="A still from the Born Accelerators bilingual website homepage." width="960" height="480" loading="lazy" decoding="async" />
   <figcaption>Project example from Born Accelerators. Review the navigation and primary action when checking each locale, along with the technical page pairing.</figcaption>
 </figure>
+
+### Catch the first untranslated interruption
+
+Open Leistungen and follow the contact link. Leave a required field empty in a preview. Check the error, the instructions for correcting it and the label on the next button. Then inspect a sample confirmation email. Assign the first English fragment to whoever controls that text. A form provider may own a message that the page editor cannot see in the CMS.
 
 ## What if a page has no translation?
 

@@ -1,0 +1,5 @@
+Component,Action,Reduced mode,Check
+Card,Tab,Static outline,Focus visible
+Diagram,Open,Show steps,Sequence readable
+Preview,Change preference,Pause,No automatic restart
+Accordion,Expand,Immediate content,Label updated

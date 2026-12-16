@@ -1,0 +1,5 @@
+ID,Build,View,Observation,Consequence,Type,Owner,Acceptance,Retest
+01,3,390 px,Label clipped,Action unclear,Defect,Developer,Full label readable,Build 4 pass
+02,3,All,Old fee,Wrong expectation,Copy,Sales,Approved fee shown,Pending
+03,3,Desktop,Warmer photo requested,Preference,Polish,Designer,Decision logged,Declined
+04,3,All,Add appointment slots,New workflow,Scope,Lead,Separate estimate,Deferred
