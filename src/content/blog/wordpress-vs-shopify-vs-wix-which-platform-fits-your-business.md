@@ -1,14 +1,22 @@
 ---
 title: 'WordPress vs Shopify vs Wix: Which Platform Fits Your Business?'
 slug: 'wordpress-vs-shopify-vs-wix-which-platform-fits-your-business'
-description: 'Compare WordPress, Shopify and Wix by business model, ownership, e-commerce, maintenance and growth requirements before choosing a platform.'
+description: 'Compare WordPress, Shopify and Wix with real editing, checkout and handover tasks. Estimate two years of costs and check what happens if you switch later.'
 category: 'Platform Guide'
-readingTime: 11
+readingTime: 6
 image: wordpress-vs-shopify-vs-wix-which-platform-fits-your-business-editorial.webp
-imageAlt: 'Editorial illustration for WordPress vs Shopify vs Wix: Which Platform Fits Your Business?'
-updated: '2026-11-16'
+imageAlt: 'Three model buildings for a service office, a clothing shop and a studio stand behind a notebook grid comparing each option row by row'
+socialImage: /images/platform-trial-social.jpg
+socialImageAlt: 'Three model buildings for a service office, a clothing shop and a studio stand behind a notebook grid comparing each option row by row'
 published: '2026-11-16'
 draft: false
+seoTitle: 'WordPress vs Shopify vs Wix | Compare Costs and Fit'
+summary: 'Test the busiest day in your business on each platform before comparing subscription prices.'
+updated: '2026-12-16'
+related:
+  - test-a-cms-before-you-buy
+  - wix-classic-editor-vs-wix-studio
+  - wordpress-tips-and-tricks
 ---
 
 WordPress, Shopify and Wix can all support professional websites.
@@ -18,6 +26,17 @@ The difficult part is not identifying the “best” platform. It is choosing th
 A platform that works brilliantly for a product catalogue may be unnecessarily restrictive for a content-led company. A flexible system may offer more control than a small team wants to manage.
 
 The right choice starts with the business model—not a list of features.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Platform trial and cost comparison</p>
+  <p class="tm-download__meta">CSV · 6 columns · 3 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/platform-trial.csv" download="platform-trial.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the platform trial and cost comparison</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Start With Five Practical Questions
 
@@ -30,6 +49,20 @@ Before comparing platforms, clarify:
 5. What is likely to change over the next three years?
 
 These answers are more useful than choosing the platform with the longest feature list.
+
+### Which platform should you try first?
+
+| Main job                                              | Start the trial with  | Ask a staff member to demonstrate             |
+| ----------------------------------------------------- | --------------------- | --------------------------------------------- |
+| Publish specialist guides with several contributors   | Self hosted WordPress | Review a draft and restore an earlier version |
+| Sell products across several sizes                    | Shopify               | Refund one line and check stock for that size |
+| Maintain service pages and appointment times visually | Wix                   | Move a booking and update the mobile page     |
+
+Change the shortlist if a required payment method, delivery rule or editing role fails. For example, a merchant selling in Nigeria should check provider eligibility for their registered business, settlement currency and refund process before paying for a theme. Ask which steps need a paid extension.
+
+A fictional £1,200 build with £65 monthly costs and £120 annual extras costs £3,000 over two years. A £1,800 build with £40 monthly costs and £60 annual extras costs £2,880. The second saves £120 before transaction charges and staff time. Just £5 a month in extra work erases that difference. These are sample proposals, independent of vendor pricing.
+
+Finish the [platform trial](/test-a-cms-before-you-buy/) by requesting one export. Identify which product fields, images, articles and addresses another supplier could reuse and which page designs they would have to recreate.
 
 ## WordPress: Flexible and Content-Friendly
 

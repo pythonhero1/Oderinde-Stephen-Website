@@ -1,14 +1,22 @@
 ---
 title: 'Website Redesign Checklist: 12 Signs Your Business Site Needs an Update'
 slug: 'website-redesign-checklist-signs-your-business-site-needs-an-update'
-description: 'Use this website redesign checklist to identify problems with mobile usability, messaging, performance, trust, content management and conversions.'
+description: 'Use 12 warning signs to decide whether your business site needs a repair, a template change or a redesign. Download a checklist for recording the evidence.'
 category: 'Website Redesign'
-readingTime: 9
+readingTime: 6
 image: website-redesign-checklist-signs-your-business-site-needs-an-update-editorial.webp
-imageAlt: 'Editorial illustration for Website Redesign Checklist: 12 Signs Your Business Site Needs an Update'
-updated: '2026-11-15'
+imageAlt: 'A model building half covered in crumbling old plaster and half rebuilt as a modern website, beside a checklist of mobile, messaging, speed, trust, content and checkout'
+socialImage: /images/redesign-evidence-social.jpg
+socialImageAlt: 'A model building half covered in crumbling old plaster and half rebuilt as a modern website, beside a checklist of mobile, messaging, speed, trust, content and checkout'
 published: '2026-11-15'
 draft: false
+seoTitle: 'Website Redesign Checklist | 12 Signs and What to Fix'
+summary: 'One lost enquiry can matter more than several dated design details. Find the cause before pricing a rebuild.'
+updated: '2026-12-16'
+related:
+  - can-i-improve-my-website-without-rebuilding-it
+  - first-72-hours-after-website-launch
+  - how-to-write-a-website-brief
 ---
 
 A website does not need a redesign simply because it is a few years old.
@@ -17,6 +25,17 @@ Age can be a clue, but the stronger reasons are connected to business performanc
 
 The following checklist helps separate cosmetic preferences from problems that justify a redesign.
 
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Website redesign evidence checklist</p>
+  <p class="tm-download__meta">CSV · 4 columns · 12 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/redesign-evidence.csv" download="redesign-evidence.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the website redesign evidence checklist</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
+
 ## 1. The Website No Longer Reflects the Business
 
 Businesses evolve. Services change, teams grow, markets expand and positioning becomes clearer.
@@ -24,6 +43,20 @@ Businesses evolve. Services change, teams grow, markets expand and positioning b
 If the website still describes an earlier version of the company, it can create the wrong expectation before a conversation even begins.
 
 A redesign should align the message, structure and visual presentation with what the business offers now.
+
+### How many warning signs justify a redesign?
+
+Start with the cost of leaving each problem alone. An outdated photograph, an old team biography and a retired service might all come from one neglected page. One enquiry form that silently loses requests deserves attention today, even if everything else looks current.
+
+Try the same task on two service pages and a campaign page. If the form works on the campaign page, compare what the two failing pages share. If every page confirms receipt and sales gets nothing, investigate delivery before asking a designer to replace the layout.
+
+| Evidence                                           | First scope to price              | Acceptance check                                 |
+| -------------------------------------------------- | --------------------------------- | ------------------------------------------------ |
+| One outdated offer                                 | Editorial correction              | Sales can verify the new terms                   |
+| A menu hides links across services                 | Shared navigation repair          | A phone user can reach each service              |
+| Editors cannot represent new locations or services | Prototype a new content structure | Staff can add a branch without duplicating pages |
+
+Before requesting quotes, list what already works. Include the URLs that bring suitable enquiries, the case studies sales sends to prospects and the form routing each team relies on. Ask each bidder to show how those assets survive the change. If a [targeted repair](/can-i-improve-my-website-without-rebuilding-it/) meets the same acceptance check, you have a useful comparison for the redesign estimate.
 
 ## 2. Visitors Cannot Understand the Offer Quickly
 

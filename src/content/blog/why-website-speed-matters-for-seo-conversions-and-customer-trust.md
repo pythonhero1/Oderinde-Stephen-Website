@@ -1,14 +1,22 @@
 ---
 title: 'Why Website Speed Matters for SEO, Conversions and Customer Trust'
 slug: 'why-website-speed-matters-for-seo-conversions-and-customer-trust'
-description: 'Understand how website speed affects search visibility, conversions and trust, plus the practical steps that usually produce the biggest improvements.'
+description: 'See how loading delays, slow taps and shifting layouts affect buyers. Compare Core Web Vitals with confirmed enquiries using a worked mobile example.'
 category: 'Performance'
-readingTime: 9
+readingTime: 6
 image: why-website-speed-matters-for-seo-conversions-and-customer-trust-editorial.webp
-imageAlt: 'Editorial illustration for Why Website Speed Matters for SEO, Conversions and Customer Trust'
-updated: '2026-11-14'
+imageAlt: 'A paper-craft laptop with a speed gauge, surrounded by a stopwatch, a search magnifier, a shopping basket, a handshake shield and a ticked checklist'
+socialImage: /images/speed-and-enquiries-social.jpg
+socialImageAlt: 'A paper-craft laptop with a speed gauge, surrounded by a stopwatch, a search magnifier, a shopping basket, a handshake shield and a ticked checklist'
 published: '2026-11-14'
 draft: false
+seoTitle: 'Website Speed, SEO and Conversions | What to Measure'
+summary: 'Trace a delayed quote request from the first tap to a confirmed enquiry.'
+updated: '2026-12-16'
+related:
+  - why-hero-image-lcp-is-still-slow
+  - how-to-plan-a-business-website-that-generates-qualified-leads
+  - how-to-calculate-business-website-roi
 ---
 
 Website speed is often discussed as a technical score.
@@ -18,6 +26,17 @@ For a business, it is better understood as part of the customer experience.
 Every delay stands between a visitor and the information, product or action they came to find. A slow site creates friction before the business has had a chance to communicate its value.
 
 Performance affects search visibility, conversion opportunities and the feeling of quality a website creates.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Speed and enquiry comparison</p>
+  <p class="tm-download__meta">CSV · 6 columns · 3 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/speed-and-enquiries.csv" download="speed-and-enquiries.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the speed and enquiry comparison</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Speed Shapes the First Impression
 
@@ -44,6 +63,20 @@ Core Web Vitals focus on three practical aspects of the experience:
 - **Cumulative Layout Shift (CLS):** how visually stable the page remains
 
 These measurements are useful because they connect technical performance to what a visitor actually experiences.
+
+### Which part of the wait did the customer notice?
+
+A visitor taps Request a quote twice. Did the button take too long to react, did a late image push it away, or did the form acknowledge the tap immediately and then take ten seconds to save? The last problem can survive an excellent responsiveness measurement.
+
+| Customer experience         | Good field threshold         | First place to look                                                      |
+| --------------------------- | ---------------------------- | ------------------------------------------------------------------------ |
+| Main content arrives late   | LCP at most 2.5 seconds      | When the [main image](/why-hero-image-lcp-is-still-slow/) starts loading |
+| Taps feel ignored           | INP at most 200 milliseconds | Work happening during the interaction                                    |
+| A button moves unexpectedly | CLS at most 0.1              | Space reserved for images and banners                                    |
+
+Read the [Web Vitals thresholds](https://web.dev/articles/vitals) at the 75th percentile, separating mobile and desktop. CLS is a score without a time unit. [Google’s search guidance](https://developers.google.com/search/docs/appearance/core-web-vitals) explains the role of these signals. Passing all three cannot guarantee a particular position.
+
+Suppose 24 of 800 mobile visits led to confirmed enquiries before an image change and 36 of 900 afterwards. The rate rose from 3% to 4%. At the old rate, 900 visits would have produced 27 enquiries. The nine above that baseline warrant investigation. Check campaign mix, lead quality and any offer changes before crediting speed. Ask support whether duplicate submissions also fell. That tells you something a loading time alone cannot.
 
 ## Speed Affects Conversion Opportunities
 

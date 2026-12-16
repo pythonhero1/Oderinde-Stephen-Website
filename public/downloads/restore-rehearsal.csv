@@ -1,0 +1,6 @@
+Time,Milestone,Expected evidence,Owner,Status
+09:00,Snapshot,Matching files and database,Host,Located
+11:00,Start,Isolated target,Operator,Ready
+11:18,Homepage,Page renders,Operator,Pass
+11:42,Order checks,Last known order verified,Operations,Pass
+11:45,Decision,Later orders reconciled,Manager,Pending

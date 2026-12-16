@@ -1,0 +1,6 @@
+When,Task,Owner,Check
+Before editing,Locate shared block,Editor,Confirm affected pages
+Before release,Preview new image,Editor,Phone crop
+After release,Follow old URL,Publisher,Correct page
+Monthly,Review extensions,Maintainer,Record dependency
+After migration,Restore copy,Host,Check recent content

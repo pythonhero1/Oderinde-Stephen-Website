@@ -1,17 +1,36 @@
 ---
 title: 'How Can I Run a First Accessibility Check on My Business Website?'
 slug: 'small-business-website-accessibility-check'
-description: 'Use a short keyboard and mobile walkthrough to find barriers in navigation, headings, forms and content before commissioning a fuller review.'
+description: 'Check a customer journey with a keyboard, zoom and a free accessibility tool. Record blocked actions, assign fixes and repeat the checks after changes.'
 category: 'Design and Development'
-readingTime: 2
+readingTime: 4
 image: small-business-website-accessibility-check-editorial.webp
-imageAlt: 'Editorial illustration for How Can I Run a First Accessibility Check on My Business Website?'
-updated: '2026-12-06'
+imageAlt: 'A person using a keyboard beside a laptop and phone showing the same shop website, with a notebook checklist for focus, headings, form fields and images'
+socialImage: /images/accessibility-walkthrough-social.jpg
+socialImageAlt: 'A person using a keyboard beside a laptop and phone showing the same shop website, with a notebook checklist for focus, headings, form fields and images'
 published: '2026-12-06'
 draft: false
+seoTitle: 'Small Business Website Accessibility Checklist'
+summary: 'Follow a customer from the menu to a booking and record the first point where they need help.'
+updated: '2026-12-16'
+related:
+  - accessible-form-error-messages
+  - how-to-design-useful-empty-and-loading-states
+  - trade-website-quote-request-form
 ---
 
 A homepage may look polished while a keyboard user cannot find the menu button or a customer enlarging text cannot reach the booking action. Start a website accessibility review with a few important journeys. Record the page, input method, observed behaviour and the task affected. W3C's Easy Checks guidance is a starting point for a preliminary review.
+
+<div class="tm-download">
+  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+  <p class="tm-download__title">Accessibility walkthrough log</p>
+  <p class="tm-download__meta">CSV · 5 columns · 4 example rows</p>
+  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
+  <div class="tm-download__actions">
+    <a class="rx-btn" href="/downloads/accessibility-walkthrough.csv" download="accessibility-walkthrough.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the accessibility walkthrough log</a>
+    <small>Free · no sign-up · opens in any spreadsheet app</small>
+  </div>
+</div>
 
 ## Walk the same route your customer takes
 
@@ -37,6 +56,16 @@ Choose a page where an important task begins. Use the keyboard to reach the main
 <div><dt>Retest</dt><dd>Original task repeated after the fix: focus stays inside the overlay. Another page using the same menu component behaves the same way.</dd></div>
 </dl>
 </div>
+
+### A five minute check for a booking page
+
+Start at the homepage with the mouse set aside. Use Tab to reach the menu and Shift plus Tab to go back. Activate links with Enter and buttons with Enter or Space. Open the booking dialog, close it with Escape and look for focus on the button that opened it. If you lose your place, write down the last control you could see.
+
+Enlarge the page to 200%. Then try a 320 CSS pixel wide view, equivalent to 400% zoom from a 1,280 pixel content area. Can you read the appointment details and reach Continue without moving left and right? A calendar grid may need two dimensions. The surrounding instructions should still wrap.
+
+On a private preview, leave the email field incomplete. Follow the [error message](/accessible-form-error-messages/) back to the field and check that the chosen appointment survives correction.
+
+Run a free checker such as WAVE on the same public page. It may identify a missing label. It takes a reader to judge whether three buttons called “Select” identify their respective appointments. Fix the issue that prevents booking first, then repeat the same steps on another page using that component. Record the remaining untested states alongside the result.
 
 ## Record a problem a teammate can reproduce
 
