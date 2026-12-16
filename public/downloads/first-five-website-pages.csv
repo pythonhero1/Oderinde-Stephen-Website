@@ -1,0 +1,8 @@
+Page,Decision,Evidence,Action,Distinct job,Total of 8,Owner,Release
+Home,2,2,2,2,8,Director,Launch
+Homebuyer survey,2,2,2,2,8,Surveyor,Launch
+Commercial survey,2,2,2,2,8,Surveyor,Launch
+Credentials,2,2,1,2,7,Director,Launch
+Enquiry,2,2,2,2,8,Office,Launch
+General FAQ,1,2,1,0,4,Office,Merge
+Case studies,2,0,1,2,5,Director,Wait for approval

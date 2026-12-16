@@ -1,0 +1,7 @@
+Audience,Task,Link label,Owner,Review trigger,Success
+Prospective,Check eligibility,Entry requirements,Admissions,New intake,Correct year shown
+Prospective,See costs,Fees and extras,Finance,Fee approval,Extras clear
+Prospective,Visit,Request a visit,Admissions,Each intake,Request acknowledged
+Current,Report absence,Report an absence,Office,Contact change,Approved route opens
+Current,Check return,Term dates,Office,Calendar change,Pupil date clear
+Current,Sign in,Parent portal,IT,Provider change,Sign in and help available

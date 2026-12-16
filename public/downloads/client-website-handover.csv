@@ -1,0 +1,6 @@
+Task,Role,Expected evidence,Example result,Follow up
+Change hours,Editor,Hours match on two pages,Partial,Remove duplicate field
+Withdraw offer,Editor,Offer absent from menu,Pass,Retest next season
+Undo change,Editor,Previous hours visible,Pass,Record short clip
+Check renewal,Business owner,Next invoice located,Pass,Add deputy
+Recover site,Support lead,Test restore recorded,Pending,Arrange rehearsal

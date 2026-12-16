@@ -1,0 +1,5 @@
+Variant,State,Original dispatch,Current estimate,Owner,Customer action,Next check
+White,In stock,7 June,7 June,Warehouse,Buy,Before cutoff
+Blue,Backorder,10 to 12 June,17 to 19 June,Support,Keep swap or cancel,14 June
+Green,Unavailable,Unknown,Unknown,Buying,Request alert,Supplier reply
+Brass,Discontinued,None,None,Merchandising,See alternatives,Catalogue review
