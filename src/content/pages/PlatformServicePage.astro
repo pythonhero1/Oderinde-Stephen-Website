@@ -358,6 +358,30 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
           ))}
         </ul>
       </div>
+      {data.existing && (
+        <div class="sv-existing" aria-labelledby="sv-existing-title">
+          <div class="pm-split-head">
+            <div>
+              <p class="rx-eyebrow">EXISTING STORES</p>
+              <h2 id="sv-existing-title">
+                {data.existing.title} <span class="pm-grad">{data.existing.accent}</span>
+              </h2>
+            </div>
+            <p>{data.existing.intro}</p>
+          </div>
+          <ul class="rx-grid rx-cols-3 sv-existing__grid">
+            {data.existing.items.map(([title, text, href, label]) => (
+              <li class="rx-card">
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <a class="rx-link" href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <RelatedGuides path={data.path} />
     </div>
   </section>

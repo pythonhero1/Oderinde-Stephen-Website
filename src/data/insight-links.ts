@@ -51,6 +51,7 @@ export const guideLinks: Record<string, string[]> = {
   portfolio: ['freelance-portfolio-case-study-without-metrics'],
   pricing: [
     'how-to-set-a-website-budget-for-year-two',
+    'how-much-does-a-woocommerce-store-cost',
     'how-to-build-a-website-procurement-scorecard',
   ],
   proposal: ['how-to-audit-a-prospects-website-before-writing-a-proposal'],
@@ -99,7 +100,11 @@ export const guideLinks: Record<string, string[]> = {
   'platforms/shopify/migration': ['woocommerce-to-shopify-redirect-map'],
   'platforms/shopify/custom-theme-development': ['free-shopify-themes'],
   'platforms/shopify/theme-customisation': ['free-shopify-themes'],
-  'platforms/wordpress/woocommerce': ['migrate-online-store-to-woocommerce'],
+  'platforms/wordpress/woocommerce': [
+    'how-much-does-a-woocommerce-store-cost',
+    'add-woocommerce-to-existing-wordpress-site',
+    'migrate-online-store-to-woocommerce',
+  ],
   'platforms/wordpress/migration': [
     'what-moves-wix-to-wordpress',
     'migrate-online-store-to-woocommerce',

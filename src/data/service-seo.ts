@@ -423,7 +423,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     meta: 'Website analytics dashboards: tracking and consent set up correctly, conversions defined and a clear Looker Studio dashboard of the numbers that matter. From £700.',
   },
   'platforms/wordpress/woocommerce': {
-    keyword: 'WooCommerce store development',
+    keyword: 'custom WooCommerce development',
     noun: 'a WooCommerce store',
     answer:
       'WooCommerce development is building an online store on WordPress with the WooCommerce plugin. It suits sellers who want full ownership, flexible products and strong content alongside the shop. A good build covers product types and attributes, payments, shipping and tax rules, a fast theme, essential extensions and secure, regularly updated hosting.',
@@ -440,7 +440,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Sell digital or physical products from your own site.'],
       [agencies, 'WooCommerce builds for client brands.'],
     ],
-    meta: 'WooCommerce store development on WordPress: flexible products, payments, shipping and tax rules, a fast theme and essential extensions, with full ownership. From £300.',
+    meta: 'Hire a WooCommerce developer for new stores, custom features and fixes to existing shops: products, checkout, payments and speed. Fixed prices from £300.',
   },
   'platforms/squarespace': {
     keyword: 'Squarespace website design and development',
@@ -569,6 +569,13 @@ export const serviceSeo: Record<string, ServiceSeo> = {
  * remote-working questions when the page does not already cover them. Used by the page and by
  * the FAQPage structured data, so both always match.
  */
+/** Lower-cases a leading word unless it is a brand name such as WooCommerce or Shopify. */
+const lowerFirst = (text: string) =>
+  /^[A-Z][a-z]+[A-Z]/.test(text) ||
+  /^(Shopify|WordPress|Wix|Squarespace|Framer|Figma|Webflow|Google|Looker)\b/.test(text)
+    ? text
+    : text.charAt(0).toLowerCase() + text.slice(1);
+
 export function faqsFor(path: string): [string, string][] {
   const data = servicePages[path];
   const seo = serviceSeo[path];
@@ -581,7 +588,7 @@ export function faqsFor(path: string): [string, string][] {
   if (price && !asks(/cost|price|how much/i))
     extra.push([
       `How much does ${noun} cost?`,
-      `${data.serviceType} starts from ${formatPrice(price)}, which covers ${price.includes.charAt(0).toLowerCase()}${price.includes.slice(1)}. The final price depends on scope, content and features, and is fixed in a written quote before any work begins.`,
+      `${data.serviceType} starts from ${formatPrice(price)}, which covers ${lowerFirst(price.includes)}. The final price depends on scope, content and features, and is fixed in a written quote before any work begins.`,
     ]);
   if (!asks(/how long|timeline|take/i))
     extra.push([
