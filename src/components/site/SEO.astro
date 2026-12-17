@@ -16,6 +16,7 @@ import { priceFor } from '../../data/pricing';
 import { homeFaqs, faqGroups, agencyFaqs, aboutFaqs } from '../../data/faqs';
 import { hubChildForPath } from '../../data/hubs';
 import { screenshotFaqs } from '../../data/screenshot-tool';
+import { detectorFaqs } from '../../data/tech-detector';
 import { freeToolFor } from '../../data/free-tools';
 import { breadcrumbParents } from '../../lib/breadcrumbs';
 
@@ -200,6 +201,30 @@ if (page.path === 'website-screenshot-generator')
       'Laptop and phone device mockup with a transparent, colour or custom image background',
       'Device colour picker and mockup size control',
       'PNG downloads with no sign-up or watermark',
+    ],
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+    author: { '@id': id.person },
+  });
+if (page.path === 'website-technology-detector')
+  extra.push(faqPage(detectorFaqs), {
+    '@type': 'WebApplication',
+    '@id': `${canonical}#app`,
+    name: 'Website Technology Detector',
+    alternateName: ['Website Built With Checker', 'What Is This Website Built With'],
+    description:
+      'Checks a public webpage’s HTML and response headers for traces of website platforms, online stores, page builders, frameworks and CDNs, and shows the evidence for each match.',
+    url: canonical,
+    mainEntityOfPage: { '@id': id.page },
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and a modern browser.',
+    featureList: [
+      'Detects website platforms such as WordPress, Wix, Squarespace, Webflow and Framer',
+      'Detects online stores such as Shopify and WooCommerce',
+      'Detects page builders, frameworks and JavaScript libraries',
+      'Lists WordPress theme and plugin folder names',
+      'Shows the evidence for each match',
     ],
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
