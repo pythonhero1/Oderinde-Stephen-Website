@@ -48,6 +48,14 @@ export type ServicePageData = {
   relatedTitle: string;
   relatedIntro: string;
   faqs: { question: string; answer: string }[];
+  // Optional: help for people who already run one (shown after "What it includes").
+  // items: [title, description, link, link label].
+  existing?: {
+    title: string;
+    accent: string;
+    intro: string;
+    items: [string, string, string, string][];
+  };
   ctaTitle: string;
   ctaCopy: string;
 };

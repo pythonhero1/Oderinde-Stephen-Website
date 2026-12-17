@@ -1078,11 +1078,13 @@
     "title": "WooCommerce development",
     "description": "WordPress stores with flexible products and content. Explore what is included, how it works and how to start.",
     "type": "service",
-    "updated": "2026-12-03",
+    "updated": "2026-12-17",
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "WooCommerce Development | WooCommerce Store Design",
-    "seoDescription": "WooCommerce store development on WordPress: flexible products, payments, shipping and tax rules, a fast theme and essential extensions, with full ownership. From £300."
+    "seoTitle": "Custom WooCommerce Development | Hire a WooCommerce Developer",
+    "seoDescription": "Hire a WooCommerce developer for new stores, custom features and fixes to existing shops: products, checkout, payments and speed. Fixed prices from £300.",
+    "socialImage": "/images/woocommerce-development-social.jpg",
+    "socialImageAlt": "Custom WooCommerce development: a WooCommerce store built on WordPress, from £300"
   },
   {
     "path": "platforms/squarespace",

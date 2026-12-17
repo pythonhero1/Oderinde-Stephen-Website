@@ -447,6 +447,35 @@
   line-height: 1.5;
 }
 
+/* Already running a store (optional block inside the scope section) */
+.sv-existing {
+  margin-top: clamp(48px, 7vw, 80px);
+}
+.sv-existing__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-existing__grid .rx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(22px, 2.6vw, 28px);
+}
+.sv-existing__grid h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.sv-existing__grid p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.sv-existing__grid .rx-link {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
 /* Who it is for */
 .sv-who {
   display: grid;

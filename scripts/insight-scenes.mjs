@@ -678,6 +678,64 @@ covers['migrate-online-store-to-woocommerce'] = {
   front: () => `${tagCard(1130, 720, 'Sale', 10)}${box(90, 780, 150, 100)}`,
 };
 
+// ---------- December 17 additions ----------
+screens['how-much-does-a-woocommerce-store-cost'] = (x, y, w, h) => {
+  const rows = [
+    ['WooCommerce plugin', 0, 'Free'],
+    ['Hosting and domain', 0.34, ''],
+    ['Theme and extensions', 0.5, ''],
+    ['Payment fees', 0.26, ''],
+    ['Design and build', 0.78, ''],
+  ];
+  return `${chrome(x, y, w, 'Store budget')}
+${t(x + 30, y + 78, 22, 'Year one costs', { weight: 800 })}${r(x + 30, y + 88, 150, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, 'One-off and yearly', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${rows
+  .map(([label, p, tag], i) => {
+    const ry = y + 112 + i * 54;
+    return `${r(x + 30, ry, w - 60, 44, 10, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${circle(x + 54, ry + 22, 9, i === 4 ? c.gold : c.steel)}${t(x + 74, ry + 27, 14, label, { weight: 700 })}
+${tag ? `${r(x + w - 140, ry + 11, 90, 22, 11, '#8fa58a')}${t(x + w - 95, ry + 26, 12, tag, { fill: c.cream, weight: 800, anchor: 'middle' })}` : `${r(x + 330, ry + 17, w - 400, 10, 5, '#e2d8c4')}${r(x + 330, ry + 17, (w - 400) * p, 10, 5, i === 4 ? c.gold : c.navy)}`}`;
+  })
+  .join('')}`;
+};
+
+screens['add-woocommerce-to-existing-wordpress-site'] = (x, y, w, h) => {
+  const steps = [
+    'Back up the site',
+    'Copy to staging',
+    'Install WooCommerce',
+    'Test a real order',
+    'Go live',
+  ];
+  const pages = ['Home', 'Services', 'Blog', 'Contact'];
+  return `${chrome(x, y, w, 'staging.yoursite')}
+${t(x + 30, y + 78, 22, 'Add a shop safely', { weight: 800 })}${r(x + 30, y + 88, 170, 6, 3, c.gold)}
+${steps
+  .map((label, i) => {
+    const sy = y + 112 + i * 54;
+    const done = i < 4;
+    return `${r(x + 30, sy, 360, 44, 10, c.cream, 'stroke="#e1d7c4"')}${done ? `${circle(x + 56, sy + 22, 12, c.navy)}${tick(x + 56, sy + 23, 0.75, c.cream, 2.5)}` : circle(x + 56, sy + 22, 11, 'none', `stroke="${c.steel}" stroke-width="2.5"`)}${t(x + 80, sy + 27, 14, label, { weight: 700 })}`;
+  })
+  .join('')}
+${r(x + 420, y + 112, w - 450, 262, 16, c.cream, 'stroke="#e1d7c4"')}${r(x + 420, y + 112, w - 450, 48, 16, '#3b4f77')}${r(x + 420, y + 144, w - 450, 16, 0, '#3b4f77')}${t(x + 440, y + 142, 14, 'Your website', { fill: c.cream, weight: 800 })}
+${pages.map((label, i) => `${r(x + 440, y + 176 + i * 34, w - 490, 26, 8, '#ece4d4')}${t(x + 456, y + 194 + i * 34, 12, label, { weight: 700 })}`).join('')}
+${r(x + 440, y + 312, w - 490, 44, 10, c.gold)}${t(x + 456, y + 339, 14, 'Shop', { fill: c.night, weight: 800 })}${r(x + w - 120, y + 323, 60, 22, 11, c.night)}${t(x + w - 90, y + 338, 11, 'New', { fill: c.cream, weight: 800, anchor: 'middle' })}`;
+};
+
+covers['how-much-does-a-woocommerce-store-cost'] = {
+  seed: 3.3,
+  alt: 'Paper-craft illustration of a laptop showing a WooCommerce store budget with the free plugin, hosting, extensions, payment fees and build costs, beside a price tag and shipping boxes',
+  back: () => `${plant(170, 600, 1)}${box(1190, 600, 170, 120, 'label')}`,
+  front: () =>
+    `${tagCard(1120, 720, 'Budget', 10, 170)}${notepad(70, 640, 230, 150, 3)}${pen(330, 760)}`,
+};
+covers['add-woocommerce-to-existing-wordpress-site'] = {
+  seed: 5.1,
+  alt: 'Paper-craft illustration of a laptop showing a staging checklist for adding a shop to an existing WordPress website, with a new Shop page beside Home, Services, Blog and Contact, next to a shopping bag and a security shield',
+  back: () => `${vase(170, 600)}${shield(1290, 470, 0.95)}`,
+  front: () => `${bag(1160, 760)}${mug(210, 760)}`,
+};
+
 const only = process.argv.slice(2);
 for (const [slug, cover] of Object.entries(covers)) {
   if (only.length && !only.includes(slug)) continue;

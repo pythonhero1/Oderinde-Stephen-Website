@@ -30,6 +30,7 @@ export type CompactService = {
   faqs: Pair[];
   cta: string;
   projects: (keyof typeof workLibrary)[];
+  existing?: ServicePageData['existing'];
 };
 
 const pick = (slug: string) => {
@@ -1311,10 +1312,10 @@ export const compactServices: CompactService[] = [
     label: 'WooCommerce development',
     short: 'WordPress stores with flexible products and content.',
     group: 'platforms',
-    title: 'WooCommerce Stores Built for',
-    accent: 'Control and Growth.',
+    title: 'Custom WooCommerce Development',
+    accent: 'From a Dedicated Developer.',
     intro:
-      'I build and improve WooCommerce stores for businesses that want strong product pages and full control of their WordPress website. Products, checkout, content and daily store work are planned as one system.',
+      'I’m a freelance WooCommerce developer. I build new WooCommerce stores on WordPress, add a shop to existing WordPress sites, and fix, speed up and extend stores that are already trading. Builds start at £300 for up to 10 products and 3 pages, with a fixed price in writing before work starts.',
     image: 'woocommerce-ecommerce-platform-icon.png',
     imageAlt: 'WooCommerce platform icon',
     nodes: ['Catalogue', 'Content', 'Checkout', 'Orders'],
@@ -1346,7 +1347,56 @@ export const compactServices: CompactService[] = [
       ['Custom design', 'Shape the store to your brand and content.', 'A distinct experience'],
       ['Plugin review', 'Remove overlap and check important add-ons.', 'A cleaner setup'],
       ['Order testing', 'Test real buying steps across devices before launch.', 'Fewer surprises'],
+      [
+        'Custom features',
+        'Build what extensions cannot do as a small custom plugin, kept separate from the theme.',
+        'A store that fits how you sell',
+      ],
     ],
+    existing: {
+      title: 'Already running a',
+      accent: 'WooCommerce store?',
+      intro:
+        'I also take over and improve stores that are already live. I start with a review of the theme, plugins, hosting and checkout, then fix the most important problems first.',
+      items: [
+        [
+          'Fixes and errors',
+          'Broken checkouts, failed payments, missing order emails and plugin conflicts, fixed on a safe copy first where possible.',
+          '/platforms/wordpress/maintenance/',
+          'WordPress maintenance and fixes',
+        ],
+        [
+          'Speed',
+          'Slow product and category pages traced to images, scripts, plugins or hosting, with before-and-after results.',
+          '/platforms/wordpress/speed-optimisation/',
+          'WordPress speed optimisation',
+        ],
+        [
+          'Custom features and plugins',
+          'Product options, pricing rules, integrations and admin tools built as a documented plugin that survives theme changes.',
+          '/platforms/wordpress/custom-plugin-development/',
+          'Custom plugin development',
+        ],
+        [
+          'Updates and care',
+          'Tested backups, careful WordPress, WooCommerce and extension updates, and security checks after launch.',
+          '/website-maintenance/',
+          'Website maintenance',
+        ],
+        [
+          'Moving platforms',
+          'Move a store from Shopify, Wix or Squarespace to WooCommerce, or from WooCommerce to Shopify, with redirects for your URLs.',
+          '/woocommerce-shopify-migration/',
+          'WooCommerce and Shopify migration',
+        ],
+        [
+          'Adding a shop',
+          'Add WooCommerce to the WordPress site you already have, after checking the theme, hosting and plugins.',
+          '/add-woocommerce-to-existing-wordpress-site/',
+          'What to check before adding WooCommerce',
+        ],
+      ],
+    },
     fitTitle: 'WooCommerce Suits Stores That Value Control.',
     fitCopy: [
       'It works well when content, custom products and ownership matter. You or your provider must look after hosting and updates.',
@@ -1360,22 +1410,25 @@ export const compactServices: CompactService[] = [
     ],
     faqs: [
       [
-        'Can you add a shop to my WordPress site?',
-        'Usually. I first check the theme, hosting and current plugins.',
+        'Can you add a shop to my existing WordPress site?',
+        'Usually, yes. Before installing WooCommerce I check that the theme supports it, that the hosting can handle a store, and that current plugins will not conflict. The shop is built and tested on a copy of your site, then launched when it works.',
       ],
       [
-        'Can you fix my current store?',
-        'Yes. I review the error and make changes on a safe copy where possible.',
+        'Can you take over and fix my existing WooCommerce store?',
+        'Yes. I start with a review of the theme, plugins, hosting and checkout, then fix the most important problems first: errors, failed payments, missing emails or slow pages. Changes are made on a safe copy of the store where possible.',
       ],
       [
-        'Can I sell digital products?',
-        'Yes. WooCommerce supports downloads and other product types.',
+        'Do you build custom WooCommerce features or plugins?',
+        'Yes. When an extension cannot do what you need, such as custom product options, pricing rules or a connection to another system, I build it as a small, documented plugin. Keeping it separate from the theme means it keeps working when the design changes.',
       ],
       [
-        'Are extensions included?',
-        'Paid extension fees are listed separately and bought with your approval.',
+        'Are paid extensions included in the price?',
+        'No. Paid WooCommerce extensions, themes and hosting are bought in your name, so you own the licences. I list any that your store needs, with their costs, and nothing is bought without your approval.',
       ],
-      ['Can you move me to Shopify?', 'Yes. See my WooCommerce and Shopify migration service.'],
+      [
+        'Can you move my store from WooCommerce to Shopify, or the other way?',
+        'Yes. Products, customers and orders are moved, the storefront is rebuilt on the new platform and old URLs are redirected. See the WooCommerce and Shopify migration service for what is included.',
+      ],
     ],
     cta: 'Planning or Improving a WooCommerce Store?',
     projects: ['pipePatch', 'baumgaertner', 'born'],
@@ -2043,6 +2096,7 @@ export function buildService(s: CompactService): ServicePageData {
     relatedTitle: 'Services that work well together.',
     relatedIntro: 'Your project may need one service or a small combination.',
     faqs: s.faqs.map(([question, answer]) => ({ question, answer })),
+    ...(s.existing && { existing: s.existing }),
     ctaTitle: s.cta,
     ctaCopy:
       'Share your goal, current website and any dates that matter. I will suggest a practical next step.',
