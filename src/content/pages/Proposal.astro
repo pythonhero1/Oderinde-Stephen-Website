@@ -178,6 +178,20 @@ import RelatedGuides from '../../components/insights/RelatedGuides.astro';
                 data-website
               />
             </div>
+            <div class="pm-field" data-fit-from hidden>
+              <span class="pm-field__label" id="proposal-fit-label">
+                From the <span data-fit-service></span> page, you ticked:
+              </span>
+              <small>Untick anything that no longer applies.</small>
+              <div
+                class="pm-options pm-options--fit"
+                role="group"
+                aria-labelledby="proposal-fit-label"
+                data-fit-points
+              ></div>
+              <input type="hidden" name="service_page" disabled data-fit-page />
+              <input type="hidden" name="fit_check" disabled data-fit-value />
+            </div>
             <div class="pm-field">
               <span class="pm-field__label" id="proposal-type-label">
                 What do you need?
@@ -401,6 +415,47 @@ import RelatedGuides from '../../components/insights/RelatedGuides.astro';
     if (url) showSnapshot(url);
   });
 
+  // Points ticked in a service page's fit check (?service=&type=&fit=…) arrive pre-selected.
+  const fitFrom = form?.querySelector<HTMLElement>('[data-fit-from]');
+  const fitValue = form?.querySelector<HTMLInputElement>('[data-fit-value]');
+  const fitPoints = [...new Set(params.getAll('fit').map((point) => point.trim().slice(0, 160)))]
+    .filter(Boolean)
+    .slice(0, 8);
+  const fitService = (params.get('service') || '').trim().slice(0, 80);
+  if (form && fitFrom && fitValue && fitPoints.length && fitService) {
+    const list = fitFrom.querySelector<HTMLElement>('[data-fit-points]')!;
+    fitFrom.querySelector('[data-fit-service]')!.textContent = fitService;
+    fitPoints.forEach((point, index) => {
+      const input = Object.assign(document.createElement('input'), {
+        type: 'checkbox',
+        id: `proposal-fit-${index}`,
+        value: point,
+        checked: true,
+      });
+      const label = Object.assign(document.createElement('label'), { textContent: point });
+      label.htmlFor = input.id;
+      list.append(input, label);
+    });
+    const page = fitFrom.querySelector<HTMLInputElement>('[data-fit-page]')!;
+    page.value = fitService;
+    page.disabled = false;
+    fitFrom.hidden = false;
+    // Tick the matching "What do you need?" option too.
+    const type = params.get('type');
+    form.querySelectorAll<HTMLInputElement>('[data-types] input').forEach((input) => {
+      if (type && input.value === type) input.checked = true;
+    });
+  }
+  // Sent as one readable line, e.g. "You already use WordPress; You need flexible features".
+  const fillFit = () => {
+    if (!fitFrom || !fitValue) return;
+    const ticked = [
+      ...fitFrom.querySelectorAll<HTMLInputElement>('[data-fit-points] input:checked'),
+    ];
+    fitValue.value = ticked.map((input) => input.value).join('; ');
+    fitValue.disabled = !ticked.length;
+  };
+
   if (form && done) {
     const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
     const label = form.querySelector('[data-progress-label]');
@@ -441,6 +496,7 @@ import RelatedGuides from '../../components/insights/RelatedGuides.astro';
       const website = normalise(websiteField?.value || '');
       form.querySelector<HTMLInputElement>('[data-subject]')!.value =
         `Website proposal request${website ? `: ${new URL(website).hostname}` : ' (new website)'}`;
+      fillFit();
       const statusLine = form.querySelector<HTMLElement>('[data-status]')!;
       const button = form.querySelector<HTMLButtonElement>('[data-submit]')!;
       button.disabled = true;

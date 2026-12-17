@@ -89,6 +89,22 @@ const seo = serviceSeo[data.path];
 if (!seo) throw new Error(`Missing service-seo entry for ${data.path}`);
 const price = priceFor(data.path);
 const faqs = faqsFor(data.path);
+// The proposal form's "What do you need?" option that this service clearly belongs to, passed on
+// with the fit check. Pages that match none leave the choice to the visitor.
+const proposalTypes: [RegExp, string][] = [
+  [/white-label/, 'White-label for my agency'],
+  [/migration|to-wordpress|to-shopify|to-wix/, 'Platform migration'],
+  [/redesign/, 'Website redesign'],
+  [/maintenance|performance|speed|care|security/, 'Ongoing care & speed'],
+  [/landing-page/, 'Landing page'],
+  [
+    /booking|crm|automation|lead-generation|zapier|make|n8n|workflow|integration/,
+    'Booking, CRM or automation',
+  ],
+  [/woocommerce|shopify|ecommerce|store/, 'Online store'],
+  [/^business-website-development$/, 'New website'],
+];
+const proposalType = proposalTypes.find(([test]) => test.test(data.path))?.[1];
 const audienceIcons = [
   'M4 20v-1a6 6 0 0 1 12 0v1M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
   'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z',
@@ -567,13 +583,19 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
           Compare WordPress, Shopify and Wix →
         </a>
       </div>
-      <div class="sv-check pm-card" data-fit data-no-tilt>
+      <div
+        class="sv-check pm-card"
+        data-fit
+        data-fit-service={data.serviceType}
+        data-fit-type={proposalType}
+        data-no-tilt
+      >
         <p class="sv-check__title">Quick fit check</p>
         <p class="sv-check__hint">Tick what sounds like you.</p>
         <div class="sv-check__list">
           {data.decisionPoints.map((point) => (
             <label>
-              <input type="checkbox" autocomplete="off" />
+              <input type="checkbox" autocomplete="off" value={point} />
               <span>{point}</span>
             </label>
           ))}
@@ -584,7 +606,7 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
         <p class="sv-check__note" data-fit-note role="status">
           Tick the points that match you.
         </p>
-        <a class="rx-btn" href="/proposal/">
+        <a class="rx-btn" href="/proposal/" data-fit-link>
           Get a free proposal
         </a>
       </div>
