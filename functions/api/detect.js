@@ -61,11 +61,48 @@ async function checkPublicDns(host, signal) {
     })
   )
     throw new ScanError('The website must point only to public internet addresses.');
+  return addresses;
 }
+
+// Cloudflare's published IP ranges (cloudflare.com/ips). Cloudflare rewrites Server and adds
+// cf-ray on every response fetched from a Worker, so headers cannot show whether a site uses it;
+// whether its domain resolves into these ranges can.
+const cloudflareRanges = [
+  '173.245.48.0/20',
+  '103.21.244.0/22',
+  '103.22.200.0/22',
+  '103.31.4.0/22',
+  '141.101.64.0/18',
+  '108.162.192.0/18',
+  '190.93.240.0/20',
+  '188.114.96.0/20',
+  '197.234.240.0/22',
+  '198.41.128.0/17',
+  '162.158.0.0/15',
+  '104.16.0.0/13',
+  '104.24.0.0/14',
+  '172.64.0.0/13',
+  '131.0.72.0/22',
+  '2400:cb00::/32',
+  '2606:4700::/32',
+  '2803:f800::/32',
+  '2405:b500::/32',
+  '2405:8100::/32',
+  '2a06:98c0::/29',
+  '2c0f:f248::/32',
+].map((range) => ipaddr.parseCIDR(range));
+
+export const onCloudflare = (addresses) =>
+  addresses.some((value) => {
+    const address = ipaddr.process(value);
+    return cloudflareRanges.some(
+      ([network, bits]) => network.kind() === address.kind() && address.match(network, bits),
+    );
+  });
 
 async function scan(url, signal) {
   for (let hop = 0; hop <= 4; hop++) {
-    await checkPublicDns(url.hostname, signal);
+    const addresses = await checkPublicDns(url.hostname, signal);
     const response = await fetch(url, {
       redirect: 'manual',
       signal,
@@ -104,11 +141,14 @@ async function scan(url, signal) {
     } finally {
       await reader.cancel();
     }
-    return {
-      url: url.origin + url.pathname,
-      findings: detect(html, response.headers),
-      truncated,
-    };
+    const findings = detect(html, response.headers);
+    if (onCloudflare(addresses))
+      findings.push({
+        category: 'Network',
+        name: 'Cloudflare',
+        evidence: 'The domain points to Cloudflare’s network',
+      });
+    return { url: url.origin + url.pathname, findings, truncated };
   }
   throw new ScanError('The site redirected too many times.');
 }
