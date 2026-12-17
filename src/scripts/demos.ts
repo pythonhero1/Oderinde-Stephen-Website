@@ -300,8 +300,20 @@ for (const box of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
 for (const box of document.querySelectorAll<HTMLElement>('[data-fit]')) {
   const inputs = [...box.querySelectorAll<HTMLInputElement>('input')];
   const note = box.querySelector<HTMLElement>('[data-fit-note]')!;
+  const link = box.querySelector<HTMLAnchorElement>('[data-fit-link]');
   box.addEventListener('change', () => {
-    const score = inputs.filter((input) => input.checked).length;
+    const ticked = inputs.filter((input) => input.checked);
+    const score = ticked.length;
+    // Carry the ticked points to the proposal form, where they arrive pre-selected.
+    if (link) {
+      const params = new URLSearchParams();
+      if (score) {
+        params.set('service', box.dataset.fitService ?? '');
+        if (box.dataset.fitType) params.set('type', box.dataset.fitType);
+        for (const input of ticked) params.append('fit', input.value);
+      }
+      link.href = `/proposal/${score ? `?${params}` : ''}`;
+    }
     box.style.setProperty('--fit', String(score / inputs.length));
     note.textContent = !score
       ? 'Tick the points that match you.'
