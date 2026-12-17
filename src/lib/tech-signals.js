@@ -168,10 +168,8 @@ export function detect(html, headers = new Headers()) {
   );
   for (const slug of themes) add('Theme asset', slug, 'Public WordPress theme path');
   for (const slug of plugins) add('Plugin asset', slug, 'Public WordPress plugin path');
-  // Only the Server header: Cloudflare adds cf-ray to every response a Worker fetches, so cf-ray
-  // would report Cloudflare for every site checked from /api/detect.
-  if (/^cloudflare\b/i.test(headers.get('server') || ''))
-    add('Network', 'Cloudflare', 'Cloudflare Server response header');
+  // Cloudflare is detected from the site's IP addresses in functions/api/detect.js: it rewrites
+  // these headers on every response a Worker fetches.
   if (headers.has('x-vercel-id')) add('Network', 'Vercel', 'Vercel response header');
   if (headers.has('x-nf-request-id')) add('Network', 'Netlify', 'Netlify response header');
   if (/cloudfront/i.test(headers.get('via') || ''))

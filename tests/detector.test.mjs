@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { detect } from '../src/lib/tech-signals.js';
-import { onRequestPost } from '../functions/api/detect.js';
+import { onCloudflare, onRequestPost } from '../functions/api/detect.js';
 
 const names = (findings) => findings.map(({ category, name }) => `${category}:${name}`);
 
@@ -10,22 +10,25 @@ test('detects platforms, builders, themes, plugins and the network edge', () => 
   const html =
     '<link href="/wp-content/themes/astra/style.css"><script src="/wp-content/plugins/elementor/x.js"></script>' +
     '<script src="/wp-content/plugins/woocommerce/a.js"></script><div data-elementor-id="5"></div>';
-  const found = names(detect(html, new Headers({ 'cf-ray': 'abc', server: 'cloudflare' })));
+  const found = names(detect(html, new Headers({ 'x-vercel-id': 'abc' })));
   for (const expected of [
     'CMS:WordPress',
     'Commerce:WooCommerce',
     'Builder:Elementor',
     'Theme asset:astra',
     'Plugin asset:elementor',
-    'Network:Cloudflare',
+    'Network:Vercel',
   ])
     assert.ok(found.includes(expected), expected);
   assert.equal(new Set(found).size, found.length, 'no duplicate findings');
 });
 
-test('a cf-ray header alone does not report Cloudflare', () => {
-  const found = names(detect('<p>Hi</p>', new Headers({ 'cf-ray': 'abc', server: 'nginx' })));
-  assert.ok(!found.includes('Network:Cloudflare'));
+test('Cloudflare comes from the IP addresses, not headers Cloudflare rewrites', () => {
+  const headers = new Headers({ 'cf-ray': 'abc', server: 'cloudflare' });
+  assert.ok(!names(detect('<p>Hi</p>', headers)).includes('Network:Cloudflare'));
+  assert.ok(onCloudflare(['104.21.3.4']));
+  assert.ok(onCloudflare(['2606:4700:3030::6815:1']));
+  assert.ok(!onCloudflare(['151.101.0.81', '2a04:4e42::81']));
 });
 
 test('reports nothing for a page with no known traces', () => {
