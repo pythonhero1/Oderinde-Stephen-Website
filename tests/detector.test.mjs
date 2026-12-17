@@ -23,6 +23,11 @@ test('detects platforms, builders, themes, plugins and the network edge', () => 
   assert.equal(new Set(found).size, found.length, 'no duplicate findings');
 });
 
+test('a cf-ray header alone does not report Cloudflare', () => {
+  const found = names(detect('<p>Hi</p>', new Headers({ 'cf-ray': 'abc', server: 'nginx' })));
+  assert.ok(!found.includes('Network:Cloudflare'));
+});
+
 test('reports nothing for a page with no known traces', () => {
   assert.deepEqual(detect('<html><body><h1>Hello</h1></body></html>'), []);
 });
