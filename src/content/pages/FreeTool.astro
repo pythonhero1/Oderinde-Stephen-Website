@@ -1,0 +1,287 @@
+---
+// Free browser tools (image background remover, QR code generator, PDF merger, JPG to PDF
+// converter, image compressor and resizer), ported from the owner's standalone repositories into
+// the site's design. The page copy lives in src/data/free-tools.ts; the tools run entirely in the
+// browser (src/scripts/free-tools.ts), so files are never uploaded.
+import PageHero from '../../components/premium/PageHero.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
+import PageCta from '../../components/site/PageCta.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import { freeToolFor, freeTools } from '../../data/free-tools';
+import screenshotCss from '../../styles/sections/screenshot.css?url';
+import freeToolsCss from '../../styles/sections/free-tools.css?url';
+
+const { page } = Astro.props;
+const tool = freeToolFor(page.path);
+if (!tool) throw new Error(`No free tool is defined for /${page.path}/`);
+const { kind } = tool;
+// Tool name in running text: lower case, except the acronyms QR, PDF and JPG.
+const inText = tool.name.replace(/\b(?!QR\b|PDF\b|JPG\b)\w+/g, (word) => word.toLowerCase());
+const qr = kind === 'qr';
+const merge = kind === 'merge';
+const multiple = kind !== 'background';
+const accept = merge ? '.pdf,application/pdf' : 'image/jpeg,image/png,image/webp,image/avif';
+const picker = merge ? 'Choose PDF files' : multiple ? 'Choose images' : 'Choose an image';
+const pickerHint = merge
+  ? 'or drop two or more PDFs here'
+  : multiple
+    ? 'or drop JPG, PNG, WebP or AVIF images here'
+    : 'or drop a JPG, PNG, WebP or AVIF image here';
+const others = [
+  ...freeTools.filter((item) => item.path !== tool.path).map((item) => [item.name, item.path]),
+  ['Website Screenshot Generator', 'website-screenshot-generator'],
+  ['Free Website Checklist', 'website-checklist'],
+];
+---
+
+<link rel="stylesheet" href={screenshotCss} />
+<link rel="stylesheet" href={freeToolsCss} />
+<article id="page-entry" class="rx platform-service-page ss-page ft-page">
+  <PageHero
+    eyebrow="FREE TOOL · NO SIGN-UP"
+    title={tool.title}
+    highlight={tool.highlight}
+    lead={tool.lead}
+    art={tool.art}
+    primary={[tool.action, '#tool']}
+    secondary={['How it works', '#how-to']}
+  />
+
+  <section class="rx-section rx-cloud" aria-labelledby="ft-tool-title">
+    <div class="rx-wrap">
+      <form class="ss-controls ft-form" id="tool" data-ft-form={kind} novalidate>
+        <h2 id="ft-tool-title" class="ft-form__title">
+          {tool.action}
+        </h2>
+        {qr ? (
+          <>
+            <label class="ss-label" for="ft-qr-text">
+              Website address or text
+            </label>
+            <textarea
+              id="ft-qr-text"
+              class="ft-input"
+              rows="3"
+              maxlength="2048"
+              placeholder="https://example.com"
+              required
+              data-ft-text
+            />
+            <label class="ss-mode ft-inline">
+              PNG size
+              <select data-ft-qr-size>
+                <option value="512">512 × 512 px</option>
+                <option value="1024">1024 × 1024 px</option>
+              </select>
+            </label>
+          </>
+        ) : (
+          <>
+            <label class="ft-drop" data-ft-drop>
+              <input
+                class="ss-visually-hidden"
+                type="file"
+                accept={accept}
+                multiple={multiple}
+                data-ft-files
+              />
+              <span class="ft-drop__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="26"
+                  height="26"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+                </svg>
+              </span>
+              <span class="ft-drop__title">{picker}</span>
+              <span class="ft-drop__hint">{pickerHint}</span>
+            </label>
+            <ol class="ft-queue" aria-label="Selected files" data-ft-queue />
+          </>
+        )}
+        {kind === 'compress' && (
+          <div class="ft-options">
+            <label>
+              Output format
+              <select data-ft-format>
+                <option value="image/webp">WebP</option>
+                <option value="image/jpeg">JPG</option>
+                <option value="image/png">PNG</option>
+              </select>
+            </label>
+            <label>
+              Max size in KB
+              <input
+                type="number"
+                min="1"
+                max="100000"
+                inputmode="numeric"
+                placeholder="No limit"
+                data-ft-target
+              />
+            </label>
+            <label>
+              Width in pixels
+              <input
+                type="number"
+                min="1"
+                max="8192"
+                inputmode="numeric"
+                placeholder="Auto"
+                data-ft-width
+              />
+            </label>
+            <label>
+              Height in pixels
+              <input
+                type="number"
+                min="1"
+                max="8192"
+                inputmode="numeric"
+                placeholder="Auto"
+                data-ft-height
+              />
+            </label>
+          </div>
+        )}
+        <div class="ft-actions">
+          <button class="rx-btn" data-ft-submit>
+            {tool.button}
+          </button>
+          <p class="ft-status" role="status" data-ft-status></p>
+        </div>
+        <p class="ss-note ft-privacy">{tool.privacy}</p>
+        {kind === 'background' && (
+          <p class="ss-note">
+            Background removal uses the{' '}
+            <a href="https://github.com/imgly/background-removal-js" rel="noopener">
+              IMG.LY background removal library
+            </a>
+            {', licensed under AGPL-3.0.'}
+          </p>
+        )}
+      </form>
+      <section class="ft-results" aria-label="Results" data-ft-results hidden></section>
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="ft-who-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="WHO IT IS FOR"
+        lead="It works in your browser, with nothing to install and no account to create."
+        id="ft-who-title"
+      >
+        Who uses the <span>{inText}</span>
+      </SectionHead>
+      <div class="rx-grid rx-cols-2 ss-who">
+        {tool.audiences.map(([title, text]) => (
+          <article class="rx-card">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" aria-labelledby="ft-why-title">
+    <div class="rx-wrap">
+      <SectionHead eyebrow="WHY IT HELPS" lead={tool.whyLead} id="ft-why-title">
+        Why it is <span>worth doing</span>
+      </SectionHead>
+      <ol class="ss-why ft-why">
+        {tool.reasons.map(([title, text]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+      <nav class="ss-related" aria-labelledby="ft-related-title">
+        <h3 id="ft-related-title">Related guides</h3>
+        <ul>
+          {tool.related.map(([label, href]) => (
+            <li>
+              <a class="rx-link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="rx-section" id="how-to" aria-labelledby="ft-how-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="HOW IT WORKS"
+        lead="Four steps, no account and nothing to install."
+        id="ft-how-title"
+      >
+        How to use the <span>{inText}</span>
+      </SectionHead>
+      <ol class="ss-steps">
+        {tool.steps.map(([title, text]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="rx-grid rx-cols-2 ss-guide">
+        <div class="rx-card is-flat">
+          <h3>Tips for the best results</h3>
+          <ul class="rx-checks">
+            {tool.tips.map((tip) => (
+              <li>{tip}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="rx-card is-flat">
+          <h3>What it cannot do</h3>
+          <ul class="ss-limits">
+            {tool.limits.map((limit) => (
+              <li>{limit}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <a class="ss-link" href="#tool">
+        {tool.action} →
+      </a>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" aria-labelledby="ft-faq-title">
+    <div class="rx-wrap">
+      <FaqBlock faqs={tool.faqs} title="Common questions" id="ft-faq" />
+      <nav class="ss-related ft-more" aria-labelledby="ft-more-title">
+        <h3 id="ft-more-title">More free tools</h3>
+        <ul>
+          {others.map(([label, path]) => (
+            <li>
+              <a class="rx-link" href={`/${path}/`}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <PageCta title={tool.cta} />
+</article>
+
+<script>
+  import { initFreeTool } from '../../scripts/free-tools';
+  initFreeTool();
+</script>

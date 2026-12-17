@@ -8,6 +8,57 @@ if (siteHeader) {
   window.addEventListener('scroll', updateHeader, { passive: true });
 }
 
+// Mobile menu links, copied from the desktop menu so each link is in the page HTML only once
+// (the drawer only opens with JavaScript anyway). Built at load, before the translation script
+// (loaded on demand) collects the page text, so the drawer is translated with the rest.
+const drawerBody = document.querySelector('[data-drawer-body]');
+if (drawerBody) {
+  const make = (tag: string, text: string, className?: string) => {
+    const element = document.createElement(tag);
+    element.textContent = text.trim();
+    if (className) element.className = className;
+    return element;
+  };
+  const copy = (source: Element, text: string, className?: string) => {
+    const anchor = make('a', text, className);
+    anchor.setAttribute('href', source.getAttribute('href')!);
+    if (source.hasAttribute('aria-current')) anchor.setAttribute('aria-current', 'page');
+    return anchor;
+  };
+  for (const item of document.querySelectorAll('.nx-nav > ul > li')) {
+    const top = item.firstElementChild!;
+    const name = top.getAttribute('aria-label') ?? top.textContent!.trim();
+    const panel = item.querySelector('.nx-mega-body');
+    if (!panel) {
+      drawerBody.append(copy(top, name, 'nx-drawer-link'));
+      continue;
+    }
+    const details = document.createElement('details');
+    const inner = document.createElement('div');
+    let chips: HTMLElement | undefined;
+    details.append(make('summary', name), inner);
+    inner.append(copy(top, `View all ${name.toLowerCase()} →`, 'nx-drawer-all'));
+    // Column titles and links in page order, then the specialist chips (each listed once; the
+    // marquee's repeated copy is aria-hidden). A link's label is its text before any <small> note.
+    for (const element of panel.querySelectorAll(
+      '.nx-panel-title, .nx-panel-columns a, .nx-mega-chips li:not([aria-hidden]) a',
+    ))
+      if (element.matches('p')) inner.append(make('p', element.textContent!));
+      else if (element.closest('.nx-mega-chips'))
+        (chips ??= inner.appendChild(make('span', '', 'nx-drawer-chips'))).append(
+          copy(element, element.textContent!),
+        );
+      else
+        inner.append(
+          copy(
+            element,
+            element.querySelector('span')?.firstChild?.textContent ?? element.textContent!,
+          ),
+        );
+    drawerBody.append(details);
+  }
+}
+
 // Mobile off-canvas menu
 const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 const drawer = document.querySelector<HTMLElement>('#mobile-menu');

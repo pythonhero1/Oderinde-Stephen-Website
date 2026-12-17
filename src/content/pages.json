@@ -781,6 +781,7 @@
     "title": "Privacy & Project Enquiries",
     "description": "How project enquiry information is handled and how to contact Oderinde Stephen.",
     "type": "page",
+    "updated": "2026-12-17",
     "component": "Privacy",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Privacy Policy: How Enquiry Data Is Handled"
@@ -1490,6 +1491,16 @@
     "seoTitle": "Free Website Audit Checklist: 12-Point Website Health Check"
   },
   {
+    "path": "tools",
+    "title": "Free Tools",
+    "description": "Free website and business tools that run in your browser: image background remover, image compressor, QR code generator, PDF merger, JPG to PDF, screenshots and a website checklist.",
+    "type": "page",
+    "updated": "2026-12-17",
+    "component": "ToolsHub",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Free Website Tools | Images, PDFs, QR Codes & Screenshots"
+  },
+  {
     "path": "website-screenshot-generator",
     "title": "Website Screenshot Generator",
     "description": "Free website screenshot generator: capture any public page on desktop and mobile with cookie banners hidden, then download PNGs or a laptop and phone mockup.",
@@ -1498,6 +1509,56 @@
     "component": "ScreenshotGenerator",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Free Website Screenshot Generator | Desktop & Mobile Screenshots"
+  },
+  {
+    "path": "image-background-remover",
+    "title": "Image Background Remover",
+    "description": "Free image background remover: cut out the subject of a photo in your browser and download a transparent PNG. No sign-up, no watermark and no upload.",
+    "type": "page",
+    "updated": "2026-12-17",
+    "component": "FreeTool",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Free Image Background Remover | Transparent PNG, No Upload"
+  },
+  {
+    "path": "qr-code-generator",
+    "title": "QR Code Generator",
+    "description": "Free QR code generator: turn a link or text into a QR code and download PNG or print-ready SVG. Static codes that never expire and do not track scans.",
+    "type": "page",
+    "updated": "2026-12-17",
+    "component": "FreeTool",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Free QR Code Generator | PNG & SVG, No Expiry, No Tracking"
+  },
+  {
+    "path": "pdf-merger",
+    "title": "PDF Merger",
+    "description": "Free PDF merger: combine two or more PDF files into one document in the order you choose. Works in your browser, with no upload, sign-up or watermark.",
+    "type": "page",
+    "updated": "2026-12-17",
+    "component": "FreeTool",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Free PDF Merger | Combine PDF Files in Your Browser"
+  },
+  {
+    "path": "jpg-to-pdf-converter",
+    "title": "JPG to PDF Converter",
+    "description": "Free JPG to PDF converter: turn photos, scans and screenshots into one A4 PDF in the order you choose. JPG, PNG, WebP and AVIF, with no upload or sign-up.",
+    "type": "page",
+    "updated": "2026-12-17",
+    "component": "FreeTool",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Free JPG to PDF Converter | Photos & Scans to One PDF"
+  },
+  {
+    "path": "image-compressor-resizer",
+    "title": "Image Compressor & Resizer",
+    "description": "Free image compressor and resizer: shrink images under a KB limit, resize to exact dimensions and convert to WebP, JPG or PNG in your browser, with no upload.",
+    "type": "page",
+    "updated": "2026-12-17",
+    "component": "FreeTool",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Free Image Compressor & Resizer | WebP, JPG, PNG"
   },
   {
     "path": "terms",

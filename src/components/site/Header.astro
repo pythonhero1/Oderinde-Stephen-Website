@@ -46,8 +46,10 @@ const isActive = (item: (typeof mainMenu)[number]) =>
               href={item.href}
               class:list={{ 'is-active': isActive(item) }}
               aria-current={isCurrent(item.href) ? 'page' : undefined}
+              aria-label={item.short ? item.label : undefined}
+              data-no-translate={item.short ? '' : undefined}
             >
-              {item.label}
+              {item.short ?? item.label}
             </a>
             {item.columns && (
               <>
@@ -195,60 +197,8 @@ const isActive = (item: (typeof mainMenu)[number]) =>
       </svg>
     </button>
   </div>
-  <div class="nx-drawer-body">
-    {mainMenu.map((item) =>
-      item.columns ? (
-        <details>
-          <summary>{item.label}</summary>
-          <div>
-            <a class="nx-drawer-all" href={item.href}>
-              View all {item.label.toLowerCase()} →
-            </a>
-            {item.columns.map((column) => (
-              <>
-                <p>{column.title}</p>
-                {column.links.map((link) => (
-                  <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
-                    {link.label}
-                  </a>
-                ))}
-                {column.more && (
-                  <>
-                    <p>{column.more.title}</p>
-                    {column.more.links.map((link) => (
-                      <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
-                        {link.label}
-                      </a>
-                    ))}
-                  </>
-                )}
-              </>
-            ))}
-            {item.chips && (
-              <>
-                <p>{item.chips.title}</p>
-                <span class="nx-drawer-chips">
-                  {item.chips.links.map((link) => (
-                    <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
-                      {link.label}
-                    </a>
-                  ))}
-                </span>
-              </>
-            )}
-          </div>
-        </details>
-      ) : (
-        <a
-          class="nx-drawer-link"
-          href={item.href}
-          aria-current={isCurrent(item.href) ? 'page' : undefined}
-        >
-          {item.label}
-        </a>
-      ),
-    )}
-  </div>
+  <!-- Filled from the desktop menu by src/scripts/ui.ts, so each link is in the HTML once. -->
+  <div class="nx-drawer-body" data-drawer-body></div>
   <div class="nx-drawer-foot">
     <div class="nx-drawer-actions">
       <a
