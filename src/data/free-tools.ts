@@ -44,12 +44,12 @@ export const freeTools: FreeTool[] = [
     note: 'Transparent PNG cut-outs',
     title: 'Image background',
     highlight: 'remover',
-    lead: 'Remove the background from a photo in your browser and download the subject as a transparent PNG. Useful for product photos, profile pictures, logos and website graphics. Free, with no sign-up and no upload.',
+    lead: 'Remove the background from a photo in your browser, fix any rough edges by hand and download the subject as a transparent PNG. Useful for product photos, profile pictures, logos and website graphics. Free, with no sign-up and no upload.',
     art: 'store',
     action: 'Remove a background',
     button: 'Remove background',
     privacy:
-      'Your image is processed on your device and is never uploaded. The first time you use the tool, your browser downloads the background removal model from IMG.LY’s servers.',
+      'Your image is processed on your device and is never uploaded. The first time you use the tool, your browser downloads the background removal model from IMG.LY’s servers: about 200 MB for Best edges, or about 60 MB for Faster.',
     applicationCategory: 'MultimediaApplication',
     audiences: [
       [
@@ -62,7 +62,7 @@ export const freeTools: FreeTool[] = [
       ],
       [
         'Designers and developers',
-        'Prepare quick cut-outs for mockups, hero images and presentations, then refine the edges in your usual editor if the final image needs it.',
+        'Prepare quick cut-outs for mockups, hero images and presentations, and tidy the edges with the built-in brushes before you download.',
       ],
       [
         'Marketers and social media managers',
@@ -91,15 +91,15 @@ export const freeTools: FreeTool[] = [
     steps: [
       [
         'Choose an image',
-        'Select a JPG, PNG, WebP or AVIF photo. The clearer the subject, the cleaner the result.',
+        'Select a JPG, PNG, WebP or AVIF photo and choose Best edges or Faster. The clearer the subject, the cleaner the result.',
       ],
       [
         'Remove the background',
         'Select Remove background. The first run downloads the model, so it takes longer than later runs.',
       ],
       [
-        'Check the cut-out',
-        'The preview shows the result on a checked pattern, which marks the transparent areas.',
+        'Check and fix the cut-out',
+        'The editor shows the result on a checked pattern, which marks the transparent areas. Paint with Erase or Restore to fix any spots, zoom in for detail and hold the compare button to see the original.',
       ],
       [
         'Download the PNG',
@@ -109,13 +109,13 @@ export const freeTools: FreeTool[] = [
     tips: [
       'Use a photo where the subject is in focus and clearly separated from the background, with even lighting.',
       'Plain or blurred backgrounds give cleaner edges than busy scenes with similar colours to the subject.',
-      'Hair, fur, glass and fine detail are the hardest parts. Zoom in on the preview before using the image large.',
+      'Hair, fur, glass and fine detail are the hardest parts. Zoom in, switch the backdrop to white or black, and use a small Restore brush to bring back detail.',
       'For a website, convert the PNG to WebP with the image compressor once you have placed it on its final background, to keep the file small.',
-      'On an older phone the first run can take a while. A laptop or desktop is quicker for several images.',
+      'On an older phone or a slow connection, choose Faster: the first download is much smaller, though the edges are rougher. A laptop or desktop is quicker for several images.',
     ],
     limits: [
-      'Choosing which object to keep. The tool keeps the main subject it detects.',
-      'Perfect edges on hair, fur, smoke or transparent objects such as glass.',
+      'Choosing which object to keep automatically. It keeps the main subject it detects, though you can erase anything else by hand.',
+      'Rebuilding see-through detail such as wisps of hair, smoke or glass. The brushes keep or remove parts of the photo; they cannot redraw them.',
       'Several images at once. Process one image at a time.',
       'Very large images on low-memory devices, which may fail. Resize the photo first if that happens.',
     ],
@@ -130,7 +130,7 @@ export const freeTools: FreeTool[] = [
       ],
       [
         'Why is the first run slow?',
-        'Your browser downloads the AI model and its runtime before the first image. Later images in the same visit start straight away, and your browser may keep the files for future visits.',
+        'Your browser downloads the AI model and its runtime before the first image: about 200 MB for Best edges, or about 60 MB for Faster. Later images in the same visit start much sooner, and your browser may keep the files for future visits. In browsers with WebGPU, Best edges runs on your graphics card, which is much faster.',
       ],
       [
         'What file do I get?',
@@ -145,8 +145,12 @@ export const freeTools: FreeTool[] = [
         'Place the transparent PNG over the colour in your website builder, design tool, presentation or document. Most tools also let you set a background colour behind an image.',
       ],
       [
+        'Can I fix mistakes in the cut-out?',
+        'Yes. After the background is removed, paint with Erase to remove leftover background or Restore to bring back parts of the subject. You can change the brush size, zoom in, undo strokes and compare with the original before you download.',
+      ],
+      [
         'Why are some edges rough or missing?',
-        'Fine detail such as hair, and subjects that share colours with the background, are hard to separate automatically. A sharper photo with a plainer background usually gives a cleaner result.',
+        'Fine detail such as hair, and subjects that share colours with the background, are hard to separate automatically. Use Erase and Restore in the editor to fix them by hand. A sharper photo with a plainer background also gives a cleaner result.',
       ],
       [
         'Which technology does it use?',
@@ -293,7 +297,7 @@ export const freeTools: FreeTool[] = [
     title: 'PDF',
     highlight: 'merger',
     lead: 'Combine two or more PDF files into one document in the order you choose, then download the merged PDF. Your files stay on your device. Free, with no sign-up and no watermark.',
-    art: 'layers',
+    art: 'merge',
     action: 'Merge PDF files',
     button: 'Merge PDFs',
     privacy: onDevice,
