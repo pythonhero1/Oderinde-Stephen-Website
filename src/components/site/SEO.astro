@@ -16,6 +16,7 @@ import { priceFor } from '../../data/pricing';
 import { homeFaqs, faqGroups, agencyFaqs, aboutFaqs } from '../../data/faqs';
 import { hubChildForPath } from '../../data/hubs';
 import { screenshotFaqs } from '../../data/screenshot-tool';
+import { freeToolFor } from '../../data/free-tools';
 import { breadcrumbParents } from '../../lib/breadcrumbs';
 
 const { page } = Astro.props;
@@ -185,6 +186,19 @@ if (page.path === 'website-screenshot-generator')
     url: canonical,
     applicationCategory: 'DesignApplication',
     operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+    author: { '@id': id.person },
+  });
+const freeTool = freeToolFor(page.path);
+if (freeTool)
+  extra.push(faqPage(freeTool.faqs), {
+    '@type': 'WebApplication',
+    name: freeTool.name,
+    url: canonical,
+    applicationCategory: freeTool.applicationCategory,
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and a modern browser.',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
     author: { '@id': id.person },

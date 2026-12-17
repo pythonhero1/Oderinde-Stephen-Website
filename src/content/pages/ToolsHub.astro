@@ -1,0 +1,147 @@
+---
+// /tools/: the free tools and the technology used for client projects. Linked from the Tools menu.
+import PageHero from '../../components/premium/PageHero.astro';
+import PageCta from '../../components/site/PageCta.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import { toolLinks } from '../../data/navigation';
+import screenshotCss from '../../styles/sections/screenshot.css?url';
+import freeToolsCss from '../../styles/sections/free-tools.css?url';
+
+const technology: [string, string, [string, string, string][]][] = [
+  [
+    'Website platforms',
+    'The platform follows your goals, budget and who will update the site, not a favourite tool.',
+    [
+      [
+        'WordPress',
+        '/platforms/wordpress/',
+        'Business websites, blogs and custom themes, built with the block editor or a page builder.',
+      ],
+      ['WooCommerce', '/platforms/wordpress/woocommerce/', 'Online stores built on WordPress.'],
+      [
+        'Shopify',
+        '/platforms/shopify/',
+        'Online stores, custom themes, B2B wholesale, subscriptions and international selling.',
+      ],
+      [
+        'Wix and Wix Studio',
+        '/platforms/wix/',
+        'Business websites, bookings, stores and events, with Velo for custom features.',
+      ],
+      [
+        'Squarespace',
+        '/platforms/squarespace/',
+        'Portfolio, booking, restaurant and online store websites.',
+      ],
+      [
+        'Framer',
+        '/platforms/framer/',
+        'Marketing websites, landing pages and CMS sites with polished animation.',
+      ],
+    ],
+  ],
+  [
+    'Design and page builders',
+    'Designs are planned before they are built, then handed over in a tool your team can edit.',
+    [
+      [
+        'Figma',
+        '/platforms/figma/',
+        'Website design, prototypes and design systems, ready to build on any platform.',
+      ],
+      ['Elementor', '/platforms/wordpress/elementor/', 'Visual WordPress page building.'],
+      ['Divi', '/platforms/wordpress/divi/', 'Elegant Themes’ WordPress theme and builder.'],
+      [
+        'Bricks',
+        '/platforms/wordpress/bricks/',
+        'A lightweight WordPress builder for custom sites.',
+      ],
+    ],
+  ],
+  [
+    'Automation',
+    'Forms, CRMs, email and documents connected, so routine work runs without copying and pasting.',
+    [
+      ['n8n', '/workflow-automation/n8n/', 'Flexible workflows that can be self-hosted.'],
+      ['Make', '/workflow-automation/make/', 'Visual multi-step automations.'],
+      ['Zapier', '/workflow-automation/zapier/', 'Quick connections between popular apps.'],
+      [
+        'Power Automate',
+        '/workflow-automation/power-automate/',
+        'Automations for teams on Microsoft 365.',
+      ],
+    ],
+  ],
+];
+---
+
+<link rel="stylesheet" href={screenshotCss} />
+<link rel="stylesheet" href={freeToolsCss} />
+<article id="page-entry" class="rx platform-service-page ss-page ft-page">
+  <PageHero
+    eyebrow="FREE TOOLS · NO SIGN-UP"
+    title="Free website"
+    highlight="tools"
+    lead="Browser tools for everyday website and business jobs: remove image backgrounds, compress images, make QR codes, merge PDFs, turn photos into PDFs, capture screenshots and check your website. Free, with no sign-up."
+    art="systems"
+    primary={['Browse the tools', '#free-tools']}
+    secondary={['Technology I use', '#technology']}
+  />
+
+  <section class="rx-section rx-cloud" id="free-tools" aria-labelledby="th-tools-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="FREE TOOLS"
+        lead="The image, PDF and QR tools run in your browser, so your files are never uploaded."
+        id="th-tools-title"
+      >
+        Tools you can use <span>right now</span>
+      </SectionHead>
+      <ul class="rx-grid rx-cols-3 th-tools">
+        {toolLinks.map(({ label, href, note }) => (
+          <li class="rx-card">
+            <h3>
+              <a href={href}>{label}</a>
+            </h3>
+            <p>{note}</p>
+            <span class="rx-link" aria-hidden="true">
+              Open the tool
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="rx-section" id="technology" aria-labelledby="th-tech-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="BEHIND MY PROJECTS"
+        lead="The platforms and tools I design, build and automate with for client projects."
+        id="th-tech-title"
+      >
+        Technology <span>I use</span>
+      </SectionHead>
+      <div class="th-tech">
+        {technology.map(([group, intro, items]) => (
+          <section class="rx-card is-flat" aria-label={group}>
+            <h3>{group}</h3>
+            <p class="th-tech__intro">{intro}</p>
+            <ul>
+              {items.map(([name, href, text]) => (
+                <li>
+                  <a class="rx-link" href={href}>
+                    {name}
+                  </a>
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PageCta title="Need more than a free tool?" />
+</article>

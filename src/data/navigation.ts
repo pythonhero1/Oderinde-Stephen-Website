@@ -1,5 +1,6 @@
 import { servicePageLinks, type ServiceLink } from './service-pages';
 import { platformGroups, platformGuideLinks } from './platforms';
+import { freeTools } from './free-tools';
 
 export type NavLink = { label: string; href: string; note?: string };
 const inGroup = (group: ServiceLink['group']): NavLink[] =>
@@ -117,6 +118,8 @@ export type MenuColumn = {
 };
 export type MenuItem = {
   label: string;
+  /** Shorter text for the desktop bar; screen readers still hear `label`. */
+  short?: string;
   href: string;
   columns?: MenuColumn[];
   /** Compact chip row under the columns (platform guides in the Solutions menu). */
@@ -144,8 +147,18 @@ export const automationFirst = [
 ];
 export const migrationLinks = pick(websiteLinks, migrationPaths);
 
+/** Free tools: the Tools menu and the /tools/ page. */
+export const toolLinks: NavLink[] = [
+  ...freeTools.map(({ name, path, note }) => ({ label: name, href: `/${path}/`, note })),
+  {
+    label: 'Website Screenshot Generator',
+    href: '/website-screenshot-generator/',
+    note: 'Desktop and mobile captures',
+  },
+  { label: 'Free Website Checklist', href: '/website-checklist/', note: 'Score your site' },
+];
 export const mainMenu: MenuItem[] = [
-  { label: 'Home', href: '/' },
+  { label: 'Home', short: 'H.', href: '/' },
   {
     label: 'Solutions',
     href: '/services/',
@@ -203,6 +216,26 @@ export const mainMenu: MenuItem[] = [
       body: 'Plain-language advice to read before you spend on a website.',
       link: 'All insights',
       art: 'guide',
+    },
+  },
+  {
+    label: 'Tools',
+    href: '/tools/',
+    columns: [
+      {
+        title: 'Free tools',
+        links: toolLinks,
+        more: {
+          title: 'Behind my projects',
+          links: [{ label: 'Technology I use', href: '/tools/#technology' }],
+        },
+      },
+    ],
+    feature: {
+      title: 'Free tools',
+      body: 'Browser tools for images, PDFs, QR codes and website checks. No sign-up.',
+      link: 'All tools',
+      art: 'grid',
     },
   },
   { label: 'Contact', href: '/contact/' },
