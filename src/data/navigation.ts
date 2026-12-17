@@ -150,6 +150,11 @@ export const toolLinks: NavLink[] = [
     href: '/website-screenshot-generator/',
     note: 'Desktop and mobile captures',
   },
+  {
+    label: 'Website Technology Detector',
+    href: '/website-technology-detector/',
+    note: 'See what a site is built with',
+  },
   { label: 'Free Website Checklist', href: '/website-checklist/', note: 'Score your site' },
 ];
 export const mainMenu: MenuItem[] = [

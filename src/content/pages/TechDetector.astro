@@ -1,0 +1,311 @@
+---
+// Free website technology detector, ported from the owner's Website Detector project into the
+// site's design. Checks go through /api/detect (functions/api/detect.js), which fetches one public
+// page and matches it against src/lib/tech-signals.js.
+import PageHero from '../../components/premium/PageHero.astro';
+import FaqBlock from '../../components/premium/FaqBlock.astro';
+import PageCta from '../../components/site/PageCta.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import { rules } from '../../lib/tech-signals.js';
+import {
+  detectorCategories,
+  detectorFaqs,
+  detectorLimits,
+  detectorReading,
+  detectorSteps,
+} from '../../data/tech-detector';
+import screenshotCss from '../../styles/sections/screenshot.css?url';
+import detectorCss from '../../styles/sections/tech-detector.css?url';
+
+// What the detector recognises, grouped by category, straight from its signatures.
+const named: Record<string, string[]> = {
+  Network: ['Cloudflare', 'Vercel', 'Netlify', 'Amazon CloudFront'],
+};
+for (const [category, name] of rules as [string, string][]) (named[category] ??= []).push(name);
+const coverage = detectorCategories
+  .filter(([key]) => named[key])
+  .map(([key, label, note]) => [label, note, named[key]] as const);
+
+const related = [
+  ['All free tools', '/tools/'],
+  ['Website screenshot generator', '/website-screenshot-generator/'],
+  ['Website migration', '/website-migration/'],
+  ['Website redesign', '/website-redesign/'],
+  [
+    'Compare WordPress, Shopify and Wix',
+    '/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business/',
+  ],
+];
+---
+
+<link rel="stylesheet" href={screenshotCss} />
+<link rel="stylesheet" href={detectorCss} />
+<article id="page-entry" class="rx platform-service-page ss-page td-page">
+  <PageHero
+    eyebrow="FREE TOOL · NO SIGN-UP"
+    title="Website technology"
+    highlight="detector"
+    lead="Find out what a website is built with. Enter a public address to see its website platform, online store, page builder, framework and network provider, with the evidence behind each match. Free, with no sign-up."
+    art="detect"
+    primary={['Check a website', '#detect']}
+    secondary={['What it detects', '#coverage']}
+  />
+
+  <section class="rx-section rx-cloud" aria-labelledby="td-tool-title">
+    <div class="rx-wrap">
+      <h2 id="td-tool-title" class="ss-visually-hidden">
+        Check what a website is built with
+      </h2>
+      <form class="ss-controls" id="detect" data-td-form novalidate>
+        <label class="ss-label" for="td-url">
+          Website address
+        </label>
+        <div class="ss-row">
+          <input
+            type="text"
+            id="td-url"
+            inputmode="url"
+            autocomplete="url"
+            maxlength="2048"
+            placeholder="example.com"
+            required
+            data-td-url
+          />
+          <button class="rx-btn td-run" data-td-run>
+            Detect technologies
+          </button>
+        </div>
+        <p class="td-status" role="status" data-td-status></p>
+      </form>
+
+      <section class="td-report" aria-labelledby="td-report-title" data-td-report hidden>
+        <div class="td-report__head">
+          <div>
+            <h3 id="td-report-title">Detection report</h3>
+            <p class="td-report__url" data-td-scanned></p>
+          </div>
+          <span class="td-report__count" data-td-count></span>
+        </div>
+        <div class="td-groups" data-td-groups></div>
+        <p class="td-report__note">
+          Matches are based on public evidence in the page. Read how to interpret them below.
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <section class="rx-section" id="coverage" aria-labelledby="td-coverage-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="WHAT IT DETECTS"
+        lead="The detector recognises these technologies from public traces in a page’s HTML and response headers."
+        id="td-coverage-title"
+      >
+        What the detector <span>looks for</span>
+      </SectionHead>
+      <div class="rx-grid rx-cols-3 td-coverage">
+        {coverage.map(([label, note, names]) => (
+          <section class="rx-card" aria-label={label}>
+            <h3>{label}</h3>
+            <p>{note}</p>
+            <ul class="td-chips">
+              {names.map((name) => (
+                <li>{name}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" id="how-to" aria-labelledby="td-how-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="HOW IT WORKS"
+        lead="Three steps, no account and nothing to install."
+        id="td-how-title"
+      >
+        How to check what a website is <span>built with</span>
+      </SectionHead>
+      <ol class="ss-steps td-steps">
+        {detectorSteps.map(([title, text]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="rx-grid rx-cols-2 ss-guide">
+        <div class="rx-card is-flat">
+          <h3>How to read the results</h3>
+          <ul class="rx-checks">
+            {detectorReading.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="rx-card is-flat">
+          <h3>What it cannot detect</h3>
+          <ul class="ss-limits">
+            {detectorLimits.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <nav class="ss-related" aria-labelledby="td-related-title">
+        <h3 id="td-related-title">Planning a move or a rebuild?</h3>
+        <ul>
+          {related.map(([label, href]) => (
+            <li>
+              <a class="rx-link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="td-faq-title">
+    <div class="rx-wrap">
+      <FaqBlock faqs={detectorFaqs} title="Website technology questions" id="td-faq" />
+    </div>
+  </section>
+
+  <PageCta title="Want to know what your website should be built on?" arrows={false} />
+</article>
+
+<script>
+  import { detectorCategories, detectorGuides } from '../../data/tech-detector';
+
+  type Finding = { category: string; name: string; evidence: string };
+  const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
+  const form = $<HTMLFormElement>('[data-td-form]');
+  const address = $<HTMLInputElement>('[data-td-url]');
+  const run = $<HTMLButtonElement>('[data-td-run]');
+  const status = $<HTMLElement>('[data-td-status]');
+  const report = $<HTMLElement>('[data-td-report]');
+  const scanned = $<HTMLElement>('[data-td-scanned]');
+  const count = $<HTMLElement>('[data-td-count]');
+  const groups = $<HTMLElement>('[data-td-groups]');
+  const guides = new Map(detectorGuides.map(([name, href, label]) => [name, [href, label]]));
+
+  const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text = '') => {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  };
+
+  const heading = (label: string) => {
+    const title = element('h4', 'td-group__title');
+    title.append(element('span', '', label));
+    return title;
+  };
+
+  function card({ name, evidence }: Finding, unknown = false) {
+    const item = element('li', `td-find${unknown ? ' is-unknown' : ''}`);
+    item.append(
+      element('strong', 'td-find__name', name),
+      element('span', 'td-find__why', evidence),
+    );
+    const guide = guides.get(name);
+    if (guide) {
+      const link = element('a', 'td-find__guide', guide[1]);
+      link.setAttribute('href', guide[0]);
+      item.append(link);
+    }
+    return item;
+  }
+
+  function show(url: string, findings: Finding[], truncated: boolean) {
+    const sections = detectorCategories
+      .map(([key, label]) => {
+        const items = findings.filter((finding) => finding.category === key);
+        if (!items.length) return null;
+        const section = element('section', 'td-group');
+        const list = element('ul', 'td-group__list');
+        list.append(...items.map((finding) => card(finding)));
+        section.append(heading(label), list);
+        return section;
+      })
+      .filter((section): section is HTMLElement => !!section);
+    const has = (keys: string[]) => findings.some((finding) => keys.includes(finding.category));
+    const unknown: [string, string][] = [];
+    if (!has(['CMS', 'Commerce', 'Framework', 'Library', 'Builder']))
+      unknown.push([
+        'Website platform',
+        'No recognisable platform or framework marker on the page.',
+      ]);
+    else if (!has(['Framework', 'CMS', 'Commerce']))
+      unknown.push(['Framework', 'No recognisable framework marker on the page.']);
+    if (!has(['Network']))
+      unknown.push([
+        'Network and CDN',
+        'No recognisable network provider in the response headers.',
+      ]);
+    for (const [label, evidence] of unknown) {
+      const section = element('section', 'td-group');
+      const list = element('ul', 'td-group__list');
+      list.append(card({ category: label, name: 'Unknown', evidence }, true));
+      section.append(heading(label), list);
+      sections.push(section);
+    }
+    groups.replaceChildren(...sections);
+    scanned.textContent = url;
+    const matched = findings.length;
+    count.textContent = `${matched} ${matched === 1 ? 'signal' : 'signals'} matched`;
+    report.hidden = false;
+    status.textContent = truncated
+      ? 'Done. Only the first 1 MB of the page’s HTML was checked.'
+      : 'Done. See the detection report below.';
+  }
+
+  const normalise = (value: string) =>
+    /^[a-z][a-z\d+.-]*:\/\//i.test(value) ? value : `https://${value}`;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (run.disabled) return;
+    const value = address.value.trim();
+    let url: URL | null = null;
+    try {
+      url = value ? new URL(normalise(value)) : null;
+    } catch {
+      url = null;
+    }
+    if (!url || !['http:', 'https:'].includes(url.protocol) || !url.hostname.includes('.')) {
+      status.textContent = 'Enter a public website address, such as example.com.';
+      address.focus();
+      return;
+    }
+    run.disabled = address.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    status.textContent = `Checking ${url.hostname}…`;
+    try {
+      const response = await fetch('/api/detect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: url.href }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.findings)
+        throw new Error(data?.error || 'The detector is unavailable. Try again in a moment.');
+      show(data.url, data.findings, data.truncated);
+      report.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (error) {
+      const failure = error as Error;
+      status.textContent =
+        failure.name === 'TimeoutError'
+          ? 'The check took too long. Try again or check another page.'
+          : failure.message;
+    } finally {
+      run.disabled = address.disabled = false;
+      form.removeAttribute('aria-busy');
+    }
+  });
+</script>

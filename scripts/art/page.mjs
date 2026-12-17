@@ -9,6 +9,7 @@ import {
   cards,
   chart,
   circ,
+  clip,
   col,
   cursor,
   dots,
@@ -742,6 +743,90 @@ export const page = {
             g(
               'hv pp t7',
               note(28, 352, 'Put the files in order', '', { icon: 'layers', paint: 'v' }),
+            ),
+          ),
+        ),
+    );
+  },
+
+  // A public page checked for its technologies, with the evidence-backed report beside it.
+  detect: () => {
+    const found = [
+      ['CMS', 'WordPress', col.indigo],
+      ['Builder', 'Elementor', col.violet],
+      ['Commerce', 'WooCommerce', col.mint],
+      ['Network', 'Cloudflare', col.amber],
+    ];
+    return svg(
+      'detect',
+      W,
+      H,
+      back() +
+        floor(160, 318, 140, 12) +
+        floor(400, 352, 104, 11) +
+        g(
+          'd1 up',
+          browser(22, 84, 262, 214) +
+            clip(22, 118, 262, 180, 16, site({ x: 22, y: 118, w: 262, h: 180 }, { compact: true })),
+        ) +
+        g(
+          'd1',
+          found
+            .map(([, , c], i) => {
+              const y2 = 172 + i * 44;
+              const d = `M288 ${150 + i * 34}C302 ${150 + i * 34} 302 ${y2} 318 ${y2}`;
+              return (
+                `<path d="${d}" stroke="#c9d5f3" stroke-width="2"/>` +
+                `<path class="fw" d="${d}" stroke="${c}" stroke-width="2.4" stroke-linecap="round" style="animation-delay:-${i * 0.4}s"/>`
+              );
+            })
+            .join(''),
+        ) +
+        g('d2', g('fl2', g('hv up t2', badge(252, 266, 22, 'search', 'b')))) +
+        g(
+          'd1 up t3',
+          slab(306, 88, 192, 250, 16, { paint: 'f', d: 5 }) +
+            tile(320, 102, 30, 'code', 'b', { d: 2, shadow: '' }) +
+            text(358, 115, 12, 'Detection report', { w: 750 }) +
+            text(358, 130, 9.5, '4 technologies found', { w: 500, c: soft }) +
+            found
+              .map(([category, name, c], i) =>
+                g(
+                  `pp t${i + 4}`,
+                  rect(318, 152 + i * 44, 168, 36, 9, '#f5f8ff', 'stroke="#e1e7f3"') +
+                    rect(318, 152 + i * 44, 6, 36, 3, c) +
+                    text(334, 166 + i * 44, 8.5, category.toUpperCase(), {
+                      w: 700,
+                      c,
+                      ls: 0.6,
+                    }) +
+                    text(334, 180 + i * 44, 11, name, { w: 700 }) +
+                    circ(470, 170 + i * 44, 8, url('m')) +
+                    `<path d="M466 ${170 + i * 44}l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+                ),
+              )
+              .join(''),
+        ) +
+        g(
+          'd3',
+          g(
+            'fl',
+            g(
+              'hv pp t6',
+              note(22, 24, 'Evidence for every match', '', { icon: 'eye', paint: 'v' }),
+            ),
+          ),
+        ) +
+        g(
+          'd3',
+          g(
+            'fl3',
+            g(
+              'hv pp t7',
+              note(30, 348, 'Public pages only', 'Nothing to install', {
+                icon: 'lock',
+                paint: 'm',
+              }),
             ),
           ),
         ),

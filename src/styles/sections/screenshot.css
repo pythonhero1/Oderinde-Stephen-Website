@@ -1,7 +1,7 @@
 /* Website screenshot generator (/website-screenshot-generator/). Loaded on that page only. */
 /* Text-only buttons on this page. */
-.ss-page .rx-btn::after,
-.ss-page .rx-link::after {
+.ss-shot .rx-btn::after,
+.ss-shot .rx-link::after {
   display: none;
 }
 .ss-visually-hidden {

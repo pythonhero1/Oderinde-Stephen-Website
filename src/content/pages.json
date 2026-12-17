@@ -1514,6 +1514,17 @@
     "socialImageAlt": "A website's homepage captured on desktop and mobile, shown in a laptop and phone mockup"
   },
   {
+    "path": "website-technology-detector",
+    "title": "Website Technology Detector",
+    "description": "Free website technology detector: find out what a website is built with, from its platform, online store and page builder to its framework and CDN, with the evidence for each match.",
+    "type": "page",
+    "updated": "2026-12-17",
+    "component": "TechDetector",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Technology Detector | What Is This Site Built With?",
+    "seoDescription": "Free website technology detector. Enter a URL to see if a site uses WordPress, Shopify, Wix, Webflow, Elementor, Next.js or more, with the evidence for each match."
+  },
+  {
     "path": "image-background-remover",
     "title": "Image Background Remover",
     "description": "Free image background remover: cut out the subject of a photo in your browser, fix the edges by hand and download a transparent PNG. No sign-up, no watermark and no upload.",
