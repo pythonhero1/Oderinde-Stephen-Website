@@ -10,6 +10,8 @@ interface Props {
   highlight?: string;
   text?: string;
   id?: string;
+  /** Show the → after the two text links (default). */
+  arrows?: boolean;
 }
 const {
   eyebrow = 'START HERE',
@@ -17,7 +19,9 @@ const {
   highlight = 'works as hard as you do?',
   text = 'Enter your current website and I’ll prepare a tailored proposal: what to keep, what to change and what it will cost. Starting from scratch? Book a free call instead.',
   id = 'cta-website',
+  arrows = true,
 } = Astro.props;
+const arrow = arrows ? ' →' : '';
 import Art from './Art.astro';
 ---
 
@@ -33,10 +37,10 @@ import Art from './Art.astro';
         <UrlForm id={id} />
         <div class="pm-url-foot">
           <a class="pm-link" href={site.booking} target="_blank" rel="noopener">
-            New website? Book a free call →
+            New website? Book a free call{arrow}
           </a>
           <a class="pm-link" href="/pricing/">
-            See prices →
+            See prices{arrow}
           </a>
         </div>
       </div>

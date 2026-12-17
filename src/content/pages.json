@@ -1505,10 +1505,13 @@
     "title": "Website Screenshot Generator",
     "description": "Free website screenshot generator: capture any public page on desktop and mobile with cookie banners hidden, then download PNGs or a laptop and phone mockup.",
     "type": "page",
-    "updated": "2026-12-14",
+    "updated": "2026-12-17",
     "component": "ScreenshotGenerator",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Free Website Screenshot Generator | Desktop & Mobile Screenshots"
+    "seoTitle": "Free Website Screenshot, Snapshot & Mockup Generator",
+    "seoDescription": "Paste a URL to capture desktop and mobile website screenshots at once, with cookie banners hidden. Download free PNGs and a laptop and phone mockup. No sign-up.",
+    "socialImage": "/images/website-screenshot-mockup-social.jpg",
+    "socialImageAlt": "A website's homepage captured on desktop and mobile, shown in a laptop and phone mockup"
   },
   {
     "path": "image-background-remover",

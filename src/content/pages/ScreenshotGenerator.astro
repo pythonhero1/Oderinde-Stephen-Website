@@ -22,7 +22,7 @@ const steps = [
   ],
   [
     'Choose the capture area',
-    'Use Visible screen for the first screen or Full page for the entire scrollable page, then select Generate snapshots.',
+    'Use Visible screen for the first screen, or Full page for a full page website screenshot of the entire scrollable page, then select Generate snapshots.',
   ],
   [
     'Compare and download',
@@ -30,8 +30,18 @@ const steps = [
   ],
   [
     'Use the device mockup',
-    'Select Download mockup PNG for a laptop and phone image showing the top of both captures, ready for a proposal, portfolio, report or social post.',
+    'Choose a background, device colour and size if you like, then select Download mockup PNG for a laptop and phone image showing the top of both captures.',
   ],
+];
+
+// What one capture produces, shown in How it works.
+const deliverables = [
+  'A desktop screenshot (1440 px wide) and a mobile screenshot (390 px wide) of the same page, from one URL',
+  'Visible screen or full page captures',
+  'Cookie and consent banners hidden automatically',
+  'A laptop and phone mockup with your choice of background, device colour and size',
+  'PNG downloads for each screenshot and the mockup',
+  'Free, with no sign-up and no watermark',
 ];
 
 const related = [
@@ -46,6 +56,7 @@ const related = [
     'Signs your website needs a redesign',
     '/website-redesign-checklist-signs-your-business-site-needs-an-update/',
   ],
+  ['Convert screenshots to WebP or JPG', '/image-compressor-resizer/'],
 ];
 
 const icon = (path: string) =>
@@ -56,9 +67,9 @@ const icon = (path: string) =>
 <article id="page-entry" class="rx platform-service-page ss-page">
   <PageHero
     eyebrow="FREE TOOL · NO SIGN-UP"
-    title="Website screenshot"
-    highlight="generator"
-    lead="Capture the same webpage on desktop and mobile in one go, with cookie banners hidden. Compare both views and download each as a PNG, or as a ready-made laptop and phone mockup. Free for business owners, designers, agencies and marketers."
+    title="Website screenshot and"
+    highlight="mockup generator"
+    lead="A free online website snapshot generator: paste a URL to capture the same page on desktop and mobile at once, as a full page or the visible screen, with cookie banners hidden. Download each screenshot as a PNG, plus a laptop and phone mockup with a transparent background."
     art="browser"
     primary={['Capture a website', '#capture']}
     secondary={['How it works', '#how-to']}
@@ -67,7 +78,7 @@ const icon = (path: string) =>
   <section class="rx-section rx-cloud" aria-labelledby="ss-tool-title">
     <div class="rx-wrap">
       <h2 id="ss-tool-title" class="ss-visually-hidden">
-        Capture a website
+        Generate website screenshots from a URL
       </h2>
       <form class="ss-controls" id="capture" data-ss-form novalidate>
         <label class="ss-label" for="ss-url">
@@ -84,7 +95,7 @@ const icon = (path: string) =>
             required
             data-ss-url
           />
-          <button class="rx-btn ss-generate" data-ss-generate>
+          <button class="rx-btn no-arrow ss-generate" data-ss-generate>
             Generate snapshots
           </button>
         </div>
@@ -96,7 +107,7 @@ const icon = (path: string) =>
               <option value="full">Full page</option>
             </select>
           </label>
-          <button type="button" class="rx-btn rx-btn-line ss-sample" data-ss-sample>
+          <button type="button" class="rx-btn rx-btn-line no-arrow ss-sample" data-ss-sample>
             Try sample
           </button>
         </div>
@@ -104,7 +115,7 @@ const icon = (path: string) =>
 
       <div class="ss-results">
         <div class="ss-results__head">
-          <h3>Snapshots</h3>
+          <h3>Desktop and mobile snapshots</h3>
           <p role="status" data-ss-status>
             Sample previews
           </p>
@@ -121,7 +132,7 @@ const icon = (path: string) =>
                   <small>{size}</small>
                 </div>
                 <a
-                  class="rx-btn rx-btn-soft ss-download"
+                  class="rx-btn rx-btn-soft no-arrow ss-download"
                   data-ss-download={device}
                   download={`sample-${device}.png`}
                   aria-label={`Download ${name.toLowerCase()} PNG`}
@@ -147,15 +158,89 @@ const icon = (path: string) =>
         <div class="ss-mockup__head">
           <div>
             <h2 id="ss-mockup-title">
-              Device <span>mockup</span>
+              Website <span>mockup generator</span>
             </h2>
             <p>
-              Preview both screenshots in a laptop and phone template, ready for a proposal,
-              portfolio or social post.
+              Your desktop and mobile captures are placed in a laptop and phone automatically, so
+              you get a responsive device mockup from a URL without taking screenshots yourself or
+              opening design software. Choose the background, device colour and size, then use it in
+              a proposal, portfolio, case study or social post.
             </p>
           </div>
-          <button type="button" class="rx-btn" data-ss-mockup-download disabled>
+          <button type="button" class="rx-btn no-arrow" data-ss-mockup-download disabled>
             Download mockup PNG
+          </button>
+        </div>
+        <div class="ss-editor" data-ss-editor>
+          <fieldset class="ss-field">
+            <legend>Background</legend>
+            <div class="ss-seg">
+              {[
+                ['none', 'Transparent'],
+                ['colour', 'Colour'],
+                ['image', 'Image'],
+              ].map(([value, label]) => (
+                <label>
+                  <input
+                    type="radio"
+                    name="ss-bg"
+                    value={value}
+                    checked={value === 'none' || undefined}
+                    data-ss-bg
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+            <label class="ss-picker" data-ss-bg-colour-wrap hidden>
+              <input type="color" value="#e8eefb" data-ss-bg-colour />
+              <span>Pick colour</span>
+            </label>
+            <label class="rx-btn rx-btn-line no-arrow ss-file" data-ss-bg-image-wrap hidden>
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/avif"
+                class="ss-visually-hidden"
+                data-ss-bg-image
+              />
+              Choose image
+            </label>
+          </fieldset>
+          <fieldset class="ss-field">
+            <legend>Device colour</legend>
+            <div class="ss-swatches">
+              {[
+                ['#a5aeb9', 'Silver'],
+                ['#6b717c', 'Space grey'],
+                ['#2b3240', 'Midnight'],
+                ['#d6c7ad', 'Starlight'],
+                ['#7f98cc', 'Sky blue'],
+              ].map(([value, label]) => (
+                <label class="ss-swatch" style={`--swatch:${value}`} title={label}>
+                  <input
+                    type="radio"
+                    name="ss-frame"
+                    value={value}
+                    checked={label === 'Silver' || undefined}
+                    aria-label={label}
+                    data-ss-frame
+                  />
+                </label>
+              ))}
+              <label class="ss-picker" title="Custom colour">
+                <input type="color" value="#c08a6b" data-ss-frame-custom />
+                <span>Custom</span>
+              </label>
+            </div>
+          </fieldset>
+          <label class="ss-field ss-size">
+            <span class="ss-field__label">
+              Mockup size <output data-ss-scale-out>100%</output>
+            </span>
+            <input type="range" min="50" max="100" step="1" value="100" data-ss-scale />
+          </label>
+          <button type="button" class="rx-btn rx-btn-line no-arrow ss-reset" data-ss-reset>
+            Reset
           </button>
         </div>
         <div class="ss-mockup__stage">
@@ -167,9 +252,14 @@ const icon = (path: string) =>
             data-ss-canvas
           ></canvas>
         </div>
+        <ul class="ss-mockup__facts">
+          <li>Laptop and phone, showing the desktop and mobile captures side by side</li>
+          <li>Transparent, colour or your own image as the background, at 1800 × 1120 pixels</li>
+          <li>Five device finishes or any colour, and a size slider; the download matches</li>
+        </ul>
         <p class="ss-note">
-          The mockup shows the top of each page. Download full-length captures from the Snapshots
-          section.
+          Background images stay on your device and are not uploaded. The mockup shows the top of
+          each page. Download full-length captures from the Snapshots section.
         </p>
         <p class="ss-note" role="status" data-ss-mockup-status></p>
       </div>
@@ -183,7 +273,7 @@ const icon = (path: string) =>
         lead="Anyone who needs to see, share or keep a record of how a webpage looks on desktop and mobile."
         id="ss-who-title"
       >
-        Who needs a website <span>screenshot generator</span>
+        Who uses a website screenshot and <span>mockup generator</span>
       </SectionHead>
       <div class="rx-grid rx-cols-3 ss-who">
         {screenshotAudiences.map(([path, title, text]) => (
@@ -236,7 +326,7 @@ const icon = (path: string) =>
         lead="Four steps, no account and nothing to install."
         id="ss-how-title"
       >
-        How to generate <span>snapshots</span>
+        How to screenshot a website and <span>make a mockup</span>
       </SectionHead>
       <ol class="ss-steps">
         {steps.map(([title, text]) => (
@@ -246,9 +336,17 @@ const icon = (path: string) =>
           </li>
         ))}
       </ol>
+      <div class="rx-card is-flat ss-get">
+        <h3>What you get from each capture</h3>
+        <ul class="rx-checks">
+          {deliverables.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
       <div class="rx-grid rx-cols-2 ss-guide">
         <div class="rx-card is-flat">
-          <h3>Tips for clean screenshots</h3>
+          <h3>Tips and troubleshooting</h3>
           <ul class="rx-checks">
             {screenshotTips.map((tip) => (
               <li>{tip}</li>
@@ -265,18 +363,22 @@ const icon = (path: string) =>
         </div>
       </div>
       <a class="ss-link" href="#capture">
-        Enter a website address →
+        Enter a website address
       </a>
     </div>
   </section>
 
   <section class="rx-section" aria-labelledby="ss-faq-title">
     <div class="rx-wrap">
-      <FaqBlock faqs={screenshotFaqs} title="Common questions" id="ss-faq" />
+      <FaqBlock
+        faqs={screenshotFaqs}
+        title="Screenshot, snapshot and mockup questions"
+        id="ss-faq"
+      />
     </div>
   </section>
 
-  <PageCta title="Does your website look right on every screen?" />
+  <PageCta title="Does your website look right on every screen?" arrows={false} />
 </article>
 
 <script>
@@ -290,6 +392,19 @@ const icon = (path: string) =>
   const canvas = $<HTMLCanvasElement>('[data-ss-canvas]');
   const mockupDownload = $<HTMLButtonElement>('[data-ss-mockup-download]');
   const mockupStatus = $<HTMLElement>('[data-ss-mockup-status]');
+  const editor = $<HTMLElement>('[data-ss-editor]');
+  const bgColour = $<HTMLInputElement>('[data-ss-bg-colour]');
+  const bgImageInput = $<HTMLInputElement>('[data-ss-bg-image]');
+  const frameCustom = $<HTMLInputElement>('[data-ss-frame-custom]');
+  const scaleInput = $<HTMLInputElement>('[data-ss-scale]');
+  const scaleOut = $<HTMLOutputElement>('[data-ss-scale-out]');
+  const devices = document.createElement('canvas');
+  devices.width = canvas.width;
+  devices.height = canvas.height;
+  let shots: { desktop: ImageBitmap; mobile: ImageBitmap } | null = null;
+  let bgImage: ImageBitmap | null = null;
+  let frame = '#a5aeb9';
+  let queued = 0;
   const objects = new Map<string, string>();
   let showingSample = true;
   let mockupVersion = 0;
@@ -314,33 +429,55 @@ const icon = (path: string) =>
   // Fill the screen area, keeping proportions and the top of tall captures in view.
   const screen = (
     ctx: CanvasRenderingContext2D,
-    image: HTMLImageElement,
+    image: ImageBitmap,
     x: number,
     y: number,
     w: number,
     h: number,
     radius: number,
   ) => {
-    const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight);
-    const imageWidth = image.naturalWidth * scale;
+    const scale = Math.max(w / image.width, h / image.height);
+    const imageWidth = image.width * scale;
     ctx.save();
     ctx.beginPath();
     ctx.roundRect(x, y, w, h, radius);
     ctx.clip();
-    ctx.drawImage(image, x + (w - imageWidth) / 2, y, imageWidth, image.naturalHeight * scale);
+    ctx.drawImage(image, x + (w - imageWidth) / 2, y, imageWidth, image.height * scale);
     ctx.restore();
   };
 
-  function drawMockup(desktop: HTMLImageElement, mobile: HTMLImageElement) {
-    const ctx = canvas.getContext('2d');
+  // Mix a #rrggbb colour towards white (amount > 0) or black (amount < 0).
+  const tint = (hex: string, amount: number) => {
+    const target = amount > 0 ? 255 : 0;
+    const channels = [1, 3, 5].map((i) => {
+      const value = parseInt(hex.slice(i, i + 2), 16);
+      return Math.round(value + (target - value) * Math.abs(amount));
+    });
+    return `rgb(${channels.join(' ')})`;
+  };
+
+  // Metal shades for a device colour. Silver keeps the original hand-picked shades.
+  const palette = (hex: string) =>
+    hex === '#a5aeb9'
+      ? {
+          metal: ['#6b7481', '#d7dce3', '#a5aeb9', '#e3e7ed', '#69727f'],
+          edge: ['#eef1f6', '#b5bdc8', '#424951'],
+          notch: '#717b89',
+        }
+      : {
+          metal: [tint(hex, -0.35), tint(hex, 0.45), hex, tint(hex, 0.55), tint(hex, -0.36)],
+          edge: [tint(hex, 0.75), tint(hex, 0.2), tint(hex, -0.58)],
+          notch: tint(hex, -0.25),
+        };
+
+  // The laptop and phone, with their metal shaded from the chosen device colour.
+  function drawDevices(desktop: ImageBitmap, mobile: ImageBitmap) {
+    const ctx = devices.getContext('2d');
     if (!ctx) throw new Error('Canvas is unavailable');
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, devices.width, devices.height);
     const metal = ctx.createLinearGradient(120, 0, 1460, 0);
-    metal.addColorStop(0, '#6b7481');
-    metal.addColorStop(0.08, '#d7dce3');
-    metal.addColorStop(0.48, '#a5aeb9');
-    metal.addColorStop(0.92, '#e3e7ed');
-    metal.addColorStop(1, '#69727f');
+    const shades = palette(frame);
+    shades.metal.forEach((colour, i) => metal.addColorStop([0, 0.08, 0.48, 0.92, 1][i], colour));
     ctx.save();
     ctx.shadowColor = '#0b143033';
     ctx.shadowBlur = 40;
@@ -352,11 +489,9 @@ const icon = (path: string) =>
     screen(ctx, desktop, 193, 188, 1184, 740, 19);
     roundedRect(ctx, 779, 174, 12, 6, 3, '#3c4652');
     const edge = ctx.createLinearGradient(0, 930, 0, 982);
-    edge.addColorStop(0, '#eef1f6');
-    edge.addColorStop(0.44, '#b5bdc8');
-    edge.addColorStop(1, '#424951');
+    shades.edge.forEach((colour, i) => edge.addColorStop([0, 0.44, 1][i], colour));
     roundedRect(ctx, 74, 930, 1430, 52, [5, 5, 31, 31], edge);
-    roundedRect(ctx, 690, 930, 193, 18, [0, 0, 13, 13], '#717b89');
+    roundedRect(ctx, 690, 930, 193, 18, [0, 0, 13, 13], shades.notch);
     ctx.save();
     ctx.shadowColor = '#0b143055';
     ctx.shadowBlur = 30;
@@ -369,6 +504,51 @@ const icon = (path: string) =>
     roundedRect(ctx, 1437, 333, 63, 14, 7, '#0a0b0e');
   }
 
+  const background = () =>
+    editor.querySelector<HTMLInputElement>('[data-ss-bg]:checked')?.value ?? 'none';
+
+  // Compose the download: background, then the devices scaled about the centre.
+  function render() {
+    if (!shots) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    drawDevices(shots.desktop, shots.mobile);
+    const { width, height } = canvas;
+    ctx.clearRect(0, 0, width, height);
+    const mode = background();
+    if (mode === 'colour') {
+      ctx.fillStyle = bgColour.value;
+      ctx.fillRect(0, 0, width, height);
+    } else if (mode === 'image' && bgImage) {
+      const scale = Math.max(width / bgImage.width, height / bgImage.height);
+      const w = bgImage.width * scale;
+      const h = bgImage.height * scale;
+      ctx.drawImage(bgImage, (width - w) / 2, (height - h) / 2, w, h);
+    }
+    const size = Number(scaleInput.value) / 100;
+    ctx.drawImage(
+      devices,
+      (width * (1 - size)) / 2,
+      (height * (1 - size)) / 2,
+      width * size,
+      height * size,
+    );
+  }
+  const scheduleRender = () => {
+    cancelAnimationFrame(queued);
+    queued = requestAnimationFrame(render);
+  };
+
+  // Keep only the top of each capture that the screens can show.
+  const topOf = (image: HTMLImageElement, ratio: number) =>
+    createImageBitmap(
+      image,
+      0,
+      0,
+      image.naturalWidth,
+      Math.min(image.naturalHeight, Math.ceil(image.naturalWidth * ratio)),
+    );
+
   async function updateMockup(name: string) {
     const version = ++mockupVersion;
     mockupDownload.disabled = true;
@@ -377,8 +557,15 @@ const icon = (path: string) =>
     const mobile = $<HTMLImageElement>('[data-ss-image="mobile"]');
     try {
       await Promise.all([desktop.decode(), mobile.decode()]);
+      const [desktopTop, mobileTop] = await Promise.all([
+        topOf(desktop, 740 / 1184),
+        topOf(mobile, 674 / 311),
+      ]);
       if (version !== mockupVersion) return;
-      drawMockup(desktop, mobile);
+      shots?.desktop.close();
+      shots?.mobile.close();
+      shots = { desktop: desktopTop, mobile: mobileTop };
+      render();
       mockupName = `${name}-mockup.png`;
       mockupDownload.disabled = false;
     } catch {
@@ -386,6 +573,65 @@ const icon = (path: string) =>
         mockupStatus.textContent = 'The device mockup could not be prepared.';
     }
   }
+
+  function showBackgroundControls() {
+    const mode = background();
+    $('[data-ss-bg-colour-wrap]').hidden = mode !== 'colour';
+    $('[data-ss-bg-image-wrap]').hidden = mode !== 'image';
+  }
+  editor.addEventListener('change', (event) => {
+    const target = event.target as HTMLInputElement;
+    if (target.matches('[data-ss-bg]')) {
+      showBackgroundControls();
+      if (target.value === 'image' && !bgImage) bgImageInput.click();
+    }
+    if (target.matches('[data-ss-frame]')) frame = target.value;
+    scheduleRender();
+  });
+  editor.addEventListener('input', (event) => {
+    const target = event.target as HTMLInputElement;
+    if (target === frameCustom) {
+      frame = frameCustom.value;
+      editor.querySelectorAll<HTMLInputElement>('[data-ss-frame]').forEach((swatch) => {
+        swatch.checked = false;
+      });
+    }
+    scaleOut.value = `${scaleInput.value}%`;
+    scheduleRender();
+  });
+  frameCustom.addEventListener('click', () => {
+    frame = frameCustom.value;
+    editor.querySelectorAll<HTMLInputElement>('[data-ss-frame]').forEach((swatch) => {
+      swatch.checked = false;
+    });
+    scheduleRender();
+  });
+  bgImageInput.addEventListener('change', async () => {
+    const file = bgImageInput.files?.[0];
+    bgImageInput.value = '';
+    if (!file) return;
+    try {
+      const image = await createImageBitmap(file);
+      bgImage?.close();
+      bgImage = image;
+      mockupStatus.textContent = 'Background image added. It stays on your device.';
+      scheduleRender();
+    } catch {
+      mockupStatus.textContent = 'That image could not be opened. Try a JPG, PNG or WebP file.';
+    }
+  });
+  $('[data-ss-reset]').addEventListener('click', () => {
+    editor.querySelector<HTMLInputElement>('[data-ss-bg][value="none"]')!.checked = true;
+    editor.querySelector<HTMLInputElement>('[data-ss-frame][value="#a5aeb9"]')!.checked = true;
+    frame = '#a5aeb9';
+    scaleInput.value = '100';
+    scaleOut.value = '100%';
+    bgImage?.close();
+    bgImage = null;
+    mockupStatus.textContent = '';
+    showBackgroundControls();
+    scheduleRender();
+  });
 
   mockupDownload.addEventListener('click', () => {
     const filename = mockupName;
