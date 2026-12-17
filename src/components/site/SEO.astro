@@ -182,10 +182,25 @@ if (page.path === 'how-i-work') extra.push(faqPage(processFaqs));
 if (page.path === 'website-screenshot-generator')
   extra.push(faqPage(screenshotFaqs), {
     '@type': 'WebApplication',
-    name: 'Website Screenshot Generator',
+    '@id': `${canonical}#app`,
+    name: 'Website Screenshot and Mockup Generator',
+    alternateName: ['Website Snapshot Generator', 'Website Mockup Generator'],
+    description:
+      'Captures a public webpage on desktop and mobile from its URL, with cookie banners hidden, and turns the captures into a laptop and phone mockup. Screenshots and mockup download as PNG files.',
     url: canonical,
+    mainEntityOfPage: { '@id': id.page },
+    image: share.url,
     applicationCategory: 'DesignApplication',
     operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and a modern browser.',
+    featureList: [
+      'Desktop (1440 px) and mobile (390 px) screenshots from one URL',
+      'Visible screen or full page capture',
+      'Cookie and consent banners hidden automatically',
+      'Laptop and phone device mockup with a transparent, colour or custom image background',
+      'Device colour picker and mockup size control',
+      'PNG downloads with no sign-up or watermark',
+    ],
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
     author: { '@id': id.person },

@@ -46,8 +46,8 @@ export const screenshotReasons: [string, string][] = [
     'Google mainly uses the mobile version of a page’s content for indexing and ranking, so the mobile view is the one to check first when a page is not performing in search.',
   ],
   [
-    'A dated record of what was live',
-    'Pages change with every update, plugin or theme change. Screenshots show what a page looked like and said on a given day, which helps before a redesign or migration and when you need to check what was published.',
+    'A dated website snapshot',
+    'A website snapshot is a screenshot kept as a record of a page on a given day. Pages change with every update, plugin or theme change, so snapshots help before a redesign or migration and when you need to check what was published.',
   ],
   [
     'Clearer feedback, fewer emails',
@@ -69,6 +69,7 @@ export const screenshotTips: string[] = [
   'Choose Visible screen to check what visitors see first, and Full page for a complete record or a design review.',
   'Cookie and consent banners are hidden automatically so the page itself stays visible. Other pop-ups, such as newsletter sign-ups or country selectors, may still appear.',
   'If part of a full-page capture is blank, the site may load images only as you scroll. Capture again, or use Visible screen for that part of the page.',
+  'Very long pages take longer to capture. If a full-page capture times out, try again or use Visible screen.',
   'Each capture takes two screenshots. If the screenshot service is busy, the page waits and tries again on its own; for many captures, leave a short pause between them.',
   'Add the date to the file names when you save them, such as example-com-mobile-2026-12-14.png, so you can compare versions later.',
 ];
@@ -87,6 +88,26 @@ export const screenshotFaqs: [string, string][] = [
     'The desktop viewport is 1440 × 900 pixels and the mobile viewport is 390 × 844 pixels. With Full page selected, each image extends vertically to include the rest of the page.',
   ],
   [
+    'What is a website snapshot?',
+    'A website snapshot is an image of how a page looked when it was captured. This generator saves snapshots as PNG screenshots of the desktop and mobile views. It does not save a copy of the site’s files that you can browse later.',
+  ],
+  [
+    'Can I take a full page screenshot of a website?',
+    'Yes. Choose Full page before you select Generate snapshots, and both the desktop and mobile screenshots include the whole scrollable page, not just the first screen.',
+  ],
+  [
+    'What does the device mockup include?',
+    'A laptop showing the top of the desktop capture and a phone showing the top of the mobile capture, saved as an 1800 × 1120 PNG. The background is transparent unless you choose a colour or add your own image.',
+  ],
+  [
+    'Can I turn my own screenshot into a mockup?',
+    'Not at the moment. The mockup is made from the desktop and mobile captures taken here, so enter the page’s URL and the mockup is created from it. You can add your own image as the background.',
+  ],
+  [
+    'Can I change the mockup’s background, size or colour?',
+    'Yes. Under the mockup, choose a transparent background, a solid colour or your own background image, pick one of five device finishes or any colour with the colour picker, and use the size slider to leave space around the devices. Select Reset to go back to the default. Background images are processed in your browser and are not uploaded.',
+  ],
+  [
     'Can I capture a page that requires a login?',
     'The generator captures publicly accessible pages. A page behind a login or a browser verification challenge may show that screen instead of the page you expected.',
   ],
@@ -95,8 +116,8 @@ export const screenshotFaqs: [string, string][] = [
     'Responsive sites can rearrange menus, columns and images at smaller screen widths. Comparing the two views helps you spot layout differences before sharing a page.',
   ],
   [
-    'Is the screenshot generator free?',
-    'Yes. Enter a public web address, generate the desktop and mobile screenshots and download them as PNG files, along with a laptop and phone mockup. There is no sign-up.',
+    'Is this screenshot and mockup generator free?',
+    'Yes. Enter a public web address, generate the desktop and mobile screenshots and download them as PNG files, along with a laptop and phone mockup. There is no sign-up and no watermark.',
   ],
   [
     'Are the websites I capture stored?',
@@ -116,7 +137,7 @@ export const screenshotFaqs: [string, string][] = [
   ],
   [
     'What file format are the downloads?',
-    'Screenshots and mockups download as PNG files, which keep text and edges sharp. If you need a smaller file for email or a website, convert the PNG to JPEG or WebP in any image editor.',
+    'Screenshots and mockups download as PNG files, which keep text and edges sharp. If you need a smaller file for email or a website, convert the PNG to WebP or JPG with the free image compressor on this site.',
   ],
   [
     'Can I capture just one section of a page?',

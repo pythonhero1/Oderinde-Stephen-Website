@@ -2,11 +2,11 @@
 // Closing call to action for inner pages: the premium proposal panel with the page's own heading.
 import ClosingCta from '../premium/ClosingCta.astro';
 
-const { title } = Astro.props;
+const { title, arrows = true } = Astro.props;
 ---
 
 {title ? (
-  <ClosingCta title={title} highlight="" id="page-cta-website" />
+  <ClosingCta title={title} highlight="" id="page-cta-website" arrows={arrows} />
 ) : (
-  <ClosingCta id="page-cta-website" />
+  <ClosingCta id="page-cta-website" arrows={arrows} />
 )}
