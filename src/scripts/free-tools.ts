@@ -189,21 +189,98 @@ export function initFreeTool() {
     results.append(card);
   }
 
-  async function removeBackground(file: File) {
-    say('Loading the background removal model…');
+  const editor = document.querySelector<HTMLElement>('[data-ft-editor]');
+  const quality = $<HTMLSelectElement>('[data-ft-quality]');
+  if (
+    quality &&
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  )
+    quality.value = 'fast';
+  const progress = $<HTMLProgressElement>('[data-ft-progress]');
+  // Once the processor runtime has loaded, the graphics-card runtime can no longer start in the
+  // same visit, so later runs stay on the processor.
+  let cpuLoaded = false;
+  const mb = (bytes: number) => Math.round(bytes / 1e6);
+
+  async function cutOut(file: File, best: boolean, device: 'gpu' | 'cpu') {
     const { removeBackground } = await import('@imgly/background-removal');
-    const blob = await removeBackground(file, {
-      model: 'isnet_quint8',
+    // The library downloads the model and runtime in parts; add them up for one progress figure.
+    const parts = new Map<string, [number, number]>();
+    // Processing stages. The page cannot redraw while the model runs, so the label stays general.
+    const steps: Record<string, [number, string]> = {
+      'compute:decode': [1, 'Removing the background'],
+      'compute:inference': [2, 'Removing the background'],
+      'compute:mask': [3, 'Removing the background'],
+      'compute:encode': [4, 'Preparing the cut-out'],
+    };
+    if (device === 'cpu') cpuLoaded = true;
+    return removeBackground(file, {
+      model: best ? 'isnet' : 'isnet_quint8',
+      device,
       output: { format: 'image/png' },
       progress: (key: string, current: number, total: number) => {
-        say(
-          key.startsWith('fetch:') && total > 0
-            ? `Downloading the model… ${Math.min(100, Math.round((current / total) * 100))}%`
-            : 'Removing the background…',
-        );
+        if (!progress) return;
+        progress.hidden = false;
+        if (key.startsWith('fetch:') && total > 0) {
+          parts.set(key, [current, total]);
+          let done = 0;
+          let size = 0;
+          for (const [part, whole] of parts.values()) {
+            done += part;
+            size += whole;
+          }
+          progress.max = size;
+          progress.value = Math.min(done, size);
+          say(`Downloading the model… ${mb(done)} of ${mb(size)} MB`);
+        } else if (steps[key]) {
+          const [step, label] = steps[key];
+          progress.max = 4;
+          progress.value = step;
+          say(`${label}…`);
+        }
       },
     });
-    addResult(blob, `${stem(file.name)}-transparent.png`, 'Transparent background');
+  }
+
+  async function removeBackground(file: File) {
+    say('Loading the background removal model…');
+    // "isnet" is IMG.LY's large, full-precision model (cleanest edges). It runs on the graphics
+    // card when the browser offers WebGPU, otherwise on the processor. "isnet_quint8" is the small
+    // model for slow connections; its quantised layers run faster on the processor.
+    const best = quality?.value !== 'fast';
+    let blob: Blob;
+    try {
+      try {
+        blob = await cutOut(file, best, best && !cpuLoaded ? 'gpu' : 'cpu');
+      } catch (error) {
+        // A graphics card that cannot run the model: try once more on the processor.
+        if (!best || cpuLoaded) throw error;
+        console.warn(error);
+        say('Your graphics card could not run the model. Trying again on the processor…');
+        blob = await cutOut(file, best, 'cpu');
+      }
+    } catch (error) {
+      console.warn(error);
+      if (best && quality) {
+        quality.value = 'fast';
+        throw new Error(
+          'Background removal did not finish. Faster quality is now selected: select Remove background to try again, or try a smaller image.',
+        );
+      }
+      throw new Error(
+        'Background removal did not finish. Check your connection and select Remove background to try again, or try a smaller image or another browser.',
+      );
+    } finally {
+      if (progress) progress.hidden = true;
+    }
+    const name = `${stem(file.name)}-transparent.png`;
+    if (!editor) {
+      addResult(blob, name, 'Transparent background');
+      return;
+    }
+    say('Opening the editor…');
+    const { openCutoutEditor } = await import('./cutout-editor');
+    await openCutoutEditor(editor, file, blob, name);
   }
 
   async function makeQr() {
@@ -378,6 +455,10 @@ export function initFreeTool() {
     for (const control of controls) control.disabled = true;
     results.replaceChildren();
     results.hidden = true;
+    if (editor) {
+      editor.dispatchEvent(new Event('ft-editor-close'));
+      editor.hidden = true;
+    }
     for (const url of urls.splice(0)) URL.revokeObjectURL(url);
     say('Working…');
     try {
@@ -386,11 +467,13 @@ export function initFreeTool() {
       else if (kind === 'merge') await mergePdfs(files);
       else if (kind === 'jpg-pdf') await imagesToPdf(files);
       else for (const file of files) await compress(file);
-      results.hidden = false;
+      results.hidden = !results.childElementCount;
       say(
         kind === 'compress' && files.length > 1
           ? `${files.length} images ready to download.`
-          : 'Ready to download.',
+          : kind === 'background' && editor
+            ? 'Done. Check the edges below and fix any spots before you download.'
+            : 'Ready to download.',
       );
     } catch (error) {
       results.hidden = !results.childElementCount;

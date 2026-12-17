@@ -646,6 +646,108 @@ export const page = {
     );
   },
 
+  // PDF merger: three files in order flowing into one merged PDF, page groups colour-matched.
+  merge: () => {
+    const files = [
+      ['Report.pdf', '3 pages', col.indigo, 'Pages 1–3'],
+      ['Contract.pdf', '1 page', col.violet, 'Page 4'],
+      ['Receipts.pdf', '3 pages', col.mint, 'Pages 5–7'],
+    ];
+    return svg(
+      'merge',
+      W,
+      H,
+      back() +
+        floor(112, 336, 100, 10) +
+        floor(388, 362, 112, 12) +
+        g(
+          'd1',
+          files
+            .map(([, , c], i) => {
+              const y1 = 116 + i * 84;
+              const y2 = 176 + i * 50;
+              const d = `M198 ${y1}C248 ${y1} 252 ${y2} 300 ${y2}`;
+              return (
+                `<path d="${d}" stroke="#c9d5f3" stroke-width="2"/>` +
+                `<path class="fw" d="${d}" stroke="${c}" stroke-width="2.4" stroke-linecap="round" style="animation-delay:-${i * 0.4}s"/>`
+              );
+            })
+            .join(''),
+        ) +
+        files
+          .map(([name, pages, c], i) =>
+            g(
+              'd2',
+              g(
+                ['fl', 'fl2', 'fl3'][i],
+                g(
+                  `hv up t${i + 1}`,
+                  slab(28, 86 + i * 84, 170, 60, 14, { paint: 'f', d: 4 }) +
+                    tile(40, 98 + i * 84, 36, 'doc', 'r', { d: 2, shadow: '' }) +
+                    text(86, 114 + i * 84, 11.5, name, { w: 700 }) +
+                    text(86, 130 + i * 84, 9.5, pages, { w: 500, c: soft }) +
+                    circ(180, 116 + i * 84, 5, c),
+                ),
+              ),
+            ),
+          )
+          .join('') +
+        g(
+          'd1 up t3',
+          rect(306, 80, 176, 250, 16, '#dfe6f6') +
+            rect(299, 86, 183, 250, 16, '#edf1fb') +
+            slab(292, 92, 190, 250, 16, { paint: 'f', d: 5 }) +
+            tile(306, 106, 30, 'doc', 'r', { d: 2, shadow: '' }) +
+            text(344, 119, 12, 'Merged.pdf', { w: 750 }) +
+            text(344, 134, 9.5, '7 pages, in your order', { w: 500, c: soft }) +
+            files
+              .map(([, , c, label], i) =>
+                g(
+                  `pp t${i + 4}`,
+                  rect(306, 154 + i * 50, 162, 40, 9, '#f5f8ff', 'stroke="#e1e7f3"') +
+                    rect(306, 154 + i * 50, 6, 40, 3, c) +
+                    rect(
+                      322,
+                      162 + i * 50,
+                      20,
+                      24,
+                      3,
+                      '#fff',
+                      `stroke="${c}" stroke-opacity=".5"`,
+                    ) +
+                    lines(326, 168 + i * 50, 12, 3, { gap: 5, h: 2.5, c: '#c8d3ee' }) +
+                    text(352, 178 + i * 50, 10.5, label, { w: 650 }),
+                ),
+              )
+              .join('') +
+            button(306, 308, 162, 26, 'Download PDF', { size: 10.5 }),
+        ) +
+        g(
+          'd3',
+          g(
+            'fl2',
+            g(
+              'hv pp t6',
+              note(270, 22, 'Stays on your device', 'Nothing is uploaded', {
+                icon: 'lock',
+                paint: 'm',
+              }),
+            ),
+          ),
+        ) +
+        g(
+          'd3',
+          g(
+            'fl',
+            g(
+              'hv pp t7',
+              note(28, 352, 'Put the files in order', '', { icon: 'layers', paint: 'v' }),
+            ),
+          ),
+        ),
+    );
+  },
+
   // Moving from an old site to a new one with every address redirected.
   migrate: () =>
     svg(

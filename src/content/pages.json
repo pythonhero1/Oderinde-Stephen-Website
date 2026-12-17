@@ -1513,7 +1513,7 @@
   {
     "path": "image-background-remover",
     "title": "Image Background Remover",
-    "description": "Free image background remover: cut out the subject of a photo in your browser and download a transparent PNG. No sign-up, no watermark and no upload.",
+    "description": "Free image background remover: cut out the subject of a photo in your browser, fix the edges by hand and download a transparent PNG. No sign-up, no watermark and no upload.",
     "type": "page",
     "updated": "2026-12-17",
     "component": "FreeTool",

@@ -82,7 +82,7 @@ const others = [
                 class="ss-visually-hidden"
                 type="file"
                 accept={accept}
-                multiple={multiple}
+                multiple={multiple || undefined}
                 data-ft-files
               />
               <span class="ft-drop__icon" aria-hidden="true">
@@ -104,6 +104,15 @@ const others = [
             </label>
             <ol class="ft-queue" aria-label="Selected files" data-ft-queue />
           </>
+        )}
+        {kind === 'background' && (
+          <label class="ss-mode ft-inline">
+            Quality
+            <select data-ft-quality>
+              <option value="best">Best edges (larger first download)</option>
+              <option value="fast">Faster (smaller download, rougher edges)</option>
+            </select>
+          </label>
         )}
         {kind === 'compress' && (
           <div class="ft-options">
@@ -155,6 +164,9 @@ const others = [
             {tool.button}
           </button>
           <p class="ft-status" role="status" data-ft-status></p>
+          {kind === 'background' && (
+            <progress class="ft-progress" aria-label="Progress" data-ft-progress hidden />
+          )}
         </div>
         <p class="ss-note ft-privacy">{tool.privacy}</p>
         {kind === 'background' && (
@@ -168,6 +180,77 @@ const others = [
         )}
       </form>
       <section class="ft-results" aria-label="Results" data-ft-results hidden></section>
+      {kind === 'background' && (
+        <section class="ft-editor" aria-labelledby="ft-editor-title" data-ft-editor hidden>
+          <div class="ft-editor__head">
+            <h2 id="ft-editor-title">Check and fix the cut-out</h2>
+            <p>
+              Paint with <strong>Erase</strong> to remove leftover background, or with{' '}
+              <strong>Restore</strong> to bring back parts of the subject that were cut away. Zoom
+              in for hair and fine edges, and switch the backdrop to check them against white or
+              black.
+            </p>
+          </div>
+          <div class="ft-editor__bar">
+            <div class="ft-seg" role="group" aria-label="Tool">
+              <button type="button" aria-pressed="true" data-ft-tool="erase">
+                Erase
+              </button>
+              <button type="button" aria-pressed="false" data-ft-tool="restore">
+                Restore
+              </button>
+              <button type="button" aria-pressed="false" data-ft-tool="move">
+                Move
+              </button>
+            </div>
+            <label class="ft-control">
+              Brush size
+              <input type="range" min="4" max="120" value="32" data-ft-brush />
+            </label>
+            <label class="ft-control">
+              Zoom
+              <select data-ft-zoom>
+                <option value="1">Fit</option>
+                <option value="2">200%</option>
+                <option value="4">400%</option>
+              </select>
+            </label>
+            <label class="ft-control">
+              Backdrop
+              <select data-ft-backdrop>
+                <option value="checks">Checked</option>
+                <option value="white">White</option>
+                <option value="black">Black</option>
+              </select>
+            </label>
+            <div class="ft-editor__actions">
+              <button type="button" class="ft-file__button" aria-pressed="false" data-ft-compare>
+                Hold to see original
+              </button>
+              <button type="button" class="ft-file__button" data-ft-undo disabled>
+                Undo
+              </button>
+              <button type="button" class="ft-file__button" data-ft-reset>
+                Reset edits
+              </button>
+            </div>
+          </div>
+          <div class="ft-stage" data-ft-stage>
+            <canvas
+              role="img"
+              aria-label="Cut-out preview. Paint on it with a mouse, finger or pen to fix the edges."
+              data-ft-canvas
+            />
+            <span class="ft-ring" aria-hidden="true" data-ft-ring />
+          </div>
+          <div class="ft-editor__foot">
+            <p class="ft-editor__caption" aria-live="polite" data-ft-caption></p>
+            <a class="rx-btn" href="#tool" aria-disabled="true" data-ft-save>
+              Download PNG
+            </a>
+          </div>
+        </section>
+      )}
     </div>
   </section>
 
