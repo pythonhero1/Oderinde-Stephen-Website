@@ -276,7 +276,7 @@ export const servicePages: Record<string, ServicePageData> = {
         [
           'Small businesses',
           'Five to ten clear pages, one person updating them and a quick, well-tested launch. Business websites start from £450 for up to 5 pages.',
-          '/how-much-does-a-professional-business-website-cost-in-2026/',
+          '/how-much-does-a-professional-business-website-cost-in-2027/',
           'What a business website costs',
         ],
         [

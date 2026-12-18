@@ -153,6 +153,8 @@
 
 # Wildcard rules. Keep every rule with * or :placeholder below this line: Cloudflare counts
 # every rule after the first wildcard as dynamic and allows only 100 of those.
+/how-much-does-a-professional-business-website-cost-in-2026/ /how-much-does-a-professional-business-website-cost-in-2027/ 301
+/how-much-does-a-professional-business-website-cost-in-2026 /how-much-does-a-professional-business-website-cost-in-2027/ 301
 /case-study/* /case-studies/ 301
 /wix-website-development/* /platforms/wix/:splat 301
 /blog/em_services/* /services/ 301

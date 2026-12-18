@@ -11,7 +11,7 @@ export const guideLinks: Record<string, string[]> = {
   ],
   'business-website-development': [
     'how-to-choose-a-website-developer-for-your-small-business',
-    'how-much-does-a-professional-business-website-cost-in-2026',
+    'how-much-does-a-professional-business-website-cost-in-2027',
     'how-to-plan-a-business-website-that-generates-qualified-leads',
     'how-to-write-a-website-brief',
     'restaurant-menu-website-mobile',
@@ -131,7 +131,7 @@ export const guideLinks: Record<string, string[]> = {
 export const costGuides: Record<string, [label: string, slug: string]> = {
   'business-website-development': [
     'What a professional business website costs',
-    'how-much-does-a-professional-business-website-cost-in-2026',
+    'how-much-does-a-professional-business-website-cost-in-2027',
   ],
   'platforms/wordpress/woocommerce': [
     'What a WooCommerce store costs to build and run',

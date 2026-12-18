@@ -14,7 +14,7 @@ draft: false
 seoTitle: 'How to Choose a Website Developer for a Small Business'
 summary: 'Judge developers on live work for businesses like yours, a written quote that lists what is and is not included, accounts in your name, and a clear plan for after launch.'
 related:
-  - how-much-does-a-professional-business-website-cost-in-2026
+  - how-much-does-a-professional-business-website-cost-in-2027
   - how-to-build-a-website-procurement-scorecard
   - who-should-own-your-website-accounts
 ---
@@ -73,7 +73,7 @@ A fair quote is specific. It should list:
 - **The timeline**, with milestones
 - **The price and payment stages**, fixed in writing before work starts
 
-If two quotes look very different in price, check what each one leaves out before comparing the numbers. [What a professional business website costs](/how-much-does-a-professional-business-website-cost-in-2026/) breaks down the parts of a quote, and a [website procurement scorecard](/how-to-build-a-website-procurement-scorecard/) helps you weigh quotes side by side.
+If two quotes look very different in price, check what each one leaves out before comparing the numbers. [What a professional business website costs](/how-much-does-a-professional-business-website-cost-in-2027/) breaks down the parts of a quote, and a [website procurement scorecard](/how-to-build-a-website-procurement-scorecard/) helps you weigh quotes side by side.
 
 ## 5. Make sure you will own the accounts
 
