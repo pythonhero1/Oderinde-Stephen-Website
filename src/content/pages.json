@@ -793,11 +793,12 @@
     "title": "Website redesign",
     "description": "Rebuild an outdated site without losing what already works. Explore what is included, how it works and how to start.",
     "type": "service",
-    "updated": "2026-12-03",
+    "updated": "2026-12-18",
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Redesign Services | Redesign Without Losing SEO",
-    "seoDescription": "Website redesign services that keep what works: content and SEO audit, clearer structure, modern responsive design, 301 redirects and a tested launch. From £400."
+    "seoTitle": "Small Business Website Redesign Services | Fixed Price From £400",
+    "seoDescription": "Freelance website redesign specialist for small businesses: content and SEO audit, modern responsive design, 301 redirects and a tested launch. Fixed price from £400.",
+    "socialImage": "/images/website-redesign-social.jpg"
   },
   {
     "path": "ecommerce-development",

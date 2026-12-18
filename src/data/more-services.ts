@@ -62,10 +62,10 @@ export const compactServices: CompactService[] = [
     label: 'Website redesign',
     short: 'Rebuild an outdated site without losing what already works.',
     group: 'websites',
-    title: 'Website Redesigns That Keep What Works and',
-    accent: 'Fix What Does Not.',
+    title: 'Website Redesign Services That Keep What Works',
+    accent: 'and Fix What Does Not.',
     intro:
-      'I rebuild outdated websites around clear messages, modern layouts and simple paths to contact you. Useful content, search-friendly pages and working features are checked first, so a fresh design does not cost you the progress you already made.',
+      "I'm a freelance website redesign specialist for small businesses. I rebuild outdated websites around clear messages, modern layouts and simple paths to contact you. Useful content, search-friendly pages and working features are checked first, so a fresh design does not cost you the progress you already made. Redesigns start from £400 for up to 5 pages, with a fixed price in writing before work starts.",
     nodes: ['Audit', 'Content', 'Design', 'Launch'],
     benefits: [
       'Content-safe process',
@@ -150,9 +150,48 @@ export const compactServices: CompactService[] = [
       ],
       [
         'What does a redesign cost?',
-        'Website redesigns start from £400. The final quote depends on page count, content and features.',
+        'Website redesigns start from £400. The final quote depends on page count, content and features. The £400 covers up to 5 pages, and extra pages are from £50 each. Rewriting content, changing platform, adding features such as booking or a shop, and redirecting many old addresses add to the price. Every quote is fixed in writing before work starts.',
+      ],
+      [
+        'What is the difference between a website refresh and a redesign?',
+        'A refresh updates selected pages, images or styles while the structure stays the same. A redesign rethinks the message, page structure and layout across the whole site. If the platform itself is the problem, a rebuild on a new platform may be the better choice. I recommend the smallest change that solves the actual problem.',
+      ],
+      [
+        'Should I hire a freelance redesign specialist or an agency?',
+        'With a freelancer you work directly with the person redesigning your website, with one point of contact and usually lower overheads. An agency gives you a larger team, which can suit projects that need many specialists at once. Either way, ask to see redesigns they have done, who does the work and how your rankings and content are protected.',
+      ],
+      [
+        'Can I see website redesign examples?',
+        'Yes. The case studies on this page include an 11-page security company website redesigned on a staging copy and moved live, a three-page construction website and a bilingual agency portfolio.',
       ],
     ],
+    existing: {
+      eyebrow: 'REFRESH, REDESIGN OR REBUILD',
+      title: 'Not every old website',
+      accent: 'needs a full redesign.',
+      intro:
+        'The right change depends on what is actually holding the site back. I start with the current website and recommend the smallest change that solves the problem.',
+      items: [
+        [
+          'Refresh',
+          'One or two weak pages, outdated images or a confusing form. Fixing those pages or a shared template is often enough, without touching the rest.',
+          '/can-i-improve-my-website-without-rebuilding-it/',
+          'When a repair is enough',
+        ],
+        [
+          'Redesign',
+          'The message, page structure and mobile layout all hold you back. The site is redesigned on the same platform, keeping valuable pages and addresses.',
+          '/case-studies/einbruchschutz-baumgaertner-website-redesign/',
+          'See an 11-page redesign',
+        ],
+        [
+          'Rebuild',
+          'The platform itself is the problem: slow, insecure, expensive or hard to edit. The site is rebuilt on a better platform with content moved and redirects mapped.',
+          '/website-migration/',
+          'Website migration',
+        ],
+      ],
+    },
     cta: 'Ready to Give Your Website a Proper Upgrade?',
     projects: ['baumgaertner', 'bauhelden', 'agentur', 'born'],
   },

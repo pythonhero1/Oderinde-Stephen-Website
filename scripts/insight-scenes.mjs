@@ -759,6 +759,33 @@ covers['how-to-choose-a-website-developer-for-your-small-business'] = {
   front: () => `${magnifier(1120, 700, 62, 35)}${notepad(70, 640, 230, 150, 3)}${pen(330, 760)}`,
 };
 
+screens['how-much-does-a-website-redesign-cost'] = (x, y, w, h) => {
+  const rows = [
+    ['Up to 5 pages', 0.42, 'From £400'],
+    ['Extra pages', 0.3, ''],
+    ['Content rewriting', 0.36, ''],
+    ['Redirects and SEO checks', 0.24, ''],
+    ['New features', 0.6, ''],
+  ];
+  return `${chrome(x, y, w, 'Redesign quote')}
+${t(x + 30, y + 78, 22, 'Redesign budget', { weight: 800 })}${r(x + 30, y + 88, 170, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, 'Fixed in writing', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${rows
+  .map(([label, p, tag], i) => {
+    const ry = y + 112 + i * 54;
+    return `${r(x + 30, ry, w - 60, 44, 10, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${circle(x + 54, ry + 22, 9, i === 0 ? c.gold : c.steel)}${t(x + 74, ry + 27, 14, label, { weight: 700 })}
+${tag ? `${r(x + w - 150, ry + 11, 100, 22, 11, '#8fa58a')}${t(x + w - 100, ry + 26, 12, tag, { fill: c.cream, weight: 800, anchor: 'middle' })}` : `${r(x + 330, ry + 17, w - 400, 10, 5, '#e2d8c4')}${r(x + 330, ry + 17, (w - 400) * p, 10, 5, i === 4 ? c.gold : c.navy)}`}`;
+  })
+  .join('')}`;
+};
+covers['how-much-does-a-website-redesign-cost'] = {
+  seed: 7.4,
+  alt: 'Paper-craft illustration of a laptop showing a website redesign budget with the base price for 5 pages, extra pages, content rewriting, redirects and new features, beside a price tag, a wrench and a notepad',
+  back: () => `${plant(170, 600, 1)}${wrench(1250, 560)}`,
+  front: () =>
+    `${tagCard(1120, 720, 'Budget', 10, 170)}${notepad(70, 640, 230, 150, 3)}${pen(330, 760)}`,
+};
+
 const only = process.argv.slice(2);
 for (const [slug, cover] of Object.entries(covers)) {
   if (only.length && !only.includes(slug)) continue;
