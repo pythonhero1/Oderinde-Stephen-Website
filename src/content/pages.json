@@ -44,11 +44,13 @@
     "title": "Business Website Development",
     "description": "Professional business website development focused on clear services, responsive design and customer enquiries. Explore projects and discuss your website with Oderinde Stephen.",
     "type": "service",
-    "updated": "2026-12-05",
+    "updated": "2026-12-18",
     "component": "BusinessWebsiteDevelopment",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoDescription": "Business website design and development for owners, creators and agencies worldwide: clear pages, responsive design, search-ready structure and an easy CMS. From £450.",
-    "seoTitle": "Business Website Development | Small Business Web Design"
+    "seoDescription": "Hire a website developer for your small business: clear service pages, enquiry forms, search-ready structure and a CMS you can edit. Fixed price in writing, from £450.",
+    "seoTitle": "Website Developer for Small Business | Fixed Prices From £450",
+    "socialImage": "/images/business-website-development-social.jpg",
+    "socialImageAlt": "Business website development from a freelance website developer for small businesses, from £450"
   },
   {
     "path": "business-website-solutions",

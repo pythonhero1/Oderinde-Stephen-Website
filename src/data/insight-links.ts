@@ -10,6 +10,9 @@ export const guideLinks: Record<string, string[]> = {
     'how-to-structure-appointment-pages-for-a-healthcare-practice',
   ],
   'business-website-development': [
+    'how-to-choose-a-website-developer-for-your-small-business',
+    'how-much-does-a-professional-business-website-cost-in-2026',
+    'how-to-plan-a-business-website-that-generates-qualified-leads',
     'how-to-write-a-website-brief',
     'restaurant-menu-website-mobile',
     'responsive-mobile-comparison-tables',
@@ -119,5 +122,17 @@ export const guideLinks: Record<string, string[]> = {
   'workflow-automation': [
     'enterprise-website-content-approval-workflow',
     'how-to-audit-website-content-across-multiple-brands',
+  ],
+};
+
+/** The cost guide linked from a service's price section, keyed by its pricing key. */
+export const costGuides: Record<string, [label: string, slug: string]> = {
+  'business-website-development': [
+    'What a professional business website costs',
+    'how-much-does-a-professional-business-website-cost-in-2026',
+  ],
+  'platforms/wordpress/woocommerce': [
+    'What a WooCommerce store costs to build and run',
+    'how-much-does-a-woocommerce-store-cost',
   ],
 };
