@@ -51,6 +51,8 @@ export type ServicePageData = {
   // Optional: help for people who already run one (shown after "What it includes").
   // items: [title, description, link, link label].
   existing?: {
+    /** Small label above the heading; defaults to EXISTING STORES. */
+    eyebrow?: string;
     title: string;
     accent: string;
     intro: string;
@@ -93,10 +95,10 @@ export const servicePages: Record<string, ServicePageData> = {
     path: 'business-website-development',
     serviceType: 'Business website design and development',
     eyebrow: 'BUSINESS WEBSITE DEVELOPMENT',
-    heroTitle: 'A business website that',
-    heroAccent: 'explains, convinces and converts.',
+    heroTitle: 'Business website development',
+    heroAccent: 'that turns visitors into enquiries.',
     intro:
-      'Responsive, fast websites that make your services clear, build trust and turn visitors into enquiries. Planned around your customers, written for search and AI answers, and easy for you to update.',
+      'I’m a freelance website developer for small and medium-sized businesses. I build responsive, fast websites that make your services clear, build trust and turn visitors into enquiries. Planned around your customers, written for search and AI answers, and easy for you to update. Business websites start from £450 for up to 5 pages, with a fixed price in writing before work starts.',
     heroImage: '',
     heroImageAlt: '',
     nodes: ['Discover', 'Plan', 'Build', 'Launch'],
@@ -243,7 +245,54 @@ export const servicePages: Record<string, ServicePageData> = {
         answer:
           "Yes. When the project includes an editable CMS, you can manage text, images and pages within the platform's capabilities. I provide handover guidance, and ongoing maintenance or support can be discussed separately.",
       },
+      {
+        question: 'What does a small business website package include?',
+        answer:
+          'My business websites start from £450 for up to 5 responsive pages, a contact form and SEO foundations: a clear page structure, descriptive headings, metadata and structured data. Extra pages are from £60 each. The domain and main accounts are set up in your name, and every proposal lists the pages, features and launch checks it covers, with a fixed price agreed in writing.',
+      },
+      {
+        question: 'Do you build websites for medium-sized businesses?',
+        answer:
+          'Yes. Larger sites start with the structure: page templates, navigation that handles many services, access for several editors and integrations such as CRM, booking or email tools. For example, I modernised an 11-page security company website without losing its brand. Larger builds are quoted from the number of pages and the features they need.',
+      },
+      {
+        question: 'Should I hire a freelance website developer or an agency?',
+        answer:
+          'A freelancer means you work directly with the person building your website, with one point of contact and usually lower overheads. An agency gives you a larger team, which can suit projects that need many specialists at the same time. Whichever you choose, ask who will actually do the work, who will own the domain, hosting and website accounts, and what support looks like after launch.',
+      },
+      {
+        question: 'How do I choose a website developer for my small business?',
+        answer:
+          'Look at live websites they have built for businesses like yours, ask for a written quote that lists the pages, features and what is not included, check that you will own the domain, hosting and website accounts, and ask how the site is updated and supported after launch. A developer who asks about your customers and goals before talking about design is usually a good sign.',
+      },
     ],
+    existing: {
+      eyebrow: 'SMALL, MEDIUM AND LOCAL',
+      title: 'Websites for small, medium',
+      accent: 'and local businesses.',
+      intro:
+        'The same careful process at every size. What changes is the number of pages, who edits the site and how customers find you.',
+      items: [
+        [
+          'Small businesses',
+          'Five to ten clear pages, one person updating them and a quick, well-tested launch. Business websites start from £450 for up to 5 pages.',
+          '/how-much-does-a-professional-business-website-cost-in-2026/',
+          'What a business website costs',
+        ],
+        [
+          'Medium-sized businesses',
+          'More services and pages, several editors, and integrations with CRM, booking or email tools, planned as a structure that stays easy to manage.',
+          '/case-studies/einbruchschutz-baumgaertner-website-redesign/',
+          'See an 11-page website redesign',
+        ],
+        [
+          'Local businesses',
+          'Service-area or location pages, click-to-call buttons, business details that match your Google Business Profile, and local business structured data.',
+          '/local-business-location-pages/',
+          'How to plan useful location pages',
+        ],
+      ],
+    },
     ctaTitle: 'Ready for a website that brings enquiries?',
     ctaCopy:
       'Send your current website or describe your business. You will get a written proposal with a clear scope and a fixed price.',

@@ -378,7 +378,7 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
         <div class="sv-existing" aria-labelledby="sv-existing-title">
           <div class="pm-split-head">
             <div>
-              <p class="rx-eyebrow">EXISTING STORES</p>
+              <p class="rx-eyebrow">{data.existing.eyebrow ?? 'EXISTING STORES'}</p>
               <h2 id="sv-existing-title">
                 {data.existing.title} <span class="pm-grad">{data.existing.accent}</span>
               </h2>

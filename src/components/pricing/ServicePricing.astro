@@ -3,6 +3,7 @@
 // price and what it covers on the left, an animated quote card on the right. The estimator and the
 // full price list live on the pricing page.
 import site from '../../config/site.json';
+import { costGuides } from '../../data/insight-links';
 import { formatPrice, priceFor } from '../../data/pricing';
 import servicePricingCss from '../../styles/sections/service-pricing.css?url';
 
@@ -15,6 +16,7 @@ interface Props {
 const { service, subject, cloud = false } = Astro.props;
 const price = priceFor(service);
 if (!price) throw new Error(`Missing price for ${service}`);
+const costGuide = costGuides[price.key];
 ---
 
 <link rel="stylesheet" href={servicePricingCss} />
@@ -50,6 +52,11 @@ if (!price) throw new Error(`Missing price for ${service}`);
         )}
         <li>Domain and main accounts set up in your name</li>
       </ul>
+      {costGuide && (
+        <p class="sp-guide">
+          Budgeting? Read <a href={`/${costGuide[1]}/`}>{costGuide[0]}</a>.
+        </p>
+      )}
       <div class="rx-actions">
         <a class="rx-btn" href={site.booking} target="_blank" rel="noopener noreferrer">
           Book a Free Call

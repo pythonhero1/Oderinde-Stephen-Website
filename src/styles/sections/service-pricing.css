@@ -106,3 +106,13 @@
     animation: none;
   }
 }
+.hp-pricing-copy .sp-guide {
+  margin: 16px 0 0;
+  font-size: 15px;
+}
+.sp-guide a {
+  color: var(--tm-electric-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

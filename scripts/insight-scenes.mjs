@@ -736,6 +736,29 @@ covers['add-woocommerce-to-existing-wordpress-site'] = {
   front: () => `${bag(1160, 760)}${mug(210, 760)}`,
 };
 
+// ---------- December 18 additions ----------
+screens['how-to-choose-a-website-developer-for-your-small-business'] = (x, y, w, h) => {
+  const rows = ['Live work', 'Written quote', 'Accounts in your name', 'Support after launch'];
+  const colX = [x + w - 250, x + w - 130];
+  return `${chrome(x, y, w, 'Developer comparison')}
+${t(x + 30, y + 78, 22, 'Choose a developer', { weight: 800 })}${r(x + 30, y + 88, 190, 6, 3, c.gold)}
+${['Developer A', 'Developer B'].map((label, i) => `${r(colX[i] - 50, y + 104, 100, 30, 15, i ? c.gold : c.navy)}${t(colX[i], y + 124, 12, label, { fill: i ? c.night : c.cream, weight: 800, anchor: 'middle' })}`).join('')}
+${rows
+  .map((label, i) => {
+    const ry = y + 148 + i * 56;
+    const a = i !== 2;
+    return `${r(x + 30, ry, w - 60, 46, 10, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${t(x + 52, ry + 29, 14, label, { weight: 700 })}
+${a ? `${circle(colX[0], ry + 23, 12, c.navy)}${tick(colX[0], ry + 24, 0.75, c.cream, 2.5)}` : circle(colX[0], ry + 23, 11, 'none', `stroke="${c.steel}" stroke-width="2.5"`)}${circle(colX[1], ry + 23, 12, c.navy)}${tick(colX[1], ry + 24, 0.75, c.cream, 2.5)}`;
+  })
+  .join('')}`;
+};
+covers['how-to-choose-a-website-developer-for-your-small-business'] = {
+  seed: 6.2,
+  alt: 'Paper-craft illustration of a laptop comparing two website developers against a checklist of live work, written quote, account ownership and support, beside a magnifying glass and a notepad',
+  back: () => `${plant(170, 600, 1)}${shield(1290, 470, 0.95)}`,
+  front: () => `${magnifier(1120, 700, 62, 35)}${notepad(70, 640, 230, 150, 3)}${pen(330, 760)}`,
+};
+
 const only = process.argv.slice(2);
 for (const [slug, cover] of Object.entries(covers)) {
   if (only.length && !only.includes(slug)) continue;

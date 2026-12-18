@@ -23,7 +23,7 @@ const agencies = 'Agencies (white-label)';
 
 export const serviceSeo: Record<string, ServiceSeo> = {
   'business-website-development': {
-    keyword: 'Business website development',
+    keyword: 'small business website development',
     noun: 'a business website',
     answer:
       'Business website development is the planning, design and build of a website that explains what a business offers, earns trust and turns visitors into enquiries. It covers page structure, copy guidance, responsive design, search-ready foundations, contact paths and a content system the owner can update without a developer.',
@@ -40,7 +40,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'A professional home for your services, portfolio or personal brand.'],
       [agencies, 'Client websites built from your brief or design, under your brand.'],
     ],
-    meta: 'Business website design and development for owners, creators and agencies worldwide: clear pages, responsive design, search-ready structure and an easy CMS. From £450.',
+    meta: 'Hire a website developer for your small business: clear service pages, enquiry forms, search-ready structure and a CMS you can edit. Fixed price in writing, from £450.',
   },
   'platforms/wordpress': {
     keyword: 'WordPress website design and development',
