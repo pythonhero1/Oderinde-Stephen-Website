@@ -183,7 +183,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     meta: 'Freelance e-commerce developer for small businesses: Shopify and WooCommerce stores with clear product pages, payments, shipping and a mobile checkout. Fixed price from £250.',
   },
   'landing-page-design': {
-    keyword: 'Landing page design',
+    keyword: 'landing page design services',
     noun: 'a landing page',
     answer:
       'Landing page design is creating one focused page for one goal, such as an ad campaign, launch, offer or event. A good landing page states the offer clearly above the fold, answers objections, shows proof, removes distractions and repeats one call to action, with tracking set up so you can see which traffic converts.',
@@ -200,7 +200,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Book launches, courses, events and waitlists.'],
       [agencies, 'Campaign pages built quickly for your clients.'],
     ],
-    meta: 'Landing page design and development for campaigns, launches and offers: one clear message, proof, a single call to action and tracking set up. From £250.',
+    meta: 'Freelance landing page designer for campaigns, launches and offers: one clear message, proof, a single call to action and tracking set up. Fixed price from £250.',
   },
   'website-maintenance': {
     keyword: 'Website maintenance and support',

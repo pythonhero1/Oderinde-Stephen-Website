@@ -813,6 +813,32 @@ covers['how-much-does-an-ecommerce-website-cost'] = {
     `${tagCard(1120, 720, 'Budget', 10, 170)}${notepad(70, 640, 230, 150, 3)}${pen(330, 760)}`,
 };
 
+screens['landing-page-seo'] = (x, y, w, h) => {
+  const rows = [
+    ['One main topic', true],
+    ['Title tag and URL', true],
+    ['Useful content', true],
+    ['Fast on mobile', false],
+    ['Indexing checked', false],
+  ];
+  return `${chrome(x, y, w, 'Landing page SEO')}
+${t(x + 30, y + 78, 22, 'SEO checklist', { weight: 800 })}${r(x + 30, y + 88, 160, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, 'Search or ad-only?', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${rows
+  .map(([label, done], i) => {
+    const ry = y + 112 + i * 54;
+    return `${r(x + 30, ry, w - 60, 44, 10, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${circle(x + 54, ry + 22, 9, done ? '#8fa58a' : c.steel)}${t(x + 74, ry + 27, 14, label, { weight: 700 })}
+${done ? `${r(x + w - 150, ry + 11, 100, 22, 11, '#8fa58a')}${t(x + w - 100, ry + 26, 12, 'Done', { fill: c.cream, weight: 800, anchor: 'middle' })}` : `${r(x + 330, ry + 17, w - 400, 10, 5, '#e2d8c4')}${r(x + 330, ry + 17, (w - 400) * 0.45, 10, 5, c.gold)}`}`;
+  })
+  .join('')}`;
+};
+covers['landing-page-seo'] = {
+  seed: 9.2,
+  alt: 'Paper-craft illustration of a laptop showing a landing page SEO checklist with one topic, title tag, useful content, mobile speed and indexing, beside a magnifying glass and a notepad',
+  back: () => `${plant(170, 600, 1)}${shield(1290, 470, 0.95)}`,
+  front: () => `${magnifier(1120, 700, 62, 35)}${notepad(70, 640, 230, 150, 3)}${pen(330, 760)}`,
+};
+
 const only = process.argv.slice(2);
 for (const [slug, cover] of Object.entries(covers)) {
   if (only.length && !only.includes(slug)) continue;

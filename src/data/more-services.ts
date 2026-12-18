@@ -343,7 +343,7 @@ export const compactServices: CompactService[] = [
     title: 'Landing Pages Focused on',
     accent: 'One Clear Action.',
     intro:
-      'I design landing pages for campaigns, product launches and single services. Every section supports one goal, so visitors understand the offer, see the proof and know exactly what to do next.',
+      "I'm a freelance landing page designer and developer for small businesses. I design landing pages for campaigns, product launches and single services. Every section supports one goal, so visitors understand the offer, see the proof and know exactly what to do next.",
     nodes: ['Visitor', 'Offer', 'Proof', 'Action'],
     benefits: [
       'One focused goal',
@@ -430,7 +430,50 @@ export const compactServices: CompactService[] = [
         'Can I reuse the design?',
         'Yes. Sections can be built so you can copy and adapt them for later campaigns.',
       ],
+      [
+        'How much does a landing page cost?',
+        'Landing pages start from £250 for one focused page with a form or call to action. If you would like me to write the text, copywriting is from £35 per page. Extra versions for other audiences, offers or languages are quoted separately, and every quote is fixed in writing before work starts.',
+      ],
+      [
+        'Can a landing page rank on Google?',
+        'Yes, if it is built to. A landing page that answers one search topic, has a clear title, useful content and loads fast can rank like any other page. Short-lived pages made only for adverts usually should not try, and are often kept out of search so they do not compete with your main service pages.',
+      ],
+      [
+        'What is the difference between a landing page and a homepage?',
+        'A homepage introduces your whole business and sends people to many places. A landing page has one goal, such as an enquiry, booking or sign-up, and removes anything that distracts from it. Most businesses need both: a homepage for people who search for you, and landing pages for campaigns and single offers.',
+      ],
+      [
+        'Can you improve a landing page I already have?',
+        'Yes. I review the message, layout, proof, form and speed of your current page, check what your analytics show, and recommend the changes most likely to help. I cannot promise a conversion rate, but each change can be measured so you can see what works.',
+      ],
     ],
+    existing: {
+      eyebrow: 'CAMPAIGN, LEAD CAPTURE OR LAUNCH',
+      title: 'One page,',
+      accent: 'built around one result.',
+      intro:
+        'The right landing page depends on what you need it to do. I start with the goal and plan the page, the form and the tracking around it.',
+      items: [
+        [
+          'Paid campaigns',
+          'A page that matches your advert word for word, with one offer and one action, so paid clicks are not lost on a busy homepage.',
+          '/landing-page-or-full-website/',
+          'Landing page or full website',
+        ],
+        [
+          'Lead capture',
+          'A focused enquiry, quote or download page with a short form, connected to your email tool or CRM so every lead arrives in the right place.',
+          '/lead-generation-systems/',
+          'Lead generation systems',
+        ],
+        [
+          'Improve an existing page',
+          'A page that gets visits but few enquiries. The message, proof, form and speed are reviewed and improved one measured change at a time.',
+          '/wordpress-conversion-rate-optimisation/',
+          'Conversion checklist',
+        ],
+      ],
+    },
     cta: 'Have a Campaign or Launch Coming Up?',
     projects: ['samuel', 'born', 'pipePatch'],
   },
