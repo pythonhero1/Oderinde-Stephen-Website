@@ -817,11 +817,12 @@
     "title": "Landing pages",
     "description": "One focused page for one campaign, offer or launch. Explore what is included, how it works and how to start.",
     "type": "service",
-    "updated": "2026-12-03",
+    "updated": "2026-12-19",
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Landing Page Design Services | High-Converting Landing Pages",
-    "seoDescription": "Landing page design and development for campaigns, launches and offers: one clear message, proof, a single call to action and tracking set up. From £250."
+    "seoTitle": "Landing Page Design Services | Hire a Landing Page Designer From £250",
+    "seoDescription": "Freelance landing page designer for campaigns, launches and offers: one clear message, proof, a single call to action and tracking set up. Fixed price from £250.",
+    "socialImage": "/images/landing-page-design-social.jpg"
   },
   {
     "path": "website-maintenance",

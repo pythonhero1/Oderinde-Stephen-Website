@@ -44,7 +44,12 @@ export const guideLinks: Record<string, string[]> = {
     'how-to-price-a-website-discovery-phase',
   ],
   'how-to-plan-a-business-website-that-generates-qualified-leads': ['ga4-form-submission-tracking'],
-  'landing-page-design': ['landing-page-or-full-website'],
+  'landing-page-design': [
+    'landing-page-seo',
+    'landing-page-or-full-website',
+    'wordpress-conversion-rate-optimisation',
+    'how-to-set-a-third-party-script-budget-for-a-landing-page',
+  ],
   'lead-generation-systems': [
     'trade-website-quote-request-form',
     'accessible-form-error-messages',

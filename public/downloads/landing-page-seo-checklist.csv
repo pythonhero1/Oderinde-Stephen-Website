@@ -1,0 +1,13 @@
+Check,What to look for,Done (yes/no),Notes
+Search or ad-only,Decide whether the page should rank or only receive ad and email traffic,,Ad-only variants can be set to noindex
+One main topic,The page answers one search topic that no other page on the site targets,,List the search terms the page should match
+Title tag,A unique title that names the offer and the main search term,,Keep it readable; about 50 to 65 characters
+Meta description,A short summary that matches the page and gives a reason to click,,
+Short clear URL,A readable address that names the topic,,Avoid campaign codes in the indexable URL
+One H1,A main heading that matches the promise of the title,,
+Useful content,Enough text to answer the questions a searcher has before acting,,Offer details and proof and answers
+Internal links,Links from related service pages and articles to the landing page,,And at least one link back to the main site
+Speed on mobile,The page loads fast on a phone with few third-party scripts,,Check images and tracking scripts
+Indexing,The page is allowed in search and appears in the sitemap if it should rank,,Check in Search Console after launch
+No duplicate variants,Copies for other ads are noindexed or point to the main version,,Use one canonical version
+Tracking,Form sends and key clicks are measured,,So you can see which visits lead to enquiries
