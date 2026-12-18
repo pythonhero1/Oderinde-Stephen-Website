@@ -482,6 +482,26 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
     meta: 'Framer website design and development: motion-led marketing sites with reusable components, responsive breakpoints, CMS collections and SEO settings. From £500.',
   },
+  'platforms/webflow': {
+    keyword: 'Webflow website design and development',
+    noun: 'a Webflow website',
+    answer:
+      'Webflow website development is designing and building a site in Webflow, a hosted visual platform that produces clean HTML and CSS. It suits businesses that want a fully custom design, a visual CMS for blogs and case studies, and hosting handled for them. A professional build adds a reusable class system, components, CMS collections, interactions and SEO settings.',
+    get: [
+      'A custom design built in Webflow',
+      'A clean class system and reusable components',
+      'Responsive layouts for every screen',
+      'CMS collections for blogs, case studies or services',
+      'SEO settings, redirects and a sitemap',
+      'Handover so your team can edit safely',
+    ],
+    forWho: [
+      [owners, 'A custom business site your team can update.'],
+      [creators, 'A distinctive portfolio with a visual CMS.'],
+      [agencies, 'Webflow builds from your Figma designs.'],
+    ],
+    meta: 'Webflow website design and development: custom, responsive business sites with a clean class system, CMS collections, interactions and SEO settings. From £500.',
+  },
   'platforms/figma': {
     keyword: 'Figma website design',
     noun: 'a Figma website design',

@@ -1,7 +1,7 @@
 {
   "pricing": {
-    "words": 1765,
-    "hash": "0b9a0a29c52d4f6c5792ecd46fcb0761eee451bcdb4dcc16357b2ad5691afb63"
+    "words": 1783,
+    "hash": "9f8e377a048043d5416cf6e8b039560c72c0ab8855c3bada6454e84be81ca2dc"
   },
   "case-studies": {
     "words": 1757,
@@ -12,16 +12,16 @@
     "hash": "ae38128b6f7e5691671d7719395ee9889299dbedae81486c1eaa340c5479ae53"
   },
   "business-website-development": {
-    "words": 3014,
-    "hash": "a50d82f7fddafbbe2ee662cb2c34f4d0034116f399c80b68f9802dcbe68f43e8"
+    "words": 3035,
+    "hash": "9736aff5b331c498783df7b7ddfe774ce57666133a51439f802f6424edb3b786"
   },
   "business-website-solutions": {
     "words": 1304,
-    "hash": "425bff7cf1d363874f22471b36f283c68d7d69a3fcec01506c1caf210f7622d1"
+    "hash": "92779761855615a62fa87cc2fd6044b8e2f3a54b3ad52f32f62252fc382ca0c4"
   },
   "": {
-    "words": 2411,
-    "hash": "141aa26d2c923867dad8ab6b0e34b51cdc1cf284d5a00f662520740882dc38a0"
+    "words": 2413,
+    "hash": "5d70f02f6045bd66da79e536962f1fe1c4aa9fad06e6538153e5ec70469a9f5b"
   },
   "case-studies/pipe-patch-pro-product-website": {
     "words": 873,

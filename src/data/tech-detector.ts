@@ -24,6 +24,7 @@ export const detectorGuides: [string, string, string][] = [
   ['Wix', '/platforms/wix/', 'Wix websites'],
   ['Squarespace', '/platforms/squarespace/', 'Squarespace websites'],
   ['Framer', '/platforms/framer/', 'Framer websites'],
+  ['Webflow', '/platforms/webflow/', 'Webflow websites'],
 ];
 
 export const detectorSteps: [string, string][] = [

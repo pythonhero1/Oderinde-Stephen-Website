@@ -12,6 +12,7 @@ const shared: Record<string, string> = {
   'wix-studio-platform-icon': 'Wix Studio logo',
   'squarespace-website-platform-icon': 'Squarespace logo',
   'framer-website-platform-icon': 'Framer logo',
+  'webflow-website-platform-icon': 'Webflow logo',
   'figma-design-platform-icon': 'Figma logo',
   'n8n-automation-platform-icon': 'n8n logo',
   'google-analytics-platform-icon': 'Google Analytics logo',

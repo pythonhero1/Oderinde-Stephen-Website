@@ -20,14 +20,17 @@ export function breadcrumbParents(page: { path?: string; type?: string }) {
       ? [...(hub.parents as Crumb[])]
       : owner
         ? [...(owner.parents as Crumb[]), [owner.name, `/${owner.path}/`]]
-        : page.type === 'service'
-          ? [['Services', '/services/']]
-          : page.type === 'project'
-            ? [['Case Studies', '/case-studies/']]
-            : page.type === 'post'
-              ? [['Insights', '/insights/']]
-              : guide
-                ? [['Platform Guides', '/platforms/']]
-                : [];
+        : guide && page.type === 'service'
+          ? // A platform service page without a hub yet, e.g. /platforms/webflow/.
+            [['Platforms', '/platforms/']]
+          : page.type === 'service'
+            ? [['Services', '/services/']]
+            : page.type === 'project'
+              ? [['Case Studies', '/case-studies/']]
+              : page.type === 'post'
+                ? [['Insights', '/insights/']]
+                : guide
+                  ? [['Platform Guides', '/platforms/']]
+                  : [];
   return { parents, guide };
 }
