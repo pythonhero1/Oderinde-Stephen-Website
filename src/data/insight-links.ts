@@ -23,6 +23,7 @@ export const guideLinks: Record<string, string[]> = {
   'client-portals': ['when-to-build-a-client-portal'],
   'crm-email-integrations': ['manufacturing-rfq-website-form'],
   'ecommerce-development': [
+    'how-much-does-an-ecommerce-website-cost',
     'ecommerce-product-page-specification-checklist',
     'fix-website-search-no-results',
     'where-should-shipping-and-returns-information-appear',
@@ -132,6 +133,10 @@ export const costGuides: Record<string, [label: string, slug: string]> = {
   'business-website-development': [
     'What a professional business website costs',
     'how-much-does-a-professional-business-website-cost-in-2027',
+  ],
+  'ecommerce-development': [
+    'What an e-commerce website costs',
+    'how-much-does-an-ecommerce-website-cost',
   ],
   'platforms/wordpress/woocommerce': [
     'What a WooCommerce store costs to build and run',

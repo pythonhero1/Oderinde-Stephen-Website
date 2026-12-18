@@ -805,11 +805,12 @@
     "title": "E-commerce development",
     "description": "Online stores that are easy to browse, trust and buy from. Explore what is included, how it works and how to start.",
     "type": "service",
-    "updated": "2026-12-03",
+    "updated": "2026-12-18",
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "E-commerce Website Development | Online Store Design",
-    "seoDescription": "E-commerce website development on Shopify or WooCommerce: product structure, clear product pages, payments, shipping and a mobile checkout customers trust. From £250."
+    "seoTitle": "E-commerce Website Development Services | Shopify & WooCommerce From £250",
+    "seoDescription": "Freelance e-commerce developer for small businesses: Shopify and WooCommerce stores with clear product pages, payments, shipping and a mobile checkout. Fixed price from £250.",
+    "socialImage": "/images/ecommerce-development-social.jpg"
   },
   {
     "path": "landing-page-design",
