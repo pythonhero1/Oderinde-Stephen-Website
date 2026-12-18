@@ -143,7 +143,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     meta: 'WooCommerce migration to or from Shopify and other platforms: products, customers and orders mapped, storefront rebuilt, redirects planned and a tested cutover. From £450.',
   },
   'website-redesign': {
-    keyword: 'Website redesign',
+    keyword: 'small business website redesign services',
     noun: 'a website redesign',
     answer:
       'A website redesign rebuilds an existing site with a clearer message, modern design and better structure, while keeping what already works. A careful redesign starts with an audit of content, search traffic and enquiries, keeps valuable pages and URLs, redirects anything that moves and tests the new site on a private link before launch.',
@@ -160,7 +160,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'A fresher look for a portfolio, blog or personal brand.'],
       [agencies, 'Client redesigns from your design, under your brand.'],
     ],
-    meta: 'Website redesign services that keep what works: content and SEO audit, clearer structure, modern responsive design, 301 redirects and a tested launch. From £400.',
+    meta: 'Freelance website redesign specialist for small businesses: content and SEO audit, modern responsive design, 301 redirects and a tested launch. Fixed price from £400.',
   },
   'ecommerce-development': {
     keyword: 'E-commerce website development',

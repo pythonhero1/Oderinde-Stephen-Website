@@ -88,6 +88,8 @@ export const guideLinks: Record<string, string[]> = {
     'how-to-set-a-third-party-script-budget-for-a-landing-page',
   ],
   'website-redesign': [
+    'how-much-does-a-website-redesign-cost',
+    'website-redesign-checklist-signs-your-business-site-needs-an-update',
     'first-72-hours-after-website-launch',
     'collect-actionable-website-design-feedback',
     'can-i-improve-my-website-without-rebuilding-it',
@@ -135,4 +137,5 @@ export const costGuides: Record<string, [label: string, slug: string]> = {
     'What a WooCommerce store costs to build and run',
     'how-much-does-a-woocommerce-store-cost',
   ],
+  'website-redesign': ['What a website redesign costs', 'how-much-does-a-website-redesign-cost'],
 };
