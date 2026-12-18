@@ -203,7 +203,7 @@ export const compactServices: CompactService[] = [
     title: 'Online Stores Built to Help People',
     accent: 'Find, Trust and Buy.',
     intro:
-      'I plan and build Shopify and WooCommerce stores around how customers shop. That covers product pages, categories, checkout, payments, delivery settings and the everyday tools you need to run the store.',
+      "I'm a freelance e-commerce developer, giving small businesses the store build an e-commerce development company would, without agency overheads. I plan and build Shopify and WooCommerce stores around how customers shop. That covers product pages, categories, checkout, payments, delivery settings and the everyday tools you need to run the store.",
     image: 'woocommerce-ecommerce-platform-icon.png',
     imageAlt: 'E-commerce platform icon',
     nodes: ['Products', 'Cart', 'Payment', 'Delivery'],
@@ -290,9 +290,48 @@ export const compactServices: CompactService[] = [
       ],
       [
         'What does a store cost?',
-        'E-commerce projects start from £250. Catalogue size, design and integrations shape the final quote.',
+        'E-commerce projects start from £250. Catalogue size, design and integrations shape the final quote. The £250 covers a store with up to 10 products and 3 pages; extra pages are from £50 each and extra products from £3 each. Moving an existing store, connecting other tools or custom features add to the price. Every quote is fixed in writing before work starts.',
+      ],
+      [
+        'Do you build custom e-commerce sites or use Shopify and WooCommerce?',
+        'Most small business stores are best built on Shopify or WooCommerce, customised to your products, brand and checkout. That keeps running costs low and means you are not tied to one developer. A fully custom store only makes sense when your selling process cannot fit a standard platform, and I will tell you plainly if that is the case.',
+      ],
+      [
+        'Should I hire a freelance e-commerce developer or an agency?',
+        'With a freelancer you work directly with the person building your store, with one point of contact and usually lower overheads. An agency gives you a larger team, which can suit very large catalogues or projects that need many specialists at once. Either way, ask to see stores they have built, who does the work and who owns the store accounts.',
+      ],
+      [
+        'Can you work on my existing Shopify store?',
+        'Yes. I can improve the theme, product pages, collections, navigation and checkout settings of a store you already run, without rebuilding it. I review the store first and recommend the changes that will make the biggest difference.',
       ],
     ],
+    existing: {
+      eyebrow: 'SHOPIFY, WOOCOMMERCE OR SOMETHING ELSE',
+      title: 'Pick the platform that',
+      accent: 'fits how you sell.',
+      intro:
+        'Each platform suits a different kind of store. I compare them against your products, team and running costs before you commit.',
+      items: [
+        [
+          'Shopify',
+          'A hosted platform with hosting, security and checkout included in a monthly plan. It suits teams that want a managed store they can run without technical help.',
+          '/platforms/shopify/',
+          'Shopify development',
+        ],
+        [
+          'WooCommerce',
+          'A free plugin for WordPress with no monthly platform fee and full control. It suits stores that sit beside rich content or an existing WordPress website.',
+          '/platforms/wordpress/woocommerce/',
+          'WooCommerce development',
+        ],
+        [
+          'Wix online store',
+          'A simple shop added to a Wix website. It suits a small catalogue sold alongside a service business that already runs on Wix.',
+          '/platforms/wix/online-store/',
+          'Wix online store',
+        ],
+      ],
+    },
     cta: 'Planning a New Store or Improving an Existing One?',
     projects: ['pipePatch', 'born', 'baumgaertner'],
   },

@@ -163,7 +163,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     meta: 'Freelance website redesign specialist for small businesses: content and SEO audit, modern responsive design, 301 redirects and a tested launch. Fixed price from £400.',
   },
   'ecommerce-development': {
-    keyword: 'E-commerce website development',
+    keyword: 'e-commerce website development services',
     noun: 'an online store',
     answer:
       'E-commerce website development is building an online store that customers can browse, trust and buy from. It covers choosing the right platform, such as Shopify or WooCommerce, product and category structure, product pages, payments, shipping and taxes, and a mobile checkout journey, plus the order emails and tools you need to run the shop.',
@@ -180,7 +180,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Sell merch, prints, courses or digital downloads.'],
       [agencies, 'Store builds for your clients, under your brand.'],
     ],
-    meta: 'E-commerce website development on Shopify or WooCommerce: product structure, clear product pages, payments, shipping and a mobile checkout customers trust. From £250.',
+    meta: 'Freelance e-commerce developer for small businesses: Shopify and WooCommerce stores with clear product pages, payments, shipping and a mobile checkout. Fixed price from £250.',
   },
   'landing-page-design': {
     keyword: 'Landing page design',
