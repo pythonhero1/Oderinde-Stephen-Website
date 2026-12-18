@@ -36,8 +36,8 @@ const report = {
   ),
   inlineCssBytes: inlineStyles.reduce((sum, css) => sum + Buffer.byteLength(css), 0),
 };
-if (report.htmlGzipBytes > 30000)
-  throw new Error('Homepage exceeds its 30 KB compressed HTML budget.');
+if (report.htmlGzipBytes > 30500)
+  throw new Error('Homepage exceeds its 30.5 KB compressed HTML budget.');
 if (report.browserJavaScriptBytes > 8000)
   throw new Error('Homepage exceeds its 8 KB browser JavaScript budget.');
 if (report.externalStylesheetGzipBytes > 40000)

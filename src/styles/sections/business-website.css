@@ -191,6 +191,24 @@ html[data-theme] #site-root .bw-journey h3 {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+.bw-platform--ask {
+  border-style: dashed;
+  border-color: #b9c6ff;
+  background: #f7f9ff;
+}
+.bw-platform--ask .bw-platform__logo {
+  border-color: transparent;
+  background: linear-gradient(135deg, #2556cc, #7a5cf0);
+}
+.bw-platform--ask .bw-platform__logo svg {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.bw-platform--ask .bw-platform__best {
+  color: #2556cc;
+}
 @media (max-width: 1020px) {
   .bw-journey {
     grid-template-columns: 1fr 1fr;

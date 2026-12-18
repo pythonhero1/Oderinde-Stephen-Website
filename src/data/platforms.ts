@@ -510,6 +510,68 @@ export const platformGuides: PlatformGuide[] = [
     service: { href: '/platforms/framer/', label: 'Explore Framer development' },
   },
   {
+    slug: 'webflow',
+    name: 'Webflow',
+    icon: 'webflow-website-platform-icon.png',
+    group: 'builder',
+    kind: 'Visual website platform with hosting',
+    heroTitle: 'Webflow for',
+    heroAccent: 'custom, design-led websites.',
+    intro:
+      'Webflow is a visual website platform for fully custom sites, with a CMS and hosting included. This guide explains where it fits, what to plan for and how I can help you launch with Webflow.',
+    what: [
+      'Webflow lets you design a website visually while it writes clean HTML and CSS underneath. Layouts use flexbox and grid, styles use a reusable class system, and the same site is hosted by Webflow when you publish.',
+      'Its CMS powers collections such as blog posts, case studies and team members, with one template for each. Clients and colleagues can edit content on a visual canvas without changing the design.',
+    ],
+    bestFor: [
+      'Businesses that want a fully custom design',
+      'Marketing teams that publish content regularly',
+      'Content-rich sites with blogs, case studies or resources',
+      'Teams that want hosting, SSL and backups handled',
+    ],
+    consider: [
+      'You pay Webflow for a site plan, and some features such as extra languages are paid add-ons.',
+      'A clean class system matters from the start, or styles become hard to manage.',
+      'Like other hosted platforms, moving away later means rebuilding.',
+    ],
+    features: [
+      ['Visual design, clean code', 'Design on a canvas while Webflow writes the HTML and CSS.'],
+      ['Built-in CMS', 'Collections and templates for blogs, case studies and more.'],
+      ['Interactions', 'Animations built visually, without writing code.'],
+      ['Managed hosting', 'Hosting, SSL certificates and backups included with site plans.'],
+    ],
+    help: [
+      {
+        title: 'Webflow websites',
+        text: 'Custom Webflow sites with a CMS your team can edit.',
+        href: '/platforms/webflow/',
+        link: 'Webflow development',
+      },
+      {
+        title: 'Figma website design',
+        text: 'Design every page in Figma before it is built in Webflow.',
+        href: '/platforms/figma/',
+        link: 'Figma design',
+      },
+    ],
+    compare: ['framer', 'wordpress', 'squarespace'],
+    faqs: [
+      [
+        'Is Webflow good for SEO?',
+        'Webflow lets you set page titles, descriptions, alt text, redirects and an automatic sitemap. Content quality and structure still matter most.',
+      ],
+      [
+        'Is Webflow good for small businesses?',
+        'Yes, when you want a custom design and a visual CMS with hosting handled. For a very simple site on a tight budget, a template platform may cost less to run.',
+      ],
+      [
+        'Can I translate a Webflow site?',
+        'Yes. Webflow Localization adds languages with localized pages, URLs and metadata. It is a paid add-on, priced per language.',
+      ],
+    ],
+    service: { href: '/platforms/webflow/', label: 'Explore Webflow development' },
+  },
+  {
     slug: 'elementor',
     href: '/platforms/wordpress/elementor/',
     name: 'Elementor',

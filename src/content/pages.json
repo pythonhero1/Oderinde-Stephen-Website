@@ -1241,6 +1241,17 @@
     "seoDescription": "Framer website design and development: Figma to Framer, CMS, localization, animations, migration from WordPress or Webflow, SEO and landing pages."
   },
   {
+    "path": "platforms/webflow",
+    "title": "Webflow development",
+    "description": "Webflow website design and development: custom business sites with a clean class system, CMS collections, interactions, SEO settings and hosting included.",
+    "type": "service",
+    "updated": "2026-12-18",
+    "component": "PlatformServicePage",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Webflow Website Design & Development | Webflow Developer",
+    "seoDescription": "Hire a Webflow developer for a custom, responsive business website: clean class system, CMS collections, interactions and SEO settings. Fixed prices from £500."
+  },
+  {
     "path": "platforms/framer/website-design",
     "title": "Framer Website Design & Development",
     "description": "Get a design-led website built in Framer: designed and built on one canvas, responsive on every screen and easy for your team to update without a developer.",
@@ -1631,7 +1642,7 @@
   {
     "path": "platforms",
     "title": "Website Platform Guides: WordPress, Shopify, Wix & More",
-    "description": "Plain-language guides to WordPress, WooCommerce, Shopify, Wix, Wix Studio, Squarespace, Framer, Elementor, Divi, Figma and n8n, and how Stephen can help on each.",
+    "description": "Plain-language guides to WordPress, WooCommerce, Shopify, Wix, Wix Studio, Squarespace, Framer, Webflow, Elementor, Divi, Figma and n8n, and how Stephen can help on each.",
     "type": "page",
     "updated": "2026-12-04",
     "component": "Platforms",

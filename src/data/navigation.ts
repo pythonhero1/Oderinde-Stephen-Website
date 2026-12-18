@@ -30,6 +30,7 @@ const platformOrder = [
   '/platforms/wix/',
   '/platforms/squarespace/',
   '/platforms/framer/',
+  '/platforms/webflow/',
   '/platforms/figma/',
 ];
 const platformRank = (href: string) =>

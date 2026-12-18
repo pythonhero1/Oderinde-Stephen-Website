@@ -1601,6 +1601,102 @@ export const compactServices: CompactService[] = [
     projects: ['born', 'samuel', 'pipePatch'],
   },
   {
+    path: 'platforms/webflow',
+    label: 'Webflow design & development',
+    short: 'Custom Webflow sites, CMS, interactions and more.',
+    group: 'platforms',
+    title: 'Webflow Websites Built for',
+    accent: 'Growing Business Teams.',
+    intro:
+      'I design and build custom Webflow websites for businesses, startups and marketing teams. You get a responsive site built on a clean class system, CMS collections for blogs and case studies, and an editor your team can use without breaking the design.',
+    image: 'webflow-website-platform-icon.png',
+    imageAlt: 'Webflow website platform icon',
+    nodes: ['Plan', 'Design', 'Build', 'Publish'],
+    benefits: ['Custom design', 'Clean structure', 'Visual CMS', 'Hosting included'],
+    problem: 'A Webflow Site Should Grow Without Getting Messy.',
+    pains: [
+      [
+        'Styles have turned into a tangle',
+        'Without a clear class system, every new page adds one-off styles that are hard to change.',
+      ],
+      [
+        'Your team is afraid to edit',
+        'Content editors need safe areas to change text and CMS items without moving the layout.',
+      ],
+      [
+        'The site was built from a template',
+        'A template rarely fits your real services, content and calls to action.',
+      ],
+    ],
+    scope: [
+      [
+        'Page plan and design',
+        'Plan the pages and design the look in Figma or directly in Webflow.',
+        'A clear direction',
+      ],
+      [
+        'Responsive build',
+        'Build flexbox and grid layouts that work on desktop, tablet and phone.',
+        'Reliable screens',
+      ],
+      [
+        'Class system and components',
+        'Set up reusable classes, variables and components so new pages stay consistent.',
+        'Easy to extend',
+      ],
+      [
+        'CMS collections',
+        'Create collections and templates for blogs, case studies, team or services.',
+        'Easy updates',
+      ],
+      [
+        'Interactions',
+        'Add animations with a clear purpose, built with Webflow’s interactions tools.',
+        'Useful movement',
+      ],
+      [
+        'SEO and launch',
+        'Set titles, descriptions, alt text, redirects and the sitemap, then connect the domain and publish.',
+        'A polished launch',
+      ],
+    ],
+    fitTitle: 'Webflow Suits Design-Led Business Sites.',
+    fitCopy: [
+      'It suits marketing sites, service businesses and content-rich sites that need a custom design and a visual CMS, with hosting included.',
+      'Webflow is a hosted platform, so you pay Webflow for a site plan. I will recommend another platform when your features need it.',
+    ],
+    fit: [
+      'You want a fully custom design',
+      'Your team will publish blog posts or case studies',
+      'You want hosting and security handled',
+      'You may need more than one language later',
+    ],
+    faqs: [
+      [
+        'Can you build from my Figma file?',
+        'Yes. I review the responsive behaviour and missing states before building in Webflow.',
+      ],
+      [
+        'Can my team edit the site?',
+        'Yes. Your team can edit text, images and CMS items on a visual canvas, with the layout protected.',
+      ],
+      [
+        'Who pays for Webflow?',
+        'You own the Webflow site and pay Webflow directly for the site plan, so you keep control.',
+      ],
+      [
+        'Can you move my site to Webflow?',
+        'Yes. Pages are rebuilt in Webflow, suitable content is imported into the CMS and old URLs are redirected.',
+      ],
+      [
+        'Can Webflow run an online store?',
+        'Yes, on a Webflow Ecommerce plan. For larger catalogues or complex selling, Shopify may be the better choice.',
+      ],
+    ],
+    cta: 'Planning a Webflow Website?',
+    projects: ['born', 'agentur', 'samuel'],
+  },
+  {
     path: 'platforms/figma',
     label: 'Figma website design',
     short: 'Design systems, prototypes and Figma to any platform.',

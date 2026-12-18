@@ -99,6 +99,16 @@ export const servicePrices: ServicePrice[] = [
     addOns: true,
   },
   {
+    key: 'platforms/webflow',
+    label: 'Webflow development',
+    href: '/platforms/webflow/',
+    group: 'websites',
+    from: 500,
+    includes: 'Up to 5 pages on Webflow with a CMS your team can edit',
+    pages: page(5, 70),
+    addOns: true,
+  },
+  {
     key: 'wordpress-page-builders',
     label: 'WordPress page builder websites',
     href: '/platforms/wordpress/#wordpress-builders',
