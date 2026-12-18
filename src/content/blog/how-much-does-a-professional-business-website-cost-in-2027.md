@@ -1,18 +1,18 @@
 ---
-title: 'How Much Does a Professional Business Website Cost in 2026?'
-slug: 'how-much-does-a-professional-business-website-cost-in-2026'
+title: 'How Much Does a Professional Business Website Cost in 2027?'
+slug: 'how-much-does-a-professional-business-website-cost-in-2027'
 description: 'Compare business website quotes with worked examples in pounds and naira. Separate build fees, content, support and renewals to calculate a two year budget.'
 category: 'Website Planning'
 readingTime: 7
-image: how-much-does-a-professional-business-website-cost-in-2026-editorial.webp
+image: how-much-does-a-professional-business-website-cost-in-2027-editorial.webp
 imageAlt: 'A miniature house with a website panel beside stacked coins, a balance scale, an hourglass, a calculator and a row of labelled binders'
 socialImage: /images/website-cost-two-years-social.jpg
 socialImageAlt: 'A miniature house with a website panel beside stacked coins, a balance scale, an hourglass, a calculator and a row of labelled binders'
 published: '2026-11-13'
 draft: false
-seoTitle: 'Business Website Cost in 2026 | Two Worked Budgets'
+seoTitle: 'Business Website Cost in 2027 | Two Worked Budgets'
 summary: 'See how scope changes a quote and why a lower build fee can cost more over two years.'
-updated: '2026-12-16'
+updated: '2026-12-18'
 related:
   - how-to-write-a-website-brief
   - how-to-build-a-website-procurement-scorecard
