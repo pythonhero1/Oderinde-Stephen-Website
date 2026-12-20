@@ -1,0 +1,52 @@
+---
+// One card per search topic people use for a service: a heading that names the topic, an
+// illustration, and paragraphs that answer it directly. Styles live in sections/service.css.
+import Art from './Art.astro';
+import type { ServicePageData } from '../../data/service-pages';
+
+interface Props {
+  topics: NonNullable<ServicePageData['topics']>;
+  label: string;
+  /** Adds the tinted section background. */
+  cloud?: boolean;
+}
+const { topics, label, cloud = false } = Astro.props;
+---
+
+<section class:list={['rx-section sv-searches', cloud && 'rx-cloud']} aria-label={label}>
+  <div class="rx-wrap sv-searches__list">
+    {topics.map((topic, index) => (
+      <article class="sv-search pm-card" aria-labelledby={`sv-search-${index}`}>
+        <div class="sv-search__head">
+          <p class="rx-eyebrow">{topic.eyebrow}</p>
+          <h2 id={`sv-search-${index}`}>
+            {topic.title} <span class="pm-grad">{topic.accent}</span>
+          </h2>
+          {topic.art && <Art name={topic.art} class="sv-search__art" />}
+        </div>
+        <div class="sv-search__body">
+          {topic.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          {topic.points && (
+            <ul class="sv-search__points">
+              {topic.points.map((point) => (
+                <li>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M5 10.5l3 3 7-7" />
+                  </svg>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          )}
+          {topic.link && (
+            <a class="pm-link" href={topic.link[1]}>
+              {topic.link[0]} →
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -865,6 +865,49 @@ covers['how-much-does-website-maintenance-cost'] = {
   front: () => `${wrench(1130, 720, 35)}${notepad(70, 660, 230, 150, 3)}${pen(330, 780)}`,
 };
 
+const checkRows = (x, y, w, rows) =>
+  rows
+    .map(([label, done], i) => {
+      const ry = y + 112 + i * 54;
+      return `${r(x + 30, ry, w - 60, 44, 10, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${circle(x + 54, ry + 22, 9, done ? '#8fa58a' : c.steel)}${t(x + 74, ry + 27, 14, label, { weight: 700 })}
+${done ? `${r(x + w - 150, ry + 11, 100, 22, 11, '#8fa58a')}${t(x + w - 100, ry + 26, 12, 'Yes', { fill: c.cream, weight: 800, anchor: 'middle' })}` : `${r(x + w - 150, ry + 11, 100, 22, 11, '#e2d8c4')}${t(x + w - 100, ry + 26, 12, 'Ask', { fill: c.navy, weight: 800, anchor: 'middle' })}`}`;
+    })
+    .join('');
+screens['how-to-choose-a-white-label-web-development-partner'] = (x, y, w, h) =>
+  `${chrome(x, y, w, 'Partner scorecard')}
+${t(x + 30, y + 78, 22, 'White label partner', { weight: 800 })}${r(x + 30, y + 88, 210, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, 'Your brand only', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${checkRows(x, y, w, [
+  ['NDA signed', true],
+  ['Staging you control', true],
+  ['No client contact', true],
+  ['Handover notes', true],
+  ['Deadline fits', false],
+])}`;
+covers['how-to-choose-a-white-label-web-development-partner'] = {
+  seed: 11.4,
+  alt: 'Paper-craft illustration of a laptop showing a white label partner scorecard with NDA signed, staging you control, no client contact and handover notes, beside a padlock, an envelope and a notepad',
+  back: () => `${plant(170, 600, 1)}${envelope(1200, 470, 8)}`,
+  front: () => `${padlock(1110, 760, 0.9)}${notepad(70, 650, 220, 140, 3)}${pen(320, 770)}`,
+};
+screens['nda-for-white-label-web-development'] = (x, y, w, h) =>
+  `${chrome(x, y, w, 'Agency NDA')}
+${t(x + 30, y + 78, 22, 'NDA checklist', { weight: 800 })}${r(x + 30, y + 88, 160, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, 'Sign before files', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${checkRows(x, y, w, [
+  ['Confidential information', true],
+  ['No portfolio use', true],
+  ['No client contact', true],
+  ['Deleted after project', true],
+  ['Governing law', false],
+])}`;
+covers['nda-for-white-label-web-development'] = {
+  seed: 12.6,
+  alt: 'Paper-craft illustration of a laptop showing an NDA checklist for white label web development with confidential information, no portfolio use, no client contact and deletion after the project, beside a padlock, a pen and a notepad',
+  back: () => `${shield(200, 470, 0.95, 'lock')}${key(1230, 520, 0.95, -12)}`,
+  front: () => `${padlock(1110, 760, 0.9)}${notepad(70, 650, 220, 140, 3)}${pen(320, 770)}`,
+};
+
 const only = process.argv.slice(2);
 for (const [slug, cover] of Object.entries(covers)) {
   if (only.length && !only.includes(slug)) continue;

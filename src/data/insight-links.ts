@@ -102,7 +102,11 @@ export const guideLinks: Record<string, string[]> = {
     'collect-actionable-website-design-feedback',
     'can-i-improve-my-website-without-rebuilding-it',
   ],
-  'white-label-website-development': ['white-label-website-development-handoff'],
+  'white-label-website-development': [
+    'how-to-choose-a-white-label-web-development-partner',
+    'nda-for-white-label-web-development',
+    'white-label-website-development-handoff',
+  ],
   'wix-to-wordpress-migration': ['what-moves-wix-to-wordpress', 'wordpress-to-wix-migration'],
   'woocommerce-shopify-migration': [
     'migrate-online-store-to-woocommerce',

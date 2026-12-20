@@ -1677,11 +1677,13 @@
   {
     "path": "white-label-website-development",
     "title": "White-Label Website Development for Agencies",
-    "description": "Outsource WordPress, Shopify, Wix Studio and Framer builds to a reliable developer. White-label delivery under your brand, fixed quotes and clean handover.",
+    "description": "Outsource WordPress, Shopify, Wix Studio, Framer and Webflow builds to a reliable developer. White-label delivery under your brand, quotes based on each task and clean handover.",
     "type": "page",
-    "updated": "2026-12-05",
+    "updated": "2026-12-20",
     "component": "WhiteLabel",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "White-Label Web Development for Agencies | WordPress & Shopify"
+    "seoTitle": "White Label Web Design & Development Partner for Agencies",
+    "seoDescription": "White label web design and development for agencies: websites, stores and landing pages built under your brand by a freelance developer. NDA-friendly.",
+    "socialImage": "/images/white-label-website-development-social.jpg"
   }
 ]

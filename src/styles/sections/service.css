@@ -979,3 +979,9 @@ html.motion-off .sv-glance__glow {
   background: #4d6bfe;
   color: #fff;
 }
+
+/* White-label agency cards are linked from outreach emails (#seo-agencies etc.). */
+.wl-agencies li[id],
+#confidentiality {
+  scroll-margin-top: 110px;
+}

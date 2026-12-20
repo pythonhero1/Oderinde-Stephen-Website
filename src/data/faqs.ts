@@ -25,7 +25,7 @@ export const homeFaqs: Faq[] = [
   ],
   [
     'Do you work with agencies on a white-label basis?',
-    'Yes. Agencies send a design or brief and I build the website under their brand, without contacting their client unless asked. Quotes are fixed and handover notes are included.',
+    'Yes. Agencies send a design or brief and I build the website under their brand, without contacting their client unless asked. Each task is quoted by its type and workload, and handover notes are included.',
   ],
   [
     'Which platform is best for my website?',
@@ -125,7 +125,27 @@ export const agencyFaqs: Faq[] = [
   ],
   [
     'How are white-label projects priced?',
-    'Each project gets a fixed quote based on the design, number of pages and features, agreed before work starts. Starting prices are listed on the pricing page.',
+    'There is no fixed price list for agency work. Each task is priced by its type and the workload: pages, platform, features, how ready the design is and the deadline. You get a quote before work starts, and I invoice your agency only.',
+  ],
+  [
+    'Do you sign NDAs?',
+    'Yes. You don’t need an NDA to work with me, but I recommend having one. If your agency has an NDA, I sign it before any work starts.',
+  ],
+  [
+    'Do you show agency projects in your portfolio?',
+    'No. Agency work never appears in my portfolio, case studies or anywhere else. Project files are deleted once the project is completed, and nothing is shared with third parties.',
+  ],
+  [
+    'Will our client know you built the site?',
+    'Not from me. The work is delivered under your brand, handover notes are written in your agency’s name, and I only join client calls as part of your team if you ask.',
+  ],
+  [
+    'Can you work in our project tools?',
+    'Yes. I can work in the tools your team already uses for briefs, files and feedback, so updates sit with the rest of your project.',
+  ],
+  [
+    'What hours do you work?',
+    'I’m based in London and work on UK time. Agencies in other time zones agree review and update times with me at the start of each project.',
   ],
 ];
 

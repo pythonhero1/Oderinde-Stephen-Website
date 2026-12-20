@@ -10,6 +10,9 @@ import ClosingCta from '../../components/premium/ClosingCta.astro';
 import { agencyFaqs } from '../../data/faqs';
 import proofRowCss from '../../styles/sections/proof-row.css?url';
 import RelatedGuides from '../../components/insights/RelatedGuides.astro';
+import SearchTopics from '../../components/premium/SearchTopics.astro';
+import type { ServicePageData } from '../../data/service-pages';
+import serviceCss from '../../styles/sections/service.css?url';
 
 const handovers = [
   [
@@ -36,7 +39,7 @@ const handovers = [
 const steps = [
   [
     'Send the brief',
-    'Share the design or brief, the platform and the deadline. I reply with questions and a fixed quote.',
+    'Share the design or brief, the platform and the deadline. I reply with questions and a quote based on the task and the workload.',
   ],
   [
     'I build on staging',
@@ -51,16 +54,223 @@ const steps = [
     'Go-live, final checks and handover notes written for your team or your client, under your brand.',
   ],
 ];
+// The kinds of agency that outsource to me. Each card has an id so outreach emails can link
+// straight to it, e.g. /white-label-website-development/#seo-agencies.
+const agencies: [id: string, title: string, text: string, href: string, label: string][] = [
+  [
+    'seo-agencies',
+    'SEO agencies without developers',
+    'Your audits find the problems; I make the fixes. Technical SEO changes, new pages, speed improvements, structured data and the migrations your recommendations call for, built on your client’s platform.',
+    '/seo-ready-websites/',
+    'SEO-ready builds',
+  ],
+  [
+    'branding-agencies',
+    'Branding and graphic design agencies',
+    'You design the identity and the pages; I turn your Figma or Adobe XD files into a responsive website that matches them closely and that your client can edit.',
+    '/platforms/figma/',
+    'Figma to website',
+  ],
+  [
+    'digital-marketing-agencies',
+    'Small digital marketing agencies',
+    'Offer websites and landing pages to your clients without hiring a developer. I build them behind your brand while you run the strategy and the client relationship.',
+    '/business-website-development/',
+    'Business websites',
+  ],
+  [
+    'social-media-agencies',
+    'Social media marketing agencies',
+    'When a client’s posts need somewhere to send people, I build the landing pages, simple websites and small shops that turn followers into enquiries and sales.',
+    '/ecommerce-development/',
+    'Small online stores',
+  ],
+  [
+    'ppc-agencies',
+    'PPC advertising agencies',
+    'Campaign landing pages with the message matched to the ad, forms connected and conversion tracking set up, so your clients’ ad spend lands on a page built for one action.',
+    '/landing-page-design/',
+    'Landing pages',
+  ],
+  [
+    'web-design-agencies',
+    'Web design agencies with excess workload',
+    'When your team is full, I take on overflow builds to your standards, your stack and your deadlines, so you can say yes to more projects without hiring.',
+    '/proposal/',
+    'Send a brief',
+  ],
+  [
+    'development-agencies',
+    'Large development agencies',
+    'Extra capacity on WordPress, Shopify, Framer and Webflow projects: front-end builds, theme work, page builds and testing, slotted into your process and tools.',
+    '/platforms/',
+    'Platforms I work with',
+  ],
+  [
+    'other-agencies',
+    'Another kind of agency?',
+    'If you sell websites to your clients in any form, tell me what you deliver and where you need help.',
+    site.booking,
+    'Book a partner call',
+  ],
+];
+const privacy: [title: string, text: string][] = [
+  [
+    'Never in my portfolio',
+    'Agency work never appears in my portfolio, case studies or social media. The case studies on this site are direct-client projects only; none show work done for, or a relationship with, an agency partner.',
+  ],
+  [
+    'Deleted after completion',
+    'Your project files, logins and client details are kept private while we work and deleted once the project is completed and handed over.',
+  ],
+  [
+    'Nothing shared with third parties',
+    'No designs, code, client details or project information are shared with anyone outside your agency.',
+  ],
+  [
+    'NDAs recommended',
+    'You don’t need an NDA to work with me, but I recommend having one. If your agency has an NDA, I sign it before work starts.',
+  ],
+];
+const platforms: [title: string, text: string, href: string][] = [
+  [
+    'WordPress',
+    'Custom themes and page builders, including Elementor, Divi and Bricks, built so your client can edit the content.',
+    '/platforms/wordpress/',
+  ],
+  [
+    'WooCommerce',
+    'WordPress stores with products, payments, shipping and the extensions your client needs.',
+    '/platforms/wordpress/woocommerce/',
+  ],
+  [
+    'Shopify',
+    'Store setup, theme customisation and custom sections, handed over ready for your client to run.',
+    '/platforms/shopify/',
+  ],
+  [
+    'Wix Studio',
+    'Responsive Wix Studio sites with the CMS, bookings or a store where the project needs them.',
+    '/platforms/wix/wix-studio/',
+  ],
+  [
+    'Squarespace',
+    'Squarespace sites and online stores built to your design, with layouts that work on phones.',
+    '/platforms/squarespace/',
+  ],
+  [
+    'Framer',
+    'Design-led marketing sites built from your Figma files, with the CMS and reusable components.',
+    '/platforms/framer/',
+  ],
+  [
+    'Webflow',
+    'Webflow builds with a clean class structure, CMS collections and interactions your team can maintain.',
+    '/platforms/webflow/',
+  ],
+  [
+    'Figma to website',
+    'Your Figma designs turned into a working website on the platform your client needs.',
+    '/platforms/figma/',
+  ],
+];
+const topics: NonNullable<ServicePageData['topics']> = [
+  {
+    eyebrow: 'WHAT IT MEANS',
+    title: 'What is white label',
+    accent: 'web design and development?',
+    art: 'obj-website',
+    paragraphs: [
+      'White label web design and development means a freelancer or partner builds the website and your agency delivers it as your own work. Your agency keeps the client relationship, the branding, the pricing and the billing; the developer works behind the scenes and is never introduced unless you choose to.',
+      'A white label website is the result: a site built to your design and standards, launched under your agency’s name, with handover notes your team or your client can use.',
+    ],
+    points: [
+      'You own the client relationship',
+      'You set the price your client pays',
+      'The work is presented as yours',
+      'The developer stays behind the scenes',
+    ],
+  },
+  {
+    eyebrow: 'SERVICES',
+    title: 'White label web design',
+    accent: 'and development services.',
+    art: 'obj-design',
+    paragraphs: [
+      'Agencies use white label web development services to take on projects their team cannot build, or cannot build this month. You can hand over a single page or a whole project:',
+    ],
+    points: [
+      'Figma or Adobe XD designs built into websites',
+      'New business websites and landing pages',
+      'Shopify and WooCommerce stores',
+      'Redesigns and platform migrations',
+      'SEO-ready builds with structured data',
+      'Speed fixes and ongoing maintenance',
+    ],
+  },
+  {
+    eyebrow: 'RESELLER PRICING',
+    title: 'White label web design reseller',
+    accent: 'pricing and margins.',
+    art: 'obj-proposal',
+    paragraphs: [
+      'There is no fixed price list for agency work. Each task is priced by what it involves and the workload behind it, and you get a quote before work starts. The quote depends on:',
+    ],
+    points: [
+      'The number of pages and templates',
+      'The platform and features',
+      'Whether the design is final or still changing',
+      'Whether content is supplied or needs adding',
+      'The deadline and turnaround',
+      'A one-off task or ongoing work',
+    ],
+    link: ['Request a project quote', '/proposal/'],
+  },
+  {
+    eyebrow: 'FREELANCER OR AGENCY',
+    title: 'Freelance developer or',
+    accent: 'white label development agency?',
+    art: 'page-questions',
+    paragraphs: [
+      'A white label development agency gives you a team and account managers. A freelance white label developer gives you one person who quotes, builds and answers your questions directly, with nothing lost between a salesperson and the person doing the work.',
+      'The trade-off is capacity: one developer can only take on so much at once, so I tell you honestly whether a deadline fits before I accept the work. Whoever you choose, check:',
+    ],
+    points: [
+      'Will they sign your NDA?',
+      'Do they build on staging you control?',
+      'Will they ever contact your client?',
+      'Who owns the code and accounts?',
+      'Are handover notes included?',
+      'Which hours and time zone do they work?',
+    ],
+    link: [
+      'How to choose a white label partner',
+      '/how-to-choose-a-white-label-web-development-partner/',
+    ],
+  },
+  {
+    eyebrow: 'MAINTENANCE',
+    title: 'White label website',
+    accent: 'maintenance and care.',
+    art: 'obj-maintenance',
+    paragraphs: [
+      'Launch is not the end of a client project. I can look after the sites your agency manages: updates, backups, uptime and security checks, form tests and small fixes, done quietly in the background.',
+      'Monthly notes are written for your team to forward or rebrand, so your client hears about the work from you.',
+    ],
+    link: ['Website maintenance', '/website-maintenance/'],
+  },
+];
 ---
 
 <link rel="stylesheet" href={proofRowCss} />
+<link rel="stylesheet" href={serviceCss} />
 
 <div class="rx">
   <PageHero
     eyebrow="WHITE-LABEL DEVELOPMENT FOR AGENCIES"
-    title="Your agency’s websites, built quietly"
-    highlight="under your brand."
-    lead="Design and marketing agencies outsource website builds to me when they need a reliable developer. You keep the client, the branding and the margin. I deliver clean, editable websites on time."
+    title="White label web design and development,"
+    highlight="built quietly under your brand."
+    lead="I’m a freelance white label web developer for agencies. Design and marketing agencies outsource website builds to me when they need a reliable developer. You keep the client, the branding and the margin. I deliver clean, editable websites on time."
     art="agency"
     primary={['Book a partner call', site.booking]}
     secondary={['Request a project quote', '/proposal/']}
@@ -76,6 +286,7 @@ const steps = [
           'Wix Studio',
           'Squarespace',
           'Framer',
+          'Webflow',
           'Elementor',
           'Divi',
         ],
@@ -104,8 +315,8 @@ const steps = [
           </h2>
         </div>
         <p>
-          Use me for one project or as an ongoing extension of your team. Every job gets a fixed
-          quote, a private preview link and tidy handover notes.
+          Use me for one project or as an ongoing extension of your team. Every job gets a quote
+          based on the task and workload, a private preview link and tidy handover notes.
         </p>
       </div>
       <div class="pm-bento">
@@ -123,6 +334,34 @@ const steps = [
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="rx-section" aria-labelledby="agencies-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">AGENCIES I WORK WITH</p>
+          <h2 id="agencies-title">
+            A developer for agencies <span class="pm-grad">that sell websites.</span>
+          </h2>
+        </div>
+        <p>
+          Whether websites are your main service or something your clients keep asking for, I fill
+          the development gap behind your brand.
+        </p>
+      </div>
+      <ul class="rx-grid rx-cols-4 sv-existing__grid wl-agencies">
+        {agencies.map(([id, title, text, href, label]) => (
+          <li class="rx-card" id={id}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <a class="rx-link" href={href}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -152,6 +391,64 @@ const steps = [
     </div>
   </section>
 
+  <section class="rx-section" id="confidentiality" aria-labelledby="privacy-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">CONFIDENTIAL BY DEFAULT</p>
+          <h2 id="privacy-title">
+            Your clients stay yours. <span class="pm-grad">Your projects stay private.</span>
+          </h2>
+        </div>
+        <div>
+          <p>
+            White-label work only works if it stays quiet. These rules apply to every agency
+            project, with or without an NDA.
+          </p>
+          <a class="pm-link" href="/nda-for-white-label-web-development/">
+            Why agencies should use an NDA →
+          </a>
+        </div>
+      </div>
+      <ul class="rx-grid rx-cols-4 sv-existing__grid">
+        {privacy.map(([title, text]) => (
+          <li class="rx-card">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" aria-labelledby="wl-platforms-title">
+    <div class="rx-wrap">
+      <div class="pm-split-head">
+        <div>
+          <p class="rx-eyebrow">WHITE LABEL BY PLATFORM</p>
+          <h2 id="wl-platforms-title">
+            Built on the platform <span class="pm-grad">your client needs.</span>
+          </h2>
+        </div>
+        <p>
+          Send the design and the platform. I build to your agency’s standards on whichever one the
+          project calls for.
+        </p>
+      </div>
+      <ul class="rx-grid rx-cols-4 sv-existing__grid">
+        {platforms.map(([title, text, href]) => (
+          <li class="rx-card">
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <a class="rx-link" href={href}>
+              {title} services
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="rx-section" aria-labelledby="agency-work-title">
     <div class="rx-wrap">
       <div class="pm-split-head">
@@ -162,7 +459,10 @@ const steps = [
           </h2>
         </div>
         <div>
-          <p>Redesigns, bilingual platforms and product sites, each with a full case study.</p>
+          <p>
+            Redesigns, bilingual platforms and product sites, each with a full case study. These are
+            direct-client projects; agency work is never published.
+          </p>
           <a class="pm-link" href="/case-studies/">
             All case studies →
           </a>
@@ -172,6 +472,8 @@ const steps = [
       <RelatedGuides path="white-label-website-development" />
     </div>
   </section>
+
+  <SearchTopics topics={topics} label="White label web design and development: common searches" />
 
   <section class="rx-section rx-cloud" aria-labelledby="agency-faq-title">
     <div class="rx-wrap">
@@ -188,7 +490,7 @@ const steps = [
     eyebrow="PARTNER WITH ME"
     title="Need a developer your clients"
     highlight="will never have to meet?"
-    text="Send the project website or brief for a fixed quote, or book a short partner call to talk through how we would work together."
+    text="Send the project website or brief for a quote based on the task and workload, or book a short partner call to talk through how we would work together."
     id="agency-cta-website"
   />
 </div>

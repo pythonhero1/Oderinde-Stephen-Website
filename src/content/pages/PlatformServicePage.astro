@@ -2,7 +2,7 @@
 import ServiceScene from '../../components/premium/ServiceScene.astro';
 import { accent, sentence } from '../../lib/headline';
 import LottieArt from '../../components/site/LottieArt.astro';
-import Art from '../../components/premium/Art.astro';
+import SearchTopics from '../../components/premium/SearchTopics.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import { servicePages, servicePageLinks } from '../../data/service-pages';
 import { platformGuides, platformGuideHref, platformGuideOn } from '../../data/platforms';
@@ -437,43 +437,7 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
   <slot name="extra" />
 
   {data.topics && (
-    <section class="rx-section sv-searches" aria-label={`${seo.noun}: questions people search for`}>
-      <div class="rx-wrap sv-searches__list">
-        {data.topics.map((topic, index) => (
-          <article class="sv-search pm-card" aria-labelledby={`sv-search-${index}`}>
-            <div class="sv-search__head">
-              <p class="rx-eyebrow">{topic.eyebrow}</p>
-              <h2 id={`sv-search-${index}`}>
-                {topic.title} <span class="pm-grad">{topic.accent}</span>
-              </h2>
-              {topic.art && <Art name={topic.art} class="sv-search__art" />}
-            </div>
-            <div class="sv-search__body">
-              {topic.paragraphs.map((paragraph) => (
-                <p>{paragraph}</p>
-              ))}
-              {topic.points && (
-                <ul class="sv-search__points">
-                  {topic.points.map((point) => (
-                    <li>
-                      <svg viewBox="0 0 20 20" aria-hidden="true">
-                        <path d="M5 10.5l3 3 7-7"></path>
-                      </svg>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {topic.link && (
-                <a class="pm-link" href={topic.link[1]}>
-                  {topic.link[0]} →
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+    <SearchTopics topics={data.topics} label={`${seo.noun}: questions people search for`} />
   )}
 
   <section class="rx-section rx-cloud" aria-labelledby="sv-who-title">
