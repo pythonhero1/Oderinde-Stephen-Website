@@ -76,6 +76,8 @@ export type ServicePageData = {
     paragraphs: string[];
     points?: string[];
     link?: [string, string];
+    /** Illustration from public/art shown under the heading. */
+    art?: string;
   }[];
   ctaTitle: string;
   ctaCopy: string;
@@ -315,6 +317,7 @@ export const servicePages: Record<string, ServicePageData> = {
     topics: [
       {
         eyebrow: 'HOW TO CHOOSE',
+        art: 'page-questions',
         title: 'How to choose a website developer',
         accent: 'for your small business.',
         paragraphs: [

@@ -242,6 +242,7 @@ export const compactServices: CompactService[] = [
     topics: [
       {
         eyebrow: 'SMALL BUSINESS REDESIGN',
+        art: 'obj-redesign',
         title: 'Website redesign services',
         accent: 'for small businesses.',
         paragraphs: [
@@ -260,6 +261,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'CONSULTANT OR SPECIALIST',
+        art: 'obj-plan',
         title: 'Hiring a website redesign',
         accent: 'consultant or specialist.',
         paragraphs: [
@@ -281,6 +283,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'CASE STUDIES',
+        art: 'obj-website',
         title: 'Website redesign',
         accent: 'case studies.',
         paragraphs: [
@@ -453,6 +456,7 @@ export const compactServices: CompactService[] = [
     topics: [
       {
         eyebrow: 'COMPANY OR FREELANCER',
+        art: 'page-agency',
         title: 'E-commerce development company',
         accent: 'or freelance developer?',
         paragraphs: [
@@ -464,6 +468,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'HIRE AN E-COMMERCE DEVELOPER',
+        art: 'page-store',
         title: 'What you get when you hire',
         accent: 'an e-commerce developer.',
         paragraphs: [
@@ -481,6 +486,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'CUSTOM E-COMMERCE',
+        art: 'obj-builder',
         title: 'Custom e-commerce development:',
         accent: 'when a theme is not enough.',
         paragraphs: [
@@ -498,6 +504,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'CHOOSING A PLATFORM',
+        art: 'obj-platform',
         title: 'The best online store platform',
         accent: 'for a small business.',
         paragraphs: [
@@ -652,6 +659,7 @@ export const compactServices: CompactService[] = [
     topics: [
       {
         eyebrow: 'LANDING PAGE SEO',
+        art: 'obj-search',
         title: 'Landing pages that can',
         accent: 'rank on Google.',
         paragraphs: [
@@ -662,6 +670,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'OPTIMISATION AND CRO',
+        art: 'obj-convert',
         title: 'Landing page optimisation',
         accent: 'and conversion rate (CRO) services.',
         paragraphs: [
@@ -679,6 +688,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'COPYWRITING',
+        art: 'obj-proposal',
         title: 'Landing page',
         accent: 'copywriting.',
         paragraphs: [
@@ -689,6 +699,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'LANDING PAGE VS HOMEPAGE',
+        art: 'obj-landing',
         title: 'Landing page',
         accent: 'vs homepage.',
         paragraphs: [
@@ -860,6 +871,7 @@ export const compactServices: CompactService[] = [
     topics: [
       {
         eyebrow: 'PACKAGES AND PRICING',
+        art: 'obj-proposal',
         title: 'Website maintenance packages',
         accent: 'and pricing for small businesses.',
         paragraphs: [
@@ -881,6 +893,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'COMPANY, AGENCY OR FREELANCER',
+        art: 'page-questions',
         title: 'Choosing a website',
         accent: 'maintenance company or freelancer.',
         paragraphs: [
@@ -900,6 +913,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'REPAIRS AND ONE-OFF FIXES',
+        art: 'obj-maintenance',
         title: 'Website repair',
         accent: 'and one-off fixes.',
         paragraphs: [
@@ -918,6 +932,7 @@ export const compactServices: CompactService[] = [
       },
       {
         eyebrow: 'DESIGN AND MAINTENANCE',
+        art: 'page-browser',
         title: 'Website design',
         accent: 'and maintenance together.',
         paragraphs: [
