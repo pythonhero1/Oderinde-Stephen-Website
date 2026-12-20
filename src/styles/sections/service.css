@@ -496,9 +496,19 @@
   font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.2rem);
   line-height: 1.1;
 }
+/* The illustration fills the height the heading leaves, so both columns end level. */
+.sv-search__head {
+  display: flex;
+  flex-direction: column;
+}
 .sv-search__art {
-  max-width: 300px;
+  flex: 1 1 0;
+  min-height: 220px;
+  max-height: 440px;
   margin-top: clamp(24px, 3vw, 40px);
+}
+.sv-search__art > svg {
+  height: 100%;
 }
 .sv-search__body p {
   margin: 0 0 14px;
@@ -515,6 +525,34 @@
 }
 .sv-search__body .pm-link {
   margin-top: 10px;
+}
+.sv-search__qa {
+  display: grid;
+  gap: 12px;
+  margin: 6px 0 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(25 37 58 / 9%);
+}
+.sv-search__head .sv-search__qa {
+  margin: 24px 0 0;
+}
+.sv-search .sv-search__qa-title {
+  margin: 0;
+  color: #6b7891;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sv-search__qa-item h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.sv-search .sv-search__qa-item p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
 }
 .sv-search__points li {
   display: flex;
@@ -539,8 +577,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .sv-search__art {
+    flex: none;
+    min-height: 0;
     max-width: 220px;
     margin-top: 18px;
+  }
+  .sv-search__art > svg {
+    height: auto;
   }
 }
 @media (max-width: 560px) {

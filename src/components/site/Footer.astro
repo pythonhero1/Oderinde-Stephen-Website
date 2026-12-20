@@ -8,6 +8,8 @@ import {
   automationFirst,
   migrationLinks,
   specialistLinks,
+  automationToolLinks,
+  automationServiceLinks,
   searchLinks,
   workLinks,
   aboutLinks,
@@ -32,8 +34,13 @@ const groups: { title: string; links: NavLink[]; more?: { title: string; links: 
   {
     title: 'Platforms',
     links: [{ label: 'All platforms', href: '/platforms/' }, ...menuPlatformLinks],
+    more: { title: 'Automation tools', links: automationToolLinks },
   },
-  { title: 'Specialist pages', links: specialistLinks },
+  {
+    title: 'Specialist pages',
+    links: specialistLinks,
+    more: { title: 'Automation services', links: automationServiceLinks },
+  },
   {
     title: 'Work & proof',
     links: [...workLinks, ...aboutLinks],

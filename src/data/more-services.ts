@@ -262,6 +262,12 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'CONSULTANT OR SPECIALIST',
         art: 'obj-plan',
+        questions: [
+          [
+            'What should I prepare before a redesign?',
+            'A list of the pages you want to keep, access to your website and any content that has changed. The review covers the rest.',
+          ],
+        ],
         title: 'Hiring a website redesign',
         accent: 'consultant or specialist.',
         paragraphs: [
@@ -284,6 +290,12 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'CASE STUDIES',
         art: 'obj-website',
+        questions: [
+          [
+            'Will a redesign change my website address?',
+            'No. Your domain stays the same. Only page addresses that change get 301 redirects, so visitors and search engines land on the new pages.',
+          ],
+        ],
         title: 'Website redesign',
         accent: 'case studies.',
         paragraphs: [
@@ -457,6 +469,12 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'COMPANY OR FREELANCER',
         art: 'page-agency',
+        questions: [
+          [
+            'Do you support the store after launch?',
+            'Yes. Fixes, updates and new products can be handled as one-off jobs or on a monthly care plan from £60.',
+          ],
+        ],
         title: 'E-commerce development company',
         accent: 'or freelance developer?',
         paragraphs: [
@@ -469,6 +487,16 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'HIRE AN E-COMMERCE DEVELOPER',
         art: 'page-store',
+        questions: [
+          [
+            'What do I need to give an e-commerce developer?',
+            'Your product list with prices and photos, your delivery rules, access to the payment account to connect, and your logo and brand colours.',
+          ],
+          [
+            'Can I add products myself after launch?',
+            'Yes. Shopify and WooCommerce both let you add and edit products yourself, and training is part of the handover.',
+          ],
+        ],
         title: 'What you get when you hire',
         accent: 'an e-commerce developer.',
         paragraphs: [
@@ -487,6 +515,16 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'CUSTOM E-COMMERCE',
         art: 'obj-builder',
+        questions: [
+          [
+            'Does custom e-commerce development cost more?',
+            'Yes. A custom feature is designed, built and tested from scratch and needs looking after when the platform updates, which is why existing apps are checked first.',
+          ],
+          [
+            'Can custom features be added to an existing store?',
+            'Usually, yes. I review the store, then build the feature on a staging copy so the live shop keeps trading.',
+          ],
+        ],
         title: 'Custom e-commerce development:',
         accent: 'when a theme is not enough.',
         paragraphs: [
@@ -505,6 +543,16 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'CHOOSING A PLATFORM',
         art: 'obj-platform',
+        questions: [
+          [
+            'Is Shopify or WooCommerce better for a small business?',
+            'Shopify is simpler to run because hosting and security are included. WooCommerce gives more control with no platform fee, but needs hosting and updates looked after.',
+          ],
+          [
+            'Can I change platform later?',
+            'Yes. Products, customers and orders can be moved between Shopify and WooCommerce, with redirects to keep your search traffic.',
+          ],
+        ],
         title: 'The best online store platform',
         accent: 'for a small business.',
         paragraphs: [
@@ -660,6 +708,16 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'LANDING PAGE SEO',
         art: 'obj-search',
+        questions: [
+          [
+            'Should every landing page be indexed?',
+            'No. Index pages that answer a search topic, and keep ad-only copies and duplicate test versions out of search.',
+          ],
+          [
+            'Can a landing page and a service page target the same keyword?',
+            'They should not. Two pages on one topic compete with each other, so give each page its own search topic.',
+          ],
+        ],
         title: 'Landing pages that can',
         accent: 'rank on Google.',
         paragraphs: [
@@ -671,6 +729,16 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'OPTIMISATION AND CRO',
         art: 'obj-convert',
+        questions: [
+          [
+            'What is a good landing page conversion rate?',
+            'It depends on the offer, the traffic source and the price, so compare a page with its own past results rather than an industry average.',
+          ],
+          [
+            'How many changes should be tested at once?',
+            'One main change at a time, so you know which change made the difference.',
+          ],
+        ],
         title: 'Landing page optimisation',
         accent: 'and conversion rate (CRO) services.',
         paragraphs: [
@@ -689,6 +757,16 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'COPYWRITING',
         art: 'obj-proposal',
+        questions: [
+          [
+            'Can I write my own landing page copy?',
+            'Yes, and I will shape it to fit the layout. Professional copy helps most when the offer is new or the page gets visits but few enquiries.',
+          ],
+          [
+            'How long should landing page copy be?',
+            'As long as the decision needs: short for a free download or a simple booking, longer for a higher price or an offer that needs explaining.',
+          ],
+        ],
         title: 'Landing page',
         accent: 'copywriting.',
         paragraphs: [
@@ -700,6 +778,16 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'LANDING PAGE VS HOMEPAGE',
         art: 'obj-landing',
+        questions: [
+          [
+            'Can my homepage be my landing page?',
+            'For a single campaign it can work, but a homepage speaks to everyone. A separate page matched to the ad usually gives visitors a clearer next step.',
+          ],
+          [
+            'Does a landing page need a menu?',
+            'Usually not. Removing the main menu keeps attention on the form or button; keep the logo and legal links.',
+          ],
+        ],
         title: 'Landing page',
         accent: 'vs homepage.',
         paragraphs: [
@@ -894,6 +982,13 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'COMPANY, AGENCY OR FREELANCER',
         art: 'page-questions',
+        questions: [
+          [
+            'Is a freelancer reliable for website maintenance?',
+            'Yes, when response times, access and backups are agreed in writing. The accounts stay in your name, so you can change provider at any time.',
+          ],
+        ],
+        questionsLeft: true,
         title: 'Choosing a website',
         accent: 'maintenance company or freelancer.',
         paragraphs: [
@@ -914,6 +1009,12 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'REPAIRS AND ONE-OFF FIXES',
         art: 'obj-maintenance',
+        questions: [
+          [
+            'How quickly can a broken website be fixed?',
+            'It depends on the cause. Once access is confirmed I find the cause first, then give you a fixed quote and a timeline before the repair starts.',
+          ],
+        ],
         title: 'Website repair',
         accent: 'and one-off fixes.',
         paragraphs: [
@@ -933,6 +1034,16 @@ export const compactServices: CompactService[] = [
       {
         eyebrow: 'DESIGN AND MAINTENANCE',
         art: 'page-browser',
+        questions: [
+          [
+            'When should maintenance start after launch?',
+            'Straight after launch. The first weeks are when forms, tracking and new content most often need small fixes.',
+          ],
+          [
+            'Does a simple brochure site need a care plan?',
+            'Not always. A small site that rarely changes can use occasional checks; a site that brings in enquiries every week benefits from monthly care.',
+          ],
+        ],
         title: 'Website design',
         accent: 'and maintenance together.',
         paragraphs: [

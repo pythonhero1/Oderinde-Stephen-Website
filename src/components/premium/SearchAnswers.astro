@@ -1,0 +1,18 @@
+---
+// Quick answers inside a search-topic card: short questions people ask, each answered in a line or
+// two so the card reads as a complete answer (and leaves no empty space beside the artwork).
+interface Props {
+  items: [question: string, answer: string][];
+}
+const { items } = Astro.props;
+---
+
+<div class="sv-search__qa">
+  <p class="sv-search__qa-title">Quick answers</p>
+  {items.map(([question, answer]) => (
+    <div class="sv-search__qa-item">
+      <h3>{question}</h3>
+      <p>{answer}</p>
+    </div>
+  ))}
+</div>

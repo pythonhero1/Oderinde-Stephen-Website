@@ -48,9 +48,22 @@ export const specialistLinks: NavLink[] = [
   { label: 'Shopify B2B', href: '/platforms/shopify/b2b-wholesale/' },
   { label: 'Headless Shopify', href: '/platforms/shopify/headless/' },
   { label: 'Figma to Framer', href: '/platforms/framer/figma-to-framer/' },
+];
+/** Automation tools, listed under Platforms in the Solutions menu and the footer. */
+export const automationToolLinks: NavLink[] = [
   { label: 'n8n', href: '/workflow-automation/n8n/' },
   { label: 'Make.com', href: '/workflow-automation/make/' },
   { label: 'Zapier', href: '/workflow-automation/zapier/' },
+  { label: 'Power Automate', href: '/workflow-automation/power-automate/' },
+];
+/** What gets automated: the automation service pages. */
+export const automationServiceLinks: NavLink[] = [
+  { label: 'AI agents & AI workflows', href: '/workflow-automation/ai-agents/' },
+  { label: 'CRM & lead automation', href: '/workflow-automation/crm-automation/' },
+  { label: 'Email marketing automation', href: '/workflow-automation/email-automation/' },
+  { label: 'E-commerce automation', href: '/workflow-automation/ecommerce-automation/' },
+  { label: 'Invoice & document automation', href: '/workflow-automation/document-automation/' },
+  { label: 'Reporting & data sync', href: '/workflow-automation/reporting-automation/' },
 ];
 export const platformGuideColumns = Object.entries(platformGroups).map(([group, title]) => ({
   title,
@@ -165,8 +178,13 @@ export const mainMenu: MenuItem[] = [
     href: '/services/',
     columns: [
       { title: 'Websites & stores', links: menuWebsiteLinks },
-      { title: 'Platforms', links: menuPlatformLinks, notes: true },
+      {
+        title: 'Platforms',
+        links: menuPlatformLinks,
+        more: { title: 'Automation tools', links: automationToolLinks },
+      },
       { title: 'Systems & automation', links: automationFirst },
+      { title: 'Automation services', links: automationServiceLinks },
       {
         title: 'Search & AI readiness',
         links: searchLinks,

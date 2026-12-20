@@ -78,6 +78,10 @@ export type ServicePageData = {
     link?: [string, string];
     /** Illustration from public/art shown under the heading. */
     art?: string;
+    /** Short questions and answers that fill the card: [question, answer]. */
+    questions?: [string, string][];
+    /** Show the questions under the illustration instead of under the text. */
+    questionsLeft?: boolean;
   }[];
   ctaTitle: string;
   ctaCopy: string;
@@ -318,6 +322,12 @@ export const servicePages: Record<string, ServicePageData> = {
       {
         eyebrow: 'HOW TO CHOOSE',
         art: 'page-questions',
+        questions: [
+          [
+            'How much does a small business website cost?',
+            'Mine start from £450 for up to 5 pages, with a fixed price in writing before work starts. The cost guide explains what changes the price.',
+          ],
+        ],
         title: 'How to choose a website developer',
         accent: 'for your small business.',
         paragraphs: [

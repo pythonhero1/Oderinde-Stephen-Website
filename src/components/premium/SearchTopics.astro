@@ -2,6 +2,7 @@
 // One card per search topic people use for a service: a heading that names the topic, an
 // illustration, and paragraphs that answer it directly. Styles live in sections/service.css.
 import Art from './Art.astro';
+import Answers from './SearchAnswers.astro';
 import type { ServicePageData } from '../../data/service-pages';
 
 interface Props {
@@ -23,6 +24,7 @@ const { topics, label, cloud = false } = Astro.props;
             {topic.title} <span class="pm-grad">{topic.accent}</span>
           </h2>
           {topic.art && <Art name={topic.art} class="sv-search__art" />}
+          {topic.questions && topic.questionsLeft && <Answers items={topic.questions} />}
         </div>
         <div class="sv-search__body">
           {topic.paragraphs.map((paragraph) => (
@@ -40,6 +42,7 @@ const { topics, label, cloud = false } = Astro.props;
               ))}
             </ul>
           )}
+          {topic.questions && !topic.questionsLeft && <Answers items={topic.questions} />}
           {topic.link && (
             <a class="pm-link" href={topic.link[1]}>
               {topic.link[0]} →

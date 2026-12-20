@@ -1656,7 +1656,7 @@ html[data-theme] #site-root .rx-nodes li.is-on {
       0 12px 30px -20px rgb(25 37 58 / 25%);
   }
   .nx-nav li.is-wide:has(.nx-mega-chips) > .nx-panel {
-    width: min(94vw, 1180px);
+    width: min(96vw, 1400px);
   }
   .nx-nav li.is-wide:is(:hover, .is-open):not(.is-closed-now) > .nx-panel {
     animation: nx-mega-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -1803,6 +1803,17 @@ html[data-theme] #site-root .rx-nodes li.is-on {
 }
 .nx-mega .nx-panel-title--more {
   margin-top: 16px;
+}
+@media (max-width: 1360px) {
+  .nx-mega:has(.nx-mega-chips) {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .nx-mega:has(.nx-mega-chips) .nx-panel-columns {
+    gap: 16px;
+  }
+  .nx-mega:has(.nx-mega-chips) .nx-panel-title {
+    letter-spacing: 0.08em;
+  }
 }
 .nx-mega .nx-panel-columns ul a small {
   font-size: 12px;
