@@ -829,11 +829,12 @@
     "title": "Website maintenance",
     "description": "Updates, backups, fixes and small improvements after launch. Explore what is included, how it works and how to start.",
     "type": "service",
-    "updated": "2026-12-03",
+    "updated": "2026-12-20",
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Maintenance Services: Updates, Backups & Support",
-    "seoDescription": "Website maintenance and support: updates, backups, security checks, fixes and small changes on a monthly care plan or as one-off help. From £60 a month."
+    "seoTitle": "Website Maintenance Services & Packages | Monthly Care From £60",
+    "seoDescription": "Website maintenance packages for small businesses: updates, backups, security checks, repairs and content changes from a freelance specialist. From £60 a month.",
+    "socialImage": "/images/website-maintenance-social.jpg"
   },
   {
     "path": "website-performance",
@@ -1333,6 +1334,16 @@
     "component": "HubService",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Framer Migration | Move From Webflow or WordPress to Framer"
+  },
+  {
+    "path": "platforms/framer/maintenance",
+    "title": "Framer Website Maintenance & Support",
+    "description": "Keep your Framer site current without doing it yourself: CMS and page updates, form and link checks, component fixes, SEO settings reviewed and small improvements each month.",
+    "type": "service",
+    "updated": "2026-12-20",
+    "component": "HubService",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Framer Website Maintenance & Support | Monthly Framer Care"
   },
   {
     "path": "platforms/framer/saas-website",

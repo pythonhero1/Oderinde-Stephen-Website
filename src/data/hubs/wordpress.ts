@@ -1052,6 +1052,10 @@ const children: HubChild[] = [
         'Is my WordPress site secure?',
         'Security depends on updates, strong logins, reputable plugins and good hosting. Maintenance keeps these in place.',
       ],
+      [
+        'Do you maintain WooCommerce stores?',
+        'Yes. WooCommerce care includes everything above, plus testing the checkout, payments and order emails after each update, because a store loses sales the moment checkout breaks.',
+      ],
     ],
     deliverables: [
       ['Backups and monitoring', 'Regular backups, restore tests, uptime and security monitoring.'],

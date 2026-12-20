@@ -476,6 +476,71 @@
   padding-top: 6px;
 }
 
+.sv-platforms .rx-cols-4 h3 {
+  font-size: 1.02rem;
+}
+
+/* Search topics: one card per question people search for */
+.sv-searches__list {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+.sv-search {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(20px, 4vw, 56px);
+  padding: clamp(24px, 3.4vw, 44px);
+}
+.sv-search h2 {
+  margin: 14px 0 0;
+  font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.2rem);
+  line-height: 1.1;
+}
+.sv-search__body p {
+  margin: 0 0 14px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+.sv-search__points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  margin: 4px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.sv-search__body .pm-link {
+  margin-top: 10px;
+}
+.sv-search__points li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.sv-search__points svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--rx-blue, #2563eb);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 900px) {
+  .sv-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .sv-search__points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Who it is for */
 .sv-who {
   display: grid;

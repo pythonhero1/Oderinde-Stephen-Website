@@ -400,11 +400,79 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
           </ul>
         </div>
       )}
+      {data.platforms && (
+        <div class="sv-existing sv-platforms" aria-labelledby="sv-platforms-title">
+          <div class="pm-split-head">
+            <div>
+              <p class="rx-eyebrow">{data.platforms.eyebrow ?? 'BY PLATFORM'}</p>
+              <h2 id="sv-platforms-title">
+                {data.platforms.title} <span class="pm-grad">{data.platforms.accent}</span>
+              </h2>
+            </div>
+            <p>{data.platforms.intro}</p>
+          </div>
+          <ul
+            class:list={[
+              'rx-grid sv-existing__grid',
+              data.platforms.items.length % 4 === 0 ? 'rx-cols-4' : 'rx-cols-3',
+            ]}
+          >
+            {data.platforms.items.map(([title, text, href, label]) => (
+              <li class="rx-card">
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <a class="rx-link" href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <RelatedGuides path={data.path} />
     </div>
   </section>
 
   <slot name="extra" />
+
+  {data.topics && (
+    <section class="rx-section sv-searches" aria-label={`${seo.noun}: questions people search for`}>
+      <div class="rx-wrap sv-searches__list">
+        {data.topics.map((topic, index) => (
+          <article class="sv-search pm-card" aria-labelledby={`sv-search-${index}`}>
+            <div class="sv-search__head">
+              <p class="rx-eyebrow">{topic.eyebrow}</p>
+              <h2 id={`sv-search-${index}`}>
+                {topic.title} <span class="pm-grad">{topic.accent}</span>
+              </h2>
+            </div>
+            <div class="sv-search__body">
+              {topic.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {topic.points && (
+                <ul class="sv-search__points">
+                  {topic.points.map((point) => (
+                    <li>
+                      <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M5 10.5l3 3 7-7"></path>
+                      </svg>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {topic.link && (
+                <a class="pm-link" href={topic.link[1]}>
+                  {topic.link[0]} →
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="rx-section rx-cloud" aria-labelledby="sv-who-title">
     <div class="rx-wrap">

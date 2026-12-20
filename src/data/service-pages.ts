@@ -58,6 +58,25 @@ export type ServicePageData = {
     intro: string;
     items: [string, string, string, string][];
   };
+  // Optional: the same service on each platform, shown as cards after "What it includes".
+  // items: [platform, description, link, link label].
+  platforms?: {
+    eyebrow?: string;
+    title: string;
+    accent: string;
+    intro: string;
+    items: [string, string, string, string][];
+  };
+  // Optional: one section per search topic people use for this service. Each heading names the
+  // topic; the paragraphs answer it directly. link: [label, href].
+  topics?: {
+    eyebrow: string;
+    title: string;
+    accent: string;
+    paragraphs: string[];
+    points?: string[];
+    link?: [string, string];
+  }[];
   ctaTitle: string;
   ctaCopy: string;
 };
@@ -293,6 +312,29 @@ export const servicePages: Record<string, ServicePageData> = {
         ],
       ],
     },
+    topics: [
+      {
+        eyebrow: 'HOW TO CHOOSE',
+        title: 'How to choose a website developer',
+        accent: 'for your small business.',
+        paragraphs: [
+          'The right website developer for a small business asks about your customers before showing designs, gives a fixed price that lists every page, and sets the domain, hosting and accounts up in your name. Portfolio style matters less than whether their past sites are clear, fast and easy to contact from.',
+          'I am a freelance website developer for small businesses: you talk to the person who builds your site, and business websites start from £450 for up to 5 pages. Whoever you hire, compare them on:',
+        ],
+        points: [
+          'Real, recent work you can visit',
+          'A written fixed quote listing every page',
+          'Who writes the content',
+          'Who owns the domain, hosting and accounts',
+          'How the site is tested before launch',
+          'What support costs after launch',
+        ],
+        link: [
+          'How to choose a website developer',
+          '/how-to-choose-a-website-developer-for-your-small-business/',
+        ],
+      },
+    ],
     ctaTitle: 'Ready for a website that brings enquiries?',
     ctaCopy:
       'Send your current website or describe your business. You will get a written proposal with a clear scope and a fixed price.',

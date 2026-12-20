@@ -203,7 +203,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     meta: 'Freelance landing page designer for campaigns, launches and offers: one clear message, proof, a single call to action and tracking set up. Fixed price from £250.',
   },
   'website-maintenance': {
-    keyword: 'Website maintenance and support',
+    keyword: 'website maintenance services',
     noun: 'website maintenance',
     answer:
       'Website maintenance is the regular care that keeps a live site secure, working and up to date after launch. It typically includes software and plugin updates, backups, uptime and security checks, fixing broken forms or layouts, small content changes and speed tune-ups, handled on a monthly plan or as one-off fixes.',
@@ -220,7 +220,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Regular help with updates and small changes.'],
       [agencies, 'Care plans for client sites, delivered under your brand.'],
     ],
-    meta: 'Website maintenance and support: updates, backups, security checks, fixes and small changes on a monthly care plan or as one-off help. From £60 a month.',
+    meta: 'Website maintenance packages for small businesses: updates, backups, security checks, repairs and content changes from a freelance specialist. From £60 a month.',
   },
   'website-performance': {
     keyword: 'Website speed optimisation',

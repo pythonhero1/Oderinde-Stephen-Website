@@ -31,6 +31,8 @@ export type CompactService = {
   cta: string;
   projects: (keyof typeof workLibrary)[];
   existing?: ServicePageData['existing'];
+  platforms?: ServicePageData['platforms'];
+  topics?: ServicePageData['topics'];
 };
 
 const pick = (slug: string) => {
@@ -192,6 +194,104 @@ export const compactServices: CompactService[] = [
         ],
       ],
     },
+    platforms: {
+      eyebrow: 'REDESIGN BY PLATFORM',
+      title: 'Redesign on',
+      accent: 'the platform you already use.',
+      intro:
+        'Most redesigns stay on the same platform, which keeps costs down and your content in place. Each platform has its own strengths and limits, so the plan starts there.',
+      items: [
+        [
+          'WordPress',
+          'A new design on your existing WordPress site, often cleaning up heavy page builders and old plugins along the way.',
+          '/platforms/wordpress/website-redesign/',
+          'WordPress website redesign',
+        ],
+        [
+          'Wix',
+          'A clearer layout and modern sections on Wix, with bookings, forms and SEO settings kept working.',
+          '/platforms/wix/website-redesign/',
+          'Wix website redesign',
+        ],
+        [
+          'Squarespace',
+          'A refreshed Squarespace site with clearer pages and layouts that work properly on phones.',
+          '/platforms/squarespace/website-redesign/',
+          'Squarespace website redesign',
+        ],
+        [
+          'Shopify',
+          'A store redesign that improves navigation, product pages and trust at checkout without losing orders or search traffic.',
+          '/platforms/shopify/store-redesign/',
+          'Shopify store redesign',
+        ],
+        [
+          'Framer',
+          'A clearer Framer site on the same platform, rebuilt with reusable components your team can edit.',
+          '/platforms/framer/website-redesign/',
+          'Framer website redesign',
+        ],
+        [
+          'Changing platform',
+          'If the platform itself is the problem, the redesign includes a planned move with every old address redirected.',
+          '/website-migration/',
+          'Website migration',
+        ],
+      ],
+    },
+    topics: [
+      {
+        eyebrow: 'SMALL BUSINESS REDESIGN',
+        title: 'Website redesign services',
+        accent: 'for small businesses.',
+        paragraphs: [
+          'A small business website redesign rebuilds the pages people actually use, such as home, services, about and contact, around a clear message, a layout that works on phones and an obvious way to get in touch. Many small business sites need a handful of pages redesigned well, not a large rebuild.',
+          'Redesigns start from £400 for up to 5 pages, with extra pages from £50 each and copywriting from £35 per page. Your current site stays online while the new version is built on a private staging copy, and pages, forms and search settings are checked before and after launch. A redesign includes:',
+        ],
+        points: [
+          'A review of what already works',
+          'A new design for desktop, tablet and phone',
+          'Clearer service pages and calls to action',
+          'Redirects for any page that moves',
+          'Forms and tracking tested before launch',
+          'A fixed price in writing',
+        ],
+        link: ['What a website redesign costs', '/how-much-does-a-website-redesign-cost/'],
+      },
+      {
+        eyebrow: 'CONSULTANT OR SPECIALIST',
+        title: 'Hiring a website redesign',
+        accent: 'consultant or specialist.',
+        paragraphs: [
+          'A website redesign consultant tells you what to change; a redesign specialist also does the work. As a freelance website redesign specialist I do both: I review your current site, explain what to keep, fix or remove, then design and build the new version myself.',
+          'Working with one person means the decisions made in the review are the ones that get built, and you have one point of contact from the first call to launch. Before hiring anyone for a redesign, ask:',
+        ],
+        points: [
+          'Will you review my current site before quoting?',
+          'How will my search rankings be protected?',
+          'Where is the new site built before launch?',
+          'Who writes the new content?',
+          'Which pages does the price include?',
+          'What happens after launch?',
+        ],
+        link: [
+          'How to choose a website developer',
+          '/how-to-choose-a-website-developer-for-your-small-business/',
+        ],
+      },
+      {
+        eyebrow: 'CASE STUDIES',
+        title: 'Website redesign',
+        accent: 'case studies.',
+        paragraphs: [
+          'These are real redesigns. Each case study shows the starting point, the decisions made and what was delivered.',
+          'Einbruchschutz Baumgaertner: an 11-page German security company website redesigned on a staging copy, given on-page SEO and Google reviews, and moved live while keeping its red brand.',
+          'Bau-Helden: a three-page WordPress redesign for a German renovation company, planned in a pre-design first, which led to the client’s next project.',
+          'Agentur Ostwest: a voice-over agency’s outdated site redesigned as a one-page German and English WordPress portfolio with nine portfolio areas the owner edits himself.',
+        ],
+        link: ['Read the redesign case studies', '/case-studies/'],
+      },
+    ],
     cta: 'Ready to Give Your Website a Proper Upgrade?',
     projects: ['baumgaertner', 'bauhelden', 'agentur', 'born'],
   },
@@ -330,8 +430,83 @@ export const compactServices: CompactService[] = [
           '/platforms/wix/online-store/',
           'Wix online store',
         ],
+        [
+          'Squarespace online store',
+          'A small, well-presented catalogue beside your Squarespace content, with a simple checkout and orders you manage yourself.',
+          '/platforms/squarespace/online-store/',
+          'Squarespace online store',
+        ],
+        [
+          'Shopify store setup',
+          'A new Shopify store configured properly from the start: theme, products, payments, shipping, tax and order emails.',
+          '/platforms/shopify/store-setup/',
+          'Shopify store setup',
+        ],
+        [
+          'Moving platforms',
+          'Already selling on WooCommerce or Shopify and want to switch? Products, customers and orders are moved, with redirects to keep search traffic.',
+          '/woocommerce-shopify-migration/',
+          'Store migration',
+        ],
       ],
     },
+    topics: [
+      {
+        eyebrow: 'COMPANY OR FREELANCER',
+        title: 'E-commerce development company',
+        accent: 'or freelance developer?',
+        paragraphs: [
+          'An e-commerce development company gives you a team: a project manager, designers and developers. A freelance e-commerce developer gives you one person who plans, designs and builds the store, and who you talk to directly. For a small business store, a freelancer can deliver the same build without agency overheads.',
+          'I work as a freelance e-commerce developer on Shopify and WooCommerce. Stores start from £250 for up to 10 products and 3 pages, the price is fixed in writing, and the store, domain and payment accounts are set up in your name. Agencies also hire me for white-label store builds.',
+          'If you need several developers working at once, a large catalogue integration or round-the-clock support, an agency may suit you better, and I will say so.',
+        ],
+        link: ['White-label development for agencies', '/white-label-website-development/'],
+      },
+      {
+        eyebrow: 'HIRE AN E-COMMERCE DEVELOPER',
+        title: 'What you get when you hire',
+        accent: 'an e-commerce developer.',
+        paragraphs: [
+          'Hiring an e-commerce developer should get you a store that is ready to take orders, not just a theme installed. A complete store build covers:',
+        ],
+        points: [
+          'A platform and theme chosen for how you sell',
+          'Products, categories and filters set up',
+          'Payments, shipping and tax configured',
+          'Order emails and legal pages in place',
+          'Checkout tested on phones with test orders',
+          'Training so you can run the store yourself',
+        ],
+        link: ['What an e-commerce website costs', '/how-much-does-an-ecommerce-website-cost/'],
+      },
+      {
+        eyebrow: 'CUSTOM E-COMMERCE',
+        title: 'Custom e-commerce development:',
+        accent: 'when a theme is not enough.',
+        paragraphs: [
+          'Most small stores do not need custom code. A good Shopify or WooCommerce theme, set up properly, covers products, variants, discounts and checkout. Custom e-commerce development is worth paying for when the way you sell does not fit a theme, for example:',
+        ],
+        points: [
+          'Product builders or made-to-order options',
+          'Trade or wholesale prices for approved customers',
+          'Subscriptions or memberships',
+          'Links to stock, accounting or CRM tools',
+          'Custom checkout or shipping rules',
+          'A design the theme cannot deliver',
+        ],
+        link: ['Custom WooCommerce development', '/platforms/wordpress/woocommerce/'],
+      },
+      {
+        eyebrow: 'CHOOSING A PLATFORM',
+        title: 'The best online store platform',
+        accent: 'for a small business.',
+        paragraphs: [
+          'There is no single best platform. Shopify suits small businesses that want to start selling quickly, with hosting, security and checkout handled for a monthly fee. WooCommerce suits stores that sit beside a content-rich WordPress site and want full control with no platform fee. Wix and Squarespace suit a small catalogue added to a site that already runs on them.',
+          'Choose by how you sell: how many products you have, how often they change, whether you need subscriptions or trade pricing, and who will run the store day to day. I compare the options against those answers before you commit, and check whether the platform or an existing app already covers a feature before anything custom is built.',
+        ],
+        link: ['Shopify development', '/platforms/shopify/'],
+      },
+    ],
     cta: 'Planning a New Store or Improving an Existing One?',
     projects: ['pipePatch', 'born', 'baumgaertner'],
   },
@@ -474,6 +649,55 @@ export const compactServices: CompactService[] = [
         ],
       ],
     },
+    topics: [
+      {
+        eyebrow: 'LANDING PAGE SEO',
+        title: 'Landing pages that can',
+        accent: 'rank on Google.',
+        paragraphs: [
+          'A landing page can rank when it answers one search topic well: a title and heading that match what people search for, useful content, fast loading on phones and links from the rest of your site. A page built only for an ad, with a form and little text, usually should not try to rank, and campaign copies can be kept out of search so they do not compete with your main pages.',
+          'When you brief a landing page, decide first whether it should be found in search or only reached from ads and email. That choice shapes the content, length and settings of the page.',
+        ],
+        link: ['Read the landing page SEO guide', '/landing-page-seo/'],
+      },
+      {
+        eyebrow: 'OPTIMISATION AND CRO',
+        title: 'Landing page optimisation',
+        accent: 'and conversion rate (CRO) services.',
+        paragraphs: [
+          'If your landing page gets visits but few enquiries or sales, optimisation finds out why and fixes it one measured change at a time. I review the message, proof, form, page speed and tracking, then make the changes most likely to help:',
+        ],
+        points: [
+          'A headline that matches the ad or search',
+          'The offer and next step clear at the top',
+          'Proof placed near the call to action',
+          'Shorter forms with only the fields you need',
+          'Fast loading on phones',
+          'Tracking set up so results can be measured',
+        ],
+        link: ['Conversion optimisation checklist', '/wordpress-conversion-rate-optimisation/'],
+      },
+      {
+        eyebrow: 'COPYWRITING',
+        title: 'Landing page',
+        accent: 'copywriting.',
+        paragraphs: [
+          'A landing page succeeds or fails on its words. If you do not have the copy, I can write it: a headline that matches what the visitor clicked, a short explanation of the offer, the proof that makes it believable and a single clear call to action.',
+          'Landing page copywriting is from £35 per page and is written alongside the design, so the words and layout work together. You approve the text before the page goes live.',
+        ],
+        link: ['Prepare your content before design', '/prepare-website-content-before-design/'],
+      },
+      {
+        eyebrow: 'LANDING PAGE VS HOMEPAGE',
+        title: 'Landing page',
+        accent: 'vs homepage.',
+        paragraphs: [
+          'A homepage introduces your whole business to every kind of visitor, with links to your services, about page, contact details and more. A landing page is built for one visitor, one offer and one action, usually without the main menu, so nothing distracts from the form or button.',
+          'Use your homepage for people who want to explore. Use a landing page when you send people from an ad, an email or a campaign and want them to take one step. Many businesses need both.',
+        ],
+        link: ['Landing page or full website?', '/landing-page-or-full-website/'],
+      },
+    ],
     cta: 'Have a Campaign or Launch Coming Up?',
     projects: ['samuel', 'born', 'pipePatch'],
   },
@@ -485,7 +709,7 @@ export const compactServices: CompactService[] = [
     title: 'Website Care That Keeps Your Site',
     accent: 'Safe, Current and Working.',
     intro:
-      'A website needs attention after launch. I help with updates, backups, checks, repairs and small improvements, so your site stays healthy and you know who to ask when something breaks.',
+      'I’m a freelance website maintenance specialist for small businesses. A website needs attention after launch. I help with updates, backups, checks, repairs and small improvements, so your site stays healthy and you know who to ask when something breaks.',
     nodes: ['Update', 'Backup', 'Check', 'Improve'],
     benefits: ['Planned updates', 'Backup checks', 'Form and link testing', 'Small improvements'],
     problem: 'Small Website Problems Grow When Nobody Is Watching.',
@@ -563,6 +787,145 @@ export const compactServices: CompactService[] = [
         'Can you help after a hack?',
         'I can review the site and recommend the next step. Some cases need your host or a security specialist.',
       ],
+      [
+        'How much does website maintenance cost?',
+        'Website maintenance starts from £60 a month for a small business site. The price depends on the platform, the number of plugins and integrations, whether you run a shop or bookings, how much content time is included and how quickly requests need handling. One-off fixes are quoted before work starts, and every plan is agreed in writing.',
+      ],
+      [
+        'Do I need website maintenance or a redesign?',
+        'Maintenance keeps a site that still works for your business safe and current. A redesign makes sense when the site no longer explains what you do, looks dated, fails on phones or is too fragile to update. If you are unsure, a review shows which one you need.',
+      ],
+      [
+        'What should a “website under maintenance” message say?',
+        'Keep it short: say the site is being updated, when it will be back and how to reach you meanwhile, such as a phone number or email address. For planned work I keep downtime short, schedule it for quiet hours and, where the platform allows, use a maintenance page that tells search engines the pause is temporary.',
+      ],
+    ],
+    platforms: {
+      eyebrow: 'MAINTENANCE BY PLATFORM',
+      title: 'Maintenance for',
+      accent: 'the platform you use.',
+      intro:
+        'Each platform needs different care. Self-hosted WordPress needs updates and backups; Shopify, Wix, Squarespace, Framer and Webflow run the servers for you, so care focuses on content, apps, forms and checks.',
+      items: [
+        [
+          'WordPress',
+          'Core, theme and plugin updates tested in a careful order, backups you can restore, and security and uptime checks.',
+          '/platforms/wordpress/maintenance/',
+          'WordPress maintenance',
+        ],
+        [
+          'WooCommerce',
+          'Everything in WordPress care, plus the checkout, payments and order emails tested after each update.',
+          '/platforms/wordpress/maintenance/',
+          'WooCommerce store care',
+        ],
+        [
+          'Shopify',
+          'Shopify runs the servers, so care covers the theme, apps, products, speed and checkout checks.',
+          '/platforms/shopify/maintenance/',
+          'Shopify store maintenance',
+        ],
+        [
+          'Wix',
+          'Forms, bookings and checkout checked each month, content and app updates, and broken links fixed.',
+          '/platforms/wix/website-maintenance/',
+          'Wix website maintenance',
+        ],
+        [
+          'Squarespace',
+          'Content updates, form and link checks, mobile layout reviews and small improvements each month.',
+          '/platforms/squarespace/maintenance/',
+          'Squarespace maintenance',
+        ],
+        [
+          'Framer',
+          'CMS and page updates, form and link checks, component fixes and SEO settings reviewed.',
+          '/platforms/framer/maintenance/',
+          'Framer maintenance',
+        ],
+        [
+          'Webflow',
+          'CMS updates, form and interaction checks, and small design changes made without breaking the site’s styles.',
+          '/platforms/webflow/',
+          'Webflow services',
+        ],
+        [
+          'Another platform',
+          'Hand-coded or built on something else? I start with a review and tell you honestly whether I can look after it.',
+          '/contact/',
+          'Ask about your site',
+        ],
+      ],
+    },
+    topics: [
+      {
+        eyebrow: 'PACKAGES AND PRICING',
+        title: 'Website maintenance packages',
+        accent: 'and pricing for small businesses.',
+        paragraphs: [
+          'Website maintenance starts from £60 a month for a small business website. That covers platform, theme and plugin updates done in a careful order, backups checked, uptime and security checks, key forms and pages tested, small fixes and a short monthly summary of what was done.',
+          'The price follows the work your site needs, not a fixed tier. Before anything starts you get a written plan listing what is checked, how often, how fast requests are handled and what it costs each month. These are the things that move the price:',
+        ],
+        points: [
+          'The platform: self-hosted WordPress needs more care than a hosted builder',
+          'Plugins and integrations: each one is another update to test',
+          'A shop or bookings: checkout and payments are tested every month',
+          'Content time: how many edits are included',
+          'Response time: how quickly urgent problems are handled',
+          'One-off fixes: quoted separately before work starts',
+        ],
+        link: [
+          'What website maintenance costs in 2027',
+          '/how-much-does-website-maintenance-cost/',
+        ],
+      },
+      {
+        eyebrow: 'COMPANY, AGENCY OR FREELANCER',
+        title: 'Choosing a website',
+        accent: 'maintenance company or freelancer.',
+        paragraphs: [
+          'A website maintenance company or agency gives you a team and often longer support hours. A freelancer gives you one person who knows your site, answers directly and does the work themselves. For most small business websites the deciding question is who will notice a problem and fix it properly, not how big the provider is.',
+          'I work as a freelance website maintenance specialist. You deal with me from the first review to every monthly report, response times are agreed in writing, and the hosting, domain and accounts stay in your name, so you are never locked in. Agencies can also hire me for white-label care of their client sites.',
+          'If you need someone available around the clock, or a large site edited by many people every day, a bigger team may suit you better, and I will say so. Whoever you choose, ask them:',
+        ],
+        points: [
+          'Who will actually do the work?',
+          'What is checked each month, in writing?',
+          'How fast are urgent problems handled?',
+          'Who owns the hosting, domain and backups?',
+          'Are updates tested before they go live?',
+          'What does the monthly report include?',
+        ],
+        link: ['White-label maintenance for agencies', '/white-label-website-development/'],
+      },
+      {
+        eyebrow: 'REPAIRS AND ONE-OFF FIXES',
+        title: 'Website repair',
+        accent: 'and one-off fixes.',
+        paragraphs: [
+          'Not every problem needs a monthly plan. If your website is broken now, I can find the cause and fix it as a single job, whether I built the site or not.',
+          'I start by confirming a working backup exists, then find the cause rather than patching the symptom, fix it and test the pages that depend on it. You get a fixed quote before the repair starts and a short note of what was wrong and what changed. Common repairs include:',
+        ],
+        points: [
+          'Contact forms not sending or emails not arriving',
+          'Error messages, white screens or failed updates',
+          'Layouts broken on phones after an update',
+          'Checkout or payment problems',
+          'Broken links, images or redirects',
+          'A site that has suddenly become slow',
+        ],
+        link: ['Fix a slow website', '/website-performance/'],
+      },
+      {
+        eyebrow: 'DESIGN AND MAINTENANCE',
+        title: 'Website design',
+        accent: 'and maintenance together.',
+        paragraphs: [
+          'If you are planning a new website, it can be designed, built and then looked after by the same person. The care plan starts after launch, so whoever checks the updates already knows how every page, form and integration was built.',
+          'If someone else built your site, I start with a review of its condition: platform and plugin versions, backups, forms, speed and security basics. You get a short list of what needs attention now, what can wait, and whether maintenance or a redesign makes more sense for your business.',
+        ],
+        link: ['Business website design and development', '/business-website-development/'],
+      },
     ],
     cta: 'Want Someone to Keep an Eye on Your Website?',
     projects: ['agentur', 'baumgaertner', 'bauhelden'],
@@ -2314,6 +2677,8 @@ export function buildService(s: CompactService): ServicePageData {
     relatedIntro: 'Your project may need one service or a small combination.',
     faqs: s.faqs.map(([question, answer]) => ({ question, answer })),
     ...(s.existing && { existing: s.existing }),
+    ...(s.platforms && { platforms: s.platforms }),
+    ...(s.topics && { topics: s.topics }),
     ctaTitle: s.cta,
     ctaCopy:
       'Share your goal, current website and any dates that matter. I will suggest a practical next step.',

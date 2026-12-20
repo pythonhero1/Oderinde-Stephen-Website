@@ -489,6 +489,68 @@ const children: HubChild[] = [
     related: ['Website migration', '/website-migration/'],
     priceKey: 'website-migration',
   },
+  {
+    slug: 'maintenance',
+    title: 'Framer Website Maintenance & Support',
+    name: 'Framer maintenance',
+    group: 'improve',
+    badge: 'Ongoing care',
+    icon: 'care',
+    scene: 'care',
+    sceneLabel: 'A Framer site kept current every month',
+    nodes: ['Check', 'Update', 'Fix', 'Report'],
+    highlights: [
+      'CMS and content updates',
+      'Forms and links checked',
+      'Components kept consistent',
+      'SEO settings reviewed',
+    ],
+    noun: 'Framer website maintenance',
+    answer:
+      'Framer website maintenance keeps a Framer site accurate and working after launch. Framer hosts the site, so there are no plugins or servers to update; maintenance covers CMS and page updates, checking forms, links and layouts on phones, keeping shared components tidy, reviewing page titles and descriptions, and making small improvements each month.',
+    tools: 'Framer editor, CMS, site settings, analytics, Search Console',
+    intro:
+      'Keep your Framer site current without doing it yourself: CMS and page updates, form and link checks, component fixes, SEO settings reviewed and small improvements each month.',
+    scope: [
+      'Review the site and agree what is checked and updated each month.',
+      'Update CMS items and pages, and check forms, links and phone layouts.',
+      'Publish, then report what changed and what to plan next.',
+    ],
+    decision:
+      'Choose ongoing care when your Framer site changes often but nobody on the team has time to look after it.',
+    handover: 'Agree how requests are sent, who approves changes and what each report includes.',
+    enquiry: 'Share your Framer site and the updates you usually need each month.',
+    faqs: [
+      [
+        'Does a Framer site need maintenance?',
+        'Less than a self-hosted site, because Framer looks after hosting. Content, the CMS, forms, links, SEO settings and layouts on new pages still need someone to check them.',
+      ],
+      [
+        'Do I need to share my Framer login?',
+        'No. Invite me to the project as a collaborator, and remove access whenever you like.',
+      ],
+      [
+        'Can you fix a Framer site someone else built?',
+        'Usually, yes. I start with a review of the pages, components and CMS so we both know its condition.',
+      ],
+    ],
+    deliverables: [
+      ['Site check', 'Pages, CMS, forms, links and phone layouts reviewed.'],
+      ['Monthly care', 'Content updates, fixes and small improvements.'],
+      ['Monthly report', 'What changed, what was checked and what needs a decision.'],
+    ],
+    example: [
+      'A startup site that changes every week',
+      'A product team adds features, jobs and blog posts often. With regular checks, broken links, stray component styles and missing page descriptions are fixed before they pile up.',
+    ],
+    check: 'Invite a collaborator instead of sharing your password, and keep billing in your name.',
+    costs:
+      'Monthly, based on how many updates are included and how quickly requests need handling.',
+    source: framerCms,
+    pairs: ['seo', 'cms-website', 'website-redesign'],
+    related: ['Website maintenance', '/website-maintenance/'],
+    priceKey: 'website-maintenance',
+  },
 
   // ── Website types ─────────────────────────────────────────────────────
   {

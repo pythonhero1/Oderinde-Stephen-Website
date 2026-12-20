@@ -76,6 +76,8 @@ export const guideLinks: Record<string, string[]> = {
     'how-to-communicate-stock-and-back-order-timelines',
   ],
   'website-maintenance': [
+    'how-much-does-website-maintenance-cost',
+    'wix-website-maintenance-checklist',
     'wordpress-backup-restore-rehearsal',
     'who-controls-my-business-domain',
     'who-should-own-your-website-accounts',
@@ -148,4 +150,8 @@ export const costGuides: Record<string, [label: string, slug: string]> = {
     'how-much-does-a-woocommerce-store-cost',
   ],
   'website-redesign': ['What a website redesign costs', 'how-much-does-a-website-redesign-cost'],
+  'website-maintenance': [
+    'What website maintenance costs',
+    'how-much-does-website-maintenance-cost',
+  ],
 };

@@ -839,6 +839,32 @@ covers['landing-page-seo'] = {
   front: () => `${magnifier(1120, 700, 62, 35)}${notepad(70, 640, 230, 150, 3)}${pen(330, 760)}`,
 };
 
+screens['how-much-does-website-maintenance-cost'] = (x, y, w, h) => {
+  const rows = [
+    ['Care plan', 0.42, 'From £60/mo'],
+    ['Updates', 0.46, ''],
+    ['Backups', 0.32, ''],
+    ['Security checks', 0.26, ''],
+    ['Content edits', 0.5, ''],
+  ];
+  return `${chrome(x, y, w, 'Monthly care')}
+${t(x + 30, y + 78, 22, 'Maintenance budget', { weight: 800 })}${r(x + 30, y + 88, 200, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, 'Agreed in writing', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${rows
+  .map(([label, p, tag], i) => {
+    const ry = y + 112 + i * 54;
+    return `${r(x + 30, ry, w - 60, 44, 10, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${circle(x + 54, ry + 22, 9, i === 0 ? c.gold : c.steel)}${t(x + 74, ry + 27, 14, label, { weight: 700 })}
+${tag ? `${r(x + w - 170, ry + 11, 120, 22, 11, '#8fa58a')}${t(x + w - 110, ry + 26, 12, tag, { fill: c.cream, weight: 800, anchor: 'middle' })}` : `${r(x + 330, ry + 17, w - 400, 10, 5, '#e2d8c4')}${r(x + 330, ry + 17, (w - 400) * p, 10, 5, i === 4 ? c.gold : c.navy)}`}`;
+  })
+  .join('')}`;
+};
+covers['how-much-does-website-maintenance-cost'] = {
+  seed: 10.3,
+  alt: 'Paper-craft illustration of a laptop showing a monthly website maintenance budget with updates, backups, security checks and content edits, beside a calendar, a wrench and a shield',
+  back: () => `${shield(200, 470, 0.95)}${calendar(1180, 400)}`,
+  front: () => `${wrench(1130, 720, 35)}${notepad(70, 660, 230, 150, 3)}${pen(330, 780)}`,
+};
+
 const only = process.argv.slice(2);
 for (const [slug, cover] of Object.entries(covers)) {
   if (only.length && !only.includes(slug)) continue;
