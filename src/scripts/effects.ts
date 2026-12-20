@@ -1,5 +1,7 @@
 import './demos';
 import './lottie';
+// Page-aware enquiry pop-up. effects.ts itself loads only after the page is ready.
+import './lead-popup';
 // Optional visual layer. Every page is complete and usable without it.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
