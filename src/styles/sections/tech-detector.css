@@ -518,9 +518,9 @@
   margin: 4px 0 0;
   color: var(--rx-mute);
 }
-.td-page .td-report__note {
+.td-page .td-report .td-report__note {
   margin: 0;
-  padding: 18px clamp(18px, 2.6vw, 30px) 24px;
+  padding: 20px clamp(18px, 2.6vw, 30px) clamp(26px, 3vw, 34px);
   color: var(--rx-faint);
   font-size: 14px;
 }
