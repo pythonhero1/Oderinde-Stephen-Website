@@ -1566,12 +1566,12 @@
   {
     "path": "qr-code-generator",
     "title": "QR Code Generator",
-    "description": "Free QR code generator: turn a link or text into a QR code and download PNG or print-ready SVG. Static codes that never expire and do not track scans.",
+    "description": "Free QR code generator for links, text, PDFs and files, Wi-Fi, contact cards, email, SMS, WhatsApp and events. Download PNG or SVG. No expiry, no tracking.",
     "type": "page",
-    "updated": "2026-12-17",
+    "updated": "2026-12-21",
     "component": "FreeTool",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Free QR Code Generator | PNG & SVG, No Expiry, No Tracking"
+    "seoTitle": "Free QR Code Generator: Link, PDF, Wi-Fi, vCard & Text"
   },
   {
     "path": "pdf-merger",

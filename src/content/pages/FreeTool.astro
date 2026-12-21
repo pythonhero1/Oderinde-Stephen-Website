@@ -8,6 +8,7 @@ import FaqBlock from '../../components/premium/FaqBlock.astro';
 import PageCta from '../../components/site/PageCta.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import { freeToolFor, freeTools } from '../../data/free-tools';
+import { qrTypes } from '../../data/qr-types';
 import screenshotCss from '../../styles/sections/screenshot.css?url';
 import freeToolsCss from '../../styles/sections/free-tools.css?url';
 
@@ -56,23 +57,106 @@ const others = [
         </h2>
         {qr ? (
           <>
-            <label class="ss-label" for="ft-qr-text">
-              Website address or text
-            </label>
-            <textarea
-              id="ft-qr-text"
-              class="ft-input"
-              rows="3"
-              maxlength="2048"
-              placeholder="https://example.com"
-              required
-              data-ft-text
-            />
+            <fieldset class="qr-types">
+              <legend class="ss-label">What should the QR code open?</legend>
+              <div class="qr-types__list">
+                {qrTypes.map((type, index) => (
+                  <label class="qr-type">
+                    <input
+                      class="ss-visually-hidden"
+                      type="radio"
+                      name="qr-type"
+                      value={type.id}
+                      checked={index === 0}
+                      data-qr-type
+                    />
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d={type.icon} />
+                    </svg>
+                    <span>{type.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            {qrTypes.map((type, index) => (
+              <div class="qr-panel" data-qr-panel={type.id} hidden={index !== 0}>
+                <div class="qr-fields">
+                  {type.fields.map((field) => {
+                    const id = `qr-${type.id}-${field.name}`;
+                    return (
+                      <div class:list={['qr-field', field.wide && 'is-wide']}>
+                        <label class="ss-label" for={id}>
+                          {field.label}
+                          {field.required && <span class="qr-req"> (required)</span>}
+                        </label>
+                        {field.type === 'textarea' ? (
+                          <textarea
+                            id={id}
+                            name={field.name}
+                            class="ft-input"
+                            rows={type.id === 'text' ? 5 : 3}
+                            placeholder={field.placeholder}
+                            maxlength={field.maxlength}
+                            aria-describedby={field.hint ? `${id}-hint` : undefined}
+                          />
+                        ) : field.type === 'select' ? (
+                          <select id={id} name={field.name} class="ft-input">
+                            {field.options!.map(([value, label]) => (
+                              <option value={value}>{label}</option>
+                            ))}
+                          </select>
+                        ) : (
+                          <input
+                            id={id}
+                            name={field.name}
+                            class="ft-input"
+                            type={field.type ?? 'text'}
+                            placeholder={field.placeholder}
+                            autocomplete={field.autocomplete}
+                            inputmode={field.type === 'url' ? 'url' : undefined}
+                            aria-describedby={field.hint ? `${id}-hint` : undefined}
+                          />
+                        )}
+                        {field.hint && (
+                          <p class="qr-hint" id={`${id}-hint`}>
+                            {field.hint}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {type.id === 'wifi' && (
+                    <label class="qr-check is-wide">
+                      <input type="checkbox" name="hidden" />
+                      The network is hidden
+                    </label>
+                  )}
+                </div>
+                {type.id === 'text' && (
+                  <p class="qr-hint qr-count" aria-live="polite" data-qr-count>
+                    0 of 2,331 bytes. Under 300 makes a code that scans easily.
+                  </p>
+                )}
+                {type.id === 'file' && <p class="qr-host" aria-live="polite" data-qr-host hidden />}
+                <p class="qr-scan">{type.scan}</p>
+              </div>
+            ))}
             <label class="ss-mode ft-inline">
               PNG size
               <select data-ft-qr-size>
                 <option value="512">512 × 512 px</option>
                 <option value="1024">1024 × 1024 px</option>
+                <option value="2048">2048 × 2048 px</option>
               </select>
             </label>
           </>
@@ -274,6 +358,40 @@ const others = [
       </div>
     </div>
   </section>
+
+  {(tool.sections ?? []).map((section, index) => (
+    <section
+      class:list={['rx-section', index % 2 === 0 && 'rx-cloud']}
+      id={section.id}
+      aria-labelledby={`${section.id}-title`}
+    >
+      <div class="rx-wrap">
+        <SectionHead eyebrow={section.eyebrow} lead={section.lead} id={`${section.id}-title`}>
+          {`${section.title} `}
+          <span>{section.highlight}</span>
+        </SectionHead>
+        {section.items.length > 4 ? (
+          <div class="rx-grid rx-cols-4 ft-cards">
+            {section.items.map(([title, text]) => (
+              <article class="rx-card">
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <ol class="ss-why ft-why">
+            {section.items.map(([title, text]) => (
+              <li>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </section>
+  ))}
 
   <section class="rx-section rx-cloud" aria-labelledby="ft-why-title">
     <div class="rx-wrap">

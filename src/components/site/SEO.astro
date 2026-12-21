@@ -18,6 +18,7 @@ import { hubChildForPath } from '../../data/hubs';
 import { screenshotFaqs } from '../../data/screenshot-tool';
 import { detectorFaqs } from '../../data/tech-detector';
 import { freeToolFor } from '../../data/free-tools';
+import { qrTypes } from '../../data/qr-types';
 import { breadcrumbParents } from '../../lib/breadcrumbs';
 
 const { page } = Astro.props;
@@ -247,6 +248,9 @@ if (freeTool)
     name: freeTool.name,
     url: canonical,
     applicationCategory: freeTool.applicationCategory,
+    ...(freeTool.kind === 'qr' && {
+      featureList: qrTypes.map((type) => `${type.label} QR codes`).concat('PNG and SVG download'),
+    }),
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript and a modern browser.',
     isAccessibleForFree: true,

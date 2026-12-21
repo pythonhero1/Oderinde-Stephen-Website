@@ -31,6 +31,15 @@ export interface FreeTool {
   faqs: [string, string][];
   related: [string, string][];
   cta: string;
+  /** Extra card sections shown after "Who it is for". */
+  sections?: {
+    id: string;
+    eyebrow: string;
+    title: string;
+    highlight: string;
+    lead: string;
+    items: [string, string][];
+  }[];
 }
 
 const onDevice =
@@ -169,65 +178,133 @@ export const freeTools: FreeTool[] = [
     path: 'qr-code-generator',
     kind: 'qr',
     name: 'QR Code Generator',
-    note: 'PNG and SVG QR codes',
+    note: 'Links, PDFs, Wi-Fi, contacts and more',
     title: 'QR code',
     highlight: 'generator',
-    lead: 'Turn a website address or any short text into a QR code and download it as a PNG or a sharp SVG for print. The codes do not expire and do not track scans. Free, with no sign-up.',
+    lead: 'Make a QR code for a link, text, a PDF or other file, Wi-Fi, a contact card, email, phone, SMS, WhatsApp, a location or an event. Download it as a PNG or a sharp SVG for print. The codes do not expire and do not track scans. Free, with no sign-up.',
     art: 'browser',
     action: 'Create a QR code',
     button: 'Generate QR code',
     privacy:
-      'The QR code is created in your browser. The address or text you enter is never sent to this website or stored anywhere.',
+      'The QR code is created in your browser. What you enter, including Wi-Fi passwords and contact details, is never sent to this website or stored anywhere.',
     applicationCategory: 'UtilitiesApplication',
     audiences: [
       [
         'Shops, cafés and restaurants',
-        'Link table cards, menus, windows and receipts to your menu, booking page, reviews or online shop.',
+        'Link table cards, menus, windows and receipts to your menu, booking page, reviews or online shop, and put a Wi-Fi code on the counter so guests can join without asking.',
       ],
       [
         'Service businesses',
-        'Add a code to business cards, vans, flyers and signs so people can open your contact or booking page without typing an address.',
+        'Add a contact card code to business cards and vans, a WhatsApp code to flyers, and a PDF code to quotes that links to your full price list or brochure.',
       ],
       [
         'Event organisers',
-        'Point posters, tickets and badges to the programme, a registration form or a feedback survey.',
+        'Point posters, tickets and badges to the programme PDF, a registration form, the venue on a map or a calendar entry people can save in one scan.',
       ],
       [
         'Designers and printers',
         'Download an SVG that stays sharp at any size, ready for packaging, signage and print artwork.',
       ],
     ],
-    whyLead: 'A QR code connects printed material to the right page on your website.',
+    whyLead: 'A QR code connects printed material to the right page, file or action.',
     reasons: [
       [
         'From paper to page in one scan',
-        'A QR code saves people typing a long address on a phone, which makes printed material a direct route to your website.',
+        'A QR code saves people typing a long address, a Wi-Fi password or a phone number, which makes printed material a direct route to you.',
       ],
       [
         'Codes that never expire',
-        'These are static QR codes: the address is stored in the code itself, so it keeps working without a subscription or a redirect service.',
+        'These are static QR codes: the content is stored in the code itself, so it keeps working without a subscription or a redirect service.',
       ],
       [
         'No tracking',
-        'Scans go straight to your link without passing through another company’s servers first.',
+        'Scans go straight to your link, file or contact details without passing through another company’s servers first.',
       ],
       [
         'Print-ready files',
         'The SVG download is a vector file, so it stays crisp on a sticker or a large banner alike.',
       ],
     ],
+    sections: [
+      {
+        id: 'qr-types',
+        eyebrow: 'WHAT IT MAKES',
+        title: 'What you can put in a',
+        highlight: 'QR code',
+        lead: 'Choose the type first, so the phone that scans the code knows what to do with it.',
+        items: [
+          [
+            'Link',
+            'Any web page: your home page, menu, booking form, reviews page, online shop or a Google Form. Phones open it in the browser.',
+          ],
+          [
+            'PDF, image or document',
+            'A menu, brochure, price list, manual, photo, Word document, spreadsheet or slides. The code links to where the file is stored online, so people can view or download it.',
+          ],
+          [
+            'Plain text',
+            'A short note, instructions, a serial number or a discount code, shown on screen when scanned. Up to 2,331 bytes, about 2,300 English characters.',
+          ],
+          [
+            'Wi-Fi',
+            'The network name and password, so guests join in one scan without typing. Works with the camera on iPhone and Android.',
+          ],
+          [
+            'Contact card (vCard)',
+            'Name, company, job title, phone, email, website and address, saved to the phone’s contacts in one tap. Popular on business cards and name badges.',
+          ],
+          [
+            'Email, phone, SMS and WhatsApp',
+            'Start an email with the subject filled in, call a number, or open a text or WhatsApp chat with your message ready to send.',
+          ],
+          [
+            'Location',
+            'An address, a place name or coordinates, opened in a maps app ready for directions.',
+          ],
+          [
+            'Calendar event',
+            'The event name, start and end time, place and details, added to the calendar in one scan.',
+          ],
+        ],
+      },
+      {
+        id: 'pdf-qr-code',
+        eyebrow: 'FILES',
+        title: 'How to make a QR code for a',
+        highlight: 'PDF or file',
+        lead: 'A QR code holds only a little text, so it cannot contain the file itself. It holds a link to where the file is stored. Put the file online, then make a code for its share link.',
+        items: [
+          [
+            'On your website',
+            'Upload the PDF or image to your website’s media library and copy its address. This is the best option for menus and brochures, because you can replace the file later under the same address without reprinting the code.',
+          ],
+          [
+            'Google Drive',
+            'Upload the file, select Share, set General access to “Anyone with the link” and copy the link. Without that setting, people who scan are asked to sign in.',
+          ],
+          [
+            'Dropbox',
+            'Select Share, then Copy link. A link ending in ?dl=0 opens a preview; change it to ?dl=1 if you want the file to download straight away.',
+          ],
+          [
+            'OneDrive',
+            'Select Share, choose “Anyone with the link can view” and copy the link. Some work accounts only allow sharing inside your organisation.',
+          ],
+        ],
+      },
+    ],
     steps: [
       [
-        'Enter the link or text',
-        'Paste the full web address, including https://, or type the short text you want to share.',
+        'Choose what the code opens',
+        'Pick Link, Text, PDF or file, Wi-Fi, Contact card, Email, Phone, SMS, WhatsApp, Location or Event.',
       ],
       [
-        'Choose a size',
-        'Pick 512 or 1024 pixels for the PNG. The SVG is generated at the same time.',
+        'Fill in the details',
+        'Enter the address, text or details. For a PDF, image or document, paste its public share link.',
       ],
       [
         'Generate and test',
-        'Select Generate QR code, then scan the preview with your phone camera to check it opens the right page.',
+        'Choose a PNG size, select Generate QR code, then scan the preview with your phone camera to check it does what you expect.',
       ],
       [
         'Download',
@@ -235,30 +312,51 @@ export const freeTools: FreeTool[] = [
       ],
     ],
     tips: [
-      'Always scan the code with one or two phones before printing, and check it opens the exact page you expect.',
-      'Shorter links make simpler codes that scan more easily. Link to a clear page rather than a long tracking address.',
+      'Always scan the code with an iPhone and an Android phone before printing, and check it opens, joins or saves exactly what you expect.',
+      'Less content makes a simpler code that scans more easily. Link to a page rather than putting long text in the code.',
+      'For a file, test the share link in a private browser window first. If it asks you to sign in, people who scan will be asked too.',
       'Keep a dark code on a light background with the white border around it. Inverted or low-contrast codes can fail to scan.',
-      'Print codes at least 2 cm wide, and larger for posters people will scan from a distance.',
-      'Link to a page you control, such as your website, so you can update the page later without reprinting the code.',
+      'Print codes at least 2 cm wide, and larger for posters or dense codes such as contact cards.',
     ],
     limits: [
-      'Changing the destination after printing. A static code always opens the address inside it.',
+      'Storing a file inside the code. A PDF, image or document has to be online, and the code links to it.',
+      'Changing the destination after printing. A static code always opens the content inside it, so link to a page or file you can update.',
       'Counting scans. Use analytics on the page the code links to, for example a campaign link, instead.',
       'Logos, colours or custom shapes inside the code.',
-      'Wi-Fi, contact card or payment formats. The tool encodes the text exactly as you enter it.',
+      'Formatted text. Text codes show plain text only, without bold, headings or links.',
     ],
     faqs: [
       [
         'Is the QR code generator free?',
-        'Yes. Enter a link or text, generate the code and download it as PNG and SVG. There is no sign-up, watermark or limit.',
+        'Yes. Choose a type, generate the code and download it as PNG and SVG. There is no sign-up, watermark or limit.',
+      ],
+      [
+        'How do I make a QR code for a PDF?',
+        'Put the PDF online first, on your website, Google Drive, Dropbox or OneDrive, and copy its public share link. Choose PDF or file, paste the link and generate the code. Scanning it opens the PDF.',
+      ],
+      [
+        'Can I make a QR code for an image, Word document or other file?',
+        'Yes, in the same way as a PDF. Upload the image, DOCX, spreadsheet or slides, make the share link public, and paste it under PDF or file. The code links to the file rather than containing it.',
+      ],
+      [
+        'How do I make a Wi-Fi QR code?',
+        'Choose Wi-Fi, enter the network name and password and pick the security type, which is WPA for most routers. Scanning the code with a phone camera offers to join the network.',
+      ],
+      [
+        'Can I put my contact details in a QR code?',
+        'Yes. Choose Contact card and fill in the details you want to share. The code holds a vCard, so phones offer to save it as a new contact.',
+      ],
+      [
+        'Can a QR code show text without opening a website?',
+        'Yes. Choose Text and type up to about 2,300 characters. Phones show the text on screen when the code is scanned. Shorter text makes a code that is easier to scan.',
       ],
       [
         'Do the QR codes expire?',
-        'No. These are static QR codes: the link is stored in the code itself, so it keeps working for as long as the page it points to exists.',
+        'No. These are static QR codes: the content is stored in the code itself, so it keeps working for as long as the page or file it points to exists.',
       ],
       [
         'Can I change the link after printing?',
-        'Not in the code itself. To keep that flexibility, point the code to a page on your own website and change that page, or redirect its address, when you need to.',
+        'Not in the code itself. To keep that flexibility, point the code to a page or file on your own website and update that, or redirect its address, when you need to.',
       ],
       [
         'Can I track how many people scan the code?',
@@ -269,16 +367,12 @@ export const freeTools: FreeTool[] = [
         'Use the PNG for websites, emails and documents. Use the SVG for print, packaging and design software, because it stays sharp at any size.',
       ],
       [
-        'What can I put in a QR code?',
-        'A web address or up to 2,048 characters of text. Web addresses are the most useful, because phone cameras open them directly.',
-      ],
-      [
         'Why will my QR code not scan?',
-        'Check that it is large enough, dark on a light background, has its white border and is not stretched or blurred. Very long text also makes codes dense and harder to scan.',
+        'Check that it is large enough, dark on a light background, has its white border and is not stretched or blurred. Long text and full contact cards make dense codes, so print those larger.',
       ],
       [
-        'Is the text I enter stored?',
-        'No. The code is created in your browser, and what you type is never sent to this website.',
+        'Is what I enter stored?',
+        'No. The code is created in your browser, and what you type, including Wi-Fi passwords, is never sent to this website.',
       ],
     ],
     related: [

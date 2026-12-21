@@ -32,6 +32,155 @@
 .ft-inline {
   margin-top: 16px;
 }
+/* QR code generator: content-type chips and one panel of fields per type. */
+.qr-types {
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.qr-types__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.qr-type {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 18px 10px 14px;
+  white-space: nowrap;
+  border: 1px solid #cdd6e6;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--rx-text);
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+}
+.qr-type svg {
+  flex: none;
+  color: var(--rx-blue);
+}
+.qr-type:hover {
+  border-color: #9fb3d9;
+}
+.qr-type:has(input:checked) {
+  border-color: var(--rx-blue);
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+  box-shadow: 0 10px 22px -14px rgb(37 99 235 / 80%);
+}
+.qr-type:has(input:checked) svg {
+  color: #fff;
+}
+.qr-type:has(input:focus-visible) {
+  outline: 3px solid rgb(37 99 235 / 35%);
+  outline-offset: 2px;
+}
+.qr-panel {
+  padding: clamp(18px, 2.4vw, 24px);
+  border: 1px solid var(--rx-line);
+  border-radius: 18px;
+  background: var(--rx-pale);
+}
+.qr-panel[hidden] {
+  display: none;
+}
+.qr-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+.qr-field {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+.qr-field .ss-label {
+  margin: 0;
+  padding: 0;
+}
+.qr-panel .ft-input {
+  background: #fff;
+}
+.qr-fields .is-wide {
+  grid-column: 1 / -1;
+}
+.qr-req {
+  color: var(--rx-faint);
+  font-weight: 500;
+}
+.ft-page .qr-hint,
+.ft-page .qr-scan,
+.ft-page .qr-host {
+  margin: 0;
+  padding: 0;
+  color: var(--rx-mute);
+  font-size: 14px;
+}
+.ft-page .qr-count {
+  margin-top: 10px;
+}
+.ft-page .qr-host {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff8e6;
+  color: #6b4a00;
+}
+.ft-page .qr-host[hidden] {
+  display: none;
+}
+.ft-page .qr-scan {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #cdd6e6;
+  color: var(--rx-text);
+}
+.ft-page .qr-scan::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #16a34a
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+.qr-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rx-text);
+  font-weight: 600;
+}
+.qr-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--rx-blue);
+}
+@media (max-width: 640px) {
+  .qr-types__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qr-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .ft-drop {
   display: grid;
   justify-items: center;
@@ -548,4 +697,9 @@
   .th-tech {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+/* Extra card sections (QR code types): no trailing paragraph gap from foundation.css. */
+.ft-cards .rx-card p {
+  margin-bottom: 0;
+  padding-bottom: 0;
 }

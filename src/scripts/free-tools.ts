@@ -283,21 +283,72 @@ export function initFreeTool() {
     await openCutoutEditor(editor, file, blob, name);
   }
 
+  // QR code generator: one panel of fields per content type (src/data/qr-types.ts).
+  const qrType = () => $<HTMLInputElement>('[data-qr-type]:checked')?.value ?? 'link';
+  const qrPanel = () => $<HTMLElement>(`[data-qr-panel="${qrType()}"]`)!;
+  if (kind === 'qr') {
+    for (const radio of form.querySelectorAll<HTMLInputElement>('[data-qr-type]'))
+      radio.addEventListener('change', () => {
+        for (const panel of form.querySelectorAll<HTMLElement>('[data-qr-panel]'))
+          panel.hidden = panel.dataset.qrPanel !== radio.value;
+        results.replaceChildren();
+        results.hidden = true;
+        say('');
+      });
+    const text = $<HTMLTextAreaElement>('[data-qr-panel="text"] textarea');
+    const count = $<HTMLElement>('[data-qr-count]');
+    text?.addEventListener('input', () => {
+      const bytes = new TextEncoder().encode(text.value).length;
+      count!.textContent = `${bytes.toLocaleString('en-GB')} of 2,331 bytes. ${
+        bytes > 300
+          ? 'Long text makes a dense code: print it larger.'
+          : 'Under 300 makes a code that scans easily.'
+      }`;
+    });
+    const fileUrl = $<HTMLInputElement>('[data-qr-panel="file"] input[name="url"]');
+    const host = $<HTMLElement>('[data-qr-host]');
+    fileUrl?.addEventListener('input', async () => {
+      const { fileHost } = await import('../lib/qr-payload.js');
+      const tip = fileUrl.value.trim() ? fileHost(fileUrl.value) : '';
+      host!.textContent = tip;
+      host!.hidden = !tip;
+    });
+  }
+
   async function makeQr() {
-    const text = $<HTMLTextAreaElement>('[data-ft-text]')!;
-    const value = text.value.trim();
-    if (!value) {
-      text.focus();
-      throw new Error('Enter a website address or some text first.');
+    const { buildQrPayload, QrInputError } = await import('../lib/qr-payload.js');
+    const panel = qrPanel();
+    const fields: Record<string, string | boolean> = {};
+    for (const field of panel.querySelectorAll<HTMLInputElement>('[name]'))
+      fields[field.name] = field.type === 'checkbox' ? field.checked : field.value;
+    let payload: { value: string; summary: string; label: string };
+    try {
+      payload = buildQrPayload(qrType() as never, fields);
+    } catch (error) {
+      if (error instanceof QrInputError && error.field) {
+        const target = panel.querySelector<HTMLElement>(`[name="${error.field}"]`);
+        // Controls are re-enabled after the message shows; focus once they are.
+        setTimeout(() => target?.focus());
+      }
+      throw error;
     }
     const { default: QRCode } = await import('qrcode');
     const size = Number($<HTMLSelectElement>('[data-ft-qr-size]')!.value);
     const options = { width: size, margin: 4, errorCorrectionLevel: 'M' as const };
     const canvas = document.createElement('canvas');
-    await QRCode.toCanvas(canvas, value, options);
-    const svg = await QRCode.toString(value, { ...options, type: 'svg' });
-    addResult(await encode(canvas, 'image/png'), 'qr-code.png', `${size} × ${size} px`);
-    addResult(new Blob([svg], { type: 'image/svg+xml' }), 'qr-code.svg', 'Vector, for print');
+    await QRCode.toCanvas(canvas, payload.value, options);
+    const svg = await QRCode.toString(payload.value, { ...options, type: 'svg' });
+    const name = `qr-code-${qrType()}`;
+    addResult(
+      await encode(canvas, 'image/png'),
+      `${name}.png`,
+      `${size} × ${size} px · ${payload.summary}`,
+    );
+    addResult(
+      new Blob([svg], { type: 'image/svg+xml' }),
+      `${name}.svg`,
+      `Vector, for print · ${payload.summary}`,
+    );
   }
 
   async function mergePdfs(files: File[]) {
