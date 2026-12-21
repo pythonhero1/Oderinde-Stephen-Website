@@ -1,8 +1,10 @@
 // Website technology detector API (POST /api/detect), for /website-technology-detector/.
 // Fetches one public HTML page (following up to four redirects, each checked against public DNS)
-// and matches it against the signatures in src/lib/tech-signals.js. Nothing is stored.
+// and matches it against the signatures in src/lib/tech-signals.js, then runs the page checks in
+// src/lib/site-audit.js (plus robots.txt, sitemap and HTTP-to-HTTPS lookups). Nothing is stored.
 import ipaddr from 'ipaddr.js';
 import { detect } from '../../src/lib/tech-signals.js';
+import { pageFacts, securityChecks, seoChecks } from '../../src/lib/site-audit.js';
 
 class ScanError extends Error {}
 const maxBytes = 1_000_000;
@@ -100,14 +102,92 @@ export const onCloudflare = (addresses) =>
     );
   });
 
+// A short side request (robots.txt, sitemap, http://) to the host already checked against public DNS.
+async function quick(url, signal) {
+  return fetch(url, {
+    redirect: 'manual',
+    signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]),
+    headers: { Accept: 'text/plain, application/xml, text/xml, */*' },
+  });
+}
+
+async function readText(response, limit) {
+  if (!response.body) return '';
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let text = '';
+  try {
+    while (text.length < limit) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      text += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    await reader.cancel();
+  }
+  return text.slice(0, limit);
+}
+
+async function siteFiles(url, signal) {
+  const origin = url.origin;
+  const robotsCheck = quick(`${origin}/robots.txt`, signal)
+    .then(async (response) => {
+      const type = response.headers.get('content-type') || '';
+      if (!response.ok || /html/i.test(type)) {
+        await response.body?.cancel();
+        return { robots: false };
+      }
+      const text = await readText(response, 65536);
+      const listed = text.match(/^\s*sitemap:\s*(\S+)/im)?.[1];
+      return { robots: true, listed };
+    })
+    .catch(() => ({ robots: undefined }));
+  const httpCheck =
+    url.protocol === 'https:'
+      ? quick(`http://${url.host}/`, signal)
+          .then(async (response) => {
+            await response.body?.cancel();
+            const location = response.headers.get('location') || '';
+            return [301, 302, 303, 307, 308].includes(response.status)
+              ? /^https:/i.test(new URL(location, `http://${url.host}/`).href)
+              : false;
+          })
+          .catch(() => undefined)
+      : Promise.resolve(false);
+  const { robots, listed } = await robotsCheck;
+  let sitemap = listed;
+  if (!sitemap && robots !== undefined) {
+    for (const path of ['/sitemap.xml', '/sitemap_index.xml']) {
+      try {
+        const response = await quick(origin + path, signal);
+        const type = response.headers.get('content-type') || '';
+        await response.body?.cancel();
+        if (response.ok && /xml/i.test(type)) {
+          sitemap = origin + path;
+          break;
+        }
+      } catch {
+        sitemap = undefined;
+        break;
+      }
+    }
+    sitemap ||= false;
+  }
+  return { robots, sitemap, httpsRedirect: await httpCheck };
+}
+
 async function scan(url, signal) {
+  const chain = [];
   for (let hop = 0; hop <= 4; hop++) {
     const addresses = await checkPublicDns(url.hostname, signal);
+    const started = Date.now();
     const response = await fetch(url, {
       redirect: 'manual',
       signal,
       headers: { Accept: 'text/html, application/xhtml+xml' },
     });
+    const responseMs = Date.now() - started;
+    chain.push({ url: url.href, status: response.status });
     const location = response.headers.get('location');
     if ([301, 302, 303, 307, 308].includes(response.status) && location) {
       await response.body?.cancel();
@@ -124,6 +204,7 @@ async function scan(url, signal) {
         'The site did not return a readable public page. It may block automated checks.',
       );
     }
+    const files = siteFiles(url, signal);
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let html = '';
@@ -147,8 +228,23 @@ async function scan(url, signal) {
         category: 'Network',
         name: 'Cloudflare',
         evidence: 'The domain points to Cloudflare’s network',
+        excerpt: '',
+        count: 1,
+        confidence: 'strong',
       });
-    return { url: url.origin + url.pathname, findings, truncated };
+    const finalUrl = url.origin + url.pathname;
+    const { robots, sitemap, httpsRedirect } = await files;
+    return {
+      url: finalUrl,
+      findings,
+      truncated,
+      status: response.status,
+      responseMs,
+      chain,
+      facts: pageFacts(html, finalUrl),
+      seo: seoChecks(html, response.headers, robots, sitemap),
+      security: securityChecks(html, response.headers, url.href, httpsRedirect),
+    };
   }
   throw new ScanError('The site redirected too many times.');
 }
@@ -177,7 +273,7 @@ export async function onRequestPost({ request }) {
     return json({ error: 'The request could not be read.' }, 400);
   }
   try {
-    return json(await scan(parsePublicUrl(input?.url), AbortSignal.timeout(10000)));
+    return json(await scan(parsePublicUrl(input?.url), AbortSignal.timeout(12000)));
   } catch (error) {
     if (error instanceof ScanError) return json({ error: error.message }, 422);
     return json(

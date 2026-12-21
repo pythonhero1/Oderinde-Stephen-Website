@@ -65,3 +65,82 @@ test('refuses local, private and non-web addresses before fetching', async () =>
     assert.equal(response.status, 422, url);
   }
 });
+
+test('reports evidence strength, matched text, versions and third-party tools', async () => {
+  const { detect: run } = await import('../src/lib/tech-signals.js');
+  const html =
+    '<meta name="generator" content="WordPress 6.7.1"><script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>' +
+    '<script src="https://www.googletagmanager.com/gtag/js?id=G-TEST"></script><script src="https://js.stripe.com/v3"></script>' +
+    '<div class="wpb_wrapper"></div>';
+  const found = run(html, new Headers({ 'x-kinsta-cache': 'HIT' }));
+  const by = (name) => found.find((f) => f.name === name);
+  assert.equal(by('WordPress').version, '6.7.1');
+  assert.equal(by('WordPress').confidence, 'strong');
+  assert.equal(by('jQuery').version, '3.7.1');
+  assert.equal(by('Google Analytics').category, 'Analytics');
+  assert.equal(by('Stripe').category, 'Payments');
+  assert.equal(by('Kinsta').category, 'Hosting');
+  assert.equal(by('WPBakery').confidence, 'likely', 'one class name is only likely');
+  assert.match(by('Stripe').excerpt, /js\.stripe\.com/);
+});
+
+test('page checks flag missing SEO basics and security headers', async () => {
+  const { seoChecks, securityChecks, pageFacts } = await import('../src/lib/site-audit.js');
+  const good =
+    '<html lang="en"><head><title>A clear page title for search results</title>' +
+    '<meta name="description" content="' +
+    'A useful description of this page. '.repeat(4) +
+    '">' +
+    '<meta name="viewport" content="width=device-width"><link rel="canonical" href="https://example.org/">' +
+    '<meta property="og:title" content="x"><meta property="og:description" content="x"><meta property="og:image" content="x">' +
+    '<script type="application/ld+json">{"@type":"Organization"}</script></head><body><h1>Hello</h1><img src="a.png" alt=""></body></html>';
+  const status = (list) => Object.fromEntries(list.map((c) => [c.id, c.status]));
+  const passes = status(seoChecks(good, new Headers(), true, 'https://example.org/sitemap.xml'));
+  for (const id of [
+    'title',
+    'description',
+    'h1',
+    'canonical',
+    'index',
+    'lang',
+    'viewport',
+    'social',
+    'schema',
+    'alt',
+    'robots',
+    'sitemap',
+  ])
+    assert.equal(passes[id], 'pass', id);
+  const bad = status(
+    seoChecks(
+      '<html><body><h1>a</h1><h1>b</h1><img src="x"></body></html>',
+      new Headers({ 'x-robots-tag': 'noindex' }),
+      false,
+      false,
+    ),
+  );
+  assert.equal(bad.title, 'fail');
+  assert.equal(bad.h1, 'warn');
+  assert.equal(bad.index, 'fail');
+  assert.equal(bad.alt, 'warn');
+  const security = status(
+    securityChecks(
+      '<img src="http://cdn.example.org/a.png">',
+      new Headers({ 'strict-transport-security': 'max-age=1' }),
+      'https://example.org/',
+      true,
+    ),
+  );
+  assert.equal(security.hsts, 'pass');
+  assert.equal(security.csp, 'warn');
+  assert.equal(security.mixed, 'warn');
+  const facts = pageFacts(
+    '<script src="https://cdn.other.net/a.js"></script><a href="https://elsewhere.org/">x</a>',
+    'https://example.org/',
+  );
+  assert.deepEqual(
+    facts.thirdPartyHosts,
+    ['cdn.other.net'],
+    'links are not counted as loaded services',
+  );
+});

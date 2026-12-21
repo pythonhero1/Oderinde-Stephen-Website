@@ -908,6 +908,29 @@ covers['nda-for-white-label-web-development'] = {
   front: () => `${padlock(1110, 760, 0.9)}${notepad(70, 650, 220, 140, 3)}${pen(320, 770)}`,
 };
 
+screens['how-to-find-out-what-cms-a-website-uses'] = (x, y, w, h) =>
+  `${chrome(x, y, w, 'CMS detector')}
+${t(x + 30, y + 78, 22, 'Built with WordPress', { weight: 800 })}${r(x + 30, y + 88, 230, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, '5 technologies', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${[
+  ['WordPress', 'CMS'],
+  ['WooCommerce', 'Store'],
+  ['Elementor', 'Builder'],
+  ['Cloudflare', 'CDN'],
+  ['Google Analytics', 'Analytics'],
+]
+  .map(([label, kind], i) => {
+    const ry = y + 112 + i * 54;
+    return `${r(x + 30, ry, w - 60, 44, 10, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${circle(x + 54, ry + 22, 9, '#8fa58a')}${t(x + 74, ry + 27, 14, label, { weight: 700 })}${r(x + w - 150, ry + 11, 100, 22, 11, '#8fa58a')}${t(x + w - 100, ry + 26, 12, kind, { fill: c.cream, weight: 800, anchor: 'middle' })}`;
+  })
+  .join('')}`;
+covers['how-to-find-out-what-cms-a-website-uses'] = {
+  seed: 13.2,
+  alt: 'Paper-craft illustration of a laptop showing a CMS detection report that lists WordPress, WooCommerce, Elementor and Cloudflare as detected, beside a magnifying glass, a notepad and a pen',
+  back: () => `${plant(170, 600, 1)}${mug(1230, 560)}`,
+  front: () => `${magnifier(1120, 720, 62, 35)}${notepad(70, 650, 220, 140, 3)}${pen(320, 770)}`,
+};
+
 const only = process.argv.slice(2);
 for (const [slug, cover] of Object.entries(covers)) {
   if (only.length && !only.includes(slug)) continue;

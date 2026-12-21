@@ -1,0 +1,20 @@
+Platform,Where to look,What to search for,How reliable
+WordPress,Page source,/wp-content/ or /wp-includes/,Very reliable: almost every WordPress site loads files from these folders
+WordPress,Page source,"name=""generator"" content=""WordPress",Reliable when present; often removed by security plugins
+WordPress version,Page source,"content=""WordPress 6. (or ?ver= on core files)",Only when the site publishes it
+WordPress theme,Page source,/wp-content/themes/ then the folder name,Reliable; a child or renamed theme shows its own folder name
+WordPress plugins,Page source,/wp-content/plugins/ then each folder name,Shows only plugins that load public files
+WooCommerce,Page source,/plugins/woocommerce/ or woocommerce-cart,Very reliable on a WordPress store
+Shopify,Page source,cdn.shopify.com or Shopify.theme,Very reliable
+Wix,Page source,static.wixstatic.com or wix-thunderbolt,Very reliable
+Squarespace,Page source,static1.squarespace.com or squarespace-cdn.com,Very reliable
+Webflow,Page source,data-wf-site or website-files.com,Very reliable
+Framer,Page source,data-framer-name or framerusercontent.com,Very reliable
+Drupal,Page source,drupalSettings or /core/misc/drupal.js,Reliable
+Joomla,Page source,"content=""Joomla",Reliable when present
+Ghost,Page source,"content=""Ghost or cdn.ghost.io",Reliable
+Next.js,Page source,/_next/static/ or __NEXT_DATA__,Very reliable for the framework; the CMS behind it may be headless
+Headless CMS,Page source,"images.ctfassets.net (Contentful), cdn.sanity.io (Sanity), images.prismic.io (Prismic)",Reliable for the image host
+Hosting,Browser developer tools > Network > Headers,"x-kinsta-cache, wpe-backend, x-vercel-id, x-nf-request-id",Reliable when the host adds its own header
+Analytics,Page source,googletagmanager.com or fbevents.js,Tags loaded only after cookie consent will not show
+Who built it,Footer and page source comments,"""Website by"" or ""Designed by"" credits",Only when the builder left a credit

@@ -1545,13 +1545,13 @@
   {
     "path": "website-technology-detector",
     "title": "Website Technology Detector",
-    "description": "Free website technology detector: find out what a website is built with, from its platform, online store and page builder to its framework and CDN, with the evidence for each match.",
+    "description": "Free CMS detector and website technology checker: find out what a website is built with, from its CMS, store and page builder to analytics, marketing tools, hosting and CDN, with SEO and security checks.",
     "type": "page",
-    "updated": "2026-12-17",
+    "updated": "2026-12-21",
     "component": "TechDetector",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Technology Detector | What Is This Site Built With?",
-    "seoDescription": "Free website technology detector. Enter a URL to see if a site uses WordPress, Shopify, Wix, Webflow, Elementor, Next.js or more, with the evidence for each match."
+    "seoTitle": "CMS Detector: What Is This Website Built With? (Free Tool)",
+    "seoDescription": "Free CMS detector and website technology checker. See what any site is built with: WordPress, Shopify, Wix and 110+ tools, plus SEO and security checks."
   },
   {
     "path": "image-background-remover",

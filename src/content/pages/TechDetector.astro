@@ -6,27 +6,31 @@ import PageHero from '../../components/premium/PageHero.astro';
 import FaqBlock from '../../components/premium/FaqBlock.astro';
 import PageCta from '../../components/site/PageCta.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
-import { rules } from '../../lib/tech-signals.js';
+import { headerRules, rules } from '../../lib/tech-signals.js';
 import {
   detectorCategories,
   detectorFaqs,
   detectorLimits,
   detectorReading,
   detectorSteps,
+  manualSteps,
+  platformTraces,
+  stackExtras,
+  wordpressChecks,
 } from '../../data/tech-detector';
 import screenshotCss from '../../styles/sections/screenshot.css?url';
 import detectorCss from '../../styles/sections/tech-detector.css?url';
 
 // What the detector recognises, grouped by category, straight from its signatures.
-const named: Record<string, string[]> = {
-  Network: ['Cloudflare', 'Vercel', 'Netlify', 'Amazon CloudFront'],
-};
-for (const [category, name] of rules as [string, string][]) (named[category] ??= []).push(name);
+const named: Record<string, string[]> = { Network: ['Cloudflare'] };
+for (const [category, name] of [...rules, ...headerRules] as [string, string][])
+  (named[category] ??= []).push(name);
 const coverage = detectorCategories
   .filter(([key]) => named[key])
   .map(([key, label, note]) => [label, note, named[key]] as const);
 
 const related = [
+  ['How to find out what CMS a website uses', '/how-to-find-out-what-cms-a-website-uses/'],
   ['All free tools', '/tools/'],
   ['Website screenshot generator', '/website-screenshot-generator/'],
   ['Website migration', '/website-migration/'],
@@ -43,9 +47,9 @@ const related = [
 <article id="page-entry" class="rx platform-service-page ss-page td-page">
   <PageHero
     eyebrow="FREE TOOL · NO SIGN-UP"
-    title="Website technology"
-    highlight="detector"
-    lead="Find out what a website is built with. Enter a public address to see its website platform, online store, page builder, framework and network provider, with the evidence behind each match. Free, with no sign-up."
+    title="CMS detector & website"
+    highlight="technology checker"
+    lead="What is this website built with? Enter any public address to see its CMS, online store, page builder, framework, analytics and marketing tools, hosting and CDN, with the evidence behind each match, plus quick SEO, AI-readiness and security checks. Free, with no sign-up."
     art="detect"
     primary={['Check a website', '#detect']}
     secondary={['What it detects', '#coverage']}
@@ -79,14 +83,102 @@ const related = [
       </form>
 
       <section class="td-report" aria-labelledby="td-report-title" data-td-report hidden>
-        <div class="td-report__head">
-          <div>
-            <h3 id="td-report-title">Detection report</h3>
-            <p class="td-report__url" data-td-scanned></p>
+        <header class="td-sum" data-theme-artwork>
+          <div class="td-sum__main">
+            <p class="td-sum__eyebrow">
+              <i aria-hidden="true"></i>Detection report
+            </p>
+            <h3 id="td-report-title" data-td-headline>
+              Detection report
+            </h3>
+            <p class="td-sum__url" data-td-scanned></p>
           </div>
-          <span class="td-report__count" data-td-count></span>
+          <div class="td-sum__actions">
+            <button type="button" class="td-act" data-td-copy>
+              Copy report
+            </button>
+            <button type="button" class="td-act" data-td-csv>
+              Download CSV
+            </button>
+            <a class="td-act" href="#detect" data-td-again>
+              Check another site
+            </a>
+          </div>
+          <dl class="td-sum__facts" data-td-facts></dl>
+        </header>
+        <div class="td-tabs" role="tablist" aria-label="Report sections" data-td-tabs>
+          <button
+            type="button"
+            role="tab"
+            id="td-tab-stack"
+            aria-controls="td-panel-stack"
+            aria-selected="true"
+          >
+            Technology stack <b data-td-n="stack"></b>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="td-tab-seo"
+            aria-controls="td-panel-seo"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            SEO &amp; AI checks <b data-td-n="seo"></b>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="td-tab-security"
+            aria-controls="td-panel-security"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Security <b data-td-n="security"></b>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="td-tab-page"
+            aria-controls="td-panel-page"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Page details
+          </button>
         </div>
-        <div class="td-groups" data-td-groups></div>
+        <div
+          class="td-panel"
+          role="tabpanel"
+          id="td-panel-stack"
+          aria-labelledby="td-tab-stack"
+          data-td-groups
+        ></div>
+        <div
+          class="td-panel"
+          role="tabpanel"
+          id="td-panel-seo"
+          aria-labelledby="td-tab-seo"
+          data-td-seo
+          hidden
+        ></div>
+        <div
+          class="td-panel"
+          role="tabpanel"
+          id="td-panel-security"
+          aria-labelledby="td-tab-security"
+          data-td-security
+          hidden
+        ></div>
+        <div
+          class="td-panel"
+          role="tabpanel"
+          id="td-panel-page"
+          aria-labelledby="td-tab-page"
+          data-td-page
+          hidden
+        ></div>
+        <aside class="td-next" data-td-next hidden></aside>
         <p class="td-report__note">
           Matches are based on public evidence in the page. Read how to interpret them below.
         </p>
@@ -116,10 +208,61 @@ const related = [
           </section>
         ))}
       </div>
+      <h3 class="td-sub">More than the CMS: what the report shows</h3>
+      <div class="rx-grid rx-cols-4 td-extras">
+        {stackExtras.map(([title, text]) => (
+          <div class="rx-card is-flat">
+            <h4>{title}</h4>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="rx-section rx-cloud" id="how-to" aria-labelledby="td-how-title">
+  <section class="rx-section rx-cloud" id="what-cms" aria-labelledby="td-cms-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="CMS DETECTOR"
+        lead="Every website platform leaves public traces in the files it loads. These are the signs the detector looks for, and the ones you can spot yourself in a page’s source."
+        id="td-cms-title"
+      >
+        What CMS is this website <span>using?</span>
+      </SectionHead>
+      <div class="td-table-wrap">
+        <table class="td-table">
+          <caption class="ss-visually-hidden">Public signs of common website platforms</caption>
+          <thead>
+            <tr>
+              <th scope="col">Platform</th>
+              <th scope="col">Public signs in the page</th>
+            </tr>
+          </thead>
+          <tbody>
+            {platformTraces.map(([name, traces, href]) => (
+              <tr>
+                <th scope="row">{href ? <a href={href}>{name}</a> : name}</th>
+                <td>{traces}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 class="td-sub" id="wordpress">
+        Is this a WordPress site? Version, theme and plugins
+      </h3>
+      <div class="rx-grid rx-cols-3 td-wp">
+        {wordpressChecks.map(([title, text]) => (
+          <div class="rx-card">
+            <h4>{title}</h4>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-section" id="how-to" aria-labelledby="td-how-title">
     <div class="rx-wrap">
       <SectionHead
         eyebrow="HOW IT WORKS"
@@ -169,6 +312,26 @@ const related = [
     </div>
   </section>
 
+  <section class="rx-section rx-cloud" id="manual" aria-labelledby="td-manual-title">
+    <div class="rx-wrap">
+      <SectionHead
+        eyebrow="WITHOUT A TOOL"
+        lead="You can find what platform a website is built on with nothing but your browser. These five checks are what the detector automates."
+        id="td-manual-title"
+      >
+        How to find what a website is <span>built on</span>, by hand
+      </SectionHead>
+      <ol class="ss-steps td-manual">
+        {manualSteps.map(([title, text]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <section class="rx-section" aria-labelledby="td-faq-title">
     <div class="rx-wrap">
       <FaqBlock faqs={detectorFaqs} title="Website technology questions" id="td-faq" />
@@ -179,90 +342,401 @@ const related = [
 </article>
 
 <script>
-  import { detectorCategories, detectorGuides } from '../../data/tech-detector';
+  import {
+    detectorCategories,
+    detectorGuides,
+    detectorNext,
+    detectorHeadlineSkip,
+    detectorPrimary,
+  } from '../../data/tech-detector';
 
-  type Finding = { category: string; name: string; evidence: string };
+  type Finding = {
+    category: string;
+    name: string;
+    evidence: string;
+    excerpt?: string;
+    count?: number;
+    confidence?: 'strong' | 'likely';
+    version?: string;
+  };
+  type Check = {
+    id: string;
+    label: string;
+    status: 'pass' | 'warn' | 'fail' | 'info';
+    detail: string;
+  };
+  type Report = {
+    url: string;
+    findings: Finding[];
+    truncated: boolean;
+    status?: number;
+    responseMs?: number;
+    chain?: { url: string; status: number }[];
+    facts?: Record<string, number | string[]>;
+    seo?: Check[];
+    security?: Check[];
+  };
+
   const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
   const form = $<HTMLFormElement>('[data-td-form]');
   const address = $<HTMLInputElement>('[data-td-url]');
   const run = $<HTMLButtonElement>('[data-td-run]');
   const status = $<HTMLElement>('[data-td-status]');
   const report = $<HTMLElement>('[data-td-report]');
+  const headline = $<HTMLElement>('[data-td-headline]');
   const scanned = $<HTMLElement>('[data-td-scanned]');
-  const count = $<HTMLElement>('[data-td-count]');
+  const factsList = $<HTMLElement>('[data-td-facts]');
   const groups = $<HTMLElement>('[data-td-groups]');
+  const seoPanel = $<HTMLElement>('[data-td-seo]');
+  const securityPanel = $<HTMLElement>('[data-td-security]');
+  const pagePanel = $<HTMLElement>('[data-td-page]');
+  const next = $<HTMLElement>('[data-td-next]');
   const guides = new Map(detectorGuides.map(([name, href, label]) => [name, [href, label]]));
+  const labels = new Map(detectorCategories.map(([key, label]) => [key, label]));
+  let last: Report | undefined;
 
-  const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text = '') => {
+  const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
     const node = document.createElement(tag);
-    node.className = className;
-    node.textContent = text;
+    if (className) node.className = className;
+    if (text) node.textContent = text;
     return node;
   };
 
-  const heading = (label: string) => {
-    const title = element('h4', 'td-group__title');
-    title.append(element('span', '', label));
-    return title;
+  // A stable colour and monogram per technology for the card's logo tile.
+  const hue = (name: string) =>
+    [...name].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 360, 7);
+  const marks: Record<string, string> = {
+    WordPress: 'WP',
+    WooCommerce: 'WC',
+    'Google Analytics': 'GA',
+    'Google Tag Manager': 'GTM',
+    'Meta Pixel': 'f',
+    'Next.js': 'N',
+    'Block editor (Gutenberg)': 'G',
+    'Amazon CloudFront': 'CF',
+    Cloudflare: 'CF',
+  };
+  const monogram = (name: string) => {
+    if (marks[name]) return marks[name];
+    const words = name
+      .replace(/[^A-Za-z0-9 .]/g, ' ')
+      .trim()
+      .split(/[\s.]+/);
+    return words.length > 1
+      ? (words[0][0] + words[1][0]).toUpperCase()
+      : name[0].toUpperCase() + name.slice(1, 2).toLowerCase();
   };
 
-  function card({ name, evidence }: Finding, unknown = false) {
-    const item = element('li', `td-find${unknown ? ' is-unknown' : ''}`);
-    item.append(
-      element('strong', 'td-find__name', name),
-      element('span', 'td-find__why', evidence),
+  function card(finding: Finding) {
+    const item = element('li', 'td-card');
+    const logo = element('span', 'td-card__logo', monogram(finding.name));
+    logo.style.setProperty('--h', String(hue(finding.name)));
+    logo.setAttribute('aria-hidden', 'true');
+    const body = element('div', 'td-card__body');
+    const top = element('p', 'td-card__top');
+    top.append(element('strong', 'td-card__name', finding.name));
+    if (finding.version) top.append(element('span', 'td-card__ver', `v${finding.version}`));
+    body.append(top, element('p', 'td-card__why', finding.evidence));
+    if (finding.excerpt) body.append(element('code', 'td-card__code', finding.excerpt));
+    const strong = finding.confidence !== 'likely';
+    const badge = element(
+      'span',
+      `td-badge ${strong ? 'is-strong' : 'is-likely'}`,
+      `${strong ? 'Strong' : 'Likely'}${finding.count && finding.count > 1 ? ` · ${finding.count >= 99 ? '99+' : finding.count} traces` : ''}`,
     );
-    const guide = guides.get(name);
+    top.append(badge);
+    item.append(logo, body);
+    const guide = guides.get(finding.name);
     if (guide) {
-      const link = element('a', 'td-find__guide', guide[1]);
+      const link = element('a', 'td-card__guide', `${guide[1]} →`);
       link.setAttribute('href', guide[0]);
       item.append(link);
     }
     return item;
   }
 
-  function show(url: string, findings: Finding[], truncated: boolean) {
+  function missing(label: string, text: string) {
+    const item = element('li', 'td-card is-none');
+    const logo = element('span', 'td-card__logo', '?');
+    logo.setAttribute('aria-hidden', 'true');
+    const body = element('div', 'td-card__body');
+    body.append(
+      element('strong', 'td-card__name', `${label}: not detected`),
+      element('p', 'td-card__why', text),
+    );
+    item.append(logo, body);
+    return item;
+  }
+
+  function group(label: string, items: HTMLElement[]) {
+    const section = element('section', 'td-group');
+    const title = element('h4', 'td-group__title', label);
+    title.append(
+      element('b', '', String(items.filter((i) => !i.classList.contains('is-none')).length || '')),
+    );
+    const list = element('ul', 'td-group__list');
+    list.append(...items);
+    section.append(title, list);
+    return section;
+  }
+
+  const icons: Record<Check['status'], string> = { pass: '✓', warn: '!', fail: '✕', info: 'i' };
+  const words: Record<Check['status'], string> = {
+    pass: 'Pass',
+    warn: 'Improve',
+    fail: 'Fix',
+    info: 'Info',
+  };
+
+  function checks(panel: HTMLElement, list: Check[], intro: string) {
+    const scored = list.filter((c) => c.status !== 'info');
+    const passed = scored.filter((c) => c.status === 'pass').length;
+    const head = element('div', 'td-checks__head');
+    const meter = element('div', 'td-meter');
+    meter.style.setProperty(
+      '--p',
+      String(scored.length ? Math.round((passed / scored.length) * 100) : 0),
+    );
+    meter.append(
+      element('strong', '', `${passed}/${scored.length}`),
+      element('span', '', 'checks passed'),
+    );
+    head.append(meter, element('p', '', intro));
+    const ul = element('ul', 'td-checks');
+    for (const c of list) {
+      const li = element('li', `td-check is-${c.status}`);
+      const mark = element('span', 'td-check__mark', icons[c.status]);
+      mark.setAttribute('aria-hidden', 'true');
+      const text = element('div', 'td-check__text');
+      text.append(element('strong', '', c.label), element('p', '', c.detail));
+      li.append(mark, text, element('span', 'td-check__tag', words[c.status]));
+      ul.append(li);
+    }
+    panel.replaceChildren(head, ul);
+    return `${passed}/${scored.length}`;
+  }
+
+  const kb = (bytes: number) =>
+    bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.round(bytes / 1000)} KB`;
+
+  function facts(data: Report) {
+    const f = data.facts || {};
+    const items: [string, string][] = [
+      ['Technologies', String(data.findings.length)],
+      ['Response', data.responseMs ? `${(data.responseMs / 1000).toFixed(2)} s` : '–'],
+      ['HTML size', typeof f.htmlBytes === 'number' ? kb(f.htmlBytes) : '–'],
+      ['Redirects', String(Math.max(0, (data.chain?.length || 1) - 1))],
+      ['Status', data.status ? String(data.status) : '–'],
+    ];
+    factsList.replaceChildren(
+      ...items.map(([term, value]) => {
+        const box = element('div');
+        box.append(element('dt', '', term), element('dd', '', value));
+        return box;
+      }),
+    );
+    const rows: [string, string][] = [
+      ['Final address', data.url],
+      [
+        'Redirect chain',
+        (data.chain || []).map((c) => `${c.status} ${c.url}`).join('  →  ') || data.url,
+      ],
+      ['Scripts', `${f.scripts ?? '–'} files, ${f.inlineScripts ?? '–'} inline`],
+      ['Stylesheets', String(f.stylesheets ?? '–')],
+      ['Images', String(f.images ?? '–')],
+      ['Embedded frames', String(f.iframes ?? '–')],
+      ['Third-party services loaded', String(f.thirdParty ?? '–')],
+    ];
+    const dl = element('dl', 'td-details');
+    for (const [term, value] of rows) {
+      const row = element('div');
+      row.append(element('dt', '', term), element('dd', '', value));
+      dl.append(row);
+    }
+    const hosts = Array.isArray(f.thirdPartyHosts) ? f.thirdPartyHosts : [];
+    const extra: HTMLElement[] = [];
+    if (hosts.length) {
+      extra.push(element('h4', 'td-group__title', 'Third-party hosts'));
+      const chips = element('ul', 'td-hosts');
+      chips.append(...hosts.map((h) => element('li', '', h)));
+      extra.push(chips);
+    }
+    if (data.truncated)
+      extra.push(
+        element('p', 'td-report__note', 'Only the first 1 MB of the page’s HTML was checked.'),
+      );
+    pagePanel.replaceChildren(dl, ...extra);
+  }
+
+  function show(data: Report) {
+    last = data;
+    const { findings } = data;
     const sections = detectorCategories
       .map(([key, label]) => {
-        const items = findings.filter((finding) => finding.category === key);
-        if (!items.length) return null;
-        const section = element('section', 'td-group');
-        const list = element('ul', 'td-group__list');
-        list.append(...items.map((finding) => card(finding)));
-        section.append(heading(label), list);
-        return section;
+        const items = findings.filter((f) => f.category === key);
+        return items.length ? group(label, items.map(card)) : null;
       })
-      .filter((section): section is HTMLElement => !!section);
-    const has = (keys: string[]) => findings.some((finding) => keys.includes(finding.category));
-    const unknown: [string, string][] = [];
-    if (!has(['CMS', 'Commerce', 'Framework', 'Library', 'Builder']))
-      unknown.push([
-        'Website platform',
-        'No recognisable platform or framework marker on the page.',
-      ]);
-    else if (!has(['Framework', 'CMS', 'Commerce']))
-      unknown.push(['Framework', 'No recognisable framework marker on the page.']);
-    if (!has(['Network']))
-      unknown.push([
-        'Network and CDN',
-        'No recognisable network provider in the response headers.',
-      ]);
-    for (const [label, evidence] of unknown) {
-      const section = element('section', 'td-group');
-      const list = element('ul', 'td-group__list');
-      list.append(card({ category: label, name: 'Unknown', evidence }, true));
-      section.append(heading(label), list);
-      sections.push(section);
-    }
+      .filter((s): s is HTMLElement => !!s);
+    const has = (keys: string[]) => findings.some((f) => keys.includes(f.category));
+    const gaps: HTMLElement[] = [];
+    if (!has(['CMS', 'Commerce', 'Framework', 'Builder']))
+      gaps.push(
+        missing(
+          'Website platform',
+          'No recognisable CMS, store or framework trace. The site may be custom-built, hide its traces or render with JavaScript.',
+        ),
+      );
+    if (!has(['Analytics']))
+      gaps.push(
+        missing(
+          'Analytics',
+          'No analytics tag in the HTML. Tags that load only after cookie consent are not visible to this check.',
+        ),
+      );
+    if (!has(['Network', 'Hosting']))
+      gaps.push(
+        missing('Hosting and CDN', 'No provider named in the response headers or IP addresses.'),
+      );
+    if (gaps.length) sections.push(group('Not detected', gaps));
     groups.replaceChildren(...sections);
-    scanned.textContent = url;
-    const matched = findings.length;
-    count.textContent = `${matched} ${matched === 1 ? 'signal' : 'signals'} matched`;
+
+    const primary = detectorPrimary
+      .flatMap((key) => findings.filter((f) => f.category === key).map((f) => f.name))
+      .filter(
+        (name, index, all) => all.indexOf(name) === index && !detectorHeadlineSkip.includes(name),
+      )
+      .slice(0, 3);
+    const edge =
+      findings.find((f) => f.category === 'Hosting')?.name ||
+      findings.find((f) => f.category === 'Network')?.name;
+    headline.textContent = primary.length
+      ? `Built with ${primary.join(' + ')}${edge ? `, on ${edge}` : ''}`
+      : `No platform detected${edge ? `, on ${edge}` : ''}`;
+    scanned.textContent = data.url;
+    facts(data);
+    const stackCount = $<HTMLElement>('[data-td-n="stack"]');
+    stackCount.textContent = String(findings.length);
+    $<HTMLElement>('[data-td-n="seo"]').textContent = checks(
+      seoPanel,
+      data.seo || [],
+      'Quick search and AI-readiness checks on this one page. Fix anything marked Fix first.',
+    );
+    $<HTMLElement>('[data-td-n="security"]').textContent = checks(
+      securityPanel,
+      data.security || [],
+      'Security headers and HTTPS, read from the response. Missing headers are common and easy to add.',
+    );
+
+    const names = new Set(findings.map((f) => f.name));
+    const match = detectorNext.find(([name]) => names.has(name));
+    const failing = [...(data.seo || []), ...(data.security || [])].filter(
+      (c) => c.status === 'fail' || c.status === 'warn',
+    ).length;
+    const [title, text, href, label] = match
+      ? match.slice(1)
+      : failing > 3
+        ? [
+            'Want these issues fixed?',
+            `This page has ${failing} items to improve. I build and fix sites so they are fast, secure and ready for search and AI answers.`,
+            '/seo-ready-websites/',
+            'SEO-ready websites',
+          ]
+        : [
+            'Planning a new website?',
+            'Tell me what you need and I will suggest the right platform and plan, with a free written proposal.',
+            '/proposal/',
+            'Get a free proposal',
+          ];
+    const nextBody = element('div');
+    nextBody.append(element('p', 'td-next__title', title), element('p', 'td-next__text', text));
+    const link = element('a', 'rx-btn td-next__cta', label);
+    link.setAttribute('href', href);
+    next.replaceChildren(nextBody, link);
+    next.hidden = false;
+
+    select('td-tab-stack');
     report.hidden = false;
-    status.textContent = truncated
+    status.textContent = data.truncated
       ? 'Done. Only the first 1 MB of the page’s HTML was checked.'
       : 'Done. See the detection report below.';
   }
+
+  // Tabs: arrow keys move between them, as in the ARIA tabs pattern.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-td-tabs] [role="tab"]')];
+  function select(id: string) {
+    for (const tab of tabs) {
+      const on = tab.id === id;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = !on;
+    }
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab.id));
+    tab.addEventListener('keydown', (event) => {
+      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      event.preventDefault();
+      const target = tabs[(index + step + tabs.length) % tabs.length];
+      select(target.id);
+      target.focus();
+    });
+  });
+
+  function rows(data: Report) {
+    const out: string[][] = [['Section', 'Item', 'Result', 'Detail']];
+    for (const f of data.findings)
+      out.push([
+        labels.get(f.category) || f.category,
+        f.name + (f.version ? ` ${f.version}` : ''),
+        f.confidence === 'likely' ? 'Likely' : 'Strong',
+        `${f.evidence}${f.excerpt ? ` (${f.excerpt})` : ''}`,
+      ]);
+    for (const [section, list] of [
+      ['SEO & AI', data.seo],
+      ['Security', data.security],
+    ] as const)
+      for (const c of list || []) out.push([section, c.label, words[c.status], c.detail]);
+    return out;
+  }
+
+  $<HTMLButtonElement>('[data-td-csv]').addEventListener('click', () => {
+    if (!last) return;
+    const csv = rows(last)
+      .map((row) => row.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(','))
+      .join('\r\n');
+    const link = element('a');
+    link.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' }));
+    link.download = `tech-report-${new URL(last.url).hostname}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+
+  const copyButton = $<HTMLButtonElement>('[data-td-copy]');
+  copyButton.addEventListener('click', async () => {
+    if (!last) return;
+    const text = [
+      `${headline.textContent} (${last.url})`,
+      '',
+      ...rows(last)
+        .slice(1)
+        .map((r) => `${r[0]} · ${r[1]}: ${r[2]}, ${r[3]}`),
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      copyButton.textContent = 'Copied ✓';
+    } catch {
+      copyButton.textContent = 'Copy failed';
+    }
+    setTimeout(() => (copyButton.textContent = 'Copy report'), 2000);
+  });
+
+  $<HTMLAnchorElement>('[data-td-again]').addEventListener('click', (event) => {
+    event.preventDefault();
+    address.focus();
+    address.select();
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
 
   const normalise = (value: string) =>
     /^[a-z][a-z\d+.-]*:\/\//i.test(value) ? value : `https://${value}`;
@@ -290,12 +764,12 @@ const related = [
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: url.href }),
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(25000),
       });
       const data = await response.json().catch(() => null);
       if (!response.ok || !data?.findings)
         throw new Error(data?.error || 'The detector is unavailable. Try again in a moment.');
-      show(data.url, data.findings, data.truncated);
+      show(data);
       report.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
       const failure = error as Error;
