@@ -144,3 +144,11 @@ test('page checks flag missing SEO basics and security headers', async () => {
     'links are not counted as loaded services',
   );
 });
+
+test('detects Showit from its hosting header', () => {
+  const found = names(
+    detect('<p>Hi</p>', new Headers({ 'x-showit': 'hosted', 'x-powered-by': 'WP Engine' })),
+  );
+  assert.ok(found.includes('CMS:Showit'));
+  assert.ok(found.includes('Hosting:WP Engine'));
+});

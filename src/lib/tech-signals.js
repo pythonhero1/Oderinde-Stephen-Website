@@ -165,6 +165,12 @@ export const rules = [
     /\/wp-includes\/css\/dist\/block-library\/|\bclass=["'][^"']*\bwp-block-/i,
     'WordPress block library styles or block classes',
   ],
+  [
+    'CMS',
+    'Showit',
+    /static\.showit\.co\/|\bshowit\.com\/|\bsi-embed\b/i,
+    'Showit asset host or embed',
+  ],
   ['CMS', 'Weebly', /editmysite\.com\/|\bweebly-/i, 'Weebly asset host or markup'],
   [
     'CMS',
@@ -312,6 +318,7 @@ export const rules = [
 // Cloudflare rewrites Server and adds cf-ray, so neither is used; Cloudflare itself is detected from
 // the site's IP addresses in functions/api/detect.js.
 export const headerRules = [
+  ['CMS', 'Showit', (h) => h.has('x-showit') || h.has('x-si-design'), 'Showit hosting header'],
   ['Network', 'Vercel', (h) => h.has('x-vercel-id'), 'Vercel response header'],
   ['Network', 'Netlify', (h) => h.has('x-nf-request-id'), 'Netlify response header'],
   [

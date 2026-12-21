@@ -8,6 +8,12 @@ import { pageFacts, securityChecks, seoChecks } from '../../src/lib/site-audit.j
 
 class ScanError extends Error {}
 const maxBytes = 1_000_000;
+// Many servers refuse requests without a User-Agent, so the detector names itself honestly.
+const identity = {
+  'User-Agent':
+    'Mozilla/5.0 (compatible; OderindeTechDetector/1.0; +https://oderindestephen.com/website-technology-detector/)',
+  'Accept-Language': 'en-GB,en;q=0.9',
+};
 
 function parsePublicUrl(input) {
   if (typeof input !== 'string' || input.length > 2048)
@@ -107,7 +113,7 @@ async function quick(url, signal) {
   return fetch(url, {
     redirect: 'manual',
     signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]),
-    headers: { Accept: 'text/plain, application/xml, text/xml, */*' },
+    headers: { ...identity, Accept: 'text/plain, application/xml, text/xml, */*' },
   });
 }
 
@@ -184,7 +190,7 @@ async function scan(url, signal) {
     const response = await fetch(url, {
       redirect: 'manual',
       signal,
-      headers: { Accept: 'text/html, application/xhtml+xml' },
+      headers: { ...identity, Accept: 'text/html, application/xhtml+xml' },
     });
     const responseMs = Date.now() - started;
     chain.push({ url: url.href, status: response.status });
@@ -200,8 +206,13 @@ async function scan(url, signal) {
       !/^(text\/html|application\/xhtml\+xml)\b/i.test(response.headers.get('content-type') || '')
     ) {
       await response.body?.cancel();
+      const code = response.status;
       throw new ScanError(
-        'The site did not return a readable public page. It may block automated checks.',
+        [401, 403, 429, 503].includes(code)
+          ? `The site refused the check (HTTP ${code}). Its firewall or security service blocks automated requests, so the page cannot be read from here.`
+          : response.ok
+            ? 'The address did not return an HTML page. Try the site’s homepage or another page.'
+            : `The site returned HTTP ${code} for this address. Check the address or try the homepage.`,
       );
     }
     const files = siteFiles(url, signal);
