@@ -27,17 +27,6 @@ A platform that works brilliantly for a product catalogue may be unnecessarily r
 
 The right choice starts with the business model—not a list of features.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Platform trial and cost comparison</p>
-  <p class="tm-download__meta">CSV · 6 columns · 3 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/platform-trial.csv" download="platform-trial.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the platform trial and cost comparison</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## Start With Five Practical Questions
 
 Before comparing platforms, clarify:

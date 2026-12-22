@@ -23,17 +23,6 @@ Switch from email approvals to a client portal when your team repeatedly has to 
 
 A client asks which homepage to review. A designer sends version three. An account manager replies from an older email with version two attached. Both links work. The expensive part comes tomorrow when somebody has to decide which comments still apply.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Approval pilot log</p>
-  <p class="tm-download__meta">CSV · 13 columns · 2 example approvals and 2 rows for your own baseline and trial</p>
-  <p class="tm-download__note">The two filled rows are fictional. Replace them with a comparable group of your own email approvals, then log the same work during a small portal trial.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/approval-pilot.csv" download="approval-pilot.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the approval pilot log</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## Start with a single recurring exchange
 
 Choose a task that happens often enough to compare, such as approving a product page before publication. Write down the file name, current version, authorised approver, deadline and where the final decision belongs. If nobody knows who can approve, settle that first.

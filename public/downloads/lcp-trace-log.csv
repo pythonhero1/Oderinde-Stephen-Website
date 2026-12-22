@@ -1,3 +1,0 @@
-Scenario,Run,URL,Viewport,DPR,CPU and network,Cache state,LCP element,Selected resource,TTFB ms,Load delay ms,Load duration ms,Render delay ms,LCP ms,Single change,Notes
-Illustration A,1,,Mobile,,,,Hero image,110 KB WebP,1200,1500,400,1300,4400,,Fictional slow example
-Illustration B,1,,Mobile,,,,Hero image,150 KB,600,900,250,650,2400,,Independent example

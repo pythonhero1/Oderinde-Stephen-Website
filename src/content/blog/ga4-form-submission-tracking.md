@@ -23,17 +23,6 @@ Your monthly report shows 28 enquiries. Your inbox shows 17. Before changing the
 
 In Google Analytics 4 (GA4), track a confirmed enquiry by sending the recommended `generate_lead` event after the form system accepts the submission. Keep form starts and submissions as diagnostic signals, then reconcile measured enquiries with accepted records and CRM outcomes. This lets a business see where people struggle and which enquiries its team can actually serve.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">GA4 form tracking test log</p>
-  <p class="tm-download__meta">CSV · 5 columns · 6 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/ga4-form-tracking-tests.csv" download="ga4-form-tracking-tests.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the ga4 form tracking test log</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## Agree what a lead means before configuring a tag
 
 For a quotation form, write a plain-language definition. For example, “One accepted request for a new website quotation, recorded by the form system.” A repeated attempt that resends the same request counts once under this definition. A newsletter subscription, a support ticket and a click to open an email app serve different purposes. Give each action its own description before choosing what matters in reporting.
@@ -90,7 +79,7 @@ If you pass a monetary value, document what it represents and supply the currenc
 
 Avoid copying the whole response into a data layer. Inspect the URL and page title as well as explicit event parameters. A form can omit the email field from the event yet expose it in a redirect URL. Use only an agreed, non-identifying label for the form.
 
-Read the CSV counts as totals for one logical test journey. A receipt refresh after one accepted request should leave the total at one. The consent example assumes the site blocks analytics until acceptance. Keep test records out of production and check that tag changes respect the existing [script and consent rules](/how-to-set-a-third-party-script-budget-for-a-landing-page/).
+Count each test as one logical journey. A receipt refresh after one accepted request should leave the total at one. The consent example assumes the site blocks analytics until acceptance. Keep test records out of production and check that tag changes respect the existing [script and consent rules](/how-to-set-a-third-party-script-budget-for-a-landing-page/).
 
 ## Test the failures as carefully as the successful submission
 

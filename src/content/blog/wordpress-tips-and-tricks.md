@@ -1,7 +1,7 @@
 ---
 title: 'WordPress Tips and Tricks: 20 Practical Habits for a Faster, Safer Website'
 slug: 'wordpress-tips-and-tricks'
-description: 'Use 20 practical WordPress tips for editing, images, plugins and recovery. Download a maintenance checklist and learn how to check a change before publishing.'
+description: 'Use 20 practical WordPress tips for editing, images, plugins and recovery, and learn how to check a change before publishing it.'
 category: 'WordPress'
 readingTime: 5
 image: wordpress-tips-and-tricks-photo-editorial.webp
@@ -22,17 +22,6 @@ related:
 Most WordPress problems do not come from WordPress itself. They come from small habits: an old plugin left installed, a missed update, an image uploaded at full camera size, a backup nobody has tested.
 
 The good news is that small habits fix them too. These WordPress tips and tricks are the ones I use on client websites. None of them need you to write code.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">WordPress task and maintenance log</p>
-  <p class="tm-download__meta">CSV · 4 columns · 5 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/wordpress-task-log.csv" download="wordpress-task-log.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the wordpress task and maintenance log</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Security tips
 

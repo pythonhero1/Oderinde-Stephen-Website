@@ -1,7 +1,0 @@
-Condition,Visible message,Action,Keep,Test
-Pending,Checking times,Wait,Branch and day,Slow response
-Empty,No times on Tuesday,Next day,Branch and service,Successful empty response
-Read failed,Times unavailable,Retry search,Selections,Offline
-Restricted,Sign in to view,Sign in,Safe context,Expired session
-Write uncertain,Booking unconfirmed,Check bookings,Reference if available,Lost response
-Success,Booking confirmed,View details,Confirmed time,One booking

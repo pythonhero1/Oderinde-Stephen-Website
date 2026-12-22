@@ -1,7 +1,7 @@
 ---
 title: How to Build a Quote Request Form for a Trades Business
 slug: trade-website-quote-request-form
-description: 'Build a quote request form for a trades website. Get sample questions for postcodes, job details and photos, plus a checklist for testing mobile enquiries.'
+description: 'Build a quote request form for a trades website, with sample questions for postcodes, job details and photos, and how to test mobile enquiries.'
 category: 'Industry Websites'
 readingTime: 5
 image: trade-website-quote-request-form-editorial.webp
@@ -22,17 +22,6 @@ related:
 A decorator receives two enquiries on Monday. One says “Price please”. The other gives a postcode, number of rooms, ceiling condition and a preferred week. The second customer has made the estimator’s job easier, but requiring every possible detail could have lost the first customer entirely.
 
 A good trades quote form asks for the information needed to decide the next action. Start with service, location and a way to reply. Ask for more only where it changes eligibility, pricing or scheduling. Make clear whether the customer is requesting an estimate, arranging a site visit or booking a confirmed job.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Trades quote form field planner</p>
-  <p class="tm-download__meta">CSV · 6 columns · 9 example rows for an illustrative decorating and tiling business</p>
-  <p class="tm-download__note">The questions, rules and tests are examples. Replace them with the fields your estimator actually needs. Never put real customer enquiries in the planner.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/trade-quote-form-fields.csv" download="trade-quote-form-fields.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the trades quote form field planner</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Design the form around the estimator’s first decision
 

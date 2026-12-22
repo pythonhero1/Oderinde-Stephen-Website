@@ -1,7 +1,7 @@
 ---
 title: Should I Build an Online Course Website or a Membership Site?
 slug: course-website-or-membership
-description: 'Compare a course website with a membership site using a worked revenue example, a weekly support plan and a checklist for access after cancellation.'
+description: 'Compare a course website with a membership site using a worked revenue example, a weekly support plan and clear rules for access after cancellation.'
 category: 'Business Systems'
 readingTime: 5
 image: course-website-or-membership-editorial.webp
@@ -22,17 +22,6 @@ related:
 A personal trainer wants to sell a six-week programme and a monthly exercise library. Both could sit behind a login. One needs sequence and completion. The other needs recurring access and fresh material. Buying a plugin before spelling out that distinction can leave the trainer with a website that collects payments but cannot deliver the promised learning experience.
 
 Choose a course platform when the main promise is progress through a defined curriculum. Choose a membership when the promise is access to an ongoing collection, service or community. Combine them when the commercial offer genuinely needs both, and write down which rules govern each.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Course and membership planning sheet</p>
-  <p class="tm-download__meta">CSV · 5 columns · 4 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/course-access-plan.csv" download="course-access-plan.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the course and membership planning sheet</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Compare what happens after payment
 

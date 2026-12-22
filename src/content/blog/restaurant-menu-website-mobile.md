@@ -1,7 +1,7 @@
 ---
 title: How to Put a Restaurant Menu Online So Guests Can Read It on a Phone
 slug: restaurant-menu-website-mobile
-description: 'Put your restaurant menu online with readable prices, service hours and a QR code. Use the menu checklist to test a price change and a sold-out dish on mobile.'
+description: 'Put your restaurant menu online with readable prices, service hours and a QR code, and test a price change and a sold-out dish on mobile.'
 category: 'Industry Websites'
 readingTime: 5
 image: restaurant-menu-website-mobile-editorial.webp
@@ -22,17 +22,6 @@ related:
 A family walking towards your restaurant opens the menu on a phone. The prices are tiny, the drinks list is a different download and the Sunday menu ended last month. They may decide somewhere else is easier before seeing the food you actually serve.
 
 Publish the current core menu as a mobile-friendly web page with readable text, item names, prices, service times and a clear route to book or order. A printable PDF can be a useful extra. Give one member of staff responsibility for keeping the website, printed version and business profile in agreement.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Restaurant menu checklist</p>
-  <p class="tm-download__meta">CSV · 8 columns · 5 example rows for an illustrative lunch service</p>
-  <p class="tm-download__note">The branch, dish and prices are examples. Replace them with your own menu and the staff who own each check.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/restaurant-menu-checks.csv" download="restaurant-menu-checks.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the restaurant menu checklist</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Organise the page like a guest making a choice
 

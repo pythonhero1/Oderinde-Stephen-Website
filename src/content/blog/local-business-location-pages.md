@@ -1,7 +1,7 @@
 ---
 title: How to Create Useful Location Pages for a Multi-Location Business
 slug: local-business-location-pages
-description: 'Plan location pages for multiple branches. Check local services, hours, Google Business Profile links and booking routes with a branch audit template.'
+description: 'Plan location pages for multiple branches. Cover local services, hours, Google Business Profile links and booking routes for each branch.'
 category: 'Business Systems'
 readingTime: 5
 image: local-business-location-pages-editorial.webp
@@ -22,17 +22,6 @@ related:
 A customer searches for your Leeds branch and lands on a page with the company’s national phone number, head-office hours and a map centred on London. It has a Leeds title. It still cannot help them decide whether to leave home.
 
 Create a location page when your business has a distinct place or service operation that you can describe accurately. Give the visitor practical local facts, local services and the correct way to contact or book. For a service-area business, explain coverage and availability clearly instead of implying customers can visit a nonexistent office.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Location page audit</p>
-  <p class="tm-download__meta">CSV · 7 columns · 5 example rows for fictional Leeds and York branches</p>
-  <p class="tm-download__note">The branches, pages and owners are examples. Replace them with your own locations and the people who can verify each fact on site.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/branch-page-audit.csv" download="branch-page-audit.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the location page audit</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Make a branch record before writing the page
 

@@ -1,7 +1,7 @@
 ---
 title: Do I Need a Landing Page or a Full Business Website?
 slug: landing-page-or-full-website
-description: 'Choose a landing page, full website or both. Compare ad traffic, SEO, costs and sales enquiries with a florist example and a downloadable decision worksheet.'
+description: 'Choose a landing page, full website or both. Compare ad traffic, SEO, costs and sales enquiries with a worked florist example.'
 category: 'Website Planning'
 readingTime: 5
 image: landing-page-or-full-website-editorial.webp
@@ -22,17 +22,6 @@ related:
 A florist running a Mother’s Day campaign and a manufacturer trying to win a national distributor can both ask for “a website”. The florist may need one page with delivery dates, a bouquet choice and a purchase button. The distributor may need specifications, delivery capability, commercial terms and evidence that the manufacturer can support a long-term relationship.
 
 Choose a landing page when one audience arrives with one offer in mind and can complete one meaningful action. Choose a broader website when visitors have several different questions or need to evaluate the business before acting. An established company can use both.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Landing page decision worksheet</p>
-  <p class="tm-download__meta">CSV · 9 columns · 5 example rows with a fictional florist’s campaigns</p>
-  <p class="tm-download__note">The scenarios and campaign figures are examples. Replace them with your own figures from comparable periods and recalculate the cost per qualified enquiry.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/landing-page-decision.csv" download="landing-page-decision.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the landing page decision worksheet</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Follow the visitor from the promise to the decision
 

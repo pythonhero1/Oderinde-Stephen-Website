@@ -1,7 +1,7 @@
 ---
 title: 'Shopify Collections vs Filters: Which Pages Should Rank?'
 slug: shopify-collections-vs-filters-seo
-description: 'Decide which Shopify collections should rank. Compare filter URLs, tags and canonical signals, then use the worksheet to test a new collection against demand.'
+description: 'Decide which Shopify collections should rank. Compare filter URLs, tags and canonical signals, then test a new collection against search demand.'
 category: 'E-commerce SEO'
 readingTime: 7
 image: shopify-collections-vs-filters-seo-editorial.webp
@@ -22,17 +22,6 @@ related:
 Imagine selling lights. A shopper asks for a reading lamp that can stand beside a bed. Another has already chosen desk lamps and wants to see only brass finishes. The first needs a useful place to land. The second needs a way to narrow what is already on screen. Building a separate search page for every finish, size and stock combination makes the catalogue harder to maintain.
 
 Use a Shopify collection when a group of products serves a recognisable, lasting shopping need and you can give it a useful landing page. Use a filter when someone inside a collection wants to narrow their options. A popular filter can earn its own collection if the range, customer language and distinct buying task support it.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Shopify collection decision worksheet</p>
-  <p class="tm-download__meta">CSV · 8 columns · 3 example rows for an illustrative lighting store</p>
-  <p class="tm-download__note">The intents, paths and decisions are examples. Replace them with your own catalogue, and copy real URLs from your storefront before checking canonicals.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/shopify-collection-decisions.csv" download="shopify-collection-decisions.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the Shopify collection decision worksheet</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## How can you tell which shopping intent deserves a page?
 

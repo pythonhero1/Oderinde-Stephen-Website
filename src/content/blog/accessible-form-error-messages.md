@@ -23,17 +23,6 @@ A buyer completes a proposal form, presses Send and sees a red border halfway up
 
 An accessible error message identifies the affected field, explains what went wrong and tells the person how to fix it. Keep valid entries, associate each message with its field and make the submission outcome perceivable to keyboard and assistive-technology users.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Form error recovery sheet</p>
-  <p class="tm-download__meta">CSV · 4 columns · 4 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/form-recovery-tests.csv" download="form-recovery-tests.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the form error recovery sheet</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## Write the correction a person can act on
 
 | Situation                          | Unhelpful wording    | A useful message                                                    |

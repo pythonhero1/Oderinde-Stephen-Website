@@ -1,7 +1,0 @@
-﻿Scenario,From,Until,Resource,Staff state,Decision,Reason
-A,10:00,10:25,Chair one,Busy,Reserve,Application
-A,10:25,11:00,Chair one,Conditional,Hold chair,Processing
-A,11:00,11:30,Basin then styling chair,Busy,Reserve,Finish
-A,11:30,11:35,Styling chair,Reset,Reserve,Example cleaning
-B within A,10:25,10:50,Chair two,Busy,Conditional fit,20 plus 5
-Alternative to B,10:40,11:05,Chair two,Busy,Reject,Finish conflict

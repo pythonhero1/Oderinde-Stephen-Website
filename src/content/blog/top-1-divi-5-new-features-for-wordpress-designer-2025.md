@@ -23,17 +23,6 @@ Divi 5 is the biggest change to the Divi theme and builder since it launched. El
 
 For WordPress designers, Divi 5 is not just a faster editor. It changes how you plan a design system. Here are the new features that matter most, and how to approach a move from Divi 4.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Divi 5 component and migration checks</p>
-  <p class="tm-download__meta">CSV · 4 columns · 4 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/divi-component-review.csv" download="divi-component-review.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the divi 5 component and migration checks</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## 1. A rebuilt framework without shortcodes
 
 Divi 4 stored layouts as shortcodes. If you ever switched off Divi, pages filled up with shortcode clutter. Divi 5 replaces that with a new block-based data format and a rewritten builder.

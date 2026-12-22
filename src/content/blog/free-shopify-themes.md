@@ -23,17 +23,6 @@ You do not need to pay for a theme to launch a good Shopify store. Shopify publi
 
 This guide covers the best free Shopify themes, how to choose between them, when a premium theme is genuinely worth it, and why you should never install a "free premium theme" downloaded from another website.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Shopify theme trial and payback sheet</p>
-  <p class="tm-download__meta">CSV · 6 columns · 3 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/shopify-theme-trial.csv" download="shopify-theme-trial.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the shopify theme trial and payback sheet</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## The best free Shopify themes
 
 Free themes are listed in the official Shopify Theme Store at themes.shopify.com. Filter by price to see them. These are the ones I recommend looking at first.

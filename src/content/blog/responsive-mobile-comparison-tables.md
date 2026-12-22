@@ -1,7 +1,7 @@
 ---
 title: How to Design Comparison Tables That Still Work on Mobile
 slug: responsive-mobile-comparison-tables
-description: 'Compare sticky columns, cards and switchers for mobile pricing tables. Test a table generator on desktop and phone with a keyboard and zoom checklist.'
+description: 'Compare sticky columns, cards and switchers for mobile pricing tables, and test a table on desktop and phone with a keyboard and zoom.'
 category: 'Design and Development'
 readingTime: 5
 image: responsive-mobile-comparison-tables-editorial.webp
@@ -22,17 +22,6 @@ related:
 A procurement manager comparing three support plans on a phone needs to answer one question: which plans include weekend support? Turning the table into three polished cards may make it easier to read each plan yet harder to compare the same feature across plans.
 
 Design a mobile comparison around the decision the reader is making. Preserve the relationship between row labels, options and values. Use a semantic table for genuine two-dimensional comparisons, then choose a responsive treatment that keeps those relationships understandable.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Mobile comparison table test sheet</p>
-  <p class="tm-download__meta">CSV · 8 columns · 5 example rows comparing two table tools</p>
-  <p class="tm-download__note">The tools and tasks are examples. Replace them with the builders you are comparing and record your own timings and results.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/mobile-table-test.csv" download="mobile-table-test.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the mobile comparison table test sheet</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Start with the comparison task
 

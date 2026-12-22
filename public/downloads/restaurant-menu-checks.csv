@@ -1,6 +1,0 @@
-﻿Branch,Service,Item,Check,Expected,Owner,When,Actual
-Riverside,Lunch,Risotto,Prices,Small £9 and large £14,Kitchen,Before service,
-Riverside,Lunch,Risotto,Availability,Small only,Duty manager,13:10,
-Riverside,Lunch,QR proof,Scan two phones,Correct branch and service,Front of house,Print proof,
-Riverside,Lunch,Risotto,Allergen link,Approved information opens,Kitchen,Recipe change,
-Riverside,Lunch,Risotto,Reset,Confirm stock first,Duty manager,Next service,

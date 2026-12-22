@@ -23,17 +23,6 @@ A salon can have an apparently empty 30-minute slot that nobody can actually ful
 
 To design online salon booking, model active staff time, eligible processing gaps, room or equipment requirements, and clean-up separately. Then offer only the appointment combinations the team can deliver. Treat the confirmation as a promise to the customer.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Salon resource schedule</p>
-  <p class="tm-download__meta">CSV · 7 columns · 6 example rows for an illustrative colour appointment</p>
-  <p class="tm-download__note">The times and resources are examples. Replace them with your salon’s own treatment times, stations and reset allowances before changing the booking settings.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/salon-resource-schedule.csv" download="salon-resource-schedule.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the salon resource schedule</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## Break the service into a real timeline
 
 Take an illustrative 90-minute colour treatment. Application takes 25 minutes, development 35 and finishing 30. That adds up to 90 minutes with the client. It does not mean every stylist has 35 bookable minutes in the middle. Another client may need a consultation that overruns, or the finishing step might require a wash station already in use.

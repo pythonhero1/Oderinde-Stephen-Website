@@ -1,7 +1,0 @@
-﻿Scenario,Amount GBP,Frequency,Expected result,Check in sandbox,Actual,Owner
-Single gift,20,Once,No next payment,Receipt, ,Support
-Monthly on 5 May,20,Monthly,Next payment 5 June,Provider schedule,,Finance
-Switch back,17,Once,One £17 gift,Provider amount and frequency,,QA
-Optional contribution,21,Once,£20 plus £1,Total and consent,,Finance
-Payment interrupted,20,Once,No false receipt,Check status before retry,,QA
-Stop gift,20,Monthly,Effective date shown,Next payment status,,Support

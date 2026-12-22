@@ -21,17 +21,6 @@ related:
 
 A business website appears in more search results this month but gets fewer clicks. The first thing to check is whether the extra impressions came from the same pages, searches and devices. The sitewide numbers can combine continuing demand for one offer with thousands of new views for something else.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Search Console click change worksheet</p>
-  <p class="tm-download__meta">CSV · 11 columns · 3 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/search-console-ctr.csv" download="search-console-ctr.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the search console click change worksheet</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## Why is my website not getting clicks?
 
 If Search Console shows impressions but no clicks, one of these is usually the reason:
@@ -76,7 +65,7 @@ Hold each group’s earlier click through rate steady and apply it to the new im
 2. **General service questions.** At the previous 3% rate, 5,100 impressions would produce 153 clicks. The extra exposure adds 63 expected clicks. The lower rate removes 51, leaving a gain of twelve.
 3. **Together.** The old rates applied separately give 369 expected clicks. Compared with the original 330, exposure and the new mix add 39. The gap between 369 and the actual 309 removes 60. The net result is 21 fewer clicks.
 
-In the worksheet, add the two expected click counts for the combined row. Multiplying 6,000 by the old overall 8.25% would give 495. That calculation assumes the original mix of searches still applies, which is precisely what changed.
+For the combined figure, add the two groups’ expected click counts. Multiplying 6,000 by the old overall 8.25% would give 495. That calculation assumes the original mix of searches still applies, which is precisely what changed.
 
 ## Recreate a meaningful comparison
 

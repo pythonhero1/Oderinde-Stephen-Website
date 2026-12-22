@@ -40,17 +40,6 @@ Start with the 1.5 second wait before the request. Even eliminating that entire 
 
 <div data-insight-tool="lcp-calculator"></div>
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">LCP trace log worksheet</p>
-  <p class="tm-download__meta">CSV · 16 columns · 2 example rows</p>
-  <p class="tm-download__note">Compare your tests in one place. The first two rows are separate illustrations, not measurements: replace them with one row per recording, noting the viewport, device pixel ratio, CPU and network settings, cache state and the single change you tested.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/lcp-trace-log.csv" download="lcp-trace-log.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the LCP trace log (CSV)</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 For comparison, consider a separate 150 KB hero with 600 ms TTFB, 900 ms load delay, 250 ms download and 650 ms render delay. That adds up to 2.4 seconds. The larger file appears sooner in this example. Halving its download time would save only 125 ms. These examples describe different pages and do not represent a measured improvement.
 
 ### How to find the LCP element in Chrome DevTools

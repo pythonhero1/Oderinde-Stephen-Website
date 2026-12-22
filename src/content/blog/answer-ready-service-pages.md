@@ -1,7 +1,7 @@
 ---
 title: How to Write a Service Page That Answers Buyer Questions
 slug: answer-ready-service-pages
-description: 'Write a service page with a clear offer, exclusions, pricing context and relevant proof. Use a bilingual website example and a buyer question checklist.'
+description: 'Write a service page with a clear offer, exclusions, pricing context and relevant proof, using a bilingual website example and the questions buyers ask.'
 category: 'SEO and AI Search'
 readingTime: 8
 image: answer-ready-service-pages-editorial.webp
@@ -22,17 +22,6 @@ related:
 “Can you rebuild our website while my team keeps editing the English and German pages?” A buyer who asks that question already understands the service. They want to know whether it will work for them. A page that opens with “bespoke digital experiences that elevate your brand” makes them do the research again.
 
 An answer-ready service page gives the buyer a direct answer, the conditions that change it, one piece of evidence and a useful next step. That structure helps a person evaluate a supplier and gives search systems clear text to interpret. You can apply it to an existing page without creating a separate FAQ article for every variation of the question.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Service page question planner</p>
-  <p class="tm-download__meta">CSV · 4 columns · 4 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/service-page-questions.csv" download="service-page-questions.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the service page question planner</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Which question should lead the page?
 

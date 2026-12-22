@@ -23,17 +23,6 @@ A photographer delivers a wide image of a chef plating food. It looks right acro
 
 Use responsive image selection for two separate editorial jobs. For the same composition at different resolutions, provide suitable candidates with `srcset` and an accurate `sizes` description when using width descriptors. When the composition itself must change, use art direction with `picture` and appropriate source conditions.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Responsive image test log</p>
-  <p class="tm-download__meta">CSV · 9 columns · 5 example rows from the chef example</p>
-  <p class="tm-download__note">The widths and densities are examples. Replace them with your own breakpoints and record the file each browser actually chose.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/responsive-image-test.csv" download="responsive-image-test.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the responsive image test log</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## Decide what the image must communicate
 
 Write a one-sentence purpose before choosing crops. “Show the chef’s hands finishing the dish” tells an editor what must survive. “Set an upscale mood” is looser and might allow an abstract crop. If the subject conveys essential information, inspect the actual narrow layout. A desktop screenshot scaled down in a design file is a poor substitute.

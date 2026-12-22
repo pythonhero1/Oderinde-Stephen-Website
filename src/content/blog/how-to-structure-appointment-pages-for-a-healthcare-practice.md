@@ -1,7 +1,7 @@
 ---
 title: How to Structure Appointment Pages for a Healthcare Practice
 slug: how-to-structure-appointment-pages-for-a-healthcare-practice
-description: 'Plan a healthcare appointment page for new and returning patients. Test visit types, confirmations, unavailable slots and phone support with a checklist.'
+description: 'Plan a healthcare appointment page for new and returning patients, covering visit types, confirmations, unavailable slots and phone support.'
 category: 'Industry Websites'
 readingTime: 4
 image: how-to-structure-appointment-pages-for-a-healthcare-practice-editorial.webp
@@ -20,17 +20,6 @@ related:
 ---
 
 An appointment page should tell a patient whom they are contacting, which request can be made online and what happens after submitting it. Ask the practice to approve service names, eligibility wording, contact alternatives and any time-sensitive redirection before publication.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Clinic booking checklist</p>
-  <p class="tm-download__meta">CSV · 6 columns · 7 example rows with fictional test cases</p>
-  <p class="tm-download__note">The scenarios and rules are examples. Replace them with your practice’s approved rules and fictional test bookings. Keep patient information out of the sheet.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/clinic-booking-checks.csv" download="clinic-booking-checks.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the clinic booking checklist</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Separate three ordinary requests
 

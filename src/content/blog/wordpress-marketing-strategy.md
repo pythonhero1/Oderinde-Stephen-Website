@@ -23,17 +23,6 @@ A WordPress website can be a brochure that sits still, or a marketing system tha
 
 This guide sets out a practical WordPress marketing strategy for small businesses and marketing teams, and the tools that support each step.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">WordPress marketing calendar</p>
-  <p class="tm-download__meta">CSV · 5 columns · 4 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/wordpress-marketing-plan.csv" download="wordpress-marketing-plan.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the wordpress marketing calendar</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## 1. Start with one measurable goal
 
 Before choosing plugins or writing posts, decide what the website should achieve. For most businesses it is one of these:

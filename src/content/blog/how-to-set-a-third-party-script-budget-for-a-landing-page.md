@@ -1,7 +1,7 @@
 ---
 title: How to Set a Third-Party Script Budget for a Landing Page
 slug: how-to-set-a-third-party-script-budget-for-a-landing-page
-description: 'Set a third-party JavaScript budget for a landing page. Compare requests, transferred bytes and main-thread time with a CSV for booking, chat and analytics.'
+description: 'Set a third-party JavaScript budget for a landing page. Compare requests, transferred bytes and main-thread time for booking, chat and analytics.'
 category: 'Design and Development'
 readingTime: 4
 image: how-to-set-a-third-party-script-budget-for-a-landing-page-editorial.webp
@@ -20,17 +20,6 @@ related:
 ---
 
 Start a script budget by listing the services a landing page loads and what business outcome each supports. Review the work the scripts cause on a representative device, including requests and main-thread time.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Landing page script register</p>
-  <p class="tm-download__meta">CSV · 7 columns · 4 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/landing-page-script-budget.csv" download="landing-page-script-budget.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the landing page script register</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Compare two traces
 

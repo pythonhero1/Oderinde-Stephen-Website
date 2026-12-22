@@ -1,6 +1,0 @@
-﻿Tool,Viewport px,Input,Task,Expected,Seconds,Result,Notes
-A,390,Touch,Weekend cover,Enterprise included and Extended extra,,,Check last column
-B,390,Touch,Weekend cover,Enterprise included and Extended extra,,,Same data
-A,1280,Keyboard,Exit region,Focus moves onward,,,Repeat for B
-B,320,Zoom,Read final value,No clipped text,,,Repeat for A
-A,820,Screen reader,Read add-on,Extended and weekend context,,,Repeat for B

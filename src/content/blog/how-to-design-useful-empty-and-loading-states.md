@@ -1,7 +1,7 @@
 ---
 title: How to Design Useful Empty and Loading States
 slug: how-to-design-useful-empty-and-loading-states
-description: 'Write empty, loading and error states for a booking calendar. Use sample UI copy, retry rules and a CSV checklist to prevent confusing or duplicate submissions.'
+description: 'Write empty, loading and error states for a booking calendar, with sample UI copy and retry rules that prevent confusing or duplicate submissions.'
 category: 'Design and Development'
 readingTime: 4
 image: how-to-design-useful-empty-and-loading-states-editorial.webp
@@ -20,17 +20,6 @@ related:
 ---
 
 Design the state a visitor reaches when there is no result, data is loading or the operation failed. Each state should communicate what the application knows and provide the appropriate next action.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Booking interface state checklist</p>
-  <p class="tm-download__meta">CSV · 5 columns · 6 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/booking-ui-states.csv" download="booking-ui-states.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the booking interface state checklist</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Map a booking example
 

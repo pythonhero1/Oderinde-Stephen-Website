@@ -1,7 +1,7 @@
 ---
 title: How to Organise a School Website Around Parent Tasks
 slug: how-to-organise-a-school-website-around-parent-tasks
-description: 'Plan school website navigation around admissions, term dates and absence reporting. Download a parent task checklist with sample menu labels and review dates.'
+description: 'Plan school website navigation around admissions, term dates and absence reporting, with sample menu labels and a routine for keeping dates current.'
 category: 'Industry Websites'
 readingTime: 4
 image: how-to-organise-a-school-website-around-parent-tasks-editorial.webp
@@ -20,17 +20,6 @@ related:
 ---
 
 Organise the main navigation around what families come to do. A prospective parent needs admissions dates and a visit route. A current parent may need term dates, lunch information or a clear way to report an absence. Both should recognise their path without knowing the school's internal departments.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">School website task checklist</p>
-  <p class="tm-download__meta">CSV · 6 columns · 6 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/school-parent-tasks.csv" download="school-parent-tasks.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the school website task checklist</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Create one maintained source for operational facts
 

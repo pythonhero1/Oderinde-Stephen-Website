@@ -23,17 +23,6 @@ Many businesses keep their files in Google Drive and want to offer them on a Wor
 
 Linking straight to Google Drive is quick, but it is not always the right choice. This guide explains how to share Google Drive files on WordPress, why Drive links sometimes stop working, and how to create download links that expire when you need more control.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">File access test sheet</p>
-  <p class="tm-download__meta">CSV · 4 columns · 5 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/drive-access-checks.csv" download="drive-access-checks.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the file access test sheet</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## Option 1: link or embed a Google Drive file
 
 The simplest approach is to share the file from Google Drive and add the link to a WordPress page or button.

@@ -1,7 +1,7 @@
 ---
 title: How to Design a Donation Page for One-Time and Monthly Giving
 slug: nonprofit-recurring-donation-page
-description: 'Design a donation page for one-time and monthly gifts. Check amount choices, receipts, failed payments and cancellation with a donor journey checklist.'
+description: 'Design a donation page for one-time and monthly gifts, covering amount choices, receipts, failed payments and cancellation across the donor journey.'
 category: 'Industry Websites'
 readingTime: 5
 image: nonprofit-recurring-donation-page-editorial.webp
@@ -22,17 +22,6 @@ related:
 A supporter wants to give £20 once. The form defaults to monthly, the payment button says only “Continue”, and the confirmation does not say when the next charge happens. Even if the charity can reverse a mistake, it has spent trust at the moment someone was trying to help.
 
 Design a nonprofit donation page so a donor can identify the organisation, understand the purpose, choose an amount and frequency deliberately, and verify what happened afterwards. The clearest test is whether a donor can explain the commitment in their own words before submitting.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Donation page checklist</p>
-  <p class="tm-download__meta">CSV · 7 columns · 6 example rows for a fictional charity appeal</p>
-  <p class="tm-download__note">The amounts, dates and owners are examples, including the £1 contribution. Replace them with your own giving options and test each path in your payment provider’s sandbox, never with real donations.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/donation-page-checklist.csv" download="donation-page-checklist.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the donation page checklist</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Make the choice visible at three moments
 

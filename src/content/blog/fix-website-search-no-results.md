@@ -1,7 +1,7 @@
 ---
 title: 'No Results Found: How to Fix Zero-Result Searches on an Ecommerce Website'
 slug: fix-website-search-no-results
-description: 'Diagnose zero-result searches with a free query test sheet. Check synonyms, SKU formats and filters, then measure whether shoppers reach useful products.'
+description: 'Diagnose zero-result searches on an ecommerce site. Check synonyms, SKU formats and filters, then measure whether shoppers reach useful products.'
 category: 'Design and Development'
 readingTime: 7
 image: fix-website-search-no-results-editorial.webp
@@ -22,17 +22,6 @@ related:
 A store stocks sofas, but a shopper types “couch” and reaches a page with no products and no way forward. Another shopper searches for “replacement covers”, which the store genuinely does not sell. Both searches return zero results. Only one calls for changing the catalogue's search vocabulary.
 
 Improve a no-results page by preserving the query, offering a clear recovery route and investigating why the search failed. Classify a sample of queries before adding synonyms or changing navigation. A spelling issue, an active filter and missing stock require different fixes.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Site search relevance tests</p>
-  <p class="tm-download__meta">CSV · 5 columns · 6 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/zero-result-search-tests.csv" download="zero-result-search-tests.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the site search relevance tests</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Why does ecommerce search return no results?
 

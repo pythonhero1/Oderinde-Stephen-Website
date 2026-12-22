@@ -1,7 +1,7 @@
 ---
 title: Where Should Shipping and Returns Information Appear?
 slug: where-should-shipping-and-returns-information-appear
-description: See where to put delivery costs, return fees and policy links on product pages, in the cart and at checkout. Use a lighting shop example and audit sheet.
+description: 'See where to put delivery costs, return fees and policy links on product pages, in the cart and at checkout, with a worked lighting shop example.'
 category: 'E-commerce'
 readingTime: 5
 image: where-should-shipping-and-returns-information-appear-editorial.webp
@@ -22,17 +22,6 @@ related:
 Put the shortest accurate delivery and returns information beside the product decision, then repeat any confirmed cost or important condition at checkout. Keep the complete policy available through a plainly named link.
 
 On a phone, a shopper looking at a lamp should be able to answer three questions before adding it to the basket. Can it reach my address in time? What will delivery cost? What happens if it does not fit the space?
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Shipping and returns placement audit</p>
-  <p class="tm-download__meta">CSV · 12 columns · 10 example scenarios from an illustrative lighting shop</p>
-  <p class="tm-download__note">The prices, thresholds and scenarios are examples. Replace them with your own rules, then follow one ordinary item and one exception from product page to confirmation email.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/shipping-returns-audit.csv" download="shipping-returns-audit.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the shipping and returns placement audit</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Follow a buyer through the order
 

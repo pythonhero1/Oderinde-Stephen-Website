@@ -1,5 +1,0 @@
-Case,Message,Focus,After correction
-Missing email,Enter your email,Email,Keep hint
-Contact choice,Choose how to receive a reply,First option,Clear group error
-Oversize file,Choose a smaller attachment,File input,Recheck size
-Timeout,Delivery unconfirmed,Status,Check before retry

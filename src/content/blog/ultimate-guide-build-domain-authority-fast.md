@@ -23,17 +23,6 @@ related:
 
 Business owners are often sold quick ways to raise it. Most of them waste money, and some put the website at risk. This guide explains what domain authority actually measures, and the practical steps that build a website search engines and customers trust.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Editorial link opportunity log</p>
-  <p class="tm-download__meta">CSV · 5 columns · 4 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/authority-outreach.csv" download="authority-outreach.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the editorial link opportunity log</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
-
 ## What is domain authority?
 
 Domain Authority (DA) is a score created by Moz. It estimates how likely a website is to rank, based mainly on the links pointing to it. Other SEO tools have similar scores, such as Ahrefs' Domain Rating (DR) and Semrush's Authority Score.

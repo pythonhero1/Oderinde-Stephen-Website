@@ -1,7 +1,7 @@
 ---
 title: How to Write a Project Enquiry Page for an Architecture Practice
 slug: how-to-write-a-project-enquiry-page-for-an-architecture-practice
-description: 'Write an architecture project enquiry page with sample questions about site, stage, budget and timing. Download a field guide for your practice’s first reply.'
+description: 'Write an architecture project enquiry page with sample questions about site, stage, budget and timing that give your practice a useful first reply.'
 category: 'Industry Websites'
 readingTime: 4
 image: how-to-write-a-project-enquiry-page-for-an-architecture-practice-editorial.webp
@@ -20,17 +20,6 @@ related:
 ---
 
 A useful architecture enquiry helps the practice determine whether it can help and who should respond. Ask for the project type, rough location and stage before requesting drawings or supporting documents.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Architecture enquiry field guide</p>
-  <p class="tm-download__meta">CSV · 6 columns · 8 example rows for a fictional residential practice</p>
-  <p class="tm-download__note">The questions, examples and owners are examples. Replace them with your practice’s own fields and the people who reply.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/architecture-enquiry-fields.csv" download="architecture-enquiry-fields.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the architecture enquiry field guide</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## Start with the question the prospect can answer
 

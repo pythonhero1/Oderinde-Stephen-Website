@@ -1,7 +1,7 @@
 ---
 title: How to Add Website Motion That Respects Reduced-Motion Preferences
 slug: accessible-motion-design-reduced-motion
-description: 'Use CSS and JavaScript to respect reduced motion. Check focus, animated media, automatic playback and live preference changes with a practical test sheet.'
+description: 'Use CSS and JavaScript to respect reduced motion. Check focus, animated media, automatic playback and live preference changes before you launch.'
 category: 'Design and Development'
 readingTime: 6
 image: accessible-motion-design-reduced-motion-editorial.webp
@@ -22,17 +22,6 @@ related:
 A hero opens with a headline that slides into view, the product cards tilt under the pointer and an illustration follows the scroll. When motion is reduced, the same page should still explain the offer, reveal the cards and allow every action. Turning off an animation while leaving its content at zero opacity is a surprisingly easy design mistake.
 
 Start with a complete static experience. Add motion where it explains a transition, gives feedback or helps someone orient themselves. Respect the user's reduced-motion preference and replace nonessential movement with a stable or simpler treatment.
-
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Reduced motion test sheet</p>
-  <p class="tm-download__meta">CSV · 4 columns · 4 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/reduced-motion-tests.csv" download="reduced-motion-tests.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the reduced motion test sheet</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
 
 ## How do I create responsive and accessible web animations?
 

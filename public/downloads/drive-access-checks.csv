@@ -1,6 +1,0 @@
-File,Audience,Test,Expected
-Brochure,Public,Signed out,Opens
-Draft,Named reviewer,Uninvited account,Denied
-Paid guide,Buyer,Within allowance,Opens
-Paid guide,Buyer,After expiry,Denied
-Private upload,Submitting client,Other test client,Denied
