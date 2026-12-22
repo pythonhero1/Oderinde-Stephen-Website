@@ -1,0 +1,362 @@
+/* Elementor Pro download panel and request dialog (src/components/insights/ElementorDownload.astro).
+   Loaded only on /elementor-pro/. Selectors start with .ed so the article prose styles do not
+   reach in. */
+.ed {
+  scroll-margin-top: calc(var(--rx-header, 80px) + 24px);
+  margin: 1.6em 0;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid rgb(37 86 204 / 16%);
+  border-radius: 26px;
+  background:
+    radial-gradient(26rem 14rem at 100% 0%, rgb(86 138 255 / 16%), transparent 60%),
+    radial-gradient(22rem 12rem at 0% 100%, rgb(97 227 186 / 16%), transparent 60%), #f4f7fd;
+}
+.tm-prose .ed :is(p, h3, h4, ul, li),
+.ed :is(p, h3, h4, ul, li) {
+  margin: 0;
+  padding: 0;
+}
+.ed .ed-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ed ul {
+  list-style: none;
+}
+.tm-prose .ed ul > li::before,
+.ed ul li::marker {
+  content: none;
+}
+.tm-prose .ed .ed__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid rgb(37 86 204 / 18%);
+  border-radius: 999px;
+  background: #fff;
+  color: #2556cc !important;
+  font-size: 12px !important;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tm-prose .ed .ed__eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgb(22 163 74 / 20%);
+}
+.tm-prose .ed .ed__title {
+  margin-top: 12px;
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.15;
+}
+.tm-prose .ed .ed__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.tm-prose .ed .ed__facts li {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #fff;
+  color: #34425c !important;
+  font-size: 14px !important;
+  line-height: 1.3;
+  box-shadow: inset 0 0 0 1px rgb(23 36 61 / 8%);
+}
+.tm-prose .ed .ed__facts b {
+  color: #17243d;
+}
+.ed__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.ed-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(18px, 2.4vw, 24px);
+  border: 1px solid rgb(23 36 61 / 10%);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 40px -30px rgb(12 18 57 / 45%);
+}
+.ed-card.is-licensed {
+  border-color: rgb(37 86 204 / 35%);
+  background: linear-gradient(180deg, #f3f6ff, #fff 55%);
+}
+.tm-prose .ed .ed-card__badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #e8f7ef;
+  color: #116c3a !important;
+  font-size: 12px !important;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tm-prose .ed .is-licensed .ed-card__badge {
+  background: #e7eeff;
+  color: #2556cc !important;
+}
+.tm-prose .ed .ed-card h4 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+.tm-prose .ed .ed-card__text {
+  font-size: 15px !important;
+  line-height: 1.55;
+}
+.tm-prose .ed .ed-card__list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.tm-prose .ed .ed-card__list li {
+  display: flex;
+  gap: 10px;
+  font-size: 15px !important;
+  line-height: 1.45;
+}
+.ed-card__list svg {
+  flex: none;
+  margin-top: 2px;
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ed-card__list .is-yes svg {
+  stroke: #16a34a;
+}
+.ed-card__list .is-no svg {
+  stroke: #c2410c;
+}
+.ed-card__list .is-note svg {
+  stroke: #2556cc;
+}
+.tm-prose .ed .ed-card__btn {
+  justify-content: center;
+  width: 100%;
+  margin-top: auto;
+  text-decoration: none;
+}
+.tm-prose .ed .ed-card__soon {
+  margin-top: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff8e6;
+  color: #6b4a00 !important;
+  font-size: 14px !important;
+}
+.tm-prose .ed .ed-card__small {
+  color: #5d6a80 !important;
+  font-size: 13px !important;
+  text-align: center;
+}
+.tm-prose .ed .ed__note {
+  margin-top: 16px;
+  color: #5d6a80 !important;
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+/* Request dialog */
+.ed-dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(22px, 4vw, 34px);
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  color: #17243d;
+  box-shadow: 0 40px 90px -30px rgb(12 18 57 / 55%);
+  overflow: auto;
+}
+.ed-dialog::backdrop {
+  background: rgb(10 16 40 / 55%);
+  backdrop-filter: blur(3px);
+}
+.ed-dialog[open] {
+  animation: ed-in 0.22s ease-out;
+}
+@keyframes ed-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+.ed-dialog__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef2f9;
+  color: #17243d;
+  cursor: pointer;
+}
+.ed-dialog svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ed-form,
+.ed-done {
+  display: grid;
+  gap: 14px;
+}
+.ed-form .ed__eyebrow {
+  justify-self: start;
+}
+.ed-form[hidden],
+.ed-done[hidden] {
+  display: none;
+}
+.tm-prose .ed-dialog h3 {
+  padding-right: 40px;
+  font-size: clamp(22px, 3vw, 26px);
+  line-height: 1.2;
+}
+.tm-prose .ed-dialog .ed-form__lead,
+.tm-prose .ed-done p {
+  font-size: 15px !important;
+  line-height: 1.55;
+}
+.ed-form__trap {
+  position: absolute;
+  left: -9999px;
+}
+.ed-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+.ed-form__grid label {
+  display: grid;
+  gap: 6px;
+  color: #17243d;
+  font-size: 14px;
+  font-weight: 650;
+}
+.ed-form__grid label em {
+  color: #5d6a80;
+  font-style: normal;
+  font-weight: 500;
+}
+.ed-form__grid .is-wide {
+  grid-column: 1 / -1;
+}
+.ed-form input:not([type='checkbox']),
+.ed-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid #cdd6e6;
+  border-radius: 12px;
+  background: #f7f9fd;
+  color: #17243d;
+  font: inherit;
+  font-size: 15px;
+}
+.ed-form textarea {
+  resize: vertical;
+}
+.ed-form :is(input, textarea):focus-visible,
+.ed-dialog__close:focus-visible,
+.ed-done__close:focus-visible {
+  outline: 3px solid rgb(37 99 235 / 35%);
+  outline-offset: 2px;
+  border-color: #2563eb;
+}
+.ed-form__agree {
+  display: flex;
+  gap: 10px;
+  color: #34425c;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ed-form__agree input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #2563eb;
+}
+.ed-form__submit,
+.ed-done__wa {
+  justify-content: center;
+  width: 100%;
+}
+.tm-prose .ed-form__status {
+  min-height: 1.4em;
+  color: #34425c !important;
+  font-size: 14px !important;
+}
+.ed-done {
+  justify-items: center;
+  text-align: center;
+}
+.ed-done__icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #e8f7ef;
+  color: #16a34a;
+}
+.tm-prose .ed-done h3 {
+  padding: 0;
+}
+.tm-prose .ed-done h3:focus {
+  outline: none;
+}
+.ed-done__wa {
+  gap: 8px;
+  background: #1fa855;
+  text-decoration: none;
+}
+.ed-done__close {
+  border: 0;
+  background: none;
+  color: #2556cc;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .ed__grid,
+  .ed-form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed-dialog[open] {
+    animation: none;
+  }
+}
+/* Text-only buttons in the panel and dialog: no site arrow. */
+.ed .rx-btn::after {
+  content: none;
+}
+.tm-prose .ed a.rx-btn {
+  color: #fff;
+  text-decoration: none;
+}

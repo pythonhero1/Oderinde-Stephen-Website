@@ -8,6 +8,7 @@ import ResponsiveImage from '../components/content/ResponsiveImage.astro';
 import ArticleToc from '../components/insights/ArticleToc.astro';
 import RankingfyPromo from '../components/insights/RankingfyPromo.astro';
 import LcpCalculator from '../components/insights/LcpCalculator.astro';
+import ElementorDownload from '../components/insights/ElementorDownload.astro';
 import articleCss from '../styles/sections/insight-article.css?url';
 
 export async function getStaticPaths() {
@@ -82,7 +83,7 @@ const relatedPosts = !Article
 // Interactive tools inside an article: the Markdown holds one empty marker,
 // <div data-insight-tool="name"></div>, where the tool's component is rendered. Articles
 // without a marker render exactly as before.
-const tools = { 'lcp-calculator': LcpCalculator };
+const tools = { 'lcp-calculator': LcpCalculator, 'elementor-download': ElementorDownload };
 const toolMarker = page.html?.match(/<div data-insight-tool="([a-z0-9-]+)"><\/div>/);
 const Tool = toolMarker ? tools[toolMarker[1] as keyof typeof tools] : undefined;
 if (toolMarker && !Tool) throw new Error(`Unknown insight tool: ${toolMarker[1]}`);

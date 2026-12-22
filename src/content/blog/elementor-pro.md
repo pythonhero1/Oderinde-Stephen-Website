@@ -1,44 +1,91 @@
 ---
-title: 'Elementor Pro: What It Adds, the Latest Version and How to Update Safely'
+title: 'Free Elementor Pro Download (January 2027): Latest Version, GPL or Original Licence'
 slug: 'elementor-pro'
-description: 'Decide whether Elementor Pro fits your site. Check form storage, templates and WooCommerce features by plan, then verify your installed version before updating.'
+description: 'Download Elementor Pro for January 2027: the latest GPL version for staging and test sites, or request a licensed install. Plus what’s new and install steps.'
 category: 'WordPress'
-readingTime: 7
+readingTime: 9
 image: elementor-pro-photo-editorial.webp
 imageAlt: 'A developer reviewing a page layout in a visual builder with a widget panel and an update dialog.'
 socialImage: /images/elementor-plan-check-social.jpg
 socialImageAlt: 'A developer reviewing a page layout in a visual builder with a widget panel and an update dialog.'
 published: '2026-12-12'
 draft: false
-seoTitle: 'Elementor Free vs Pro | Features, Plans and Updates'
-summary: 'Check the exact job behind each feature name before buying a licence or updating a client site.'
-updated: '2026-12-16'
+seoTitle: 'Free Elementor Pro Download Jan 2027 | Latest Original License or GPL'
+summary: 'Get the latest Elementor Pro as a GPL download for staging and test sites, or request the original licensed plugin installed on your website. Updated every month.'
+updated: '2026-12-22'
 related:
   - top-1-divi-5-new-features-for-wordpress-designer-2025
   - free-wordpress-themes-and-plugins
   - wordpress-backup-restore-rehearsal
 ---
 
-Elementor is one of the most popular page builders for WordPress. It comes in two parts: the free Elementor plugin from the WordPress.org directory, and Elementor Pro, a paid add-on with more widgets, the Theme Builder and extra marketing tools.
+This page has the latest Elementor Pro, updated every month, in two forms. Download the **GPL version** to build and test on a staging, local or demo site. Or **request the original licensed plugin**, and I will install it on your website with official updates.
 
-This guide explains what Elementor Pro adds, how to check which version you have, how to update without breaking your site, and why you should avoid "free Elementor Pro" downloads.
+Below the downloads you will find what changed in Elementor this month, the difference between a GPL copy and a licence, Elementor Pro’s features and how to install and update it safely.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">Elementor feature and update checklist</p>
-  <p class="tm-download__meta">CSV · 4 columns · 5 example rows</p>
-  <p class="tm-download__note">Replace the fictional examples with your own data. Check any totals after editing.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/elementor-plan-check.csv" download="elementor-plan-check.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the elementor feature and update checklist</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
+<div data-insight-tool="elementor-download"></div>
 
-## Elementor free vs Elementor Pro
+## Who the Elementor Pro GPL download is for
 
-The free plugin is enough to build good-looking pages with the drag-and-drop editor, basic widgets and global colours and fonts.
+The GPL download contains the full Elementor Pro plugin. It is useful whenever you need the Pro features working on a site that is not yet earning money or serving customers:
 
-Depending on your plan, the paid editor can add the following features.
+- **Freelancers working on a staging site.** Build the client’s pages, Theme Builder templates and forms on staging, get approval, then activate a licence when the site moves to the live server.
+- **Anyone testing before buying a plan.** Check that the widgets, Theme Builder and WooCommerce builder do what your project needs before you commit to a yearly licence.
+- **Agencies preparing a pitch or prototype.** Show a client a working demo of their homepage, header and product page instead of static mock-ups.
+- **Developers testing compatibility.** Check a theme, plugin or custom code against the current Elementor Pro release on a local or staging copy.
+- **Learners and students.** Practise with the full builder on a local WordPress install, build a portfolio site and learn the Theme Builder without paying first.
+- **Site owners troubleshooting.** Recreate a problem on a copy of your site, or open an old Elementor Pro design while you move or rebuild it.
+
+### Who should use a licence instead
+
+Use a licensed copy for any live website that takes enquiries, bookings or payments. A live site needs automatic security updates and access to Elementor’s cloud features, which the GPL download does not include. If that is you, use the [Request the original licence](#download-elementor-pro) button above, or buy a licence from Elementor.
+
+## Elementor Pro GPL vs original licence
+
+| What you get                                   | GPL download                   | Original licence       |
+| ---------------------------------------------- | ------------------------------ | ---------------------- |
+| Pro widgets, Theme Builder, forms and popups   | Yes                            | Yes                    |
+| WooCommerce builder and dynamic content        | Yes                            | Yes                    |
+| Licence key                                    | No                             | Yes                    |
+| Automatic updates in the WordPress dashboard   | No, update manually each month | Yes                    |
+| Pro template library, kits and cloud templates | No                             | Yes                    |
+| Elementor AI and other connected services      | No                             | Yes                    |
+| Support from Elementor                         | No                             | Yes                    |
+| Best for                                       | Staging, local and test sites  | Live business websites |
+
+## What is the GPL licence, and is a GPL download legal?
+
+WordPress is released under the GNU General Public License (GPL), and plugins built on it, including Elementor and Elementor Pro, are distributed under the GPL too. The GPL lets anyone use, study, change and share the code, including sharing copies with other people.
+
+What the GPL does not include is the service around the plugin. A licence bought from Elementor gives you a licence key, automatic updates, the cloud template library, AI features and support. Those come from Elementor’s servers and accounts, not from the plugin files, so a GPL copy works without them.
+
+So a GPL download of Elementor Pro is legal, but it is not the same as a licence. It also does not let anyone use the Elementor name to pretend to be Elementor. This page is independent and not affiliated with Elementor Ltd.
+
+### GPL is not the same as nulled or cracked
+
+A **nulled** or **cracked** plugin has been modified to bypass licence checks, and modified files are a common way to hide malware, backdoors and spam links. A clean GPL copy is the original, unmodified plugin, used without a licence key.
+
+Whichever copy you use:
+
+- **Download only from a source you trust,** and never from a site that asks you to disable security plugins or enter your admin password.
+- **Install it on staging or a local site first,** and scan it with your security plugin.
+- **Do not use a “licence key generator” or “free licence key”.** They do not work with Elementor’s servers and are a common malware lure.
+
+## Elementor Pro update news: January 2027
+
+Elementor Pro runs on top of the free Elementor plugin, so most new features arrive in the free plugin first. The January 2027 download above is **Elementor Pro 4.4.4**. It needs the free Elementor plugin version 4.2 or later, and Elementor recommends 4.4. The matching free release, **Elementor 4.4.4**, came out on 21 December 2026. These are the recent releases from the official changelog:
+
+- **Elementor 4.4.4 (21 December 2026).** Security hardening in permissions and data handling, plus fixes for image IDs, lazy-loading on WordPress 6.9 and later, and the Theme Builder not closing with X or Esc.
+- **Elementor 4.4.3 (8 December 2026).** Fixes for the new Agent Ready features, Elementor menu styles and the top-bar language switcher.
+- **Elementor 4.4.2 (24 November 2026).** Agent Ready caching and login-redirect fixes, and a fix for the SVG icon library picker.
+- **Elementor 4.4.1 (16 November 2026).** Compatibility with WordPress 7.2, security hardening and a mobile anchor-link fix.
+- **Elementor 4.4.0 (9 November 2026).** New features: Agent Ready, an SVG icon library with Font Awesome 7, a List element and a Google Maps element, plus wider support for building pages and forms with AI tools over MCP.
+
+Elementor has also previewed version 4.5 for 2027. For Pro-only fixes, check the [official Elementor Pro changelog](https://elementor.com/pro/changelog/). This section is refreshed with each monthly download.
+
+## Elementor Pro features
+
+The free Elementor plugin is enough for good-looking pages with the drag-and-drop editor, basic widgets and global colours and fonts. Elementor Pro adds the following.
 
 - **Theme Builder.** Design the header, footer, blog posts, archive pages and WooCommerce product pages, not just individual pages.
 - **Form widget.** Contact and lead forms with email notifications and integrations with common marketing tools.
@@ -47,13 +94,13 @@ Depending on your plan, the paid editor can add the following features.
 - **WooCommerce widgets.** Build custom product, cart and checkout layouts.
 - **More widgets and motion effects,** plus custom CSS per element.
 
-If you only need a few landing pages, the free version may be enough. If you want full control over site-wide templates, forms and dynamic data, Elementor Pro is usually worth it.
+If you only need a few landing pages, the free version may be enough. If you want control over site-wide templates, forms and dynamic data, Elementor Pro is usually worth it.
 
 ### Which Elementor plan covers the work?
 
-Take a clinic that needs an enquiry form. “Send an email to reception” and “let the practice manager search previous enquiries” are different requirements. Elementor’s [plan comparison](https://elementor.com/pricing/) lists form building and stored submissions separately. Check the column for the plan you intend to buy. Also look for the specific integrations, custom fields, popups and store features you need.
+Take a clinic that needs an enquiry form. “Send an email to reception” and “let the practice manager search previous enquiries” are different requirements. Elementor’s [plan comparison](https://elementor.com/pricing/) lists form building and stored submissions separately. Check the column for the plan you intend to buy, and look for the specific integrations, custom fields, popups and store features you need.
 
-| What the brief says                      | What to ask for in a preview                              |
+| What the brief says                      | What to check on a test site                              |
 | ---------------------------------------- | --------------------------------------------------------- |
 | We need three service pages              | Edit one page with the free editor and the existing theme |
 | All location pages should share a layout | Change a template and show which locations inherit it     |
@@ -62,65 +109,72 @@ Take a clinic that needs an enquiry form. “Send an email to reception” and �
 
 If an agency supplies the licence, agree who handles renewals and what a change of supplier would involve. Record this with the [website accounts](/who-should-own-your-website-accounts/) before handover.
 
-## Need Elementor Pro for your website? I can install and activate it
+## How to install Elementor Pro
 
-I hold an **Elementor Pro agency plan** that I use for client projects. If you are working with me and your website needs Elementor Pro, you do not have to buy and set up a licence yourself. Just ask, and I will:
+Elementor Pro 4.4.4 needs WordPress 6.8 or later, PHP 7.4 or later and the free Elementor plugin, version 4.2 or later.
 
-1. **Install Elementor Pro** on your WordPress website, together with the free Elementor plugin it needs.
-2. **Activate it with my agency licence,** so you get official updates and security fixes through your dashboard.
-3. **Set it up properly:** global kit, Theme Builder templates, forms and popups, built the way your site needs them.
-4. **Keep it updated safely** as part of building or looking after your site.
+1. **Install the free Elementor plugin.** In WordPress, go to Plugins → Add New, search for Elementor, then install and activate it.
+2. **[Download the Elementor Pro zip](#download-elementor-pro)** from the panel above. Do not unzip it.
+3. **Upload it.** Go to Plugins → Add New → Upload Plugin, choose the zip file and select Install Now.
+4. **Activate Elementor Pro.** The Pro widgets and the Theme Builder appear in the editor straight away.
+5. **With a licence,** go to Elementor → License and connect your account to turn on automatic updates and the template library. With the GPL download, skip this step.
 
-It is the official, licensed plugin straight from Elementor, never a third-party copy. If you would rather own a licence in your own name, you can buy one from Elementor and I will activate that instead.
+If WordPress says the upload is too large, ask your host to raise the upload limit, or upload the unzipped folder to `wp-content/plugins` by SFTP.
 
-To request it, mention Elementor Pro when you [request a proposal](/proposal/) or [get in touch](/contact/).
+### How to request the licensed install
 
-## How to find the latest version of Elementor Pro
-
-Elementor releases updates often, so version numbers quickly go out of date. Check the current version from these official sources rather than a third-party download site:
-
-1. **Your WordPress dashboard.** Go to Dashboard → Updates, or Plugins, and look for the Elementor Pro entry. With an active licence, updates appear here automatically.
-2. **Your Elementor account.** Log in at elementor.com to see your licences, sites and downloads.
-3. **The official changelog.** Elementor publishes a changelog and release notes for each version, including security fixes.
-
-Elementor Pro needs the free Elementor plugin installed too. Keep both up to date, because a new Pro version can require a recent version of the core plugin.
-
-### How to compare the installed and available versions
-
-Copy the two version numbers from the Plugins screen into separate rows for Elementor and Elementor Pro. Compare the Pro row with the dated entry in the [official Pro changelog](https://elementor.com/pro/changelog/). Check any stated requirements and the notes for extensions that add widgets. The two installed numbers need not be identical.
-
-Before updating, pick one page that uses a shared template and one that deliberately excludes it. Capture both in a private preview. Repeat those checks after the update and include the form delivery route. A correct header on the homepage tells you little about an excluded campaign page.
+Select [Request the original licence](#download-elementor-pro), then enter your name, email and website. After you send it, message me on WhatsApp so I see the request straight away. I review each website and install Elementor Pro on approved sites within 24 hours. I will arrange secure access with you directly, so never put a password in the form.
 
 ## How to update Elementor Pro safely
 
-Most Elementor update problems come from updating a live site without a safety net. This is the process I use on client websites:
+With a licence, updates appear in Dashboard → Updates. With the GPL download, come back each month and replace the plugin with the new zip. Either way, follow the same process I use on client websites:
 
 1. **Take a full backup** of files and database, stored off the server. Read [why you should rehearse a backup restore](/wordpress-backup-restore-rehearsal/).
 2. **Read the release notes,** especially for major versions or anything marked as a breaking change.
 3. **Update on a staging copy first.** Most good WordPress hosts provide one-click staging.
-4. **Update the compatible pair** using [Elementor’s update guide](https://elementor.com/help/how-to-update-elementor-and-elementor-pro/), then check each add-on.
-5. **Regenerate CSS and clear caches.** In Elementor's tools you can regenerate files and data. Then clear plugin, server and CDN caches.
+4. **Update the compatible pair,** Elementor first and then Elementor Pro, using [Elementor’s update guide](https://elementor.com/help/how-to-update-elementor-and-elementor-pro/). For the GPL zip, upload it as above and choose **Replace current with uploaded**.
+5. **Regenerate CSS and clear caches.** In Elementor’s tools you can regenerate files and data. Then clear plugin, server and CDN caches.
 6. **Check the key pages:** homepage, header and footer, forms, popups, product pages and mobile layouts.
 7. **Repeat on the live site** at a quiet time, and check again.
 
 If an update causes a problem, Elementor includes a rollback tool for returning to a previous version while you fix it.
 
-## Why you should avoid free "GPL" or nulled Elementor Pro downloads
+### How to check which version you have
 
-Search results are full of sites offering Elementor Pro for free, often described as "GPL", "nulled" or "with licence key". A GPL label alone tells you nothing about whether the download has been modified or who will provide updates.
+Go to Plugins and read the version under Elementor and Elementor Pro. Compare the Pro number with the dated entry in the [official Pro changelog](https://elementor.com/pro/changelog/) and with the version in the [download panel](#download-elementor-pro) above. The free and Pro version numbers do not need to match, but a new Pro release can require a recent version of the free plugin.
 
-- **Malware and backdoors.** Modified plugin files are a common way attackers get into WordPress sites. The damage can include spam pages, redirects to scam sites and stolen customer data.
-- **No official updates.** Without an active licence, you do not receive security fixes through your dashboard. An unpatched page builder is a serious risk.
-- **No support.** When something breaks, you cannot get help from Elementor.
-- **Search penalties.** Hacked sites can be flagged by Google, lose rankings or show "this site may be hacked" warnings.
-- **Licence confusion.** The GPL covers the plugin code, but it does not give you Elementor's updates, support, cloud features or brand. Third-party copies are not supported products.
+Before updating, pick one page that uses a shared template and one that deliberately excludes it. Check both on staging before and after the update, including the form delivery. A correct header on the homepage tells you little about an excluded campaign page.
 
-The cost of an official licence is small compared with cleaning up a hacked website. If you are a client of mine, I can install and activate genuine Elementor Pro for you through my agency plan, so there is no reason to risk an unofficial copy. Otherwise, the free Elementor plugin or the WordPress block editor are safe alternatives.
+## Elementor Pro download FAQs
 
-## Do you need Elementor at all?
+### Is the Elementor Pro GPL download free?
 
-Elementor is a good choice when you want to edit designs visually and you are comfortable maintaining a builder. For some sites, the native block editor or a lighter builder may be faster and simpler. Compare the options in [my WordPress block editor service](/platforms/wordpress/block-editor/) and [Bricks](/platforms/wordpress/bricks/) pages, or read [Divi 5's new features](/top-1-divi-5-new-features-for-wordpress-designer-2025/) if you are weighing Divi.
+Yes. The GPL download is free, with no sign-up. It does not include a licence key, automatic updates, the cloud template library or Elementor support.
+
+### Can I use the GPL version on a live website?
+
+The GPL allows it, but I do not recommend it for a live business website. Without automatic security updates, you must replace the plugin by hand every month. For a live site, request the licensed install or buy a licence.
+
+### What is the latest version of Elementor Pro?
+
+The latest version is **Elementor Pro 4.4.4**, available in the [download panel](#download-elementor-pro) above. The panel is updated each month, and you can also check the official [Elementor Pro changelog](https://elementor.com/pro/changelog/).
+
+### Will the Elementor Pro template kits work with the GPL download?
+
+No. The template library, kits and cloud templates come from Elementor’s servers and need an active licence. Pro widgets, the Theme Builder, forms and popups work without one.
+
+### Is it safe to download Elementor Pro for free?
+
+A clean GPL copy is the original plugin without a licence key. The risk comes from nulled or cracked copies that have been modified. Install any download on staging first and scan it before using it anywhere important.
+
+### How do I get the original licensed Elementor Pro?
+
+Select **Request the original licence** in the [download panel](#download-elementor-pro). I review each request and install the official plugin, activated with my agency licence, on approved sites within 24 hours. The licence key itself is never shared.
+
+### Do you need Elementor at all?
+
+Elementor is a good choice when you want to edit designs visually and you are comfortable maintaining a builder. For some sites, the native block editor or a lighter builder may be faster and simpler. Compare the options in [my WordPress block editor service](/platforms/wordpress/block-editor/) and [Bricks](/platforms/wordpress/bricks/) pages, or read [Divi 5’s new features](/top-1-divi-5-new-features-for-wordpress-designer-2025/) if you are weighing Divi.
 
 ## Get help with Elementor
 
-I build and maintain Elementor websites with clean global styles, reusable templates and safe update routines, and I can install and activate Elementor Pro for you through my agency plan. See my [Elementor website development service](/platforms/wordpress/elementor/), browse [WordPress tips and tricks](/wordpress-tips-and-tricks/), or [request a proposal](/proposal/).
+I build and maintain Elementor websites with clean global styles, reusable templates and safe update routines. See my [Elementor website development service](/platforms/wordpress/elementor/), browse [WordPress tips and tricks](/wordpress-tips-and-tricks/), or [request a proposal](/proposal/).

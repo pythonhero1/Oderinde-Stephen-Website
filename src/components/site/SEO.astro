@@ -18,6 +18,7 @@ import { hubChildForPath } from '../../data/hubs';
 import { screenshotFaqs } from '../../data/screenshot-tool';
 import { detectorFaqs } from '../../data/tech-detector';
 import { freeToolFor } from '../../data/free-tools';
+import { elementorRelease } from '../../data/elementor-release';
 import { qrTypes } from '../../data/qr-types';
 import { breadcrumbParents } from '../../lib/breadcrumbs';
 
@@ -348,6 +349,47 @@ if (serviceData) {
     ...(page.updated && { dateModified: page.updated }),
     mainEntityOfPage: { '@id': id.page },
   });
+  // A post's visible FAQ section (an H2 containing "FAQ" followed by H3 questions) is also marked
+  // up as an FAQPage, so search engines and AI assistants can quote the answers.
+  const text = (html: string) =>
+    html
+      .replace(/<[^>]+>/g, '')
+      .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim();
+  const faqSection = (page.html as string | undefined)
+    ?.split(/<h2[^>]*>/)
+    .find((part) => /^[^<]*FAQ/i.test(part));
+  const postFaqs = (faqSection?.split(/<h3[^>]*>/).slice(1) ?? [])
+    .map((part) => {
+      const [question, rest] = part.split('</h3>');
+      const answer = [...(rest ?? '').matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]));
+      return [text(question), answer.join(' ')] as [string, string];
+    })
+    .filter(([question, answer]) => question && answer);
+  if (postFaqs.length) extra.push(faqPage(postFaqs));
+  if (page.path === 'elementor-pro') {
+    const release = elementorRelease;
+    extra.push({
+      '@type': 'SoftwareApplication',
+      '@id': `${canonical}#software`,
+      name: 'Elementor Pro',
+      ...(release.proVersion && { softwareVersion: release.proVersion }),
+      applicationCategory: 'DesignApplication',
+      applicationSubCategory: 'WordPress plugin',
+      operatingSystem: 'WordPress',
+      softwareRequirements: `WordPress ${release.wordpress}+, PHP ${release.php}+, Elementor ${release.requiredCore}+`,
+      ...(release.downloadUrl && { downloadUrl: release.downloadUrl, fileSize: release.size }),
+      license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+      author: { '@type': 'Organization', name: 'Elementor', url: 'https://elementor.com/' },
+      subjectOf: { '@id': `${canonical}#article` },
+    });
+  }
 }
 
 const schema = {
