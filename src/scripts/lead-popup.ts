@@ -251,9 +251,15 @@ function build(v: Variant) {
     status.className = 'lp-status';
     status.textContent = 'Sending…';
     try {
+      const data = new FormData(form);
+      // The Formspree form requires name, email, message and service on every submission.
+      data.set(
+        'service',
+        String(data.get('need') ?? data.get('agency_type') ?? '') || 'Pop-up enquiry',
+      );
       const response = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body: data,
         headers: { Accept: 'application/json' },
       });
       if (!response.ok) throw new Error(String(response.status));

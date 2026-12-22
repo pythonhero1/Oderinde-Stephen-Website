@@ -239,6 +239,10 @@ const licensed: [boolean, string][] = [
       submit.disabled = true;
       status.textContent = 'Sending…';
       const data = new FormData(form);
+      // The Formspree form requires name, email, message and service on every submission.
+      data.set('service', 'Elementor Pro licensed install');
+      if (!String(data.get('message') ?? '').trim())
+        data.set('message', 'No extra message. See the website above.');
       try {
         const response = await fetch(form.action, {
           method: 'POST',

@@ -543,7 +543,9 @@ async function send() {
     data.append('starting price shown', knowledge?.prices[path.price(state.answers)]?.from ?? '');
   }
   if (state.forward) data.append('question', state.forward);
-  if (state.notes) data.append('message', state.notes);
+  // The Formspree form requires name, email, message and service on every submission.
+  data.append('service', path?.goal ?? 'Question');
+  data.append('message', state.notes || 'No extra notes. See the chat answers above.');
   data.append('_gotcha', '');
   await say(state.forward ? 'Sending your message to Stephen…' : 'Sending your brief to Stephen…');
   try {
