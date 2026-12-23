@@ -1,7 +1,7 @@
 {
   "pricing": {
-    "words": 1785,
-    "hash": "4f9755eb8c35c036d5a5d60a4d376b13a01c802608be1debdd249f02d20e0e93"
+    "words": 1817,
+    "hash": "faab909d8803c96030aa05afa0cfc95b7ba849c9357555487dd1039b4aeda71d"
   },
   "case-studies": {
     "words": 1756,
@@ -20,8 +20,8 @@
     "hash": "7aa7c594c925b9842addc99ce2e913efeb45fa203a1de78c58de884142727faa"
   },
   "": {
-    "words": 2447,
-    "hash": "235bbad988682462fcf8a17fe19dcb7c6807872a757f316b21855a35f88e9727"
+    "words": 2445,
+    "hash": "4ae7eaaf87c1446f6c9d420c2ff16b7f5900e687ea3447fcf3c89af26c4b8341"
   },
   "case-studies/pipe-patch-pro-product-website": {
     "words": 1000,

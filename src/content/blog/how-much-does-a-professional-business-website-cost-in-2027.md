@@ -1,7 +1,7 @@
 ---
 title: 'How Much Does a Professional Business Website Cost in 2027?'
 slug: 'how-much-does-a-professional-business-website-cost-in-2027'
-description: 'Compare business website quotes with worked examples in pounds and naira. Separate build fees, content, support and renewals to calculate a two year budget.'
+description: 'How much does a website cost in the UK in 2027? See what changes the price, the running costs people forget and a worked two-year budget in pounds.'
 category: 'Website Planning'
 readingTime: 7
 image: how-much-does-a-professional-business-website-cost-in-2027-editorial.webp
@@ -10,14 +10,16 @@ socialImage: /images/website-cost-two-years-social.jpg
 socialImageAlt: 'A miniature house with a website panel beside stacked coins, a balance scale, an hourglass, a calculator and a row of labelled binders'
 published: '2026-11-13'
 draft: false
-seoTitle: 'Business Website Cost in 2027 | Two Worked Budgets'
+seoTitle: 'How Much Does a Website Cost in the UK? (2027 Guide)'
 summary: 'See how scope changes a quote and why a lower build fee can cost more over two years.'
-updated: '2026-12-18'
+updated: '2026-12-23'
 related:
   - how-to-write-a-website-brief
   - how-to-build-a-website-procurement-scorecard
   - how-to-set-a-website-budget-for-year-two
 ---
+
+**Short answer:** how much a website costs depends on what it has to do. A five-page business website, an online store and a client portal are priced very differently. My own [prices](/pricing/) start from **£450** for a business website of up to five pages, **£250** for a landing page or a small store set-up and **£400** for a redesign, confirmed in a written quote. Hosting, domain and platform fees are paid separately, in your name.
 
 The cost of a professional business website can range from a few hundred pounds to tens of thousands. In the five page example below, a £1,800 build costs £3,160 in its first year once copy, hosting, licences and support are included. A separate Nigerian example totals ₦1,120,000 in year one. Both are planning examples.
 
@@ -196,3 +198,25 @@ The best way to receive a useful quotation is to describe the business goal, tar
 A professional provider can then recommend what belongs in the first phase and what can wait.
 
 Clear scope protects both sides. It turns website pricing from a guess into a decision based on deliverables, responsibilities and the result the business needs.
+
+## How much does a website cost? FAQs
+
+### How much should a website cost for a small business?
+
+Enough to cover the pages, content and features the business actually needs, with nothing padded on. For a typical five-page business website, my prices start from £450. A store, bookings or extra languages add to that, and the [price estimator](/pricing/) shows how.
+
+### Why do website quotes vary so much?
+
+Because suppliers price different scopes. One quote may include planning, copywriting, SEO foundations, testing and training, while another covers only the build. Compare the items listed in [How to Compare Website Proposals](#how-to-compare-website-proposals) before comparing totals.
+
+### Are there monthly costs after the website launches?
+
+Usually, yes: hosting, the domain renewal, any platform subscription, paid plugins or apps, and support if you want someone to look after the site. My [website maintenance](/website-maintenance/) starts from £60 a month.
+
+### How much does a Squarespace website cost?
+
+You pay Squarespace's plan fee, plus a designer if you want help with the build. [How Much Does a Squarespace Website Cost?](/how-much-does-a-squarespace-website-cost/) breaks down the plan prices, fees and design costs.
+
+### How do I get an exact price for my website?
+
+Send your current website (or your page list if you are starting from scratch) and the features you need. I will reply with a [written proposal](/proposal/) covering scope, timeline and a fixed price.

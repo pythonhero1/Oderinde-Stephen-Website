@@ -57,8 +57,11 @@ export const guideLinks: Record<string, string[]> = {
   ],
   'learning-platforms': ['course-website-or-membership'],
   platforms: ['test-a-cms-before-you-buy'],
+  'platforms/squarespace': ['how-much-does-a-squarespace-website-cost'],
   portfolio: ['freelance-portfolio-case-study-without-metrics'],
   pricing: [
+    'how-much-does-a-professional-business-website-cost-in-2027',
+    'how-much-does-a-squarespace-website-cost',
     'how-to-set-a-website-budget-for-year-two',
     'how-much-does-a-woocommerce-store-cost',
     'how-to-build-a-website-procurement-scorecard',
@@ -154,6 +157,10 @@ export const costGuides: Record<string, [label: string, slug: string]> = {
     'how-much-does-a-woocommerce-store-cost',
   ],
   'website-redesign': ['What a website redesign costs', 'how-much-does-a-website-redesign-cost'],
+  'platforms/squarespace': [
+    'What a Squarespace website costs',
+    'how-much-does-a-squarespace-website-cost',
+  ],
   'website-maintenance': [
     'What website maintenance costs',
     'how-much-does-website-maintenance-cost',
