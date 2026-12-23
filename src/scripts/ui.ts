@@ -121,6 +121,12 @@ document.addEventListener('click', (event) => {
 
 // Visual effects and search are loaded after the page is ready, so content is never delayed.
 const loadEffects = () => void import('./effects');
+
+// The process flywheel's play button opens its video in a pop-up player, loaded on first click.
+document.querySelector('.fw-play')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  void import('./video-pop');
+});
 if (document.readyState === 'complete') loadEffects();
 else window.addEventListener('load', loadEffects, { once: true });
 

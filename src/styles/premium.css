@@ -1207,6 +1207,13 @@ a.pm-tile:hover .pm-arrow {
   height: 100%;
   object-fit: cover;
 }
+.pm-video__screen--live {
+  aspect-ratio: 16 / 9;
+  background: #0b1020;
+}
+.pm-video__screen--live video {
+  object-fit: contain;
+}
 .pm-video__badge {
   position: absolute;
   top: 16px;

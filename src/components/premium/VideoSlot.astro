@@ -1,22 +1,27 @@
 ---
-// Video slot. With `src` it plays a real video (with a poster); without one it shows a clearly
+// Video slot. With `video` it plays a real video (with a poster); without one it shows a clearly
 // labelled animated placeholder until the owner supplies the recording.
 interface Props {
   title: string;
   text?: string;
   chips?: string[];
-  src?: string;
-  poster?: string;
+  video?: VideoKey;
 }
-const { title, text, chips = [], src, poster } = Astro.props;
+const { title, text, chips = [], video } = Astro.props;
 import Art from './Art.astro';
+import { videos, type VideoKey } from '../../data/videos';
+const clip = video ? videos[video] : undefined;
 ---
 
 <figure class="pm-video">
-  <div class="pm-video__screen pm-dark" data-theme-artwork>
-    {src ? (
-      <video src={src} poster={poster} controls preload="none" playsinline>
-        <track kind="captions" />
+  <div
+    class:list={['pm-video__screen pm-dark', clip && 'pm-video__screen--live']}
+    data-theme-artwork
+  >
+    {clip ? (
+      <video poster={clip.poster} controls preload="none" playsinline aria-label={clip.name}>
+        <source src={clip.av1} type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"' />
+        <source src={clip.mp4} type="video/mp4" />
       </video>
     ) : (
       <>
