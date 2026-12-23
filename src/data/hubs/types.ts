@@ -5,6 +5,38 @@ import type { ServiceProject } from '../service-pages';
 
 export type Detail = readonly [heading: string, description: string];
 
+/** A how-to section on a hub child page. Each kind has its own layout in HubSections.astro. */
+type SectionHead = {
+  eyebrow: string;
+  /** Heading text; `accent` is shown in the gradient after it. */
+  title: string;
+  accent: string;
+  intro: readonly string[];
+  link?: readonly [label: string, href: string];
+};
+export type HubSection = SectionHead &
+  (
+    | { kind: 'steps'; steps: readonly Detail[] }
+    | { kind: 'tiles'; tiles: readonly (readonly [icon: string, label: string, text: string])[] }
+    | {
+        kind: 'transfer';
+        from: readonly [label: string, items: readonly string[]];
+        to: readonly [label: string, items: readonly string[]];
+      }
+    | { kind: 'fixes'; fixes: readonly Detail[] }
+    | {
+        kind: 'compare';
+        columns: readonly [string, string];
+        rows: readonly (readonly [label: string, first: string, second: string])[];
+      }
+    | { kind: 'routes'; routes: readonly (readonly [from: string, to: string, text: string])[] }
+    | {
+        kind: 'choice';
+        options: readonly { tag: string; title: string; points: readonly string[] }[];
+        checklist: readonly [title: string, items: readonly string[]];
+      }
+  );
+
 export type HubChild = {
   slug: string;
   title: string;
@@ -47,6 +79,8 @@ export type HubChild = {
   guide?: string;
   /** Extra link under the guide's key features. */
   guideLink?: readonly [label: string, href: string];
+  /** How-to sections for the searches people make about this service (HubSections.astro). */
+  sections?: readonly HubSection[];
   /** Pricing key for the "Starting from" line. */
   priceKey?: string;
   /** A child that is a full page elsewhere (e.g. WooCommerce): listed on the hub only. */

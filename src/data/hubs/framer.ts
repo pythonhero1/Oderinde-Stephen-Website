@@ -120,6 +120,38 @@ const children: HubChild[] = [
         'Do I need mobile designs in Figma?',
         'They help. Without them, I design the mobile layouts in Framer and share them for approval.',
       ],
+      [
+        'Is the Figma to Framer plugin free?',
+        'Yes. Framer’s Figma to HTML with Framer plugin is free to install from the Figma Community. You only pay Framer when you publish the site on a paid plan.',
+      ],
+      [
+        'Will my Figma prototype animations carry over to Framer?',
+        'No. Prototype links, transitions, hover states and scroll effects are rebuilt in Framer as interactions and component variants. Framer’s own motion tools usually do more than a Figma prototype can.',
+      ],
+      [
+        'Do changes in Figma sync to Framer?',
+        'No. The plugin copies a snapshot. If a section changes in Figma after import, copy it again, or make the change directly in Framer.',
+      ],
+      [
+        'Can my team edit the Framer site after it is built?',
+        'Yes. Text, images and CMS content are edited on the Framer canvas or in the CMS, and the handover walks your team through the components.',
+      ],
+      [
+        'How much does Figma to Framer development cost?',
+        'My Figma to Framer builds start from £500 for up to five pages, with extra pages from £70. The Framer site plan you need to publish on your own domain is paid to Framer separately.',
+      ],
+      [
+        'How long does a Figma to Framer build take?',
+        'It depends on the number of pages, how many components and states need building and whether tablet and phone designs exist. The proposal sets out a timeline with a milestone for each stage.',
+      ],
+      [
+        'Can I export HTML from Framer?',
+        'No. Framer hosts and publishes the site itself and does not export raw HTML, CSS or JavaScript. If you need code to host elsewhere, build from Figma to a coded site instead.',
+      ],
+      [
+        'Can I convert a Framer site back to Figma?',
+        'Not with the same plugin: it only copies from Figma to Framer. To get a Framer design back into Figma, rebuild it or use a tool that captures a live page as Figma layers, which gives a static copy rather than a link.',
+      ],
     ],
     deliverables: [
       ['File review', 'Styles, components and missing states noted.'],
@@ -131,10 +163,233 @@ const children: HubChild[] = [
       'A team designed a launch site in Figma; it was rebuilt in Framer with responsive components and published before the launch date.',
     ],
     check: 'Make sure the Figma file uses consistent styles and auto layout where possible.',
-    costs: 'The quote depends on pages, components and missing responsive designs.',
+    costs:
+      'Builds start from £500 for up to five pages, then £70 for each extra page. The quote depends on the number of pages, how many components and states need building and whether tablet and phone designs exist in Figma. Framer’s site plan is paid to Framer separately.',
+    priceKey: 'platforms/framer',
     source: [
       'Framer Academy: importing from Figma',
       'https://www.framer.com/academy/lessons/framer-fundamentals-importing-from-figma-and-the-web',
+    ],
+    sections: [
+      {
+        kind: 'steps',
+        eyebrow: 'HOW IT WORKS',
+        title: 'How to import a Figma design into Framer,',
+        accent: 'step by step.',
+        intro: [
+          'Framer’s official plugin, Figma to HTML with Framer, copies frames, layers and their visual structure from Figma and pastes them onto the Framer canvas as editable elements. It is a copy-and-paste bridge, not a code export, and it does not keep the two files in sync.',
+          'The import gets the design onto the canvas. Turning it into a website that works on every screen is the second, larger part of the job.',
+        ],
+        steps: [
+          ['Install the plugin', 'Install the free plugin from the Figma Community.'],
+          [
+            'Select one section',
+            'Select one section at a time: navigation, then the hero, then each content block.',
+          ],
+          ['Copy and paste', 'Copy it with the plugin and paste it onto a Framer page.'],
+          [
+            'Check it straight away',
+            'Check fonts, images, spacing and the phone width straight away.',
+          ],
+          ['Rebuild for the web', 'Rebuild the section with stacks, components and breakpoints.'],
+          [
+            'Repeat and publish',
+            'Repeat for every section, then add interactions, SEO settings and publish.',
+          ],
+        ],
+      },
+      {
+        kind: 'tiles',
+        eyebrow: 'BEFORE YOU IMPORT',
+        title: 'How to prepare your Figma file',
+        accent: 'for Framer.',
+        intro: [
+          'A tidy Figma file imports cleanly and needs less rebuilding. The closer the file is to how a website behaves, the faster the Framer build.',
+        ],
+        tiles: [
+          [
+            'layout',
+            'Auto layout',
+            'Use auto layout: it becomes Framer stacks, which resize properly.',
+          ],
+          ['styles', 'Styles', 'Set colour and text styles, and use them everywhere.'],
+          [
+            'components',
+            'Components',
+            'Make components for anything that repeats, with hover and open states.',
+          ],
+          [
+            'devices',
+            'Breakpoints',
+            'Design tablet and phone layouts, or note what should happen at each size.',
+          ],
+          [
+            'content',
+            'Real content',
+            'Use real content instead of placeholder text where you can.',
+          ],
+          [
+            'assets',
+            'Assets and fonts',
+            'Export logos and icons as SVG, and check your fonts have a web licence.',
+          ],
+          [
+            'cms',
+            'Layers and CMS',
+            'Name layers, delete hidden ones and mark which content belongs in the CMS.',
+          ],
+        ],
+      },
+      {
+        kind: 'transfer',
+        eyebrow: 'WHAT CARRIES OVER',
+        title: 'What transfers from Figma to Framer,',
+        accent: 'and what is rebuilt.',
+        intro: [
+          'The plugin brings the look of the design across. The parts that make it a working website are added in Framer.',
+        ],
+        from: [
+          'Comes across with the plugin',
+          ['Layers, groups and structure', 'Text that stays editable', 'Images', 'Visual styling'],
+        ],
+        to: [
+          'Added or rebuilt in Framer',
+          [
+            'Custom fonts that fall back to a default',
+            'Tablet and phone breakpoints',
+            'Prototype links and animations',
+            'Reusable components and variants',
+            'CMS collections',
+            'Forms',
+            'Page titles, descriptions and redirects',
+          ],
+        ],
+        link: [
+          'Framer Academy: importing from Figma',
+          'https://www.framer.com/academy/lessons/framer-fundamentals-importing-from-figma-and-the-web',
+        ],
+      },
+      {
+        kind: 'fixes',
+        eyebrow: 'TROUBLESHOOTING',
+        title: 'Figma to Framer not working?',
+        accent: 'Common import problems.',
+        intro: [
+          'Most import problems come from the size of the selection, fonts or fixed widths in the Figma file. These are the usual fixes.',
+        ],
+        fixes: [
+          [
+            'Nothing pastes, or parts are missing',
+            'The selection is usually too large. Copy one section at a time, and re-upload any images that did not come across.',
+          ],
+          [
+            'The fonts changed after import',
+            'Framer falls back to a default when it does not have the font. Upload the font files to Framer, with a licence that covers web use, and reapply them.',
+          ],
+          [
+            'The page scrolls sideways on a phone',
+            'Fixed widths from Figma are wider than the screen. Set widths to fill the container with a maximum width instead.',
+          ],
+          [
+            'Layers overlap at smaller sizes',
+            'Absolute positions do not adapt. Rebuild the area as a stack or grid so items move with the screen.',
+          ],
+          [
+            'Hover and menu states are missing',
+            'They are not part of a static frame. Rebuild them as component variants in Framer.',
+          ],
+        ],
+      },
+      {
+        kind: 'compare',
+        eyebrow: 'FRAMER VS FIGMA',
+        title: 'Framer vs Figma:',
+        accent: 'what each one is for.',
+        intro: [
+          'Figma and Framer are separate companies and separate tools. Figma is where teams design and prototype screens. Framer is a website builder that also hosts, publishes and manages the live site, with breakpoints, a CMS, SEO settings and analytics.',
+          'Many teams use both: design and approve in Figma, then build and publish in Framer. If your site is a marketing site your team will edit, Framer avoids a separate coding step.',
+        ],
+        columns: ['Figma', 'Framer'],
+        rows: [
+          ['Made for', 'Designing and prototyping screens', 'Building and publishing websites'],
+          [
+            'What you get',
+            'Design files and clickable prototypes',
+            'A live website on Framer hosting',
+          ],
+          ['Screen sizes', 'Frames you design for each size', 'Breakpoints on the live site'],
+          ['Motion', 'Prototype links and transitions', 'Interactions and animations on the site'],
+          [
+            'After launch',
+            'The design file stays the reference',
+            'Your team edits text, images and the CMS',
+          ],
+          ['Company', 'Figma', 'Framer, a separate company'],
+        ],
+        link: ['Framer website design and development', '/platforms/framer/website-design/'],
+      },
+      {
+        kind: 'routes',
+        eyebrow: 'THE OTHER DIRECTION',
+        title: 'Framer to Figma,',
+        accent: 'and Framer to HTML.',
+        intro: [
+          'The plugin only works one way, from Figma to Framer. These are the routes for everything else.',
+        ],
+        routes: [
+          [
+            'Framer',
+            'Figma',
+            'Rebuild the design in Figma, or use a tool that captures a live page as Figma layers. Either way you get a copy, not a connection.',
+          ],
+          [
+            'Framer',
+            'HTML',
+            'Framer does not export raw HTML, CSS or JavaScript: it hosts and publishes the site itself. If a project must be handed over as code or hosted elsewhere, a coded build from Figma, for example Figma to WordPress, is the better route.',
+          ],
+          [
+            'Coded site',
+            'Framer',
+            'Moving an existing coded site into Framer means rebuilding it on the Framer canvas.',
+          ],
+        ],
+        link: ['Figma to WordPress development', '/platforms/figma/figma-to-wordpress/'],
+      },
+      {
+        kind: 'choice',
+        eyebrow: 'PLUGIN OR DEVELOPER',
+        title: 'Use the plugin yourself,',
+        accent: 'or hire a Figma to Framer developer?',
+        intro: [
+          'Both routes start with the same plugin. The difference is who turns the import into a finished website.',
+        ],
+        options: [
+          {
+            tag: 'Do it yourself',
+            title: 'Use the plugin',
+            points: ['A simple page', 'You rebuild it yourself', 'You look after it yourself'],
+          },
+          {
+            tag: 'Have it built',
+            title: 'Hire a developer',
+            points: [
+              'Several pages, components or a CMS',
+              'A launch date to hit',
+              'Works on every screen size from day one',
+            ],
+          },
+        ],
+        checklist: [
+          'Whoever builds it, check these before launch:',
+          [
+            'Every page at desktop, tablet and phone widths, on a real phone too.',
+            'Navigation, forms and links.',
+            'A unique title and description on each page, and alt text on images.',
+            'Favicon, social sharing image, analytics and the cookie banner.',
+            'Your domain connected, with HTTPS.',
+          ],
+        ],
+      },
     ],
     pairs: ['website-design', 'animations', 'cms-website'],
     related: ['Figma website design', '/platforms/figma/'],

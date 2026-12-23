@@ -1,0 +1,534 @@
+/* How-to sections on hub child pages (components/premium/HubSections.astro). One layout per
+   kind: numbered steps, checklist tiles, Figma → Framer transfer, problem and fix rows, a
+   comparison table, direction cards and a two-option choice with a launch checklist. */
+
+.hs ul,
+.hs ol,
+.hs dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(.hs) li {
+  margin: 0;
+  padding: 0;
+}
+.hs li::before,
+.hs li::marker {
+  content: none;
+}
+.hs h3 {
+  margin: 0;
+  padding: 0;
+  color: var(--pm-ink);
+  font-family: var(--tm-display);
+  font-size: 1.12rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.hs p:not(.rx-eyebrow) {
+  margin: 0;
+  padding: 0;
+}
+.hs-head > div:last-child {
+  display: grid;
+  gap: 14px;
+}
+.hs-link {
+  display: inline-flex;
+  margin-top: clamp(22px, 2.6vw, 32px);
+}
+.hs-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 1 · Numbered steps. */
+.hs-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.hs-step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 26px 24px 24px;
+}
+.hs-step__num {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  background: var(--tm-grad-btn);
+  box-shadow: 0 10px 22px rgb(37 86 204 / 28%);
+  color: #fff;
+  font-family: var(--tm-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.hs-step p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 2 · Checklist board: icon tiles on one panel. */
+.hs-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--pm-line);
+  border-radius: var(--pm-r, 24px);
+  background: var(--pm-line);
+  box-shadow: var(--tm-card-shadow);
+}
+.hs-tile {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 24px 22px 26px;
+  background: var(--pm-surface);
+}
+.hs-tile:last-child {
+  grid-column: span 2;
+  background: linear-gradient(135deg, var(--tm-sky), var(--pm-surface) 70%);
+}
+.hs-tile__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--tm-sky);
+}
+.hs-tile__icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--tm-electric-ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hs-tile p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 3 · Transfer: what comes across from Figma, what is added in Framer. */
+.hs-transfer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr);
+  align-items: stretch;
+  gap: 18px;
+}
+.hs-transfer__side {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: clamp(24px, 3vw, 36px);
+}
+.hs-transfer__side > * {
+  position: relative;
+}
+.hs-transfer__badge {
+  justify-self: start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--tm-sky);
+  color: var(--tm-electric-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hs-transfer__side--to .hs-transfer__badge {
+  background: rgb(97 227 186 / 16%);
+  color: var(--tm-mint);
+}
+.hs-transfer__side ul {
+  display: grid;
+  gap: 10px;
+}
+.hs-transfer__side li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.hs-transfer__side li svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--tm-electric-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hs-transfer__side--to ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+.hs-transfer__side--to li svg {
+  stroke: var(--tm-mint);
+}
+.hs-transfer__arrow {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--tm-grad-btn);
+  box-shadow: 0 12px 26px rgb(37 86 204 / 30%);
+}
+.hs-transfer__arrow svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 4 · Problem and fix rows. */
+.hs-fixes {
+  display: grid;
+  gap: 12px;
+}
+.hs-fix {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 18px 32px;
+  padding: 22px 26px;
+}
+.hs-fix dt,
+.hs-fix dd {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+}
+.hs-fix dt {
+  color: var(--pm-ink);
+  font-family: var(--tm-display);
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.hs-fix dd {
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.hs-fix__tag {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fdecec;
+  color: #b42318;
+  font-family: var(--tm-body, inherit);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hs-fix__tag--fix {
+  background: rgb(97 227 186 / 20%);
+  color: var(--tm-mint-ink);
+}
+
+/* 5 · Comparison table. */
+.hs-compare {
+  overflow: hidden;
+  padding: 0;
+}
+.hs-compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.hs-compare th,
+.hs-compare td {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--pm-line);
+  text-align: left;
+  vertical-align: top;
+}
+.hs-compare tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.hs-compare thead th {
+  color: var(--pm-ink);
+  font-family: var(--tm-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.hs-compare thead th:last-child {
+  background: var(--tm-sky);
+  color: var(--tm-electric-ink);
+}
+.hs-compare tbody th {
+  width: 22%;
+  color: #6b7891;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hs-compare tbody td:last-child {
+  background: rgb(227 236 255 / 45%);
+  color: var(--pm-ink);
+  font-weight: 600;
+}
+
+/* 6 · Direction cards. */
+.hs-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.hs-route {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 26px 24px;
+}
+.hs-route .hs-route__path {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hs-route__path span {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--tm-sky);
+  color: var(--tm-electric-ink);
+  font-family: var(--tm-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+.hs-route__path span:last-child {
+  background: var(--tm-midnight);
+  color: #fff;
+}
+.hs-route__path svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--tm-electric-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hs-route > p:last-child {
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+/* 7 · Two options and a launch checklist. */
+.hs-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr);
+  gap: 18px;
+}
+.hs-option {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 28px 26px;
+}
+.hs-option--pick {
+  border-color: rgb(37 86 204 / 35%);
+  box-shadow:
+    0 0 0 1px rgb(37 86 204 / 22%),
+    var(--tm-card-shadow);
+}
+.hs-option__tag {
+  justify-self: start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--tm-sky);
+  color: var(--tm-electric-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hs-option h3 {
+  font-size: 1.45rem;
+}
+.hs .hs-option__lead {
+  color: #6b7891;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hs-option ul {
+  display: grid;
+  gap: 10px;
+}
+.hs-option li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.hs-option li svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--tm-electric-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hs-option .rx-btn {
+  justify-self: start;
+  margin-top: 8px;
+}
+.hs-checklist {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 28px 26px;
+  border: 1px dashed rgb(37 86 204 / 35%);
+  border-radius: var(--pm-r, 24px);
+  background: rgb(227 236 255 / 40%);
+}
+.hs-checklist ol {
+  display: grid;
+  gap: 10px;
+  counter-reset: launch;
+}
+.hs-checklist li {
+  position: relative;
+  padding-left: 34px;
+  font-size: 15px;
+  line-height: 1.55;
+  counter-increment: launch;
+}
+.hs .hs-checklist li::before {
+  content: counter(launch);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pm-surface);
+  box-shadow: 0 0 0 1px rgb(37 86 204 / 30%);
+  color: var(--tm-electric-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Tablets and phones: fewer columns, every item kept. */
+@media (max-width: 1100px) {
+  .hs-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hs-tile:last-child {
+    grid-column: span 2;
+  }
+  .hs-choice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hs-checklist {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 900px) {
+  .hs-steps,
+  .hs-routes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hs-step {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 20px;
+  }
+  .hs-step__num {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .hs-transfer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hs-transfer__arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+  .hs-fix {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
+  }
+}
+@media (max-width: 640px) {
+  .hs-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hs-tile:last-child {
+    grid-column: auto;
+  }
+  .hs-transfer__side--to ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hs-choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hs-checklist {
+    grid-column: auto;
+  }
+  /* The comparison becomes one card per row, each value labelled with its tool. */
+  .hs-compare thead {
+    display: none;
+  }
+  .hs-compare table,
+  .hs-compare tbody,
+  .hs-compare tr,
+  .hs-compare th,
+  .hs-compare td {
+    display: block;
+    width: auto;
+  }
+  .hs-compare tr {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--pm-line);
+  }
+  .hs-compare tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .hs-compare th,
+  .hs-compare td {
+    padding: 4px 0;
+    border: 0;
+  }
+  .hs-compare tbody td:last-child {
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+  .hs-compare td::before {
+    content: attr(data-label) ': ';
+    color: #6b7891;
+    font-weight: 700;
+  }
+}

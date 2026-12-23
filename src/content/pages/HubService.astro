@@ -2,6 +2,7 @@
 // Hub child service pages: /platforms/wix/<slug>/, /platforms/wordpress/<slug>/ and
 // /workflow-automation/<slug>/. Same premium layout as the main service pages (service.css),
 // with hub parts in wix.css. Data: src/data/hubs/.
+import HubSections from '../../components/premium/HubSections.astro';
 import PageHero from '../../components/premium/PageHero.astro';
 import ServiceScene from '../../components/premium/ServiceScene.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
@@ -184,6 +185,9 @@ const updated = page.updated
       </aside>
     </div>
   </section>
+
+  {/* How-to sections answer the searches first, straight after the short answer. */}
+  {service.sections && <HubSections sections={service.sections} id={id('how')} />}
 
   {capabilities && (
     <section class="rx-section" id={id('capabilities')} aria-labelledby="wx-caps-title">
