@@ -8,7 +8,8 @@
 import flywheelCss from '../../styles/sections/flywheel.css?url';
 
 interface Props {
-  /** The walkthrough video's section: the hub's play button opens its video in a pop-up. */
+  /** No-JavaScript fallback for the hub's play button: the walkthrough video's section. With
+   * JavaScript the button opens the walkthrough in a pop-up (src/scripts/video-pop.ts). */
   video?: string;
 }
 

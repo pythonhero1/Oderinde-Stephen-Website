@@ -41,7 +41,7 @@ export type VideoKey = keyof typeof videos;
 
 // Pages that show each video.
 export const pageVideos: Record<string, VideoKey> = {
-  '': 'walkthrough',
+  '': 'about',
   'how-i-work': 'walkthrough',
   about: 'about',
 };
