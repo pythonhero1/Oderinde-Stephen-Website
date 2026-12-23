@@ -154,3 +154,15 @@
   outline: 2px solid #4d6bfe;
   outline-offset: 3px;
 }
+
+.insights-page .insights-byline {
+  margin: 16px 0 0;
+  padding: 0;
+  font-size: 14.5px;
+}
+.insights-page .insights-byline a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

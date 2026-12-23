@@ -2,6 +2,7 @@
 // Website proposal request. Visitors arrive from any "Enter your website" form (?website=), see a
 // live snapshot of their site in a browser frame and send a two-step proposal request.
 // Without JavaScript the whole form shows at once and posts straight to Formspree.
+import PageFaqSection from '../../components/premium/PageFaqSection.astro';
 import site from '../../config/site.json';
 import contact from '../../config/contact.json';
 import LottieArt from '../../components/site/LottieArt.astro';
@@ -350,6 +351,7 @@ import RelatedGuides from '../../components/insights/RelatedGuides.astro';
       </div>
     </div>
   </section>
+  <PageFaqSection path="proposal" tone="rx-cloud" />
 </div>
 
 <script>

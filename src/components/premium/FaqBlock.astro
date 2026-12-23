@@ -8,12 +8,15 @@ interface Props {
   title?: string;
   intro?: string;
   id?: string;
+  /** Answers contain simple trusted links from src/data/page-faqs.ts. */
+  html?: boolean;
 }
 const {
   faqs,
   title = 'Questions people ask before they start',
   intro = 'Short, straight answers. If yours is not here, book a call and ask me directly.',
   id = 'faq',
+  html = false,
 } = Astro.props;
 ---
 
@@ -31,10 +34,10 @@ const {
   <div class="pm-faq__list">
     {faqs.map(([question, answer], index) => (
       <details open={index === 0}>
-        <summary>{question}</summary>
-        <div>
-          <p>{answer}</p>
-        </div>
+        <summary>
+          <h3 class="pm-faq__q">{question}</h3>
+        </summary>
+        <div>{html ? <p set:html={answer} /> : <p>{answer}</p>}</div>
       </details>
     ))}
   </div>

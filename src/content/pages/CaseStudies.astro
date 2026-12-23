@@ -1,4 +1,5 @@
 ---
+import { pageFaqs } from '../../data/page-faqs';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
 import PageHero from '../../components/premium/PageHero.astro';
 import ProjectCount from '../../components/site/ProjectCount.astro';
@@ -410,7 +411,7 @@ const explore = [
         <div class="pm-faq__head">
           <p class="rx-eyebrow">FAQ</p>
           <h2 id="cs-faq-title">
-            Questions about <span class="pm-grad">the projects.</span>
+            Case study <span class="pm-grad">FAQs.</span>
           </h2>
           <p>
             About the case studies, the evidence behind them and how to ask for something similar.
@@ -434,79 +435,16 @@ const explore = [
           </aside>
         </div>
         <div class="pm-faq__list">
-          <details open>
-            <summary>What is a website development case study?</summary>
-            <div>
-              <p>
-                A website development case study explains a completed project's context, the
-                client's challenge, the solution developed, the technologies used and the documented
-                outcomes. It helps you understand the decisions behind the finished website, rather
-                than only seeing screenshots.
-              </p>
-            </div>
-          </details>
-          <details>
-            <summary>What is the difference between Case Studies and Portfolio?</summary>
-            <div>
-              <p>
-                The Case Studies page provides detailed project explanations, including
-                requirements, development approaches and results that can be verified. The{' '}
-                <a href="/portfolio/">Portfolio page</a> offers a quicker visual overview of
-                completed websites, with links to available live projects.
-              </p>
-            </div>
-          </details>
-          <details>
-            <summary>What types of projects are covered?</summary>
-            <div>
-              <p>
-                The featured work includes business website development, WordPress websites, website
-                redesigns, product websites and other digital solutions. Individual case studies
-                explain the specific services and functionality involved in each project.
-              </p>
-            </div>
-          </details>
-          <details>
-            <summary>Can you build a website similar to one shown here?</summary>
-            <div>
-              <p>
-                Yes, we can discuss a project with similar features or business objectives. Rather
-                than copying another website exactly, I would recommend a solution tailored to your
-                brand, target audience, content and required functionality.
-              </p>
-            </div>
-          </details>
-          <details>
-            <summary>Do all projects include measurable results?</summary>
-            <div>
-              <p>
-                Not always. Some projects have verifiable performance measurements, while others
-                document completed deliverables, implemented features and improvements to the
-                website structure or experience. I distinguish confirmed outcomes from objectives
-                and avoid presenting estimates as proven results.
-              </p>
-            </div>
-          </details>
-          <details>
-            <summary>Which technologies are used in these projects?</summary>
-            <div>
-              <p>
-                The technologies vary by project and may include WordPress, Divi, Elementor,
-                WooCommerce, Shopify or other appropriate tools. Each detailed case study should
-                identify the platforms and functionality actually used in that project.
-              </p>
-            </div>
-          </details>
-          <details>
-            <summary>How can I discuss a website project similar to these examples?</summary>
-            <div>
-              <p>
-                You can use the <a href="/contact/">Contact page</a> to share your business goals,
-                existing website, required features and preferred timeline, or book a strategy call.
-                I'll review the information and discuss possible next steps.
-              </p>
-            </div>
-          </details>
+          {pageFaqs['case-studies'].faqs.map(([question, answer], index) => (
+            <details open={index === 0}>
+              <summary>
+                <h3 class="pm-faq__q">{question}</h3>
+              </summary>
+              <div>
+                <p set:html={answer} />
+              </div>
+            </details>
+          ))}
         </div>
       </div>
     </div>

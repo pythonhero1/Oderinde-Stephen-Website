@@ -1,6 +1,7 @@
 ---
 // One case-study page, built from src/data/case-studies.ts. Each study picks its own hero layout,
 // accent colours and mix of story sections, so the pages share a system without looking the same.
+import PageFaqSection from '../premium/PageFaqSection.astro';
 import { getCollection } from 'astro:content';
 import ResponsiveImage from '../content/ResponsiveImage.astro';
 import SplitHead from '../premium/SplitHead.astro';
@@ -438,6 +439,8 @@ const cross = 'M7 7l10 10M17 7L7 17';
       </section>
     );
   })}
+
+  <PageFaqSection path={`case-studies/${study.slug}`} />
 
   <section class="rx-section rx-cloud">
     <div class="rx-wrap">

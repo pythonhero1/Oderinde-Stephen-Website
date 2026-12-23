@@ -9,6 +9,7 @@ import pageCss from '../../styles/sections/page-modern.css?url';
 import PriceEstimator from '../../components/pricing/PriceEstimator.astro';
 import PriceList from '../../components/pricing/PriceList.astro';
 import RelatedGuides from '../../components/insights/RelatedGuides.astro';
+import { pageFaqs } from '../../data/page-faqs';
 
 const benefits = [
   'Business-first thinking',
@@ -163,32 +164,7 @@ const factors = [
     'M12 3c3 2.5 4.6 6.4 4 11H8C7.4 9.4 9 5.5 12 3zM8 14l-3 3v3l3.5-2M16 14l3 3v3l-3.5-2M12 9.5h.01',
   ],
 ];
-const faqs = [
-  [
-    'Are the displayed prices fixed?',
-    'No. The displayed prices are starting estimates rather than fixed project quotations. Business Website Development starts from £450, E-commerce Development from £250, Website Redesign from £400, and Custom Digital Solutions & Automation from £700. Final pricing depends on the agreed project scope, functionality and requirements.',
-  ],
-  [
-    'What is included in the starting price?',
-    'The starting price indicates the minimum entry point for a service, not a guaranteed list of features. Your quotation will explain the specific pages, design work, functionality, integrations and deliverables included, based on your project requirements.',
-  ],
-  [
-    'Can I combine services?',
-    'Yes. A project may involve multiple services, such as website development, e-commerce functionality, redesign or automation. The requirements can be reviewed together to create a coordinated project scope and quotation.',
-  ],
-  [
-    'Can you work with my existing website?',
-    'Yes. Existing websites can be reviewed for redesign, technical improvements, new functionality or integrations. The recommended approach depends on your current platform, website condition and project goals.',
-  ],
-  [
-    'Are hosting, domains and third-party fees included?',
-    'Hosting, domain registration, premium plugins, paid integrations and other third-party subscriptions are considered separately unless your written quotation explicitly includes them. Any applicable costs should be identified before work begins.',
-  ],
-  [
-    'How do I get an accurate quote?',
-    'Visit the Contact page and share your project goals, preferred platform, required features and any existing website or reference links. Your requirements can then be reviewed to prepare a scope-based quotation outlining the proposed work and next steps.',
-  ],
-];
+const faqs = pageFaqs.pricing.faqs;
 const more = [
   [
     'Business Website Solutions',
@@ -453,7 +429,7 @@ const more = [
         <div class="pm-faq__head">
           <p class="rx-eyebrow">PRICING FAQ</p>
           <h2 id="pricing-faq-title">
-            Frequently asked <span class="pm-grad">pricing questions.</span>
+            Pricing FAQs: <span class="pm-grad">estimates, quotes and fees.</span>
           </h2>
           <p>Answers to common questions about estimates, deliverables and project quotations.</p>
           <aside class="pm-card md-guide">
@@ -477,7 +453,9 @@ const more = [
         <div class="pm-faq__list">
           {faqs.map(([question, answer], index) => (
             <details open={index === 0}>
-              <summary>{question}</summary>
+              <summary>
+                <h3 class="pm-faq__q">{question}</h3>
+              </summary>
               <div>
                 <p>{answer}</p>
               </div>

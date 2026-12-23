@@ -47,7 +47,13 @@ export async function getStaticPaths() {
       };
     }),
   );
-  const pages = [...pageManifest, ...posts];
+  // The insights hub is as fresh as its newest guide.
+  const pages = [
+    ...pageManifest.map((page) =>
+      page.type === 'collection' ? { ...page, updated: posts[0]?.updated } : page,
+    ),
+    ...posts,
+  ];
   if (new Set(pages.map((page) => page.path)).size !== pages.length)
     throw new Error('Each page and post must have a unique address.');
   return pages.map((page) => ({

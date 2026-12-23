@@ -419,7 +419,7 @@ const updated = page.updated
     <div class="rx-wrap">
       <FaqBlock
         id={id('faq')}
-        title={`Questions about ${service.title}`}
+        title={`${service.title} FAQs`}
         faqs={[...service.faqs, ...((guide?.faqs ?? []) as [string, string][])]}
       />
     </div>

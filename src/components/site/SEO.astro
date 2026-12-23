@@ -21,6 +21,7 @@ import { freeToolFor } from '../../data/free-tools';
 import { elementorRelease } from '../../data/elementor-release';
 import { qrTypes } from '../../data/qr-types';
 import { breadcrumbParents } from '../../lib/breadcrumbs';
+import { pageFaqs, faqText } from '../../data/page-faqs';
 
 const { page } = Astro.props;
 // seoTitle / seoDescription (pages.json) are search-only overrides: they change what search
@@ -176,6 +177,8 @@ const offerFor = (key: string) => {
     : {};
 };
 if (page.path === '') extra.push(faqPage(homeFaqs));
+const shownFaqs = pageFaqs[page.path]?.faqs;
+if (shownFaqs) extra.push(faqPage(shownFaqs.map(([q, a]) => [q, faqText(a)] as [string, string])));
 if (page.path === 'faq') extra.push(faqPage(faqGroups.flatMap(([, faqs]) => faqs)));
 if (page.path === 'white-label-website-development') extra.push(faqPage(agencyFaqs));
 if (page.path === 'contact') extra.push(faqPage(contactFaqs));

@@ -1,4 +1,5 @@
 ---
+import PageFaqSection from '../premium/PageFaqSection.astro';
 import ClosingCta from '../premium/ClosingCta.astro';
 import PageHero from '../premium/PageHero.astro';
 import ResponsiveImage from '../content/ResponsiveImage.astro';
@@ -7,6 +8,16 @@ import LottieArt from './LottieArt.astro';
 import RankingfyPromo from '../insights/RankingfyPromo.astro';
 import filterCss from '../../styles/sections/insights-filter.css?url';
 const { posts } = Astro.props;
+// Newest guide date (posts arrive newest first), shown as the hub's "Updated" line.
+const newest: string | undefined = posts[0]?.updated;
+const newestLabel =
+  newest &&
+  new Date(`${newest}T12:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 // Topics for the filter with article counts, the busiest first.
 const topics = [...new Set(posts.map((post) => post.category))]
   .map((topic) => [topic, posts.filter((post) => post.category === topic).length] as const)
@@ -29,6 +40,12 @@ const topics = [...new Set(posts.map((post) => post.category))]
       <li>Performance guidance</li>
       <li>Business-first thinking</li>
     </ul>
+    {newest && (
+      <p class="insights-byline" slot="after">
+        Updated <time datetime={newest}>{newestLabel}</time> · By{' '}
+        <a href="/about/">Oderinde Stephen</a>
+      </p>
+    )}
     <div class="pm-hero-media" slot="media" data-no-tilt>
       <div class="pm-hero-media__frame">
         <ResponsiveImage
@@ -126,6 +143,8 @@ const topics = [...new Set(posts.map((post) => post.category))]
       <RankingfyPromo />
     </div>
   </section>
+
+  <PageFaqSection path="insights" />
 
   <ClosingCta
     eyebrow="PUT IT INTO PRACTICE"

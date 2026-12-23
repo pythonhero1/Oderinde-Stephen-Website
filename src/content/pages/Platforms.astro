@@ -1,6 +1,7 @@
 ---
 // /platforms/: every platform hub grouped by purpose, with quick links to its most searched pages,
 // then comparison guides and help choosing. Data: src/data/hubs/directory.ts.
+import PageFaqSection from '../../components/premium/PageFaqSection.astro';
 import PageHero from '../../components/premium/PageHero.astro';
 import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import PageCta from '../../components/site/PageCta.astro';
@@ -185,5 +186,6 @@ import platformsCss from '../../styles/sections/platforms.css?url';
       <RelatedGuides path="platforms" />
     </div>
   </section>
+  <PageFaqSection path="platforms" />
   <PageCta title="Tell me what you want to build. I will help you choose the right platform." />
 </article>

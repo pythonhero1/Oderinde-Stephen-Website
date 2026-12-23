@@ -1,5 +1,6 @@
 ---
 // /tools/: the free tools and the technology used for client projects. Linked from the Tools menu.
+import PageFaqSection from '../../components/premium/PageFaqSection.astro';
 import PageHero from '../../components/premium/PageHero.astro';
 import PageCta from '../../components/site/PageCta.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
@@ -147,6 +148,8 @@ const technology: [string, string, [string, string, string][]][] = [
       </div>
     </div>
   </section>
+
+  <PageFaqSection path="tools" tone="rx-cloud" />
 
   <PageCta title="Need more than a free tool?" />
 </article>

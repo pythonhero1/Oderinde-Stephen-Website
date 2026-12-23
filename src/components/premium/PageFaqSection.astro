@@ -1,0 +1,22 @@
+---
+// The visible FAQ for a hub or case-study page, from src/data/page-faqs.ts. SEO.astro sends the
+// same questions as FAQPage data. Renders nothing for a page without an entry.
+import FaqBlock from './FaqBlock.astro';
+import { pageFaqs } from '../../data/page-faqs';
+
+interface Props {
+  path: string;
+  tone?: string;
+}
+const { path, tone } = Astro.props;
+const entry = pageFaqs[path];
+const id = `${path.split('/').pop()}-faq`;
+---
+
+{entry && (
+  <section class:list={['rx-section', tone]} aria-labelledby={`${id}-title`}>
+    <div class="rx-wrap">
+      <FaqBlock faqs={entry.faqs} title={entry.title} intro={entry.intro} id={id} html />
+    </div>
+  </section>
+)}
