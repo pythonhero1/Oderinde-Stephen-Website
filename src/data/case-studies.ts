@@ -2204,7 +2204,7 @@ export const caseStudies: CaseStudy[] = [
       'Concept project. Foldaway is a made-up restaurant: there was no client and there are no bookings. I designed the brand and built the site myself.',
     video: 'foldaway',
     code: 'https://github.com/pythonhero1/foldaway',
-    next: 'emberlund-lighting-store',
+    next: 'dropwise-perfume-house',
     seoTitle: 'Foldaway Case Study: a Restaurant Website Inside a 3D Pop-Up Book',
     description:
       'Foldaway is a concept restaurant website built as one paper pop-up book: turn the pages, change the season, set out a menu and book a paper table. Brand, illustration, 3D and a Next.js and three.js site.',
@@ -2423,6 +2423,253 @@ export const caseStudies: CaseStudy[] = [
       button: 'Get in touch',
       fit: [
         'Restaurants, cafés and venues',
+        'Interactive and 3D ideas',
+        'Brands that want to stand out',
+        'Fast, accessible builds',
+      ],
+    },
+  },
+  {
+    slug: 'dropwise-perfume-house',
+    client: 'Dropwise',
+    industry: 'Concept perfume house',
+    accent: '#c41740',
+    accent2: '#2b2fc4',
+    layout: 'split',
+    concept: true,
+    conceptNote:
+      'Concept project. Dropwise is a made-up perfume house: there was no client, and the perfumes cannot be bought. I designed the brand and the bottles, and built the site myself.',
+    video: 'dropwise',
+    code: 'https://github.com/pythonhero1/dropwise',
+    next: 'emberlund-lighting-store',
+    seoTitle: 'Dropwise Case Study: a Perfume Website Where You Mix Scent You Can See',
+    description:
+      'Dropwise is a concept perfume website where three notes pour into a glass bottle as glowing ink you can stir. Brand, bottle design, 3D, a live liquid simulation and a Next.js and WebGL site.',
+    title: 'Dropwise: mix a perfume you can see',
+    eyebrow: 'CASE STUDY · CONCEPT PROJECT · PERFUME WEBSITE',
+    h1: ['Dropwise:', 'mix a perfume you can see.'],
+    lead: 'Pick three notes and they pour into a glass bottle as glowing ink. Light ones rise, heavy ones sink, and you can stir them yourself.',
+    chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Blender'],
+    facts: [
+      ['Type', 'Concept project'],
+      ['What I did', 'Brand and logo, bottle design, web design, 3D, motion, development'],
+      ['Built with', 'Next.js, React, TypeScript, Tailwind CSS, WebGL, Blender'],
+      ['On the shelf', 'Twelve inks, three bottles'],
+    ],
+    badges: ['Twelve inks, three bottles', 'Concept project'],
+    url: 'https://dropwise-sigma.vercel.app/',
+    domain: 'dropwise-sigma.vercel.app',
+    live: {
+      button: 'Visit the live site',
+      tag: 'See it live',
+      text: 'Open the Dropwise concept perfume house in a new tab. The basket and checkout are a demo.',
+    },
+    image: 'dropwise-perfume-house-home.webp',
+    alt: 'The Dropwise home page: a square glass bottle on a deep red background, with pink, blue and amber ink swirling inside its round window, the name Red Weather engraved on the glass and twelve coloured note buttons beside it.',
+    card: {
+      title: 'A perfume you can see',
+      summary:
+        'A concept website for a made-up perfume house: pick three notes and they pour into a glass bottle as glowing ink you can stir, name and watch through a day of wearing.',
+      challenge:
+        'You can’t smell a website, so perfume sites show a bottle, a famous face and a list of ingredients.',
+      solution:
+        'Every note becomes a coloured ink in a live liquid simulation, seen through glass modelled in Blender.',
+      stats: [
+        { value: '12', label: 'inks on the shelf' },
+        { value: '0.8s', label: 'main words on screen, Lighthouse mobile' },
+        { value: '100', label: 'accessibility, Lighthouse mobile (home page)' },
+      ],
+      tags: ['Concept project', 'Next.js', 'WebGL'],
+      proof: 'Concept project: a made-up perfume house, designed and built end to end by me.',
+    },
+    sections: [
+      {
+        type: 'story',
+        eyebrow: 'THE PROBLEM',
+        title: 'You can’t smell a website.',
+        text: 'You can’t smell a website. So most perfume sites show a bottle, a famous face and a list of ingredients, and leave you to guess. I wanted people to understand a scent by looking at it and playing with it.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'THE IDEA',
+        title: 'Scent as ink.',
+        text: 'Every note is a coloured ink with its own weight. The colour of the heart note fills the whole room. Name your mix, and the name is engraved on the glass.',
+        image: 'dropwise-perfume-house-home.webp',
+        alt: 'The Dropwise home page: a square glass bottle on a deep red background, with pink, blue and amber ink swirling inside its round window, the name Red Weather engraved on the glass and twelve coloured note buttons beside it.',
+        caption: 'Three notes chosen, and the name Red Weather engraved on the glass.',
+        logo: {
+          src: '/images/dropwise-logo.svg',
+          alt: 'Dropwise logo',
+          note: 'A white drop with dark ink moving inside it.',
+          width: 520,
+          height: 120,
+        },
+      },
+      {
+        type: 'story',
+        eyebrow: 'A DAY OF WEARING IT',
+        title: 'The bottle changes through the day.',
+        text: 'Perfume changes through the day, so the bottle does too. Scroll from morning to night and the first note fades, the heart opens and the last one stays.',
+        image: 'dropwise-perfume-house-day.webp',
+        alt: 'The same bottle at 1:30 pm: the blue top note has faded and pink rose ink fills the glass, beside the heading “Then rose opens” and a coloured band showing how each note rises and falls through the day.',
+        caption: '1:30 pm: the first note has faded and the heart opens.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'TWELVE INKS ON A SHELF',
+        title: 'Point at a flask, and its colour fills the room.',
+        text: 'Twelve flasks, each with its own moving ink. Point at one and its colour fills the room. Not sure what you like? Search by feeling.',
+        gallery: [
+          {
+            image: 'dropwise-perfume-house-shelf.webp',
+            alt: 'Twelve round glass flasks on three dark shelves, each glowing with its own coloured ink, labelled from bergamot and pink pepper at the top to amber, vetiver, smoke and cedar at the bottom.',
+            caption: 'Twelve inks, light on top and heavy below.',
+          },
+          {
+            image: 'dropwise-perfume-house-note.webp',
+            alt: 'The page for the note Smoke: white and grey ink drifting in a tall bottle on a red background, with the line “A coat the day after a bonfire” and buttons to drop another note in with it.',
+            caption: 'Each note has its own page.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'THE MIXING ROOM',
+        title: 'Count the drops, then choose the glass.',
+        text: 'Count the drops, change the glass, and choose a size. A short link lets someone else open exactly the same mix.',
+        image: 'dropwise-perfume-house-mix.webp',
+        alt: 'The mixing room on a deep blue background: a tall bottle named Blue Hour with red and blue ink, three rows of note buttons with a slider for the number of drops, and a band showing how the mix wears.',
+        caption: 'The mixing room.',
+        gallery: [
+          {
+            image: 'dropwise-perfume-house-glass.webp',
+            alt: 'Three glass bottles holding the same pink and blue ink, side by side on a red background: a tall cylinder, a square block with a round window and a low, wide bottle with a long black stopper.',
+            caption: 'Three bottles: Column, Slab and Pebble.',
+            wide: true,
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'SIX PERFUMES, ALREADY MIXED',
+        title: 'Six mixes, each with its own colours and story.',
+        text: 'Each one has its own colours, its own story and a chart of how it wears.',
+        gallery: [
+          {
+            image: 'dropwise-perfume-house-six.webp',
+            alt: 'A list of six perfume names, from Red Weather to Slow Fire, with Fig Hour chosen and its low, wide bottle glowing green on an amber background.',
+            caption: 'Point at a name, and the room changes colour.',
+          },
+          {
+            image: 'dropwise-perfume-house-perfume.webp',
+            alt: 'The Night Bus perfume page: a square bottle with red and blue ink on a blue background, its three notes with the number of drops of each and a chart of how it wears through the day.',
+            caption: 'Night Bus, with its notes and how it wears.',
+          },
+        ],
+      },
+      {
+        type: 'details',
+        eyebrow: 'THE DETAILS',
+        title: 'The same ink, all the way through.',
+        text: 'Every page keeps the glass and the moving ink. The basket and checkout are a demo: they work all the way through, but nothing is sold.',
+        items: [
+          {
+            title: 'How a perfume is built, one layer at a time',
+            image: 'dropwise-perfume-house-house.webp',
+            alt: 'A square bottle on a red background holding only golden base-note ink, beside the heading “Heavy goes in first”.',
+          },
+          {
+            title: 'The six bottles as a gallery',
+            image: 'dropwise-perfume-house-pictures.webp',
+            alt: 'A grid of perfume bottles, each on its own coloured background with swirling ink, named Red Weather, Glasshouse and Night Bus along the top row.',
+          },
+          {
+            title: 'On phones',
+            image: 'dropwise-perfume-house-mobile.webp',
+            alt: 'Four phone screens: the home page with note buttons, the notes shelf with feelings to search by, the six perfumes and the mixing room.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'HOW IT WORKS',
+        title: 'Live ink, seen through glass.',
+        text: 'The ink is a real liquid simulation, running live in the browser. The glass was modelled in 3D and rendered ahead of time as a kind of map: for every point on the bottle, it records which part of the liquid you would see through it. The browser looks at the moving ink through that map, so the colours bend in the rim, shine in the stopper and glow on the table.',
+        gallery: [
+          {
+            image: 'dropwise-perfume-house-bottle-glasshouse.webp',
+            alt: 'The Glasshouse perfume in the tall Column bottle: yellow and green ink seen through the curved glass on a blue background.',
+            caption: 'Column',
+          },
+          {
+            image: 'dropwise-perfume-house-bottle-night-bus.webp',
+            alt: 'The Night Bus perfume in the square Slab bottle: blue and coral ink bending around the edge of its round window, with a glow on the table below.',
+            caption: 'Slab',
+          },
+          {
+            image: 'dropwise-perfume-house-bottle-fig-hour.webp',
+            alt: 'The Fig Hour perfume in the low, wide Pebble bottle with a long black stopper: green and cream ink glowing through the glass.',
+            caption: 'Pebble',
+          },
+        ],
+      },
+      {
+        type: 'checks',
+        eyebrow: 'THE CHECKS',
+        title: 'What I tested, and how.',
+        text: 'These are the results of the tests I ran, with how each one was measured. They are not a full audit.',
+        items: [
+          {
+            value: '100',
+            label: 'Accessibility, best practices and SEO',
+            text: 'The home, mixing room and notes pages each score 100 in all three on Lighthouse’s mobile test, measured on a local production build.',
+          },
+          {
+            value: '0.8s',
+            label: 'Main words on screen',
+            text: 'On the same test, the main words appear on screen in 0.8 seconds.',
+          },
+          {
+            value: '0',
+            label: 'Movement while pages load',
+            text: 'On the same test, nothing on those three pages moves as they load.',
+          },
+          {
+            value: '60',
+            label: 'Performance on the same test',
+            text: 'Each of the three pages scores 60. The test machine has no graphics chip, so it had to work out the liquid without one.',
+          },
+          {
+            value: '0',
+            label: 'Problems found by automated checks',
+            text: 'Automated accessibility checks found no problems on eight pages, at phone and desktop sizes.',
+          },
+          {
+            value: 'Yes',
+            label: 'Keyboard, reduced motion and no 3D',
+            text: 'Mixing, wearing and ordering all work with ordinary buttons, sliders and a keyboard. There is a still version for people who turn off motion, and still pictures for browsers without 3D graphics.',
+          },
+        ],
+        note: 'Automated checks catch many accessibility problems, but not all of them.',
+      },
+    ],
+    services: [
+      ['E-commerce development', 'An online store people enjoy using.', '/ecommerce-development/'],
+      ['Landing page design', 'One page that people want to play with.', '/landing-page-design/'],
+      ['Website performance', 'Fast pages on real phones.', '/website-performance/'],
+    ],
+    guides: [
+      'ecommerce-product-page-specification-checklist',
+      'accessible-motion-design-reduced-motion',
+      'why-hero-image-lcp-is-still-slow',
+    ],
+    cta: {
+      eyebrow: 'START YOUR PROJECT',
+      title: 'Want a website people remember? Let’s build yours.',
+      text: 'Tell me about your brand, your products and who they are for. I’ll reply with ideas for your website, a clear scope and a fixed price.',
+      button: 'Get in touch',
+      fit: [
+        'Beauty, fragrance and product brands',
         'Interactive and 3D ideas',
         'Brands that want to stand out',
         'Fast, accessible builds',

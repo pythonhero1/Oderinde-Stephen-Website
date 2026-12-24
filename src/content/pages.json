@@ -795,6 +795,18 @@
     "socialImageAlt": "The Foldaway home page: a red paper restaurant standing up from an open pop-up book on a yellow background."
   },
   {
+    "path": "case-studies/dropwise-perfume-house",
+    "title": "Dropwise: mix a perfume you can see",
+    "description": "Dropwise is a concept perfume website where three notes pour into a glass bottle as glowing ink you can stir. Brand, bottle design, 3D, a live liquid simulation and a Next.js and WebGL site.",
+    "type": "project",
+    "updated": "2026-12-25",
+    "component": "CaseStudyDropwisePerfumeHouse",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Dropwise Case Study: a Perfume Website Where You Mix Scent You Can See",
+    "socialImage": "/images/dropwise-perfume-house-social.jpg",
+    "socialImageAlt": "The Dropwise home page: a square glass bottle with pink and blue ink swirling inside, under the words “Mix a perfume you can see”."
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",

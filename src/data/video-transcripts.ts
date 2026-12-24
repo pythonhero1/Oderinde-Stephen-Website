@@ -87,4 +87,12 @@ export const videoChapters: Record<VideoKey, { name: string; start: number; text
       text: "This is Foldaway, a concept restaurant inside a pop-up book. Change the season, and the whole site changes with it. Or bring on the evening. It folds like real paper, so you can close the street with your hand. Scroll, and the page turns to the table. Choose a starter, a main and a pudding. Each one pops up, and the bill adds itself up. In the kitchen, lift the lids, open the oven, and spin the spices. Slide through the year, and the garden changes what it grows. Every page goes on below the book, with the same paper food, and the people who cook it. To book, choose a day, a time and a table. Type your name, and it appears on a card in the room. It's a demo, but it works all the way through. It's built for phones, for keyboards, and for screen readers. And when you reach the end, the book closes. Foldaway was designed and built by Oderinde Stephen. If you want a website people remember, let's build yours. Visit oderindestephen.com, and get in touch.",
     },
   ],
+  // The Dropwise case study video: one part, from the owner's caption file.
+  dropwise: [
+    {
+      name: 'Walkthrough',
+      start: 0,
+      text: "This is Dropwise, a concept perfume house where you can see what you smell. Pick three notes, and each one becomes a coloured ink. Light ones rise. Heavy ones sink. Drag inside the bottle, and you stir it yourself. Name it, and the name is engraved on the glass. Scroll through a day of wearing it. The first note fades, the heart opens, and the last one stays. Twelve notes wait on the shelf, each with its own moving ink. Not sure what you like? Search by feeling. Six perfumes come ready mixed, and each one changes the colour of the room. In the mixing room, count the drops, and change the glass. The house shows how a perfume is built, one layer at a time. Then add it to your basket, and check out. It's a demo, but it works all the way through. It's built for phones, for keyboards, and for screen readers. Dropwise was designed and built by Oderinde Stephen. If you want a website people remember, let's build yours. Visit oderindestephen.com, and get in touch.",
+    },
+  ],
 };

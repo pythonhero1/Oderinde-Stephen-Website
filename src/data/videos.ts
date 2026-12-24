@@ -92,6 +92,21 @@ export const videos = {
     seconds: 70,
     uploadDate: '2026-12-24T00:00:00+00:00',
   },
+  dropwise: {
+    name: 'Dropwise: mix a perfume you can see',
+    description:
+      'A walkthrough of Dropwise, a concept perfume house website designed and built by Oderinde Stephen: three notes poured as glowing ink, a day of wearing it, twelve inks on a shelf, six ready-mixed perfumes and the mixing room.',
+    av1: '/videos/dropwise-walkthrough-av1.mp4',
+    mp4: '/videos/dropwise-walkthrough.mp4',
+    poster: '/videos/dropwise-walkthrough-poster.webp',
+    thumbnail: '/videos/dropwise-walkthrough-poster.jpg',
+    // The captions are part of the picture, so the page offers a transcript instead of a track.
+    captions: '',
+    page: 'case-studies/dropwise-perfume-house',
+    duration: 'PT1M15S',
+    seconds: 75,
+    uploadDate: '2026-12-25T00:00:00+00:00',
+  },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;
