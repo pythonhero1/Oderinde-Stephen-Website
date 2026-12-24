@@ -1,0 +1,154 @@
+---
+// Watch page for one site video: the video first (search engines only index a video where it is
+// the main content), its chapters as jump links, the full transcript by chapter, links to the
+// other video and the page the video belongs to, then the closing call to action. The video
+// schema (VideoObject with Clip chapters and the transcript) is in SEO.astro. A ?t=<seconds>
+// address starts the video at that point, which is what the Clip schema links to.
+import ClosingCta from '../../components/premium/ClosingCta.astro';
+import { videos, av1Type, videoForPage, type VideoKey } from '../../data/videos';
+import { videoChapters } from '../../data/video-transcripts';
+import watchCss from '../../styles/sections/video-watch.css?url';
+
+const { page } = Astro.props;
+const key = videoForPage(page.path)!;
+const clip = videos[key];
+const chapters = videoChapters[key];
+const otherKey: VideoKey = key === 'about' ? 'walkthrough' : 'about';
+const other = videos[otherKey];
+const time = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+const length = time(clip.seconds);
+
+const copy = {
+  about: {
+    eyebrow: 'VIDEO INTRODUCTION',
+    title: 'Meet Stephen, website designer',
+    highlight: 'and developer.',
+    lead: 'Who I work with, the platforms I build on, what working together looks like and how to get a written proposal for your website.',
+    home: ['About Stephen', '/about/'],
+    otherLabel: 'See how a project runs, step by step.',
+  },
+  walkthrough: {
+    eyebrow: 'PROCESS WALKTHROUGH',
+    title: 'How a website project runs,',
+    highlight: 'from first call to launch.',
+    lead: 'The five steps behind every website, shown on the live site: what happens at each step and exactly what you receive.',
+    home: ['How I work', '/how-i-work/'],
+    otherLabel: 'A short introduction: who I am and who I help.',
+  },
+}[key];
+---
+
+<link rel="stylesheet" href={watchCss} />
+
+<div class="rx vw-page">
+  <section class="rx-section vw-hero" aria-labelledby="page-title">
+    <div class="rx-wrap">
+      <header class="vw-head">
+        <p class="rx-eyebrow">{copy.eyebrow}</p>
+        <h1 id="page-title">
+          {copy.title} <span class="pm-grad">{copy.highlight}</span>
+        </h1>
+        <p class="rx-lead">{copy.lead}</p>
+        <p class="vw-meta">
+          <span>Video · {length}</span>
+          <span>Captions in English</span>
+          <span>By Oderinde Stephen</span>
+        </p>
+      </header>
+      <div class="vw-player pm-dark" data-theme-artwork>
+        <video
+          poster={clip.poster}
+          controls
+          preload="metadata"
+          playsinline
+          aria-label={clip.name}
+          data-vw-video
+        >
+          <source src={clip.av1} type={av1Type} />
+          <source src={clip.mp4} type="video/mp4" />
+          <track kind="captions" src={clip.captions} srclang="en" label="English" />
+        </video>
+      </div>
+      <nav class="vw-chapters" aria-labelledby="chapters-title">
+        <h2 id="chapters-title">Chapters</h2>
+        <ol>
+          {chapters.map((chapter) => (
+            <li>
+              <a href={`?t=${chapter.start}`} data-vw-seek={chapter.start}>
+                <span class="vw-chapters__time">{time(chapter.start)}</span>
+                {chapter.name}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="rx-section rx-cloud" aria-labelledby="transcript-title">
+    <div class="rx-wrap vw-body">
+      <div class="vw-transcript">
+        <p class="rx-eyebrow">TRANSCRIPT</p>
+        <h2 id="transcript-title">
+          Full transcript <span class="pm-grad">of the video.</span>
+        </h2>
+        {chapters.map((chapter) => (
+          <article class="vw-part">
+            <h3>
+              <a href={`?t=${chapter.start}`} data-vw-seek={chapter.start}>
+                {time(chapter.start)}
+              </a>
+              {chapter.name}
+            </h3>
+            <p>{chapter.text}</p>
+          </article>
+        ))}
+      </div>
+      <aside class="vw-side" aria-label="More to watch and read">
+        <a class="vw-card pm-card" href={`/${other.page}/`}>
+          <img
+            src={other.poster}
+            alt=""
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="vw-card__tag">Next video · {time(other.seconds)}</span>
+          <strong>{other.name}</strong>
+          <span>{copy.otherLabel}</span>
+        </a>
+        <a class="pm-link" href={copy.home[1]}>
+          {copy.home[0]} →
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <ClosingCta />
+</div>
+
+<script>
+  // Chapter links jump the video to their time; a ?t= address starts there on load.
+  const video = document.querySelector<HTMLVideoElement>('[data-vw-video]');
+  if (video) {
+    const seek = (seconds: number, play: boolean) => {
+      const go = () => {
+        video.currentTime = seconds;
+        if (play) video.play().catch(() => {});
+      };
+      if (video.readyState >= 1) go();
+      else video.addEventListener('loadedmetadata', go, { once: true });
+    };
+    document.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest<HTMLElement>('[data-vw-seek]');
+      if (!link) return;
+      event.preventDefault();
+      seek(Number(link.dataset.vwSeek), true);
+      video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    const start = Number(new URLSearchParams(location.search).get('t'));
+    if (start > 0) seek(start, false);
+  }
+</script>

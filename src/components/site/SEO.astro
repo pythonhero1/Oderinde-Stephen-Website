@@ -22,7 +22,8 @@ import { elementorRelease } from '../../data/elementor-release';
 import { qrTypes } from '../../data/qr-types';
 import { breadcrumbParents } from '../../lib/breadcrumbs';
 import { pageFaqs, faqText } from '../../data/page-faqs';
-import { videos, pageVideos } from '../../data/videos';
+import { videos, videoForPage } from '../../data/videos';
+import { videoChapters } from '../../data/video-transcripts';
 
 const { page } = Astro.props;
 // seoTitle / seoDescription (pages.json) are search-only overrides: they change what search
@@ -177,9 +178,13 @@ const offerFor = (key: string) => {
       }
     : {};
 };
-const pageVideo = pageVideos[page.path];
+// A video's watch page: the video with its chapters as Clips (each links to ?t=<start>, which the
+// page plays from) and the full transcript. Only watch pages carry it: search engines index a video
+// only where it is the main content.
+const pageVideo = videoForPage(page.path);
 if (pageVideo) {
   const clip = videos[pageVideo];
+  const chapters = videoChapters[pageVideo];
   extra.push({
     '@type': 'VideoObject',
     '@id': `${canonical}#video`,
@@ -189,7 +194,17 @@ if (pageVideo) {
     contentUrl: `${site.origin}${clip.mp4}`,
     uploadDate: clip.uploadDate,
     duration: clip.duration,
+    inLanguage: 'en',
+    transcript: chapters.map((chapter) => chapter.text).join(' '),
     author: { '@id': id.person },
+    publisher: { '@id': id.business },
+    hasPart: chapters.map((chapter, index) => ({
+      '@type': 'Clip',
+      name: chapter.name,
+      startOffset: chapter.start,
+      endOffset: chapters[index + 1]?.start ?? clip.seconds,
+      url: `${canonical}?t=${chapter.start}`,
+    })),
   });
 }
 if (page.path === '') extra.push(faqPage(homeFaqs));

@@ -51,7 +51,15 @@ const groups = [
       .filter((page) => page.type === 'project')
       .map((page) => ({ label: page.title, href: `/${page.path}/` })),
   },
-  { title: 'About', links: aboutLinks },
+  {
+    title: 'About',
+    links: [
+      ...aboutLinks,
+      // The videos' watch pages (not in the header menu).
+      { label: 'Introduction video', href: '/about/introduction-video/' },
+      { label: 'Project walkthrough video', href: '/how-i-work/walkthrough-video/' },
+    ],
+  },
   {
     title: 'Articles',
     links: posts.map((post) => ({ label: post.data.title, href: `/${post.data.slug}/` })),

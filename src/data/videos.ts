@@ -1,6 +1,8 @@
-// Site videos. Each has an AV1 file (about 40% smaller, same picture) for browsers that play
-// AV1 and the owner's original H.264 file for every other browser. The same details feed the
-// video player and the VideoObject schema, so the two always agree.
+// Site videos. Each has an AV1 file (smaller, same picture) for browsers that play AV1 and the
+// owner's original H.264 file for every other browser. Each video has its own watch page (`page`)
+// with chapters and a transcript (video-transcripts.ts); the VideoObject schema and the video
+// sitemap entries describe that page, because search engines only index a video where it is the
+// main content.
 export interface SiteVideo {
   name: string;
   description: string;
@@ -8,7 +10,11 @@ export interface SiteVideo {
   mp4: string;
   poster: string;
   thumbnail: string;
+  captions: string;
+  /** Watch page path, without slashes. */
+  page: string;
   duration: string; // ISO 8601
+  seconds: number;
   uploadDate: string;
 }
 
@@ -21,8 +27,11 @@ export const videos = {
     mp4: '/videos/project-walkthrough.mp4',
     poster: '/videos/project-walkthrough-poster.webp',
     thumbnail: '/videos/project-walkthrough-poster.jpg',
+    captions: '/videos/project-walkthrough.vtt',
+    page: 'how-i-work/walkthrough-video',
     duration: 'PT2M27S',
-    uploadDate: '2026-12-23',
+    seconds: 147,
+    uploadDate: '2026-12-23T00:00:00+00:00',
   },
   about: {
     name: 'Introduction from Stephen',
@@ -32,16 +41,19 @@ export const videos = {
     mp4: '/videos/about-stephen.mp4',
     poster: '/videos/about-stephen-poster.webp',
     thumbnail: '/videos/about-stephen-poster.jpg',
+    captions: '/videos/about-stephen.vtt',
+    page: 'about/introduction-video',
     duration: 'PT2M51S',
-    uploadDate: '2026-12-23',
+    seconds: 171,
+    uploadDate: '2026-12-23T00:00:00+00:00',
   },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;
 
-// Pages that show each video.
-export const pageVideos: Record<string, VideoKey> = {
-  '': 'about',
-  'how-i-work': 'walkthrough',
-  about: 'about',
-};
+/** The video whose watch page is at `path`, if any. */
+export const videoForPage = (path: string) =>
+  (Object.keys(videos) as VideoKey[]).find((key) => videos[key].page === path);
+
+/** AV1 source type: browsers that cannot play it fall through to the H.264 file. */
+export const av1Type = 'video/mp4; codecs="av01.0.08M.08, mp4a.40.2"';

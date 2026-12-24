@@ -1,6 +1,7 @@
 ---
-// Video slot. With `video` it plays a real video (with a poster); without one it shows a clearly
-// labelled animated placeholder until the owner supplies the recording.
+// Video slot. With `video` it plays a real video (with a poster and captions) and links to the
+// video's watch page (chapters and transcript); without one it shows a clearly labelled animated
+// placeholder until the owner supplies the recording.
 interface Props {
   title: string;
   text?: string;
@@ -9,7 +10,7 @@ interface Props {
 }
 const { title, text, chips = [], video } = Astro.props;
 import Art from './Art.astro';
-import { videos, type VideoKey } from '../../data/videos';
+import { videos, av1Type, type VideoKey } from '../../data/videos';
 const clip = video ? videos[video] : undefined;
 ---
 
@@ -20,8 +21,9 @@ const clip = video ? videos[video] : undefined;
   >
     {clip ? (
       <video poster={clip.poster} controls preload="none" playsinline aria-label={clip.name}>
-        <source src={clip.av1} type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"' />
+        <source src={clip.av1} type={av1Type} />
         <source src={clip.mp4} type="video/mp4" />
+        <track kind="captions" src={clip.captions} srclang="en" label="English" />
       </video>
     ) : (
       <>
@@ -50,6 +52,11 @@ const clip = video ? videos[video] : undefined;
           </li>
         ))}
       </ul>
+    )}
+    {clip && (
+      <a class="pm-link pm-video__more" href={`/${clip.page}/`}>
+        Chapters and transcript →
+      </a>
     )}
   </figcaption>
 </figure>

@@ -1298,6 +1298,10 @@ a.pm-tile:hover .pm-arrow {
   font-size: 15px;
   line-height: 1.6;
 }
+.pm-video__more {
+  display: inline-block;
+  margin-top: 14px;
+}
 
 /* ───────── Work showcase ───────── */
 .pm-work {

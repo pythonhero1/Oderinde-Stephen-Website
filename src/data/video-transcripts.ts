@@ -1,0 +1,66 @@
+// Transcripts of the site videos, split by chapter. Drafted with speech-to-text from the audio
+// and corrected by hand (UK spelling, product names); the captions in public/videos/*.vtt match.
+// `start` is the chapter's start in seconds.
+import type { VideoKey } from './videos';
+
+export const videoChapters: Record<VideoKey, { name: string; start: number; text: string }[]> = {
+  about: [
+    {
+      name: 'Who I am',
+      start: 0,
+      text: "Hello, I'm Stephen. I'm a website designer and developer. Here's a quick introduction so you know who you'd be working with. I've been building websites since 2020. Business websites, online stores, bilingual platforms, author websites, and the systems that connect them.",
+    },
+    {
+      name: 'Who I help',
+      start: 20,
+      text: "I work with three kinds of clients: business owners who need a website that brings in enquiries; individuals and creators like authors and coaches with a story to share; and agencies who need white-label builds delivered under their own brand. The industries are just as varied. Construction, security, finance, engineering, health and fitness, startups, publishing, and e-commerce. And if your industry isn't on the list, I can build something custom for it.",
+    },
+    {
+      name: 'How I work',
+      start: 53,
+      text: 'I work across platforms too. WordPress, Shopify, Wix, Squarespace, Framer and Webflow. But the goal always comes before the platform. Because every website I build has three jobs. It should say clearly what you offer. It should guide visitors to take action. And it should be easy to update as your business grows.',
+    },
+    {
+      name: 'What to expect',
+      start: 76,
+      text: "So what can you expect when we work together? You speak directly with me, the person doing the work. You know what's included before anything starts. You review the progress and give feedback along the way. And you learn how to manage the finished website. It all happens online, so I can work with you wherever you are in the world.",
+    },
+    {
+      name: 'How to start',
+      start: 98,
+      text: "Not sure what you need yet? Explore the solutions menu. It lists everything I can help with. Websites and stores, platforms, systems and automation, and moving from one platform to another. Pick the one you need, and its page explains how I can help. When you're ready to start, type your website address on the home page and click Get my proposal. The proposal page opens with your address filled in and a live preview of your site. Tell me what you need, like a redesign, an online store, or a booking system. Then choose a budget and a timeline. Continue to your details. Add your name, your email, and anything I should know. Tick the box and send your request. I review your website personally, then email you a written proposal with the scope, a timeline, and a fixed price. It's free with no obligation. No website yet? Leave the address empty or book a free call instead. So tell me, what do you want your website to achieve? Get a free proposal or book a free call and let's build it together.",
+    },
+  ],
+  walkthrough: [
+    {
+      name: 'Introduction',
+      start: 0,
+      text: "Hi, I'm Stephen. I design and build websites. This is how a website project runs with me, from the first call to a live website. Let me walk you through it on my own site. Every project follows five steps. Pick one on the wheel and you see what happens and exactly what you receive.",
+    },
+    {
+      name: 'Step 1: Discover',
+      start: 22,
+      text: 'Step one, discover. On the contact page, there are three ways to start. Enter your website for a free written proposal, book a free call or use the project form. The form takes about two minutes. Choose what you need, add a budget and a timeline if you have them, then tell me about your goals. Your enquiry builds up beside the form as you go and I read every message personally. You receive a written proposal with a clear scope and a fixed price.',
+    },
+    {
+      name: 'Step 2: Plan and design',
+      start: 54,
+      text: 'Step two, plan and design. We agree the pages and the key messages. Then you approve a visual design before any build work starts.',
+    },
+    {
+      name: 'Step 3: Build',
+      start: 64,
+      text: 'Step three, build on the platform that suits you. That could be WordPress with Elementor, Divi or Bricks, Shopify or WooCommerce if you sell online, or Wix, Squarespace, Framer or Webflow. Figma handles the design and n8n, Make and Zapier handle the automation. You get a private preview link so you can review the site as it grows.',
+    },
+    {
+      name: 'Step 4: Launch',
+      start: 89,
+      text: "Step four, launch. I test phones, speed, forms, tracking and search setup before the site goes live. You can test a website yourself too. This is my free technology detector checking the site you're looking at right now. It shows what a website is built with, the evidence behind each match and how it does on search and AI readiness. There are more free tools as well for screenshots, images, PDFs and QR codes.",
+    },
+    {
+      name: 'Step 5: Grow',
+      start: 119,
+      text: "Step five, grow. Care is optional. Updates, backups and improvements based on what visitors actually do. And if you want proof first, the portfolio shows real projects with links to the live websites. Five steps, one developer, no surprises. Enter your website for a free proposal or book a free call and let's get started.",
+    },
+  ],
+};

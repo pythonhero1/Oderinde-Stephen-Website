@@ -1478,6 +1478,28 @@
     "seoTitle": "Website Design Process: 4 Steps From Brief to Launch"
   },
   {
+    "path": "about/introduction-video",
+    "title": "Introduction video",
+    "description": "Watch a three-minute introduction from Oderinde Stephen: who I work with, the platforms I build on, what working together looks like and how to start.",
+    "type": "page",
+    "updated": "2026-12-24",
+    "component": "VideoWatch",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Meet Oderinde Stephen: Website Designer & Developer (Video)",
+    "parent": ["About Stephen", "/about/"]
+  },
+  {
+    "path": "how-i-work/walkthrough-video",
+    "title": "Walkthrough video",
+    "description": "Watch how a website project runs, from first call to launch: discovery, plan and design, build, launch and growth, with what you receive at each step.",
+    "type": "page",
+    "updated": "2026-12-24",
+    "component": "VideoWatch",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Website Design Process Video: From First Call to Launch",
+    "parent": ["How I Work", "/how-i-work/"]
+  },
+  {
     "path": "testimonials",
     "title": "Client Testimonials",
     "description": "Read documented client feedback from real website projects by Oderinde Stephen.",

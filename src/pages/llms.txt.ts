@@ -35,7 +35,9 @@ export async function GET() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   const core = [
     'about',
+    'about/introduction-video',
     'how-i-work',
+    'how-i-work/walkthrough-video',
     'pricing',
     'services',
     'business-website-solutions',
