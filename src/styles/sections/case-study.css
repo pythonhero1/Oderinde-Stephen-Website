@@ -1653,3 +1653,353 @@ html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
 .cs-hero h1 {
   font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem);
 }
+
+/* ───────── Video hero (a study with a walkthrough video) ───────── */
+.cs-hero.is-film .cs-hero__stack {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.cs-hero.is-film .cs-hero__copy {
+  max-width: 860px;
+}
+.cs-hero.is-film .cs-hero__glow {
+  inset: -10% auto auto 50%;
+  transform: translateX(-50%);
+}
+.cs-concept {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 680px;
+  margin: 0 !important;
+  padding: 12px 18px !important;
+  border: 1px solid var(--cs-line);
+  border-radius: 16px;
+  background: var(--cs-soft);
+  color: var(--pm-ink) !important;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+}
+.cs-concept i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--cs-a);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cs-a) 22%, transparent);
+}
+.cs-film {
+  width: 100%;
+  max-width: 1080px;
+  margin: clamp(28px, 4vw, 44px) 0 0;
+}
+.cs-film__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #140c08;
+  box-shadow:
+    0 40px 80px -30px color-mix(in srgb, var(--cs-a) 50%, rgb(11 20 48 / 40%)),
+    0 12px 30px -12px rgb(11 20 48 / 25%);
+}
+.cs-film__screen video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.cs-film__play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px 10px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 94%);
+  color: #1d120c;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 55%);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+.cs-film__play[hidden] {
+  display: none;
+}
+.cs-film__play:hover {
+  transform: translate(-50%, -50%) scale(1.04);
+}
+.cs-film__play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.cs-film__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cs-a), var(--cs-b));
+  color: #fff;
+}
+.cs-film__icon svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+  fill: currentColor;
+}
+.cs-film figcaption {
+  margin-top: 14px;
+  text-align: left;
+}
+.cs-film__transcript {
+  border: 1px solid var(--pm-line);
+  border-radius: 16px;
+  background: var(--pm-surface);
+}
+.cs-film__transcript summary {
+  padding: 14px 18px;
+  color: var(--pm-ink);
+  font-weight: 650;
+  cursor: pointer;
+}
+.cs-film__transcript p {
+  margin: 0 !important;
+  padding: 0 18px 18px !important;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.cs-hero__actions {
+  justify-content: center;
+}
+.cs-hero.is-film .cs-hero__chips {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+/* ───────── Story screenshot, logo and light diagram ───────── */
+.cs-shot {
+  margin: 0;
+}
+.cs-shot__frame {
+  overflow: hidden;
+  border: 1px solid var(--pm-line-2);
+  border-radius: 22px;
+  background: var(--pm-surface);
+  box-shadow: var(--tm-card-shadow);
+}
+.cs-shot__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cs-shot figcaption,
+.cs-light figcaption {
+  margin-top: 12px;
+  color: var(--pm-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+.cs-logo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px auto 0;
+  padding: 20px 28px;
+  border-radius: 20px;
+  background: #1d120c;
+}
+.cs-logo img {
+  display: block;
+  width: min(240px, 60vw);
+  height: auto;
+}
+.cs-logo figcaption {
+  color: #ffe9cf;
+  font-size: 15px;
+}
+.cs-light__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 2vw, 20px);
+}
+.cs-light__panel {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  background: #140c08;
+}
+.cs-light__glow {
+  position: absolute;
+  top: 18%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.cs-light__glow.is-a {
+  left: -4%;
+  background: radial-gradient(
+    circle,
+    rgb(255 170 90 / 85%),
+    rgb(255 120 40 / 25%) 45%,
+    transparent 70%
+  );
+}
+.cs-light__glow.is-b {
+  right: -4%;
+  background: radial-gradient(
+    circle,
+    rgb(255 225 170 / 80%),
+    rgb(255 190 110 / 22%) 45%,
+    transparent 70%
+  );
+}
+.cs-light__panel small {
+  position: absolute;
+  inset: auto 0 12px;
+  color: #ffe9cf;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: center;
+}
+.cs-light__op {
+  color: var(--cs-a);
+  font-family: var(--tm-display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+/* ───────── Details gallery ───────── */
+/* Each row's columns are sized by its pictures' proportions (set inline), so every picture shows
+   uncropped and the cards in a row share one height. */
+.cs-details {
+  display: grid;
+  gap: 18px;
+}
+.cs-details__row {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-details li {
+  overflow: hidden;
+  padding: 0;
+}
+.cs-details figure {
+  margin: 0;
+}
+.cs-details img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cs-details figcaption {
+  padding: 16px 20px 18px;
+  color: var(--pm-ink);
+  font-family: var(--tm-display);
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+/* ───────── Checks ───────── */
+.cs-checks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-checks li {
+  padding: clamp(22px, 2.4vw, 30px);
+}
+.cs-checks__value {
+  display: block;
+  margin: 0 0 14px;
+  background-image: linear-gradient(100deg, var(--cs-a), var(--cs-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-family: var(--tm-display);
+  font-size: clamp(2.2rem, 1.8rem + 1.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.cs-checks li p:last-child {
+  margin: 0 !important;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.cs-checks__note {
+  margin: 16px 0 0 !important;
+  color: var(--pm-soft);
+  font-size: 14px;
+}
+
+@media (max-width: 1020px) {
+  .cs-checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .cs-details__row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 680px) {
+  .cs-hero.is-film .cs-hero__stack {
+    justify-items: stretch;
+    text-align: left;
+  }
+  .cs-hero__actions,
+  .cs-hero.is-film .cs-hero__chips {
+    justify-content: flex-start;
+  }
+  .cs-film__screen {
+    border-radius: 16px;
+  }
+  .cs-film__play {
+    padding: 8px 16px 8px 8px;
+    font-size: 14px;
+  }
+  .cs-film__icon {
+    width: 40px;
+    height: 40px;
+  }
+  .cs-checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-light__row {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .cs-light__panel {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-film__play {
+    transition: none;
+  }
+}

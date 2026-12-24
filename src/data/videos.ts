@@ -47,6 +47,21 @@ export const videos = {
     seconds: 171,
     uploadDate: '2026-12-23T00:00:00+00:00',
   },
+  emberlund: {
+    name: 'Emberlund: a lighting store that opens in the dark',
+    description:
+      'A walkthrough of Emberlund, a concept lighting store designed and built by Oderinde Stephen: lamps that switch on, a 3D showroom, rooms you enter through a lamp and a product page where you change the light.',
+    av1: '/videos/emberlund-walkthrough-av1.mp4',
+    mp4: '/videos/emberlund-walkthrough.mp4',
+    poster: '/videos/emberlund-walkthrough-poster.webp',
+    thumbnail: '/videos/emberlund-walkthrough-poster.jpg',
+    // The captions are part of the picture, so the page offers a transcript instead of a track.
+    captions: '',
+    page: 'case-studies/emberlund-lighting-store',
+    duration: 'PT1M23S',
+    seconds: 83,
+    uploadDate: '2026-12-24T00:00:00+00:00',
+  },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;

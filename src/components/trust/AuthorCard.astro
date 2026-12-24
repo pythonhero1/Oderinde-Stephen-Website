@@ -2,7 +2,7 @@
 // "Who you will work with": the experience, identity and accountability behind a page (E-E-A-T).
 // Every fact here is taken from the About page, the site settings and the case studies.
 import site from '../../config/site.json';
-import pages from '../../content/pages.json';
+import { caseStudies as studies } from '../../data/case-studies';
 import PortraitSlot from '../premium/PortraitSlot.astro';
 import { platformGuides } from '../../data/platforms';
 
@@ -11,7 +11,8 @@ interface Props {
   cloud?: boolean;
 }
 const { updated, cloud = true } = Astro.props;
-const caseStudies = pages.filter((page) => page.type === 'project').length;
+// Client case studies only: a concept project (the owner's own build) is not client work.
+const caseStudies = studies.filter((study) => !study.concept).length;
 const date = updated
   ? new Date(`${updated}T00:00:00`).toLocaleDateString('en-GB', {
       day: 'numeric',

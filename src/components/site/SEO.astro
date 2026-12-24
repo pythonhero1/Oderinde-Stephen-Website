@@ -198,13 +198,16 @@ if (pageVideo) {
     transcript: chapters.map((chapter) => chapter.text).join(' '),
     author: { '@id': id.person },
     publisher: { '@id': id.business },
-    hasPart: chapters.map((chapter, index) => ({
-      '@type': 'Clip',
-      name: chapter.name,
-      startOffset: chapter.start,
-      endOffset: chapters[index + 1]?.start ?? clip.seconds,
-      url: `${canonical}?t=${chapter.start}`,
-    })),
+    // Chapters only where the page has them (the watch pages); a one-part video has none.
+    ...(chapters.length > 1 && {
+      hasPart: chapters.map((chapter, index) => ({
+        '@type': 'Clip',
+        name: chapter.name,
+        startOffset: chapter.start,
+        endOffset: chapters[index + 1]?.start ?? clip.seconds,
+        url: `${canonical}?t=${chapter.start}`,
+      })),
+    }),
   });
 }
 if (page.path === '') extra.push(faqPage(homeFaqs));

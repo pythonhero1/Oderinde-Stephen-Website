@@ -1,6 +1,9 @@
-// The client case studies: page copy, the summary card on /case-studies/ and SEO fields.
+// The case studies: page copy, the summary card on /case-studies/ and SEO fields.
 // Every fact here comes from the project records (Fiverr orders, reviews, delivery notes). Do not
-// add traffic, sales or ranking numbers that are not documented.
+// add traffic, sales or ranking numbers that are not documented. A concept project (`concept`) is
+// the owner's own build for a made-up brand: it has no client, quotes or sales results, and every
+// card and page says so.
+import type { VideoKey } from './videos';
 
 export type Stat = { value: string; label: string };
 export type Pair = [string, string];
@@ -83,6 +86,35 @@ export type Section =
       note?: string;
     }
   | {
+      // Text with an optional large screenshot. `logo` shows the project's logo beside the text;
+      // `diagram: 'light'` draws the illustrative light-mixing diagram instead of a screenshot.
+      type: 'story';
+      eyebrow: string;
+      title: string;
+      text: string;
+      image?: string;
+      alt?: string;
+      caption?: string;
+      logo?: { src: string; alt: string; note: string };
+      diagram?: 'light';
+    }
+  | {
+      type: 'details';
+      eyebrow: string;
+      title: string;
+      text: string;
+      items: { title: string; image: string; alt: string }[];
+    }
+  | {
+      // Measured results, stated exactly as recorded, with how each was measured.
+      type: 'checks';
+      eyebrow: string;
+      title: string;
+      text: string;
+      items: { value: string; label: string; text: string }[];
+      note?: string;
+    }
+  | {
       type: 'outcome';
       eyebrow: string;
       title: string;
@@ -111,6 +143,14 @@ export type CaseStudy = {
   domain: string;
   // Optional wording for projects whose link is a demo rather than the client's live website.
   live?: { button: string; tag: string; text: string };
+  // A concept project: the owner's own build for a made-up brand. `conceptNote` is shown near the
+  // top of the page.
+  concept?: boolean;
+  conceptNote?: string;
+  // A walkthrough video shown in the hero in place of the screenshot, with its transcript.
+  video?: VideoKey;
+  // Public source code.
+  code?: string;
   image: string;
   alt: string;
   card: {
@@ -1707,6 +1747,193 @@ export const caseStudies: CaseStudy[] = [
         'Studios, clinics and local services',
         'Mobile layouts that convert',
         'Rounds of feedback included',
+      ],
+    },
+  },
+  {
+    slug: 'emberlund-lighting-store',
+    client: 'Emberlund',
+    industry: 'Concept lighting store',
+    accent: '#e2622b',
+    accent2: '#b3311f',
+    layout: 'split',
+    concept: true,
+    conceptNote:
+      'Concept project. Emberlund is a made-up brand: there was no client and there are no sales results. I designed the brand and built the store myself.',
+    video: 'emberlund',
+    code: 'https://github.com/pythonhero1/emberlund-lighting-store',
+    seoTitle: 'Emberlund Case Study: a 3D Lighting Store That Opens in the Dark',
+    description:
+      'Emberlund is a concept lighting store that starts in the dark: pull a cord and the lamps come on. Brand, web design, 3D, motion and a Next.js and three.js site.',
+    title: 'Emberlund: a lighting store that opens in the dark',
+    eyebrow: 'CASE STUDY · CONCEPT PROJECT · ONLINE STORE',
+    h1: ['Emberlund:', 'a lighting store that opens in the dark.'],
+    lead: 'Most lamp shops never turn the lamp on. Emberlund starts in the dark and hands you the switch.',
+    chips: ['Next.js', 'React', 'Tailwind CSS', 'three.js', 'Blender'],
+    facts: [
+      ['Type', 'Concept project'],
+      ['What I did', 'Brand and logo, web design, 3D, motion, development'],
+      ['Built with', 'Next.js, React, Tailwind CSS, three.js, Blender'],
+      ['In the store', '12 lamps in 3D'],
+    ],
+    badges: ['12 lamps in 3D', 'Concept project'],
+    url: 'https://emberlund-lighting-store.vercel.app/',
+    domain: 'emberlund-lighting-store.vercel.app',
+    live: {
+      button: 'Visit the live site',
+      tag: 'See it live',
+      text: 'Open the Emberlund concept store in a new tab. The checkout is a demo.',
+    },
+    image: 'emberlund-lighting-store-home.webp',
+    alt: 'The Emberlund home page twice: in the dark before the cord is pulled, and with every lamp switched on.',
+    card: {
+      title: 'A lighting store that opens in the dark',
+      summary:
+        'A concept online store for a made-up lamp brand: pull a cord and the lamps come on, filter a showroom wall like light switches and turn each lamp in 3D.',
+      challenge: 'Lamps are bought for their light, but online they are shown switched off.',
+      solution: 'A store where light is the interface, built with Next.js, three.js and Blender.',
+      stats: [
+        { value: '12', label: 'lamps in 3D' },
+        { value: '4', label: 'rooms to explore' },
+        { value: '100', label: 'home page performance, Lighthouse mobile' },
+      ],
+      tags: ['Concept project', 'Next.js', 'three.js'],
+      proof: 'Concept project: a made-up brand, designed and built end to end by me.',
+    },
+    sections: [
+      {
+        type: 'story',
+        eyebrow: 'THE PROBLEM',
+        title: 'People buy a lamp for what it does to a room at night.',
+        text: 'Online, they usually see it switched off on a white background. I wanted to design a store that sells the light, not just the object.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'THE IDEA',
+        title: 'Light is the interface.',
+        text: 'Pull a cord and the lamps come on. Tap one and its light leaves the wall. The same idea runs through every page, down to the logo, where the middle bar of the E is a glowing globe.',
+        image: 'emberlund-lighting-store-home.webp',
+        alt: 'The Emberlund home page twice: in the dark before the cord is pulled, and with every lamp switched on.',
+        caption: 'The home page before and after the cord is pulled.',
+        logo: {
+          src: '/images/emberlund-logo.svg',
+          alt: 'Emberlund logo',
+          note: 'The middle bar of the E is a glowing globe.',
+        },
+      },
+      {
+        type: 'story',
+        eyebrow: 'A SENTENCE THAT PROVES ITSELF',
+        title:
+          '“By day, a lamp is something you look at. By night, it decides how everything else looks.”',
+        text: 'The words stand in the sun as solid letters. Then the sun sets, and the visitor carries the only lamp.',
+        image: 'emberlund-lighting-store-sentence.webp',
+        alt: 'The words “By night, it decides how everything else looks” as 3D letters, lit by one glowing lamp that casts their shadows.',
+        caption: 'After sunset, the visitor moves the only lamp.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'A SHOWROOM, NOT A GRID',
+        title: 'All twelve lamps share one wall.',
+        text: 'Filters work like light switches: choose a room, and only the lamps that suit it stay lit. A plain list with sorting is one click away for people who want it.',
+        image: 'emberlund-lighting-store-shop.webp',
+        alt: 'The Emberlund shop: switches for living room, bedroom, dining room and study above a wall of lamps, with only the matching lamps lit.',
+        caption: 'Each switch lights the lamps that suit that room.',
+      },
+      {
+        type: 'details',
+        eyebrow: 'THE DETAILS',
+        title: 'The same idea on every page.',
+        text: 'From the lamp line-up to the product page, the light always comes first.',
+        items: [
+          {
+            title: 'Twelve lamps in 3D',
+            image: 'emberlund-lighting-store-lineup.webp',
+            alt: 'Stråle, a sage-green desk lamp, shown in 3D in front of its name, with its price of £320 and three colour choices.',
+          },
+          {
+            title: 'Four rooms you enter through a lamp',
+            image: 'emberlund-lighting-store-rooms.webp',
+            alt: 'The study seen through a round opening: a desk, a red desk lamp and a shelf in window light.',
+          },
+          {
+            title: 'One lamp taken apart',
+            image: 'emberlund-lighting-store-parts.webp',
+            alt: 'The Svamp lamp separated into five labelled parts: shade, opal glass, steel collar, stem and weighted foot.',
+          },
+          {
+            title: 'A product you can turn, with light you can make warmer or cooler',
+            image: 'emberlund-lighting-store-product-3d.webp',
+            alt: 'The Måne product page: a globe lamp on a brass base, with a dimmer and a colour-of-light slider below it.',
+          },
+          {
+            title: 'On phones',
+            image: 'emberlund-lighting-store-mobile.webp',
+            alt: 'Four phone screens: the home page, the Stråle lamp, the dining room and the lamp wall with prices.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'HOW THE LIGHT WORKS',
+        title: 'Light adds up, so the browser can mix it.',
+        text: 'I photographed each lamp in 3D as the only light in the room. Light adds up, so the browser can lay those pictures together and show the right result for any combination of lamps.',
+        diagram: 'light',
+      },
+      {
+        type: 'checks',
+        eyebrow: 'THE CHECKS',
+        title: 'What I tested, and how.',
+        text: 'These are the results of the tests I ran, with how each one was measured. They are not a full audit.',
+        items: [
+          {
+            value: '100',
+            label: 'Home page performance',
+            text: 'Lighthouse mobile test on a local production build. The home page also scores 100 for accessibility, best practices and SEO.',
+          },
+          {
+            value: '73',
+            label: 'Showroom page performance',
+            text: 'The same Lighthouse mobile test, on a machine without a graphics chip.',
+          },
+          {
+            value: '0',
+            label: 'Problems found by automated checks',
+            text: 'Automated accessibility checks found no problems in evening or daylight mode.',
+          },
+          {
+            value: 'Yes',
+            label: 'Keyboard and reduced motion',
+            text: 'Works with a keyboard, and has a calmer version for people who turn off motion.',
+          },
+        ],
+        note: 'Automated checks catch many accessibility problems, but not all of them.',
+      },
+    ],
+    services: [
+      [
+        'E-commerce development',
+        'Online stores designed around how people shop.',
+        '/ecommerce-development/',
+      ],
+      ['Landing pages', 'One page with one clear job.', '/landing-page-design/'],
+      ['Website performance', 'Fast pages on real phones.', '/website-performance/'],
+    ],
+    guides: [
+      'accessible-motion-design-reduced-motion',
+      'ecommerce-product-page-specification-checklist',
+      'why-hero-image-lcp-is-still-slow',
+    ],
+    cta: {
+      eyebrow: 'START YOUR PROJECT',
+      title: 'Want a website people remember? Let’s build yours.',
+      text: 'Tell me what you sell and who it is for. I’ll reply with ideas for your website, a clear scope and a fixed price.',
+      button: 'Get in touch',
+      fit: [
+        'Online stores and product brands',
+        'Interactive and 3D ideas',
+        'Brands that want to stand out',
+        'Fast, accessible builds',
       ],
     },
   },

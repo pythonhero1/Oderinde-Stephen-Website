@@ -739,6 +739,18 @@
     "seoTitle": "Elementor Homepage Case Study: Glowbeat Fitness Studio, Verona"
   },
   {
+    "path": "case-studies/emberlund-lighting-store",
+    "title": "Emberlund: a lighting store that opens in the dark",
+    "description": "Emberlund is a concept lighting store that starts in the dark: pull a cord and the lamps come on. Brand, web design, 3D, motion and a Next.js and three.js site.",
+    "type": "project",
+    "updated": "2026-12-24",
+    "component": "CaseStudyEmberlundLightingStore",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Emberlund Case Study: a 3D Lighting Store That Opens in the Dark",
+    "socialImage": "/images/emberlund-lighting-store-social.jpg",
+    "socialImageAlt": "The Emberlund home page with every lamp switched on under the words “after dark”."
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",

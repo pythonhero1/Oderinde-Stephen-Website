@@ -1,13 +1,17 @@
 name: Deploy Cloudflare Pages preview
 
+# main deploys the live site. A branch ending in -preview deploys to its own Cloudflare address
+# (<branch>.oderinde-stephen-preview.pages.dev), kept out of search results by public/_headers,
+# so changes can be reviewed before they reach main.
 on:
   push:
     branches:
       - main
+      - '*-preview'
   workflow_dispatch:
 
 concurrency:
-  group: cloudflare-pages-preview
+  group: cloudflare-pages-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -42,5 +46,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=oderinde-stephen-preview --branch=main
+          command: pages deploy dist --project-name=oderinde-stephen-preview --branch=${{ github.ref_name }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
