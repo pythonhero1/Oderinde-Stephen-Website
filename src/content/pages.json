@@ -1470,12 +1470,12 @@
   {
     "path": "how-i-work",
     "title": "How I Work",
-    "description": "See the four-step website process used by Oderinde Stephen, from understanding your goal to launch and improvement.",
+    "description": "See the five-step website process used by Oderinde Stephen: discover, plan and design, build, launch and grow, with what you receive at each step.",
     "type": "page",
-    "updated": "2026-12-03",
+    "updated": "2026-12-24",
     "component": "HowIWork",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Website Design Process: 4 Steps From Brief to Launch"
+    "seoTitle": "Website Design Process: 5 Steps From Brief to Launch"
   },
   {
     "path": "about/introduction-video",
