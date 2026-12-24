@@ -1892,6 +1892,14 @@ html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
   display: grid;
   gap: 18px;
 }
+/* Screenshots that follow a story's main image. */
+.cs-gallery {
+  margin-top: 18px;
+}
+.cs-shot + .cs-shot,
+.cs-gallery + .cs-shot {
+  margin-top: 18px;
+}
 .cs-details__row {
   display: grid;
   gap: 18px;
@@ -1929,6 +1937,9 @@ html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.cs-checks--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .cs-checks li {
   padding: clamp(22px, 2.4vw, 30px);

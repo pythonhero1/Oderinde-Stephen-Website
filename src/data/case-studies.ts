@@ -95,8 +95,10 @@ export type Section =
       image?: string;
       alt?: string;
       caption?: string;
-      logo?: { src: string; alt: string; note: string };
+      logo?: { src: string; alt: string; note: string; width?: number; height?: number };
       diagram?: 'light';
+      /** More screenshots after `image`: a `wide` one fills the row; the others sit side by side. */
+      gallery?: { image: string; alt: string; caption?: string; wide?: boolean }[];
     }
   | {
       type: 'details';
@@ -151,6 +153,8 @@ export type CaseStudy = {
   video?: VideoKey;
   // Public source code.
   code?: string;
+  /** Slug of the case study linked as "next", when it should not follow the list order. */
+  next?: string;
   image: string;
   alt: string;
   card: {
@@ -1762,6 +1766,7 @@ export const caseStudies: CaseStudy[] = [
       'Concept project. Emberlund is a made-up brand: there was no client and there are no sales results. I designed the brand and built the store myself.',
     video: 'emberlund',
     code: 'https://github.com/pythonhero1/emberlund-lighting-store',
+    next: 'wrackney-tidal-hotel',
     seoTitle: 'Emberlund Case Study: a 3D Lighting Store That Opens in the Dark',
     description:
       'Emberlund is a concept lighting store that starts in the dark: pull a cord and the lamps come on. Brand, web design, 3D, motion and a Next.js and three.js site.',
@@ -1931,6 +1936,254 @@ export const caseStudies: CaseStudy[] = [
       button: 'Get in touch',
       fit: [
         'Online stores and product brands',
+        'Interactive and 3D ideas',
+        'Brands that want to stand out',
+        'Fast, accessible builds',
+      ],
+    },
+  },
+  {
+    slug: 'wrackney-tidal-hotel',
+    client: 'Wrackney',
+    industry: 'Concept hotel',
+    accent: '#ffb454',
+    accent2: '#0f5a5c',
+    layout: 'split',
+    concept: true,
+    conceptNote:
+      'Concept project. Wrackney is a made-up hotel on a made-up island: there was no client and there are no bookings. I designed the brand and built the site myself.',
+    video: 'wrackney',
+    code: 'https://github.com/pythonhero1/Wrackney',
+    next: 'emberlund-lighting-store',
+    seoTitle: 'Wrackney Case Study: a Hotel Website Where the Sea Comes Up to Your Window',
+    description:
+      'Wrackney is a concept hotel website on a tidal island: pull the tide up the window, light four rooms and book around the sea. Brand, 3D, motion, sound and a Next.js and WebGL site.',
+    title: 'Wrackney: a hotel where the sea comes up to your window',
+    eyebrow: 'CASE STUDY · CONCEPT PROJECT · HOTEL WEBSITE',
+    h1: ['Wrackney:', 'a hotel where the sea comes up to your window.'],
+    lead: 'Twice a day, the only road to this hotel goes under the sea. On the website, you bring the tide in yourself.',
+    chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Blender'],
+    facts: [
+      ['Type', 'Concept project'],
+      ['What I did', 'Brand and logo, web design, 3D, motion, sound, development'],
+      ['Built with', 'Next.js, React, TypeScript, Tailwind CSS, WebGL, Blender'],
+      ['In the hotel', 'Four rooms, one sea'],
+    ],
+    badges: ['Four rooms, one sea', 'Concept project'],
+    url: 'https://wrackney.vercel.app/',
+    domain: 'wrackney.vercel.app',
+    live: {
+      button: 'Visit the live site',
+      tag: 'See it live',
+      text: 'Open the Wrackney concept hotel in a new tab. The booking is a demo.',
+    },
+    image: 'wrackney-tidal-hotel-home.webp',
+    alt: 'The Wrackney home page: a bathroom with an arched window, the sea halfway up the glass over the word Wrackney, and the heading “The sea comes up to your window”.',
+    card: {
+      title: 'A hotel where the sea comes up to your window',
+      summary:
+        'A concept website for a made-up hotel on a tidal island: pull the tide up the window, light four rooms, explore the island on a table and book around the sea.',
+      challenge:
+        'Hotel websites show a photo of a room and a box for your dates, but not what a night there feels like.',
+      solution:
+        'A site where the tide runs everything, built with Next.js, WebGL and rooms modelled in Blender.',
+      stats: [
+        { value: '4', label: 'rooms, one sea' },
+        { value: '12h 25m', label: 'tide rhythm the site follows' },
+        { value: '100', label: 'accessibility, Lighthouse mobile (home page)' },
+      ],
+      tags: ['Concept project', 'Next.js', 'WebGL'],
+      proof: 'Concept project: a made-up hotel, designed and built end to end by me.',
+    },
+    sections: [
+      {
+        type: 'story',
+        eyebrow: 'THE PROBLEM',
+        title: 'You see the furniture, but not the night.',
+        text: 'Most hotel websites show a photo of a room and a box for your dates. You see the furniture, but not what it feels like to stay the night. I wanted a site that puts you in the room before you book it.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'THE IDEA',
+        title: 'The tide runs everything.',
+        text: 'Pull the handle and the sea climbs the window. The room turns from sunset to deep green, and a seal swims past. The same tide covers the road, fills the island and decides when guests can arrive.',
+        image: 'wrackney-tidal-hotel-home.webp',
+        alt: 'The Wrackney home page: a bathroom with an arched window, the sea halfway up the glass over the word Wrackney, and the heading “The sea comes up to your window”.',
+        caption: 'The home page at sunset, with the tide halfway up the window.',
+        gallery: [
+          {
+            image: 'wrackney-tidal-hotel-dark.webp',
+            alt: 'The same room at high tide with the lamps off: the sea fills the whole window in deep green and the word Wrackney glows under the water.',
+            caption: 'High tide, lamps off.',
+            wide: true,
+          },
+        ],
+        logo: {
+          src: '/images/wrackney-logo.svg',
+          alt: 'Wrackney logo',
+          note: 'An amber sun going down into a teal sea.',
+          width: 520,
+          height: 120,
+        },
+      },
+      {
+        type: 'story',
+        eyebrow: 'FOUR ROOMS, ONE SEA',
+        title: 'Point at a room, and the lamps follow you.',
+        text: 'Point at a room’s name. The lamps go down, and come up again in the next one. Scroll on, and one sea rises through all four windows as the clock runs from six to ten.',
+        image: 'wrackney-tidal-hotel-rooms.webp',
+        alt: 'The rooms page: the Pool Room with a green-tiled bath and two arched windows at sunset, above the names Causeway Room, Pool Room, Net Loft and Lamp Room.',
+        caption: 'Choose a window: each name lights its own room.',
+        gallery: [
+          {
+            image: 'wrackney-tidal-hotel-loft.webp',
+            alt: 'The Net Loft: a bed under a sloping roof, with one round window looking west over the sea.',
+            caption: 'The Net Loft: one round window, and nothing in it but west.',
+          },
+          {
+            image: 'wrackney-tidal-hotel-four.webp',
+            alt: 'Four room windows side by side at 8:30 pm, the same sea at the same height in each, with each room’s price and beds below.',
+            caption: 'One evening, four windows, one sea.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'AN ISLAND ON A TABLE',
+        title: 'The whole island fits in a tray.',
+        text: 'The whole island is a stone model in a tray. You swing the lamp around it and pour in the tide. Then five close-ups rise over each other like waves.',
+        gallery: [
+          {
+            image: 'wrackney-tidal-hotel-island.webp',
+            alt: 'The island as a stone model in a tray of turquoise water, with labels for the lighthouse, the bathing huts, the tidal pool, the road and the rowing boat, and a high-water slider.',
+            caption: 'Swing the lamp, then fill the tray.',
+          },
+          {
+            image: 'wrackney-tidal-hotel-places.webp',
+            alt: 'A close-up of four bathing huts on long legs below the cliff, lit from inside, with the heading “Four huts on long legs”.',
+            caption: 'One of five close-ups: the bathing huts.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'GETTING THERE IS PART OF THE STAY',
+        title: 'Watch the road disappear.',
+        text: 'Move through one evening and watch the road disappear. Then travel the whole way over in a single long picture, from a parked red car to the front door, until the sea takes the road back.',
+        gallery: [
+          {
+            image: 'wrackney-tidal-hotel-road.webp',
+            alt: 'A cobbled causeway to the lit hotel and lighthouse at sunset, with lamps along the road and the heading “The road is open”.',
+            caption: '6:00 pm: the road is open.',
+          },
+          {
+            image: 'wrackney-tidal-hotel-night.webp',
+            alt: 'The same view at night: the causeway is under water, the lamps reflect in the sea, and the heading reads “The sea has the road”.',
+            caption: '1:00 am: the sea has the road.',
+          },
+          {
+            image: 'wrackney-tidal-hotel-crossing.webp',
+            alt: 'One long picture of the crossing at dusk: a church and a parked red car on the mainland, a row of lamps along the causeway and the hotel on its rock at the far end.',
+            caption: 'The whole crossing in one long picture.',
+            wide: true,
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'BOOKING AROUND THE SEA',
+        title: 'Every day shows when the road is dry.',
+        text: 'Every day in the calendar shows when the road is dry. The chosen room stays beside the form, with the sea at the height it will be on the evening you arrive. The booking is a demo: it works all the way through, but no room is reserved.',
+        image: 'wrackney-tidal-hotel-book.webp',
+        alt: 'The booking page: a January 2027 calendar where each day shows a small tide bar, beside the Lamp Room with the sea at its height for 6 pm on Saturday 9 January.',
+        caption: 'The booking page is a demo.',
+      },
+      {
+        type: 'details',
+        eyebrow: 'THE DETAILS',
+        title: 'Small moments, built with the same care.',
+        text: 'The tide and the light carry through to the smallest pages.',
+        items: [
+          {
+            title: 'Supper, found by the light of one lamp',
+            image: 'wrackney-tidal-hotel-table.webp',
+            alt: 'A dark wooden table seen from above, lit by one lamp: a bowl of mussels, a plate of fish and lemon, with the heading “Supper, by one lamp”.',
+          },
+          {
+            title: 'On phones',
+            image: 'wrackney-tidal-hotel-mobile.webp',
+            alt: 'Four phone screens: the home page at high tide, the Causeway Room, the island on a table and the open road at 6 pm.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'HOW IT WORKS',
+        title: 'Each light pictured once, and added together.',
+        text: 'I built each room in 3D and pictured it once for every light in it. The browser adds those pictures together, so switching off a lamp takes its light off the walls. The sea, sky and fish are drawn live, and the colour of the water lights the room.',
+        diagram: 'light',
+      },
+      {
+        type: 'checks',
+        eyebrow: 'THE CHECKS',
+        title: 'What I tested, and how.',
+        text: 'These are the results of the tests I ran, with how each one was measured. They are not a full audit.',
+        items: [
+          {
+            value: '100',
+            label: 'Accessibility, best practices and SEO',
+            text: 'The home, Lamp Room and booking pages each score 100 in all three on Lighthouse’s mobile test, measured on a local production build.',
+          },
+          {
+            value: '70',
+            label: 'Home page performance',
+            text: 'The same test gives 69 for the Lamp Room and booking pages. The test machine has no graphics chip, so it had to draw the sea without one.',
+          },
+          {
+            value: '0',
+            label: 'Movement while pages load',
+            text: 'Nothing jumps while a page loads: measured movement was zero on nine page addresses, on phone and desktop sizes.',
+          },
+          {
+            value: '0',
+            label: 'Problems found by automated checks',
+            text: 'Automated accessibility checks found no problems on phone and desktop sizes.',
+          },
+          {
+            value: 'Yes',
+            label: 'Keyboard and reduced motion',
+            text: 'Works with a keyboard, and has a calmer version for people who turn off motion.',
+          },
+          {
+            value: '12h 25m',
+            label: 'The rhythm of the tide',
+            text: 'The tide follows the real rhythm of about 12 hours 25 minutes. The times on the site are made up, not real tide times.',
+          },
+        ],
+        note: 'Automated checks catch many accessibility problems, but not all of them.',
+      },
+    ],
+    services: [
+      ['Booking systems', 'Online booking that fits how you take guests.', '/booking-systems/'],
+      [
+        'Business website development',
+        'A website built around what your visitors need.',
+        '/business-website-development/',
+      ],
+      ['Website performance', 'Fast pages on real phones.', '/website-performance/'],
+    ],
+    guides: [
+      'hotel-direct-booking-website-handoff',
+      'accessible-motion-design-reduced-motion',
+      'why-hero-image-lcp-is-still-slow',
+    ],
+    cta: {
+      eyebrow: 'START YOUR PROJECT',
+      title: 'Want a website people remember? Let’s build yours.',
+      text: 'Tell me about your hotel, venue or business and who it is for. I’ll reply with ideas for your website, a clear scope and a fixed price.',
+      button: 'Get in touch',
+      fit: [
+        'Hotels, venues and places to stay',
         'Interactive and 3D ideas',
         'Brands that want to stand out',
         'Fast, accessible builds',

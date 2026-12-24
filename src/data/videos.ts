@@ -62,6 +62,21 @@ export const videos = {
     seconds: 83,
     uploadDate: '2026-12-24T00:00:00+00:00',
   },
+  wrackney: {
+    name: 'Wrackney: a hotel where the sea comes up to your window',
+    description:
+      'A walkthrough of Wrackney, a concept hotel website on a tidal island designed and built by Oderinde Stephen: a tide you pull up the window, four rooms, an island on a table, the crossing and booking around the sea.',
+    av1: '/videos/wrackney-walkthrough-av1.mp4',
+    mp4: '/videos/wrackney-walkthrough.mp4',
+    poster: '/videos/wrackney-walkthrough-poster.webp',
+    thumbnail: '/videos/wrackney-walkthrough-poster.jpg',
+    // The captions are part of the picture, so the page offers a transcript instead of a track.
+    captions: '',
+    page: 'case-studies/wrackney-tidal-hotel',
+    duration: 'PT1M21S',
+    seconds: 81,
+    uploadDate: '2026-12-24T00:00:00+00:00',
+  },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;

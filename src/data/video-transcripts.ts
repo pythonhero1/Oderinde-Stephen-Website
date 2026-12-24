@@ -71,4 +71,12 @@ export const videoChapters: Record<VideoKey, { name: string; start: number; text
       text: "This is Emberlund, a concept lighting store that opens in the dark. Pull the cord, and the lamps come on, one by one. Every lamp has its own switch. And its light falls where real light would: on the wall, on the table, on the letters. By day, a lamp is something you look at. By night, it decides how everything else looks. So this sentence proves it. The sun sets, and you carry the only lamp. Keep scrolling, and all twelve lamps swing past in 3D. Step through a lamp, and into four different rooms. Watch one lamp come apart, go back together, and switch on. The shop isn't a grid. It's a showroom. Flip a switch, and only the lamps that suit that room stay lit. Prefer a simple list? It's one click away, with every filter you'd expect. On the product page, turn the lamp around. Then make its light warmer, or cooler. Add it to your bag, and it flies there. The checkout is a demo, but it works all the way through. It's built for phones, for keyboards, and for screen readers. Emberlund was designed and built by Oderinde Stephen. If you want a website people remember, let's build yours. Visit oderindestephen.com, and get in touch.",
     },
   ],
+  // The Wrackney case study video: one part, from the owner's caption file.
+  wrackney: [
+    {
+      name: 'Walkthrough',
+      start: 0,
+      text: "This is Wrackney, a concept hotel on a tidal island. Pull the sea up the window, and the whole room changes with it. Switch off the lamps, and you're sitting in the dark, under the sea. There are four rooms. Point at a name. The lamps go down, and come up again in the next one. Or scroll, and watch one sea fill all four windows. The whole island is a model on a table. Swing the lamp around it, then fill the tray. Go in close, and each place rises over the last, like a tide. At supper, one lamp hangs over a dark table, and finds each dish for you. Twice a day, the only road goes under. So the page walks you over: from the parked car, past the bell, to the front door. Until the sea takes the road back. Booking works around the tide, so every day shows when the road is dry. It's a demo, but it works all the way through. It's built for phones, for keyboards, and for screen readers. Wrackney was designed and built by Oderinde Stephen. If you want a website people remember, let's build yours. Visit oderindestephen.com, and get in touch.",
+    },
+  ],
 };

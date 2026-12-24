@@ -771,6 +771,18 @@
     "socialImageAlt": "The Emberlund home page with every lamp switched on under the words “after dark”."
   },
   {
+    "path": "case-studies/wrackney-tidal-hotel",
+    "title": "Wrackney: a hotel where the sea comes up to your window",
+    "description": "Wrackney is a concept hotel website on a tidal island: pull the tide up the window, light four rooms and book around the sea. Brand, 3D, motion, sound and a Next.js and WebGL site.",
+    "type": "project",
+    "updated": "2026-12-24",
+    "component": "CaseStudyWrackneyTidalHotel",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wrackney Case Study: a Hotel Website Where the Sea Comes Up to Your Window",
+    "socialImage": "/images/wrackney-tidal-hotel-social.jpg",
+    "socialImageAlt": "The Wrackney walkthrough opening: a hotel room window with the sea rising up the glass at sunset."
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",
