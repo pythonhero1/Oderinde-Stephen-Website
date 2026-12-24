@@ -287,6 +287,35 @@ export const wixServices = [
       'If the current editor fits, a redesign can happen there. If an editor change is proposed, scope what must be rebuilt and tested.',
   },
   {
+    slug: 'template-customisation',
+    title: 'Wix Template Customisation',
+    name: 'Wix template customisation',
+    group: 'websites',
+    badge: 'Template to brand',
+    scene: 'template',
+    sceneLabel: 'A Wix template made your own',
+    nodes: ['Template', 'Structure', 'Style', 'Launch'],
+    highlights: [
+      'Template chosen around your pages',
+      'Demo content replaced with your structure',
+      'One design system across the site',
+      'Tablet and mobile layouts fixed',
+    ],
+    noun: 'Wix template customisation',
+    answer:
+      'Wix template customisation is turning a Wix or Wix Studio template into your own website: replacing the demo pages with your structure and content, setting fonts, colours and spacing as one design system, fixing tablet and mobile layouts and adding only the Wix apps you need. Because Wix does not let you switch the template of an existing site, the template is chosen around your pages before the build starts.',
+    tools: 'Wix Editor or Wix Studio templates, site styles, breakpoints, Wix apps',
+    intro:
+      'Start from a Wix or Wix Studio template and end with a site that looks like your brand, with your page structure, consistent styles and layouts checked on every screen size.',
+    scope: [
+      'Choose a Wix or Wix Studio template that fits your pages, not just its looks.',
+      'Replace the demo content, set the site styles and build your page structure.',
+      'Fix tablet and mobile layouts, add the apps you need and show you how to edit.',
+    ],
+    decision:
+      'Customise a template when it already fits most of your pages and budget matters. If no template fits your structure, a custom Wix design is often quicker than fighting one.',
+  },
+  {
     slug: 'seo',
     title: 'Wix SEO Services',
     name: 'Wix SEO',
@@ -587,6 +616,7 @@ export const wixServiceHref = (slug: string) => `${wixHub}${slug}/`;
 export const wixRelatedServices: Partial<Record<WixServiceSlug, readonly [string, string]>> = {
   'website-design': ['Business website development', '/business-website-development/'],
   'website-redesign': ['Website redesign', '/website-redesign/'],
+  'template-customisation': ['Business website development', '/business-website-development/'],
   seo: ['SEO-ready websites', '/seo-ready-websites/'],
   'website-maintenance': ['Website maintenance', '/website-maintenance/'],
   'booking-website': ['Booking systems', '/booking-systems/'],
@@ -606,6 +636,7 @@ export const wixPairs: Record<WixServiceSlug, readonly WixServiceSlug[]> = {
   headless: ['velo-development', 'wix-studio', 'online-store'],
   'website-design': ['seo', 'wix-studio', 'website-maintenance'],
   'website-redesign': ['seo', 'wix-studio', 'website-maintenance'],
+  'template-customisation': ['website-design', 'wix-studio', 'seo'],
   seo: ['blog-website', 'multilingual-website', 'website-redesign'],
   'multilingual-website': ['seo', 'blog-website', 'online-store'],
   'website-maintenance': ['seo', 'website-redesign', 'booking-website'],
@@ -763,6 +794,26 @@ export const wixPageDetails: Record<
       [
         'What happens to my current bookings and forms?',
         'Identify every booking and form route before editing. Test it from the new pages and confirm submissions or bookings reach the intended destination.',
+      ],
+    ],
+  },
+  'template-customisation': {
+    handover:
+      'Add a new page from the customised template together, so it keeps the same fonts, colours and spacing as the rest of the site.',
+    enquiry:
+      'Send the Wix or Wix Studio template you like, your page list and your logo and brand colours.',
+    faqs: [
+      [
+        'Can I change my Wix template after building my site?',
+        'Not on an existing site. Wix does not let you switch templates, so a new template means a new site and moving the content and domain across. I can do that and keep your URLs.',
+      ],
+      [
+        'Can you customise a template I have already bought or started?',
+        'Yes. I start from your current site, keep the content that works and rework the structure, styles and mobile layouts.',
+      ],
+      [
+        'Do Wix Studio templates work differently?',
+        'Yes. Wix Studio templates are built with responsive breakpoints and reusable design settings, so they suit sites that need precise layouts on every screen size.',
       ],
     ],
   },

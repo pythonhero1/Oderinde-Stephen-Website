@@ -660,6 +660,39 @@ const topics = (topicMap[data.path] ?? []).map((key) => topic[key]);
     </div>
   </section>
 
+  {data.help && (
+    <section class="rx-section" aria-labelledby="service-help-title">
+      <div class="rx-wrap">
+        <div class="pm-split-head">
+          <div>
+            <p class="rx-eyebrow">{data.help.eyebrow ?? 'LOOKING FOR SOMETHING ELSE?'}</p>
+            <h2 id="service-help-title">
+              {data.help.title} <span class="pm-grad">{data.help.accent}</span>
+            </h2>
+          </div>
+          <p>{data.help.intro}</p>
+        </div>
+        <nav
+          class:list={['sv-related', data.help.items.length === 4 && 'sv-related--4']}
+          aria-label={`${data.help.title} ${data.help.accent}`}
+        >
+          {data.help.items.map(([label, text, href]) => (
+            <a
+              class="sv-related__card pm-card"
+              href={href}
+              target={isInternal(href) ? undefined : '_blank'}
+              rel={isInternal(href) ? undefined : 'noopener noreferrer'}
+            >
+              <b>{label}</b>
+              <span>{text}</span>
+              <i aria-hidden="true">{isInternal(href) ? '→' : '↗'}</i>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+  )}
+
   <section class="rx-section" aria-labelledby="related-services-title">
     <div class="rx-wrap">
       <div class="pm-split-head">

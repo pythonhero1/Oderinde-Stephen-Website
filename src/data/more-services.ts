@@ -33,6 +33,7 @@ export type CompactService = {
   existing?: ServicePageData['existing'];
   platforms?: ServicePageData['platforms'];
   topics?: ServicePageData['topics'];
+  help?: ServicePageData['help'];
 };
 
 const pick = (slug: string) => {
@@ -2270,6 +2271,272 @@ export const compactServices: CompactService[] = [
       ['Built-in features', 'Set up forms, scheduling, blog or store tools.', 'Useful functions'],
       ['Launch and lesson', 'Connect the domain and show you how to edit.', 'Independent control'],
     ],
+    topics: [
+      {
+        eyebrow: 'HIRE A SQUARESPACE DESIGNER',
+        art: 'page-agency',
+        questions: [
+          [
+            'How do I give a designer access to my Squarespace site?',
+            'Invite them as a contributor from Permissions in your site settings. You stay the owner and keep the billing.',
+          ],
+        ],
+        title: 'Hire a Squarespace website designer:',
+        accent: 'what to check first.',
+        paragraphs: [
+          'You can find Squarespace designers in Squarespace’s own Experts marketplace, on freelance marketplaces, at design studios, or by hiring an independent designer directly. Whoever you choose, judge them on live Squarespace 7.1 websites they have launched, not on mock-ups.',
+          'I work as an independent Squarespace designer and developer. You deal with the person doing the work, the price is fixed in writing, and the Squarespace account, plan, domain, billing and every image stay in your name, because they are your property. Before you hire, check:',
+        ],
+        points: [
+          'A portfolio of live Squarespace 7.1 sites',
+          'Those sites opened and tested on your phone',
+          'Revision rounds agreed in writing',
+          'Custom code kept light and documented',
+          'Recorded training for the edits you will make',
+          'The site, domain, billing and images in your name',
+        ],
+        link: ['Squarespace website design', '/platforms/squarespace/website-design/'],
+      },
+      {
+        eyebrow: 'SQUARESPACE DEVELOPMENT',
+        art: 'obj-builder',
+        flip: true,
+        title: 'Squarespace website development:',
+        accent: 'when the editor is not enough.',
+        paragraphs: [
+          'A Squarespace developer extends a site past what the editor offers, using custom CSS, code blocks and code injection on plans that allow custom code, and by connecting outside tools. Done well, the code is small, documented and easy to remove, so the site stays simple to edit and survives Squarespace updates.',
+        ],
+        points: [
+          'Custom CSS for brand details the editor cannot set',
+          'Code blocks for embeds and widgets',
+          'Booking, CRM and newsletter connections',
+          'Analytics and cookie consent set up',
+          'Structured data for richer search results',
+          'Image and speed fixes on heavy pages',
+        ],
+        questions: [
+          [
+            'Will custom code break when Squarespace updates?',
+            'Light, documented CSS rarely does. Heavy plugins and hacks can, so code is added only where it adds real value, and each change is listed in your handover notes.',
+          ],
+        ],
+        link: ['Squarespace custom code and CSS', '/platforms/squarespace/custom-code/'],
+      },
+      {
+        eyebrow: 'SQUARESPACE PRICING',
+        art: 'obj-proposal',
+        questionsLeft: true,
+        title: 'Squarespace website pricing:',
+        accent: 'plans and design.',
+        paragraphs: [
+          'A Squarespace website has two costs: the Squarespace plan, paid to Squarespace, and the design work if you hire someone. Squarespace’s pricing page lists these website plans in US dollars; every plan starts with a 14-day free trial, with no card needed.',
+          'Design work ranges from styling a template with your content, through semi-custom builds around your brand, to fully custom sites with a store or member area. My Squarespace builds start from £400 for up to five pages, fixed in writing.',
+        ],
+        table: {
+          caption: 'Squarespace website plan prices, December 2026',
+          head: ['Plan', 'Paid yearly', 'Paid monthly', 'Suits'],
+          rows: [
+            ['Basic', '$12 a month', '$19 a month', 'A website without a shop'],
+            ['Core', '$17 a month', '$27 a month', 'Service businesses starting to sell'],
+            ['Advanced', '$25 a month', '$36 a month', 'Growing stores wanting the lowest fees'],
+          ],
+        },
+        questions: [
+          [
+            'Is there a free Squarespace plan?',
+            'No. Every plan starts with a 14-day free trial, but publishing a website needs a paid plan.',
+          ],
+        ],
+        link: ['What a Squarespace website costs', '/how-much-does-a-squarespace-website-cost/'],
+      },
+      {
+        eyebrow: 'HOW LONG IT TAKES',
+        art: 'obj-plan',
+        flip: true,
+        title: 'How long does a Squarespace website take?',
+        accent: 'About two to four weeks.',
+        paragraphs: [
+          'A five-page Squarespace website usually takes two to four weeks from the day your content is ready. A store or member area adds about one to two weeks, and a wedding website is usually ready in one to two weeks.',
+          'The site stays private while it is built, and you approve the homepage design before the other pages are styled.',
+        ],
+        table: {
+          caption: 'How long does a Squarespace website take? About two to four weeks.',
+          head: ['Week', 'What happens', 'You approve'],
+          rows: [
+            ['Week 1', 'Call, page plan and homepage design', 'Sitemap and homepage'],
+            ['Week 2', 'Remaining pages styled with your content', 'Page designs'],
+            ['Week 3', 'Forms, store or bookings, mobile checks', 'Private preview'],
+            ['Week 4', 'SEO settings, domain, launch and training', 'Go-live'],
+          ],
+        },
+        questions: [
+          [
+            'What do I need to send before we start?',
+            'Your text, photos, logo and brand colours, plus access to your Squarespace account as a contributor.',
+          ],
+        ],
+        link: ['Squarespace website design', '/platforms/squarespace/website-design/'],
+      },
+      {
+        eyebrow: 'DIY OR HIRE',
+        art: 'page-layers',
+        flip: true,
+        title: 'Blueprint AI and templates',
+        accent: 'vs hiring a designer.',
+        paragraphs: [
+          'Squarespace’s Blueprint AI website builder creates a starting site from a few questions, and its templates give you a ready-made layout. For a simple site you write yourself, that can be enough.',
+          'Hiring a designer pays off when the site needs to win enquiries or sales, needs a planned structure for search, bookings, a store or a member area, or should look like your brand rather than a template. On Squarespace 7.1 every template shares the same features, so a new look is set in Site Styles rather than by switching template.',
+        ],
+        points: [
+          'DIY fits: a few pages you write yourself',
+          'DIY fits: a personal or event site',
+          'Hire fits: enquiries or sales matter',
+          'Hire fits: a store, bookings or members',
+          'Hire fits: SEO from launch',
+          'Hire fits: a brand-led design',
+        ],
+        questions: [
+          [
+            'How do I change my Squarespace template?',
+            'On version 7.1 there is no template switch: you change fonts, colours and layouts in Site Styles. On 7.0 you could install a new template; moving a 7.0 site to 7.1 is a manual rebuild.',
+          ],
+        ],
+        link: ['Squarespace 7.0 to 7.1 upgrade', '/platforms/squarespace/version-upgrade/'],
+      },
+      {
+        eyebrow: 'SQUARESPACE BY INDUSTRY',
+        art: 'obj-website',
+        title: 'Squarespace websites for photographers,',
+        accent: 'artists, weddings and more.',
+        paragraphs: [
+          'Squarespace is popular with creative and service businesses because its galleries and typography look good with little effort. Each kind of site needs different pages and tools, so I plan the build around what your visitors come to do.',
+        ],
+        points: [
+          'Photographers and artists: portfolio pages and galleries',
+          'Weddings: a wedding website with RSVP',
+          'Therapists and coaches: online booking',
+          'Restaurants: menus, opening hours and reservations',
+          'Churches and charities: events and donations',
+          'Authors and course creators: member areas',
+        ],
+        questions: [
+          [
+            'Is Squarespace good for photographers?',
+            'Yes. Its gallery and portfolio pages show images well, and you can add client galleries, bookings and print sales as the business grows.',
+          ],
+        ],
+        link: ['Squarespace portfolio websites', '/platforms/squarespace/portfolio-website/'],
+      },
+      {
+        eyebrow: 'IS SQUARESPACE GOOD?',
+        art: 'obj-search',
+        flip: true,
+        questionsLeft: true,
+        title: 'Is Squarespace good,',
+        accent: 'and is it good for SEO?',
+        paragraphs: [
+          'Squarespace is good at what most small businesses need: polished templates, managed hosting and security, a simple editor, and built-in SEO settings, sitemaps and HTTPS. Its limits are fewer apps than Wix or WordPress, less layout logic, store features that suit small catalogues best, and content that does not move easily to another platform.',
+          'For SEO, Squarespace handles the technical basics. Rankings then depend on clear page titles and descriptions, useful content, well-sized images and links from other sites.',
+        ],
+        questions: [
+          [
+            'Is Squarespace bad for SEO?',
+            'No. Most problems come from thin pages, missing titles and descriptions, and large images, all of which can be fixed in Squarespace.',
+          ],
+        ],
+        link: ['Is Squarespace good?', '/is-squarespace-good/'],
+      },
+      {
+        eyebrow: 'COMPARE PLATFORMS',
+        art: 'page-merge',
+        title: 'Squarespace vs Wix, Framer,',
+        accent: 'GoDaddy and WordPress.',
+        paragraphs: [
+          'Squarespace, Wix, Framer and GoDaddy’s builder are all hosted, so you do not manage a server; WordPress gives you full control in exchange for looking after it. For a graphic design portfolio, Framer suits motion and custom layouts, Squarespace suits clean galleries, and Wix suits portfolios that also take bookings.',
+        ],
+        table: {
+          caption: 'Squarespace compared with other website platforms',
+          head: ['Platform', 'Best for', 'Main trade-off'],
+          rows: [
+            [
+              'Squarespace',
+              'Design-led brands and portfolios',
+              'Fewer apps and less layout freedom',
+            ],
+            ['Wix', 'Service businesses needing many apps', 'More settings to keep tidy'],
+            [
+              'Framer',
+              'Designers wanting motion and custom layouts',
+              'Fewer business tools built in',
+            ],
+            ['GoDaddy builder', 'A very simple site, fast', 'Limited design and features'],
+            [
+              'WordPress',
+              'Content-heavy sites and full control',
+              'You look after hosting and updates',
+            ],
+          ],
+        },
+        questions: [
+          [
+            'Is Squarespace better than Wix?',
+            'For design-led sites and portfolios it is often the cleaner choice. For bookings, events and lots of add-ons, Wix usually fits better.',
+          ],
+        ],
+        link: ['Wix vs Squarespace', '/wix-vs-squarespace/'],
+      },
+      {
+        eyebrow: 'BEFORE LAUNCH',
+        art: 'obj-launch',
+        flip: true,
+        title: 'Working on a Squarespace site',
+        accent: 'before it goes live.',
+        paragraphs: [
+          'While a site is being built it can stay hidden. In your site settings, set visibility to Private, so only contributors see it, or to Password protected, so you can share a preview. When the site is ready, choose a plan, connect your domain and switch visibility to Public.',
+          'I build new sites and redesigns this way, so visitors never see a half-finished page, and run the launch checks before the switch: forms, links, mobile layouts, SEO titles and the domain.',
+        ],
+        questions: [
+          [
+            'How do I hide my Squarespace site while I work on it?',
+            'Set site visibility to Private or Password protected in Settings, then switch it to Public on launch day.',
+          ],
+          [
+            'Can I redesign my site without taking it offline?',
+            'Yes. The new design is prepared out of sight and published in one go, with your current site live until then.',
+          ],
+        ],
+        link: ['Squarespace website redesign', '/platforms/squarespace/website-redesign/'],
+      },
+    ],
+    help: {
+      eyebrow: 'SQUARESPACE LOGIN AND SUPPORT',
+      title: 'Looking for Squarespace',
+      accent: 'login or support?',
+      intro:
+        'These are Squarespace’s own pages. I am an independent Squarespace designer and developer, not Squarespace, so I cannot reach your account or billing through them. For hands-on help with your site, see Squarespace website maintenance.',
+      items: [
+        [
+          'Log in to Squarespace',
+          'Sign in to your Squarespace account and sites.',
+          'https://www.squarespace.com/login',
+        ],
+        [
+          'Squarespace Help Center',
+          'Squarespace’s own guides, and the way to contact Squarespace support.',
+          'https://support.squarespace.com/',
+        ],
+        [
+          'Squarespace system status',
+          'Check whether Squarespace is having a service problem right now.',
+          'https://status.squarespace.com/',
+        ],
+        [
+          'Squarespace website maintenance',
+          'Hands-on help with changes, fixes and updates to your site.',
+          '/platforms/squarespace/maintenance/',
+        ],
+      ],
+    },
     fitTitle: 'Squarespace Fits Teams That Want Less Upkeep.',
     fitCopy: [
       'Hosting and core updates are managed for you. It is a strong choice for focused websites with standard features.',
@@ -2298,6 +2565,38 @@ export const compactServices: CompactService[] = [
       [
         'Can you move me to WordPress?',
         'Yes. The design is rebuilt and suitable content is transferred.',
+      ],
+      [
+        'What is Squarespace?',
+        'Squarespace is a hosted website builder: you pay a monthly or yearly plan and get templates, a visual editor, hosting, security and built-in tools for selling, bookings, member areas and email campaigns. It suits small businesses, creatives and personal brands that want a polished site with little upkeep.',
+      ],
+      [
+        'How much does a Squarespace website cost?',
+        'The plan is paid to Squarespace, from $12 a month on the Basic plan paid yearly. If you want the site designed and built for you, my Squarespace builds start from £400 for up to five pages, with extra pages from £50. The price is fixed in writing before work starts.',
+      ],
+      [
+        'How long does it take to build a Squarespace website?',
+        'A five-page Squarespace website usually takes two to four weeks from the day your content is ready. A store or member area adds about one to two weeks, and a wedding website is usually ready in one to two weeks. You get the schedule in your written proposal.',
+      ],
+      [
+        'Is Squarespace good for SEO?',
+        'Yes. Squarespace creates the sitemap, serves the site over HTTPS, works on mobile and lets you edit every page title, description and URL. Rankings then depend on useful content, a clear page structure, well-sized images and links from other sites.',
+      ],
+      [
+        'Can I hide my Squarespace site while I work on it?',
+        'Yes. In your site settings, set visibility to Private, so only contributors can see it, or Password protected, so you can share a preview. Switch it to Public when you launch.',
+      ],
+      [
+        'Is Squarespace better than Wix?',
+        'It depends on the site. Squarespace has tighter design defaults and a simpler editor, which suits portfolios and design-led brands. Wix has more apps and layout freedom, which suits bookings, events and many add-ons.',
+      ],
+      [
+        'Do I own my Squarespace site and images?',
+        'Yes. The Squarespace account, plan, domain, billing, content and every image are in your name and are your property. I work as a contributor on your site, which you can remove at any time.',
+      ],
+      [
+        'Can I update my site myself afterwards?',
+        'Yes. Sites are built in the standard Squarespace editor, and you get a recorded walkthrough of the edits you will make most, such as adding pages, products or blog posts.',
       ],
     ],
     cta: 'Want a Squarespace Site That Feels Like Yours?',
@@ -2987,6 +3286,7 @@ export function buildService(s: CompactService): ServicePageData {
     ...(s.existing && { existing: s.existing }),
     ...(s.platforms && { platforms: s.platforms }),
     ...(s.topics && { topics: s.topics }),
+    ...(s.help && { help: s.help }),
     ctaTitle: s.cta,
     ctaCopy:
       'Share your goal, current website and any dates that matter. I will suggest a practical next step.',

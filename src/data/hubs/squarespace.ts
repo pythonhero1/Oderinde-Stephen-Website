@@ -772,7 +772,7 @@ const children: HubChild[] = [
     ],
     noun: 'a Squarespace portfolio website',
     answer:
-      'A Squarespace portfolio website presents creative work with project pages and galleries, well-sized images, a short story for each project and a clear way to enquire, using Squarespace’s portfolio pages and Fluid Engine layouts so new work is easy to add.',
+      'A Squarespace portfolio website presents creative work with project pages and galleries, well-sized images, a short story for each project and a clear way to enquire, using Squarespace’s portfolio pages and Fluid Engine layouts so new work is easy to add. It suits photographers, artists, designers and other creatives.',
     tools: 'Portfolio pages, galleries, Fluid Engine, image settings',
     intro:
       'Show your work at its best: project pages with context, fast galleries and a clear way for the right clients to get in touch.',
@@ -794,6 +794,14 @@ const children: HubChild[] = [
         'Will large images slow the site?',
         'They can. Images are sized and compressed before upload.',
       ],
+      [
+        'Is Squarespace good for a photography website?',
+        'Yes. Its galleries and portfolio pages show images well, and you can add client galleries, booking and print sales as the business grows.',
+      ],
+      [
+        'Can you build a Squarespace website for an artist?',
+        'Yes. Artists get project or series pages, an about page, exhibition news and an enquiry or shop page for selling originals and prints.',
+      ],
     ],
     deliverables: [
       ['Project plan', 'Projects and how each is presented.'],
@@ -809,6 +817,72 @@ const children: HubChild[] = [
     source: fluidEngine,
     pairs: ['website-design', 'seo', 'fluid-engine'],
     related: ['Framer portfolio website', '/platforms/framer/portfolio-website/'],
+  },
+  {
+    slug: 'wedding-website',
+    title: 'Squarespace Wedding Website Design',
+    name: 'Squarespace wedding website',
+    group: 'types',
+    badge: 'Weddings',
+    icon: 'wedding',
+    scene: 'calendar',
+    sceneLabel: 'Guests find the details and RSVP',
+    nodes: ['Story', 'Details', 'RSVP', 'Registry'],
+    highlights: [
+      'Day, venue and travel details',
+      'RSVP form with meal choices',
+      'Registry and gallery pages',
+      'Password-protected if you prefer',
+    ],
+    noun: 'a Squarespace wedding website',
+    answer:
+      'A Squarespace wedding website gives guests everything in one place: the date, venue, schedule, travel and accommodation, an RSVP form, registry links and a photo gallery. It is built on a Squarespace wedding template or a custom design, can be password-protected, and runs on Squarespace’s Basic plan because it does not need a shop. Wedding planners, venues and photographers use the same tools for their business websites.',
+    tools: 'Squarespace templates, form blocks, galleries, page passwords, custom domain',
+    intro:
+      'A wedding website your guests can actually use: the day’s details, travel, an RSVP form, registry links and a gallery, designed to match your invitations.',
+    scope: [
+      'Plan the pages guests need and match the design to your invitations.',
+      'Build the details, RSVP form, registry links and gallery, with a password if you want one.',
+      'Test the RSVP on phones, connect your domain and show you how to post updates.',
+    ],
+    decision:
+      'Choose Squarespace for a wedding website that looks polished with little upkeep. For a wedding business site, the same build adds services, galleries and enquiries.',
+    handover:
+      'Send a test RSVP together and check where the replies arrive, then post a first update to guests.',
+    enquiry: 'Share your date, venue, invitation design and the details guests keep asking about.',
+    faqs: [
+      [
+        'Can guests RSVP on a Squarespace wedding website?',
+        'Yes. A form block collects names, attendance, meal choices and plus-ones, and sends each reply to your email or a connected spreadsheet.',
+      ],
+      [
+        'Can I password-protect my wedding website?',
+        'Yes. Squarespace lets you add a password to the whole site or to single pages, so only guests with the password can see the details.',
+      ],
+      [
+        'Which Squarespace plan does a wedding website need?',
+        'Usually the Basic plan, because a wedding site does not sell anything. Every plan starts with a 14-day free trial.',
+      ],
+      [
+        'Do you design websites for wedding businesses too?',
+        'Yes. Planners, venues, florists and photographers get the same care, with service pages, galleries and an enquiry form.',
+      ],
+    ],
+    deliverables: [
+      ['Wedding plan', 'Pages, details and the RSVP questions agreed.'],
+      ['Wedding website', 'Details, RSVP, registry and gallery built.'],
+      ['Launch', 'RSVP tested, domain connected, updates shown.'],
+    ],
+    // Wedding sample: the owner will send a real wedding website example. When it arrives, add it
+    // here as `project` (a ServiceProject) and update `example` to describe it.
+    example: [
+      'A destination wedding with guests travelling',
+      'A couple with guests flying in needs travel, hotel and schedule pages, plus an RSVP that asks about meals and airport transfers, all behind one password shared on the invitation.',
+    ],
+    check: 'Gather your date, venue, schedule, travel details and the RSVP questions you need.',
+    costs: 'The quote depends on the number of pages, the RSVP questions and any custom design.',
+    source: ['Squarespace website templates', 'https://www.squarespace.com/templates'],
+    pairs: ['portfolio-website', 'website-design', 'fluid-engine'],
   },
 ];
 
@@ -845,7 +919,7 @@ export const squarespace: Hub = {
       eyebrow: 'WEBSITE TYPES',
       title: 'Squarespace websites built for what you do',
       intro:
-        'Stores, bookings, member sites, restaurants and portfolios, each planned around what your visitors need to do.',
+        'Stores, bookings, member sites, restaurants, portfolios and wedding websites, each planned around what your visitors need to do.',
     },
   ],
   children,

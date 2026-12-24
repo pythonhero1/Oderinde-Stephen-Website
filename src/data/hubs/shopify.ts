@@ -416,6 +416,125 @@ const children: HubChild[] = [
     },
   },
 
+  {
+    slug: 'shopify-plus',
+    title: 'Shopify Plus Development',
+    name: 'Shopify Plus development',
+    group: 'build',
+    badge: 'High volume',
+    icon: 'rocket',
+    scene: 'orders',
+    sceneLabel: 'A Shopify Plus store at scale',
+    nodes: ['Checkout', 'Functions', 'Stores', 'B2B'],
+    highlights: [
+      'Checkout extensions and branding',
+      'Custom Shopify Functions',
+      'Expansion stores for other markets',
+      'Moving to Plus from another platform',
+    ],
+    noun: 'Shopify Plus development',
+    answer:
+      'Shopify Plus development is building and customising a store on Shopify Plus, Shopify’s plan for high-volume and complex businesses, which starts from $2,300 a month. It uses the features only Plus allows, such as deeper checkout customisation, custom Shopify Functions for discount, shipping and payment rules, and expansion stores, alongside the theme, apps and integrations every Shopify store needs.',
+    tools: 'Shopify Plus, checkout extensibility, Shopify Functions, Shopify CLI, Liquid',
+    intro:
+      'Build on Shopify Plus, or move to it, with checkout extensions, custom Shopify Functions, expansion stores and B2B, scoped so the higher plan earns its cost.',
+    scope: [
+      'Check which Plus features your store needs and whether Plus will pay for itself.',
+      'Build checkout extensions, Functions, expansion stores and theme changes.',
+      'Test every checkout rule and store with real orders, then train your team.',
+    ],
+    decision:
+      'Choose Shopify Plus when checkout rules, several stores, trade buyers at scale or sales volume make the higher plan worth it. If a standard plan covers your needs, I will tell you.',
+    handover:
+      'Place test orders through each checkout rule and store, and show your team where every customisation lives.',
+    enquiry:
+      'Share your store, current plan, monthly order volume and the features you want from Plus.',
+    faqs: [
+      [
+        'How much does Shopify Plus cost?',
+        'Shopify’s pricing page lists Shopify Plus from $2,300 a month, on a term agreed with Shopify. The development work is quoted separately and fixed in writing.',
+      ],
+      [
+        'What can Shopify Plus do that other plans cannot?',
+        'Customise the checkout beyond branding with checkout extensions, run custom Shopify Functions for discount, shipping and payment rules, open expansion stores and pay lower fees on third-party payment providers.',
+      ],
+      [
+        'Do I need a Shopify Plus agency?',
+        'Not necessarily. An agency suits projects that need a large team at once. For most Plus stores, an experienced Shopify developer can scope, build and test the same work and you speak to them directly.',
+      ],
+      [
+        'Can you move my store to Shopify Plus from Magento?',
+        'Yes. Products, customers, orders and content are mapped, the storefront is rebuilt on Shopify and every old URL is redirected before launch.',
+      ],
+    ],
+    deliverables: [
+      ['Plus plan', 'Features needed, checked against the cost of Plus.'],
+      ['Plus build', 'Checkout extensions, Functions, stores and theme work.'],
+      ['Plus testing', 'Every rule and store tested with real orders.'],
+    ],
+    example: [
+      'A brand selling to retail and trade buyers',
+      'A growing brand moves to Plus to run trade buyers and a second market from one organisation, with a checkout rule that hides a payment method for trade accounts.',
+    ],
+    check: 'List the checkout rules, stores and markets you need before choosing Plus.',
+    costs:
+      'The quote depends on checkout extensions, Functions, the number of stores and any migration.',
+    source: ['Shopify pricing', 'https://www.shopify.com/pricing'],
+    pairs: ['checkout-customisation', 'b2b-wholesale', 'international'],
+    related: ['E-commerce development', '/ecommerce-development/'],
+    sections: [
+      {
+        kind: 'compare',
+        eyebrow: 'SHOPIFY VS SHOPIFY PLUS',
+        title: 'Shopify vs Shopify Plus:',
+        accent: 'what changes when you upgrade.',
+        intro: [
+          'Shopify Plus runs on the same platform as the standard plans. What changes is how far the checkout can be customised, how many stores you can run, and the fees.',
+          'Figures are from Shopify’s pricing page in December 2026. I confirm what your store needs before you commit to a term.',
+        ],
+        columns: ['Shopify (Basic to Advanced)', 'Shopify Plus'],
+        rows: [
+          ['Price', '$19 to $299 a month, paid yearly', 'From $2,300 a month'],
+          [
+            'Checkout',
+            'Branding and the Thank you and order status pages',
+            'Checkout extensions in the checkout steps too',
+          ],
+          ['Shopify Functions', 'From public apps only', 'Custom Functions built for your store'],
+          ['Stores', 'One store per plan', 'Expansion stores in one organisation'],
+          ['Third-party payment fee', '2% to 0.6%', '0.2%'],
+        ],
+      },
+      {
+        kind: 'steps',
+        eyebrow: 'MOVING TO SHOPIFY PLUS',
+        title: 'How a move to Shopify Plus',
+        accent: 'is planned.',
+        intro: [
+          'Upgrading an existing Shopify store is a plan change with Shopify. Moving from Magento, BigCommerce or WooCommerce is a migration and is planned as one.',
+        ],
+        steps: [
+          [
+            'Check the case for Plus',
+            'List the features you need and compare the plan cost with the savings and sales they bring.',
+          ],
+          [
+            'Map data and URLs',
+            'Products, customers, orders, content and every old URL are mapped before anything moves.',
+          ],
+          [
+            'Build and test',
+            'Theme, checkout extensions and Functions are built, then tested with real orders on every store.',
+          ],
+          [
+            'Launch and watch',
+            'Redirects, payments and analytics are checked on launch day, and the store is watched closely afterwards.',
+          ],
+        ],
+        link: ['Migrate to Shopify', '/platforms/shopify/migration/'],
+      },
+    ],
+  },
   // ── Store projects ────────────────────────────────────────────────────
   {
     slug: 'store-setup',

@@ -931,6 +931,269 @@ covers['how-to-find-out-what-cms-a-website-uses'] = {
   front: () => `${magnifier(1120, 720, 62, 35)}${notepad(70, 650, 220, 140, 3)}${pen(320, 770)}`,
 };
 
+// ---------- December 24: platform hub guides ----------
+const budgetScreen = (label, heading, under, badge, rows) => (x, y, w) =>
+  `${chrome(x, y, w, label)}
+${t(x + 30, y + 78, 22, heading, { weight: 800 })}${r(x + 30, y + 88, under, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, badge, { fill: c.cream, weight: 700, anchor: 'middle' })}
+${rows
+  .map(([row, p, tag], i) => {
+    const ry = y + 112 + i * 54;
+    return `${r(x + 30, ry, w - 60, 44, 10, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${circle(x + 54, ry + 22, 9, i === 0 ? c.gold : c.steel)}${t(x + 74, ry + 27, 14, row, { weight: 700 })}
+${tag ? `${r(x + w - 170, ry + 11, 120, 22, 11, '#8fa58a')}${t(x + w - 110, ry + 26, 12, tag, { fill: c.cream, weight: 800, anchor: 'middle' })}` : `${r(x + 330, ry + 17, w - 400, 10, 5, '#e2d8c4')}${r(x + 330, ry + 17, (w - 400) * p, 10, 5, i === 4 ? c.gold : c.navy)}`}`;
+  })
+  .join('')}`;
+// Two or three platform columns ticked against a list of rows.
+const versusScreen = (label, heading, under, names, rows) => (x, y, w) => {
+  const step = names.length === 3 ? 110 : 130;
+  const colX = names.map((_, i) => x + w - 70 - (names.length - 1 - i) * step);
+  return `${chrome(x, y, w, label)}
+${t(x + 30, y + 78, 22, heading, { weight: 800 })}${r(x + 30, y + 88, under, 6, 3, c.gold)}
+${names.map((name, i) => `${r(colX[i] - 50, y + 104, 100, 30, 15, i % 2 ? c.gold : c.navy)}${t(colX[i], y + 124, 12, name, { fill: i % 2 ? c.night : c.cream, weight: 800, anchor: 'middle' })}`).join('')}
+${rows
+  .map(([row, marks], i) => {
+    const ry = y + 148 + i * 56;
+    return `${r(x + 30, ry, w - 60, 46, 10, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${t(x + 52, ry + 29, 14, row, { weight: 700 })}
+${marks
+  .map((on, j) =>
+    on
+      ? `${circle(colX[j], ry + 23, 12, c.navy)}${tick(colX[j], ry + 24, 0.75, c.cream, 2.5)}`
+      : circle(colX[j], ry + 23, 11, 'none', `stroke="${c.steel}" stroke-width="2.5"`),
+  )
+  .join('')}`;
+  })
+  .join('')}`;
+};
+
+screens['is-shopify-worth-it'] = (x, y, w) =>
+  `${chrome(x, y, w, 'Is Shopify worth it?')}
+${t(x + 30, y + 78, 22, 'Shopify check', { weight: 800 })}${r(x + 30, y + 88, 160, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, 'Legit and secure', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${checkRows(x, y, w, [
+  ['Hosting managed', true],
+  ['Secure checkout', true],
+  ['Large app store', true],
+  ['Monthly plan cost', false],
+  ['App costs add up', false],
+])}`;
+covers['is-shopify-worth-it'] = {
+  seed: 14.1,
+  alt: 'Paper-craft illustration of a laptop weighing up Shopify with checks for managed hosting, secure checkout and app store against the monthly plan and app costs, beside a shopping bag and a price tag',
+  back: () => `${plant(170, 600, 1)}${bag(1300, 600)}`,
+  front: () => `${tagCard(1120, 720, 'Worth it?', 10, 170)}${shield(200, 690, 0.8)}`,
+};
+
+screens['how-much-does-a-shopify-website-cost'] = budgetScreen(
+  'Shopify quote',
+  'Shopify budget',
+  170,
+  'Fixed in writing',
+  [
+    ['Store build', 0.42, 'From £250'],
+    ['Shopify plan', 0.3, ''],
+    ['Theme', 0.2, ''],
+    ['Payment fees', 0.26, ''],
+    ['Paid apps', 0.5, ''],
+  ],
+);
+covers['how-much-does-a-shopify-website-cost'] = {
+  seed: 14.8,
+  alt: 'Paper-craft illustration of a laptop showing a Shopify store budget with the build, Shopify plan, apps, theme and payment fees, beside a shopping bag, a price tag and a notepad',
+  back: () => `${plant(170, 600, 1)}${bag(1300, 600)}`,
+  front: () =>
+    `${tagCard(1120, 720, 'Budget', 10, 170)}${notepad(70, 640, 230, 150, 3)}${pen(330, 760)}`,
+};
+
+screens['magento-vs-shopify'] = versusScreen(
+  'Platform comparison',
+  'Magento vs Shopify',
+  220,
+  ['Magento', 'Shopify'],
+  [
+    ['Hosting included', [false, true]],
+    ['Full code control', [true, false]],
+    ['Security handled', [false, true]],
+    ['Launch in weeks', [false, true]],
+  ],
+);
+covers['magento-vs-shopify'] = {
+  seed: 15.3,
+  alt: 'Paper-craft illustration of a laptop comparing Magento and Shopify side by side on hosting, cost, flexibility and upkeep, beside a shipping box and a magnifying glass',
+  back: () => `${plant(170, 600, 1)}${box(1190, 600, 170, 120, 'label')}`,
+  front: () => `${magnifier(1120, 710, 62, 35)}${notepad(70, 650, 220, 140, 3)}${pen(320, 770)}`,
+};
+
+screens['how-much-does-a-wix-website-cost'] = budgetScreen(
+  'Wix quote',
+  'Wix budget',
+  130,
+  'Fixed in writing',
+  [
+    ['Up to 5 pages', 0.42, 'From £400'],
+    ['Free plan', 0.12, ''],
+    ['Premium plan', 0.3, ''],
+    ['Domain', 0.18, ''],
+    ['Paid apps', 0.44, ''],
+  ],
+);
+covers['how-much-does-a-wix-website-cost'] = {
+  seed: 16.2,
+  alt: 'Paper-craft illustration of a laptop showing a Wix website budget with the free plan, premium plan, domain, design and build, beside a calendar, a price tag and a pen',
+  back: () => `${plant(170, 600, 1)}${calendar(1180, 400)}`,
+  front: () =>
+    `${tagCard(1120, 720, 'Budget', 10, 170)}${notepad(70, 650, 230, 150, 3)}${pen(330, 770)}`,
+};
+
+screens['wix-vs-squarespace'] = versusScreen(
+  'Builder comparison',
+  'Wix vs Squarespace',
+  220,
+  ['Wix', 'Squarespace'],
+  [
+    ['Many built-in apps', [true, false]],
+    ['Polished defaults', [false, true]],
+    ['Free plan', [true, false]],
+    ['SEO basics covered', [true, true]],
+  ],
+);
+covers['wix-vs-squarespace'] = {
+  seed: 16.9,
+  alt: 'Paper-craft illustration of a laptop comparing Wix and Squarespace side by side on design, apps, SEO, stores and price, beside a fan of colour swatches and a potted plant',
+  back: () => `${plant(170, 600, 1)}${swatches(1290, 600)}`,
+  front: () => `${notepad(1080, 650, 240, 140, 3)}${pen(150, 760, 200, -18)}`,
+};
+
+screens['is-wix-good-for-seo'] = (x, y, w) =>
+  `${chrome(x, y, w, 'Wix SEO settings')}
+${t(x + 30, y + 78, 22, 'Wix SEO checklist', { weight: 800 })}${r(x + 30, y + 88, 200, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, 'Keyword in place', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${checkRows(x, y, w, [
+  ['SEO title', true],
+  ['URL slug', true],
+  ['One H1 heading', true],
+  ['Image alt text', false],
+  ['301 redirects', false],
+])}`;
+covers['is-wix-good-for-seo'] = {
+  seed: 17.5,
+  alt: 'Paper-craft illustration of a laptop showing a Wix SEO checklist with page titles, URL slugs, headings, alt text and redirects, beside a magnifying glass and a notepad',
+  back: () => `${plant(170, 600, 1)}${target(1290, 470, 82)}`,
+  front: () => `${magnifier(1120, 700, 62, 35)}${notepad(70, 640, 230, 150, 3)}${pen(330, 760)}`,
+};
+
+screens['is-squarespace-good'] = (x, y, w) =>
+  `${chrome(x, y, w, 'Squarespace review')}
+${t(x + 30, y + 78, 22, 'Review scorecard', { weight: 800 })}${r(x + 30, y + 88, 190, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, 'Honest verdict', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${[
+  ['Design', 5],
+  ['Ease of editing', 5],
+  ['SEO basics', 4],
+  ['Online store', 3],
+  ['Apps', 2],
+]
+  .map(([row, n], i) => {
+    const ry = y + 112 + i * 54;
+    return `${r(x + 30, ry, w - 60, 44, 10, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${circle(x + 54, ry + 22, 9, i === 0 ? c.gold : c.steel)}${t(x + 74, ry + 27, 14, row, { weight: 700 })}${stars(x + w - 190, ry + 22, n, 8)}`;
+  })
+  .join('')}`;
+covers['is-squarespace-good'] = {
+  seed: 18.2,
+  alt: 'Paper-craft illustration of a laptop showing a Squarespace review scorecard rating design, ease of editing, SEO, stores and apps, beside a gold trophy and a potted plant',
+  back: () => `${plant(170, 600, 1.05)}${trophy(1290, 600)}`,
+  front: () => `${mug(1120, 760)}${notepad(80, 650, 220, 140, 3)}`,
+};
+
+screens['what-is-squarespace'] = (x, y, w) =>
+  `${chrome(x, y, w, 'New Squarespace site')}
+${t(x + 30, y + 78, 22, 'Build from a template', { weight: 800 })}${r(x + 30, y + 88, 240, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, '14-day free trial', { fill: c.cream, weight: 700, anchor: 'middle' })}
+${checkRows(x, y, w, [
+  ['Choose a template', true],
+  ['Edit with Fluid Engine', true],
+  ['Set Site Styles', true],
+  ['Add store or bookings', false],
+  ['Connect domain', false],
+])}`;
+covers['what-is-squarespace'] = {
+  seed: 18.9,
+  alt: 'Paper-craft illustration of a laptop showing a Squarespace site being built from a template with pages, a gallery, a store and a booking calendar, beside a fan of colour swatches and a mug',
+  back: () => `${swatches(200, 600)}${plant(1290, 600, 1)}`,
+  front: () => `${mug(1120, 760)}${notepad(70, 650, 220, 140, 3)}${pen(320, 770)}`,
+};
+
+screens['framer-vs-wix-vs-squarespace-portfolio'] = versusScreen(
+  'Portfolio platforms',
+  'Best for a portfolio',
+  230,
+  ['Framer', 'Wix', 'Squarespace'],
+  [
+    ['Motion and custom layouts', [true, false, false]],
+    ['Bookings and selling', [false, true, true]],
+    ['Image-led galleries', [true, true, true]],
+    ['Hardest to break', [false, false, true]],
+  ],
+);
+covers['framer-vs-wix-vs-squarespace-portfolio'] = {
+  seed: 19.6,
+  alt: 'Paper-craft illustration of a laptop comparing Framer, Wix and Squarespace for a creative portfolio on motion, galleries, editing and cost, beside a fan of colour swatches and a vase',
+  back: () => `${vase(170, 600)}${swatches(1290, 600)}`,
+  front: () => `${notepad(1080, 650, 240, 140, 3)}${pen(150, 760, 200, -18)}`,
+};
+
+// Example-gallery covers: four site tiles in a grid.
+const galleryScreen = (label, heading, under, badge, tiles) => (x, y, w) =>
+  `${chrome(x, y, w, label)}
+${t(x + 30, y + 78, 22, heading, { weight: 800 })}${r(x + 30, y + 88, under, 6, 3, c.gold)}
+${r(x + w - 230, y + 56, 200, 34, 17, c.navy)}${t(x + w - 130, y + 78, 12, badge, { fill: c.cream, weight: 700, anchor: 'middle' })}
+${tiles
+  .map((name, i) => {
+    const tw = (w - 90) / 2;
+    const tx = x + 30 + (i % 2) * (tw + 30);
+    const ty = y + 112 + Math.floor(i / 2) * 134;
+    return `${r(tx, ty, tw, 120, 12, i % 2 ? '#ece4d4' : c.cream, 'stroke="#e1d7c4"')}${r(tx + 14, ty + 14, tw - 28, 58, 8, i % 3 ? c.navy : c.steel)}${r(tx + 26, ty + 30, (tw - 52) * 0.5, 8, 4, c.cream)}${r(tx + 26, ty + 46, (tw - 52) * 0.3, 6, 3, c.gold)}${t(tx + 16, ty + 98, 14, name, { weight: 700 })}`;
+  })
+  .join('')}`;
+screens['shopify-store-examples'] = galleryScreen(
+  'Shopify examples',
+  'Store examples',
+  170,
+  'What they get right',
+  ['Single product', 'Large catalogue', 'Brand store', 'International'],
+);
+covers['shopify-store-examples'] = {
+  seed: 20.3,
+  alt: 'Paper-craft illustration of a laptop showing a gallery of Shopify store examples for a single-product shop, a large catalogue, a brand store and an international store, beside a shopping bag and a magnifying glass',
+  back: () => `${plant(170, 600, 1)}${bag(1300, 600)}`,
+  front: () => `${magnifier(1120, 710, 62, 35)}${notepad(70, 650, 220, 140, 3)}${pen(320, 770)}`,
+};
+screens['wix-website-examples'] = galleryScreen(
+  'Wix examples',
+  'Real Wix sites',
+  170,
+  'Client work',
+  ['Product store', 'Beauty salon', 'Skin clinic', 'Plant gifts'],
+);
+covers['wix-website-examples'] = {
+  seed: 20.9,
+  alt: 'Paper-craft illustration of a laptop showing a gallery of Wix website examples for a children’s product store, a beauty salon, a skin clinic and a plant gift shop, beside a potted plant and a calendar',
+  back: () => `${plant(170, 600, 1)}${calendar(1180, 400)}`,
+  front: () => `${mug(1120, 760)}${notepad(70, 650, 220, 140, 3)}`,
+};
+screens['squarespace-website-examples'] = galleryScreen(
+  'Squarespace examples',
+  'Website ideas',
+  160,
+  'By type',
+  ['Photographer', 'Author', 'Restaurant', 'Wedding'],
+);
+covers['squarespace-website-examples'] = {
+  seed: 21.6,
+  alt: 'Paper-craft illustration of a laptop showing a gallery of Squarespace website examples for a photographer, an author, a restaurant and a wedding, beside a fan of colour swatches and a vase',
+  back: () => `${vase(170, 600)}${swatches(1290, 600)}`,
+  front: () => `${notepad(1080, 650, 240, 140, 3)}${pen(150, 760, 200, -18)}`,
+};
+
 const only = process.argv.slice(2);
 for (const [slug, cover] of Object.entries(covers)) {
   if (only.length && !only.includes(slug)) continue;

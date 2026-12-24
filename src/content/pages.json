@@ -308,11 +308,11 @@
     "title": "Shopify Store Design & Development Services",
     "description": "Shopify store design and development: theme customisation, custom themes, headless, apps and checkout, plus B2B, subscriptions, POS and migrations.",
     "type": "service",
-    "updated": "2026-12-10",
+    "updated": "2026-12-24",
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoDescription": "Shopify design and development: themes, custom builds, headless and checkout, plus B2B wholesale, subscriptions, Markets, migrations, SEO and speed.",
-    "seoTitle": "Shopify Store Design & Development Services | Shopify Expert"
+    "seoDescription": "Hire a Shopify designer and developer: store setup, theme customisation, Shopify Plus, custom themes, migrations and Shopify SEO. Fixed prices from £250.",
+    "seoTitle": "Shopify Website Designer & Developer | Shopify Store Design Services"
   },
   {
     "path": "platforms/shopify/theme-customisation",
@@ -445,6 +445,16 @@
     "seoTitle": "Shopify B2B & Wholesale Store Development"
   },
   {
+    "path": "platforms/shopify/shopify-plus",
+    "title": "Shopify Plus Development",
+    "description": "Build on Shopify Plus, or move to it, with checkout extensions, custom Shopify Functions, expansion stores and B2B, scoped so the higher plan earns its cost.",
+    "type": "service",
+    "updated": "2026-12-24",
+    "component": "HubService",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Shopify Plus Development | Shopify Plus Developer for Growing Brands"
+  },
+  {
     "path": "platforms/shopify/subscription-store",
     "title": "Shopify Subscription Store Development",
     "description": "Sell products on repeat: subscribe-and-save options on product pages, flexible frequencies and a customer portal where subscribers can skip, pause or change their plan.",
@@ -479,11 +489,11 @@
     "title": "Wix Website Development Services",
     "description": "Wix website design, development and redesign: compare Wix editors from Harmony to Wix Studio and get help with bookings, stores, events, restaurants, SEO and more.",
     "type": "service",
-    "updated": "2026-12-09",
+    "updated": "2026-12-24",
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Wix Website Design & Development Services | Wix Expert",
-    "seoDescription": "Wix website design, development and redesign: compare Wix editors from Harmony to Wix Studio and get help with bookings, stores, events, restaurants, SEO and more."
+    "seoTitle": "Wix Website Designer & Developer | Wix and Wix Studio Expert",
+    "seoDescription": "Hire a Wix website designer and developer: custom Wix and Wix Studio builds, template customisation, Wix SEO, redesigns, bookings and stores. Fixed prices from £400."
   },
   {
     "path": "platforms/wix/classic-editor",
@@ -564,6 +574,16 @@
     "component": "HubService",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Wix Website Redesign Services | Modern, SEO-Safe Redesigns"
+  },
+  {
+    "path": "platforms/wix/template-customisation",
+    "title": "Wix Template Customisation",
+    "description": "Start from a Wix or Wix Studio template and end with a site that looks like your brand, with your page structure, consistent styles and layouts checked on every screen size.",
+    "type": "service",
+    "updated": "2026-12-24",
+    "component": "HubService",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wix Template Customisation | Wix and Wix Studio Templates Made Yours"
   },
   {
     "path": "platforms/wix/seo",
@@ -1109,11 +1129,11 @@
     "title": "Squarespace development",
     "description": "Squarespace website design: Fluid Engine layouts, 7.0 to 7.1 upgrades, custom code, and stores, bookings, member sites, restaurants and portfolios.",
     "type": "service",
-    "updated": "2026-12-10",
+    "updated": "2026-12-24",
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Squarespace Website Design & Development | Squarespace Expert",
-    "seoDescription": "Squarespace website design and development: Fluid Engine, 7.1 upgrades, stores, Acuity bookings, member sites, restaurants, portfolios, SEO and care."
+    "seoTitle": "Squarespace Website Designer & Developer | Custom Squarespace Design",
+    "seoDescription": "Hire a Squarespace website designer and developer: custom design, development and code, 7.1 upgrades, SEO, stores, weddings and portfolios. Fixed prices from £400."
   },
   {
     "path": "platforms/squarespace/fluid-engine",
@@ -1244,6 +1264,16 @@
     "component": "HubService",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Squarespace Portfolio Website Design"
+  },
+  {
+    "path": "platforms/squarespace/wedding-website",
+    "title": "Squarespace Wedding Website Design",
+    "description": "A wedding website your guests can actually use: the day’s details, travel, an RSVP form, registry links and a gallery, designed to match your invitations.",
+    "type": "service",
+    "updated": "2026-12-24",
+    "component": "HubService",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Wedding Website Design | RSVP, Details and Registry"
   },
   {
     "path": "platforms/framer",

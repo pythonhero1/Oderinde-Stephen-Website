@@ -82,7 +82,20 @@ export type ServicePageData = {
     questions?: [string, string][];
     /** Show the questions under the illustration instead of under the text. */
     questionsLeft?: boolean;
+    /** Put the illustration on the right, to vary the rhythm of a long run of topics. */
+    flip?: boolean;
+    /** A small comparison table after the paragraphs: caption, header row, body rows. */
+    table?: { caption: string; head: string[]; rows: string[][] };
   }[];
+  // Optional: for people who arrive looking for the platform itself (login, help, status).
+  // items: [label, description, href]. External links open the platform's own pages.
+  help?: {
+    eyebrow?: string;
+    title: string;
+    accent: string;
+    intro: string;
+    items: [string, string, string][];
+  };
   ctaTitle: string;
   ctaCopy: string;
 };
@@ -699,6 +712,302 @@ export const servicePages: Record<string, ServicePageData> = {
       'You sell across channels or markets',
       'You want a large app and integration ecosystem',
     ],
+    topics: [
+      {
+        eyebrow: 'HIRE A SHOPIFY EXPERT',
+        art: 'page-agency',
+        questions: [
+          [
+            'Can I find a Shopify expert in the Shopify Partner Directory?',
+            'Yes. Shopify lists agencies and freelancers in its Partner Directory. Whoever you hire, ask to see live stores they built and get the scope and price in writing.',
+          ],
+        ],
+        title: 'Hire a Shopify expert:',
+        accent: 'freelancer, agency or Partner Directory?',
+        paragraphs: [
+          'There are four common ways to hire Shopify help: the Shopify Partner Directory, freelance marketplaces such as Upwork, a Shopify agency, or an independent Shopify designer and developer. Agencies suit large Shopify Plus builds that need a project manager and several developers at once. Most small and growing stores get the same result from one experienced freelancer, without agency overheads.',
+          'I work as an independent Shopify designer and developer. You speak to the person doing the work, the price is fixed in writing, and the store, theme licence, apps and domain are set up in your name, because they are your property. Whoever you hire, use this checklist first:',
+        ],
+        points: [
+          'Ask for two or three live stores they built',
+          'Open them on your phone and try to buy',
+          'Get the scope, price and revision rounds in writing',
+          'Keep the store, theme, apps and domain in your name',
+          'Agree who makes changes after launch, and at what cost',
+          'Ask for recorded training on orders and products',
+        ],
+        link: [
+          'How to choose a website developer',
+          '/how-to-choose-a-website-developer-for-your-small-business/',
+        ],
+      },
+      {
+        eyebrow: 'DESIGNER VS DEVELOPER',
+        art: 'obj-design',
+        flip: true,
+        title: 'Shopify designer or Shopify developer:',
+        accent: 'which do you need?',
+        paragraphs: [
+          'A Shopify designer decides how the store looks and how people shop it: layouts, product pages, navigation and the mobile journey, set up as sections and blocks in the theme editor. A Shopify developer works on how the store runs: Liquid theme code, custom sections, apps, APIs and connections to other systems.',
+          'Most stores need a designer who can also write Liquid, so the approved design is built exactly. Custom apps, checkout extensions and integrations need deeper development. I do both, so nothing is lost between the design and the build.',
+        ],
+        table: {
+          caption: 'Shopify designer compared with Shopify developer',
+          head: ['', 'Shopify designer', 'Shopify developer'],
+          rows: [
+            [
+              'Main job',
+              'How the store looks and how people shop',
+              'How the store works behind the scenes',
+            ],
+            [
+              'Typical work',
+              'Layouts, product pages, theme editor sections, mobile journey',
+              'Liquid code, custom sections, apps, APIs and integrations',
+            ],
+            ['Tools', 'Figma and the Shopify theme editor', 'Liquid, Shopify CLI and Shopify APIs'],
+            [
+              'Hire when',
+              'The store looks dated or loses buyers',
+              'You need a feature no theme or app provides',
+            ],
+          ],
+        },
+        questions: [
+          [
+            'Do I need a developer if I use a Shopify theme?',
+            'Not always. Many stores only need theme settings and sections set up well. A developer is needed for custom sections, code changes, apps or integrations.',
+          ],
+        ],
+        link: ['Shopify theme customisation', '/platforms/shopify/theme-customisation/'],
+      },
+      {
+        eyebrow: 'SHOPIFY WEBSITE COST',
+        art: 'obj-proposal',
+        title: 'How much does a Shopify website cost?',
+        accent: 'Build, plan and apps.',
+        paragraphs: [
+          'A Shopify website has three costs: the build, which you pay once; the Shopify plan, which you pay every month; and any paid theme or apps. My Shopify builds start from £250 for store setup with up to 10 products and 3 pages. Larger catalogues, a custom design, a migration or custom features add to that, and the price is fixed in writing before work starts.',
+          'Shopify’s plans, as listed in US dollars on Shopify’s pricing page in December 2026, are below. New stores can try Shopify for 3 days free, then pay $1 a month for 3 months. Payment fees on each sale come on top and depend on your payment provider.',
+        ],
+        table: {
+          caption: 'Shopify plan prices, December 2026',
+          head: ['Plan', 'Paid yearly', 'Paid monthly', 'Suits'],
+          rows: [
+            ['Basic', '$19 a month', '$27 a month', 'New and small stores'],
+            ['Grow', '$54 a month', '$72 a month', 'Growing stores with staff'],
+            ['Advanced', '$299 a month', '$399 a month', 'Larger stores and teams'],
+            ['Plus', 'From $2,300 a month', 'Agreed with Shopify', 'High-volume brands'],
+          ],
+        },
+        questions: [
+          [
+            'Is a Shopify theme free?',
+            'Shopify’s Theme Store has free themes. Paid themes are a one-off purchase for one store, and should be bought in your name.',
+          ],
+        ],
+        link: ['How much a Shopify website costs', '/how-much-does-a-shopify-website-cost/'],
+      },
+      {
+        eyebrow: 'HOW LONG IT TAKES',
+        art: 'obj-plan',
+        title: 'How long does a Shopify store take?',
+        accent: 'From two weeks.',
+        paragraphs: [
+          'A Shopify store setup with up to 10 products usually takes two to three weeks once your products, photos and policies are ready. A store with a customised theme takes about four to six weeks, a migration from another platform about six to eight weeks, and a custom theme or Shopify Plus build about eight to twelve weeks.',
+          'Work happens in an unpublished theme, so a live store keeps selling until you approve the new one.',
+        ],
+        table: {
+          caption: 'How long does a Shopify store take? From two weeks.',
+          head: ['Store', 'Typical time', 'Main steps'],
+          rows: [
+            ['Store setup', '2 to 3 weeks', 'Theme, products, payments, shipping, launch'],
+            ['Customised theme', '4 to 6 weeks', 'Design, sections, product pages, testing'],
+            ['Migration', '6 to 8 weeks', 'Data mapping, rebuild, redirects, launch'],
+            ['Custom theme or Plus', '8 to 12 weeks', 'Design, development, checkout, testing'],
+          ],
+        },
+        questions: [
+          [
+            'Can you launch before a sale or season?',
+            'Usually, if we start early enough. Tell me the date at the start and the plan is built backwards from it.',
+          ],
+        ],
+        link: ['Shopify store setup and design', '/platforms/shopify/store-setup/'],
+      },
+      {
+        eyebrow: 'SHOPIFY PLUS',
+        art: 'obj-rocket',
+        flip: true,
+        questionsLeft: true,
+        title: 'Shopify Plus development:',
+        accent: 'when a store outgrows the standard plans.',
+        paragraphs: [
+          'Shopify Plus is Shopify’s plan for high-volume and complex businesses, starting from $2,300 a month. Compared with the standard plans it allows deeper checkout customisation, custom Shopify Functions for discount, shipping and payment rules, extra expansion stores and lower fees on third-party payment providers.',
+          'I build and customise Shopify Plus stores for brands that need those features, and help stores decide whether Plus will pay for itself before they upgrade.',
+        ],
+        points: [
+          'Checkout extensions and checkout branding',
+          'Shopify Functions for custom rules',
+          'Expansion stores for other markets',
+          'B2B and wholesale at scale',
+          'Moving to Plus from Magento or another platform',
+          'One theme kept consistent across several stores',
+        ],
+        questions: [
+          [
+            'Do I need Shopify Plus?',
+            'Most stores do not. Consider Plus when checkout rules, several stores, trade buyers at scale or sales volume make the higher plan cost worth paying.',
+          ],
+        ],
+        link: ['Shopify Plus development', '/platforms/shopify/shopify-plus/'],
+      },
+      {
+        eyebrow: 'SHOPIFY STORE DESIGN',
+        art: 'page-store',
+        title: 'Shopify store design and',
+        accent: 'theme customisation services.',
+        paragraphs: [
+          'Most Shopify stores start from a theme. Good Shopify store design turns that theme into a shop that fits your products: clear collections, product pages that answer buying questions, and a mobile journey with no dead ends.',
+          'I customise themes through their settings, sections and blocks, and write Liquid where the theme cannot do what you need. Changes are prepared in an unpublished copy of the theme and published only after you approve them, so the live store keeps selling.',
+        ],
+        points: [
+          'Homepage and navigation',
+          'Collections and filters',
+          'Product page layout and variants',
+          'Cart, upsells and delivery information',
+          'Trust details: reviews, returns, contact',
+          'Mobile checks on real phones',
+        ],
+        questions: [
+          [
+            'Can you customise the theme I already have?',
+            'Yes. Changes are made in a duplicate theme, reviewed with you on a preview link and published when you approve.',
+          ],
+        ],
+        link: ['Shopify store setup and design', '/platforms/shopify/store-setup/'],
+      },
+      {
+        eyebrow: 'IS SHOPIFY WORTH IT?',
+        art: 'obj-platform',
+        flip: true,
+        title: 'Is Shopify worth it,',
+        accent: 'and is it legit?',
+        paragraphs: [
+          'Shopify is a legitimate, publicly listed commerce company, founded in Canada in 2006, and it runs millions of online stores. It is worth it when you want to sell online without looking after hosting, security or software updates, and you are happy to pay a monthly plan plus any apps.',
+          'It is a weaker fit for content-heavy websites with a small shop, where WordPress with WooCommerce may suit better, or for a handful of products beside a service website, where Wix or Squarespace can be enough. Shop, the app with the same owner, is Shopify’s shopping app for buyers; Shopify is the platform that merchants use to run their stores.',
+        ],
+        questions: [
+          [
+            'Is Shopify safe for buyers and sellers?',
+            'Shopify is certified PCI DSS Level 1 for card payments. Scams come from fake shops, not the platform, so buyers should check a store’s contact details, policies and reviews.',
+          ],
+        ],
+        link: ['Is Shopify worth it?', '/is-shopify-worth-it/'],
+      },
+      {
+        eyebrow: 'COMPARE PLATFORMS',
+        art: 'page-merge',
+        questionsLeft: true,
+        title: 'Shopify vs Magento, BigCommerce,',
+        accent: 'WooCommerce, Wix and Squarespace.',
+        paragraphs: [
+          'Each platform suits a different kind of store. Etsy is different again: it is a marketplace that brings you buyers, but the customer relationship belongs to Etsy, so many sellers run a Shopify store alongside it.',
+        ],
+        table: {
+          caption: 'Shopify compared with other e-commerce platforms',
+          head: ['Platform', 'Best for', 'Main trade-off'],
+          rows: [
+            [
+              'Shopify',
+              'Stores that want managed hosting and a large app store',
+              'Monthly plan and app costs',
+            ],
+            [
+              'Magento (Adobe Commerce)',
+              'Large catalogues with a development team',
+              'Hosting, updates and developer costs are yours',
+            ],
+            [
+              'BigCommerce',
+              'Stores wanting more built-in features',
+              'Smaller theme and app ecosystem',
+            ],
+            [
+              'WooCommerce',
+              'Content-led stores on WordPress',
+              'You look after hosting and updates',
+            ],
+            ['Wix or Squarespace', 'A small shop beside a service website', 'Fewer store features'],
+          ],
+        },
+        questions: [
+          [
+            'Can you move my store from Shopify to WordPress?',
+            'Yes. Products, customers and orders move to WooCommerce, and old addresses are redirected so search traffic is kept.',
+          ],
+          [
+            'Can you move my store to Shopify from Magento, BigCommerce or Wix?',
+            'Yes. Products, customers and order history are mapped, the storefront is rebuilt on Shopify and every old URL is redirected.',
+          ],
+        ],
+        link: ['Migrate to Shopify', '/platforms/shopify/migration/'],
+      },
+      {
+        eyebrow: 'SHOPIFY SEO',
+        art: 'obj-search',
+        flip: true,
+        title: 'How to add keywords to a Shopify website',
+        accent: 'and get found.',
+        paragraphs: [
+          'Shopify handles the technical basics of SEO: it creates the sitemap, adds canonical tags and serves every store over HTTPS. Getting found still depends on the words on each page and how the store is organised. Add your main keywords in these places:',
+        ],
+        points: [
+          'Page title and meta description, in each “Search engine listing”',
+          'The URL handle of products and collections',
+          'Product and collection descriptions',
+          'Headings on pages and blog posts',
+          'Image alt text',
+          'Blog posts that answer buyers’ questions',
+        ],
+        questions: [
+          [
+            'Is Shopify good for SEO?',
+            'Yes. The technical basics are handled for you. Rankings then depend on useful content, a clear collection structure, speed and links from other sites.',
+          ],
+        ],
+        link: ['Shopify SEO services', '/platforms/shopify/seo/'],
+      },
+    ],
+    help: {
+      eyebrow: 'SHOPIFY LOGIN AND SUPPORT',
+      title: 'Looking for Shopify',
+      accent: 'login or support?',
+      intro:
+        'These are Shopify’s own pages. I am an independent Shopify designer and developer, not Shopify, so I cannot reach your account through them. For hands-on help with your store, see Shopify store support.',
+      items: [
+        [
+          'Log in to your Shopify store',
+          'Sign in to your store admin on Shopify’s site.',
+          'https://admin.shopify.com/',
+        ],
+        [
+          'Shopify Help Center',
+          'Shopify’s guides, and the way to contact Shopify Support.',
+          'https://help.shopify.com/',
+        ],
+        [
+          'Shopify system status',
+          'Check whether Shopify is having an outage right now.',
+          'https://www.shopifystatus.com/',
+        ],
+        [
+          'Shopify store support',
+          'Hands-on help with changes, fixes and updates to your store.',
+          '/platforms/shopify/maintenance/',
+        ],
+      ],
+    },
     relatedTitle: 'Need a Build, a Redesign or a Platform Move?',
     relatedIntro:
       'A Shopify redesign improves the current store. A WooCommerce-to-Shopify migration also requires data mapping, redirects, integration replacement and launch planning.',
@@ -737,6 +1046,51 @@ export const servicePages: Record<string, ServicePageData> = {
         question: 'Can you guarantee a conversion-rate increase?',
         answer:
           'No responsible designer can guarantee a specific increase without enough traffic, reliable measurement and controlled testing. I can remove common usability problems and build a stronger foundation for measurement and optimisation.',
+      },
+      {
+        question: 'How much should a Shopify website cost?',
+        answer:
+          'My Shopify builds start from £250 for store setup with up to 10 products and 3 pages. Extra pages are from £50 and extra products from £3 each, and a custom design, migration or custom features add to the price. Shopify’s plan is paid separately to Shopify, from $19 a month on the Basic plan paid yearly. Every quote is fixed in writing before work starts.',
+      },
+      {
+        question: 'How long does it take to build a Shopify store?',
+        answer:
+          'A store setup with up to 10 products usually takes two to three weeks once your products, photos and policies are ready. A customised theme takes about four to six weeks, a migration about six to eight weeks, and a custom theme or Shopify Plus build about eight to twelve weeks. You get the schedule in your written proposal.',
+      },
+      {
+        question: 'Is Shopify legit and safe to use?',
+        answer:
+          'Yes. Shopify is a publicly listed commerce company founded in 2006, and it is certified PCI DSS Level 1 for handling card payments. The platform is safe; what needs checking is the individual store, so a good store shows clear contact details, policies and reviews.',
+      },
+      {
+        question: 'Is Shopify worth it for a small business?',
+        answer:
+          'Usually, if selling online is central to the business. You get hosting, security, checkout and updates handled for a monthly fee. If you only sell a few items beside a service website, Wix or Squarespace can cost less; if content matters more than the shop, WordPress with WooCommerce may fit better.',
+      },
+      {
+        question: 'What is Shopify Plus?',
+        answer:
+          'Shopify Plus is Shopify’s plan for high-volume and complex stores, starting from $2,300 a month. It adds deeper checkout customisation, custom Shopify Functions, expansion stores and lower fees on third-party payment providers. See Shopify Plus development for when it is worth it.',
+      },
+      {
+        question: 'Is Shop the same as Shopify?',
+        answer:
+          'No. Shop is Shopify’s shopping app, used by buyers to find stores, pay quickly with Shop Pay and track orders. Shopify is the platform merchants use to build and run their stores. Both come from the same company.',
+      },
+      {
+        question: 'Do I need a Shopify designer or a Shopify developer?',
+        answer:
+          'A designer if the store looks dated or loses buyers between product page and checkout; a developer if you need custom sections, apps or integrations a theme cannot provide. I do both, so you do not need to hire twice.',
+      },
+      {
+        question: 'Who owns the store, theme and apps?',
+        answer:
+          'You do. The Shopify account, theme licence, apps, domain and all content and images are set up in your name and are your property. I work through a collaborator account, which you can remove at any time.',
+      },
+      {
+        question: 'How do I add keywords to my Shopify store?',
+        answer:
+          'Open a product, collection, page or blog post, scroll to “Search engine listing” and edit the page title, meta description and URL handle. Then use the same keywords naturally in headings, descriptions and image alt text. Shopify SEO services cover this across a whole store.',
       },
     ],
     ctaTitle: 'Ready to Improve Your Shopify Store?',
@@ -910,6 +1264,281 @@ export const servicePages: Record<string, ServicePageData> = {
       'Studio Two: eligible projects using the newer editor model',
       'Wix Headless: custom frontend with Wix business services',
     ],
+    topics: [
+      {
+        eyebrow: 'HIRE A WIX EXPERT',
+        art: 'page-agency',
+        questions: [
+          [
+            'Can a Wix expert work on my site without my password?',
+            'Yes. You invite them as a collaborator from Roles & Permissions in your Wix dashboard, and remove them whenever you like.',
+          ],
+        ],
+        title: 'Hire a Wix website designer:',
+        accent: 'freelancer, agency or Wix Marketplace?',
+        paragraphs: [
+          'You can find Wix help through the Wix Marketplace, where Wix lists its partners, through freelance marketplaces, through a Wix agency or by hiring an independent Wix designer directly. Agencies suit large projects that need several people at once; most small business websites are planned, designed and built just as well by one experienced Wix and Wix Studio designer.',
+          'That is how I work: you deal with the person building the site, the price is fixed in writing, and the Wix account, premium plan, domain and billing stay in your name, because the site and everything on it are your property. Before you hire anyone, check:',
+        ],
+        points: [
+          'Live Wix sites they built, opened on your phone',
+          'How fast those sites load on mobile',
+          'The account, plan, domain and billing are in your name',
+          'Revision rounds and a fixed price, in writing',
+          'SEO setup included, not an extra surprise',
+          'Recorded training and who makes edits after launch',
+        ],
+        link: ['Wix website design', '/platforms/wix/website-design/'],
+      },
+      {
+        eyebrow: 'WIX WEBSITE COST',
+        art: 'obj-proposal',
+        flip: true,
+        title: 'How much is a Wix website?',
+        accent: 'Plan, build and upkeep.',
+        paragraphs: [
+          'Wix is free to build and publish on a wixsite.com address with Wix branding. To connect your own domain and remove the Wix ads you need a premium plan. Wix’s plans page lists the prices below in US dollars, billed yearly, as of December 2026; prices vary by country, so check yours at checkout. Most yearly plans include a free domain for the first year, and new premium plans have a 14-day money-back guarantee.',
+          'If you want the site built for you, my Wix and Wix Studio builds start from £400 for up to five pages, with extra pages from £50. The premium plan is always paid to Wix from your own account.',
+        ],
+        table: {
+          caption: 'Wix premium plan prices, December 2026',
+          head: ['Plan', 'About', 'Suits'],
+          rows: [
+            ['Light', '$17 a month', 'A simple personal or business site'],
+            ['Core', '$29 a month', 'Small businesses taking payments'],
+            ['Business', '$39 a month', 'Growing businesses and online stores'],
+            ['Business Elite', '$159 a month', 'Larger stores and heavy use'],
+          ],
+        },
+        questions: [
+          [
+            'Is Wix free?',
+            'Yes, to build and publish on a wixsite.com address. A custom domain and an ad-free site need a premium plan.',
+          ],
+        ],
+        link: ['What a Wix website costs', '/how-much-does-a-wix-website-cost/'],
+      },
+      {
+        eyebrow: 'HOW LONG IT TAKES',
+        art: 'obj-plan',
+        flip: true,
+        title: 'How long does a Wix website take?',
+        accent: 'About two to four weeks.',
+        paragraphs: [
+          'A five-page Wix or Wix Studio website usually takes two to four weeks from the day your content is ready. Bookings, a store or a members area add about one to two weeks, and a redesign of an existing Wix site usually takes two to three weeks.',
+          'You see the homepage design before anything else is built, so the direction is agreed early, and you approve each stage before the next one starts.',
+        ],
+        table: {
+          caption: 'How long does a Wix website take? About two to four weeks.',
+          head: ['Week', 'What happens', 'You approve'],
+          rows: [
+            ['Week 1', 'Call, page plan and homepage design', 'Sitemap and homepage'],
+            ['Week 2', 'Remaining pages designed with your content', 'Page designs'],
+            ['Week 3', 'Built in Wix, mobile layouts, apps and forms', 'Preview on your phone'],
+            ['Week 4', 'SEO settings, testing, launch and training', 'Go-live'],
+          ],
+        },
+        questions: [
+          [
+            'What slows a Wix project down?',
+            'Content arriving late is the most common reason. Sending your text, images and logo at the start keeps the project on schedule.',
+          ],
+        ],
+        link: ['Wix website design', '/platforms/wix/website-design/'],
+      },
+      {
+        eyebrow: 'DIY OR HIRE',
+        art: 'obj-builder',
+        questionsLeft: true,
+        title: 'Wix AI website builder, Harmony and templates',
+        accent: 'vs hiring a designer.',
+        paragraphs: [
+          'Wix gives you several ways to build it yourself: the AI website builder drafts a site from a short chat, Wix Harmony combines AI help with visual editing, and the template library gives you a ready-made layout. For a few simple pages with copy you write yourself, that can be enough.',
+          'Hiring a designer pays off when the website has to win enquiries or sales: when it needs bookings or a store, a structure planned for search, more than one language, or a design that looks like your brand rather than a template. It also pays off when your time is worth more than the build fee.',
+        ],
+        points: [
+          'DIY fits: a few pages, simple contact form',
+          'DIY fits: you write and update the copy',
+          'Hire fits: bookings, a store or members',
+          'Hire fits: SEO matters from launch',
+          'Hire fits: several languages or locations',
+          'Hire fits: a design that matches your brand',
+        ],
+        questions: [
+          [
+            'Can you finish a site I started with Wix AI?',
+            'Yes. I keep what works, restructure the pages, and refine the design, copy and SEO settings before launch.',
+          ],
+        ],
+        link: ['Wix Harmony', '/platforms/wix/harmony/'],
+      },
+      {
+        eyebrow: 'WIX TEMPLATES',
+        art: 'page-layers',
+        flip: true,
+        title: 'Wix template and Wix Studio template',
+        accent: 'customisation.',
+        paragraphs: [
+          'A template is a starting layout, not a finished website. Customising one well means replacing the demo content with your own page structure, setting fonts, colours and spacing as one consistent design system, fixing every breakpoint on tablet and mobile, and adding only the Wix apps you need.',
+          'Choose carefully: Wix does not let you switch the template of an existing site. A different template means a new site and moving the content and domain across, which I can do while keeping your URLs.',
+        ],
+        points: [
+          'Template chosen around your pages, not looks alone',
+          'Demo content replaced with your structure',
+          'Fonts, colours and spacing set once, site-wide',
+          'Tablet and mobile layouts checked',
+          'Wix apps added only where needed',
+          'Training to add pages that still match',
+        ],
+        questions: [
+          [
+            'Can I change my Wix template?',
+            'Not on an existing site. Wix does not allow switching templates, so the new design is built as a new site and the content and domain are moved across.',
+          ],
+        ],
+        link: ['Wix template customisation', '/platforms/wix/template-customisation/'],
+      },
+      {
+        eyebrow: 'WIX SEO',
+        art: 'obj-search',
+        title: 'Is Wix good for SEO?',
+        accent: 'Yes, with the right setup.',
+        paragraphs: [
+          'Wix covers the technical basics: an automatic sitemap, HTTPS, mobile layouts, editable page titles, descriptions and URLs, structured data settings and a URL Redirect Manager. Whether a Wix site ranks then depends on what any site depends on: useful pages, a clear structure, speed and links. To add keywords to a Wix website, use them in:',
+        ],
+        points: [
+          'The SEO title and meta description of each page',
+          'The page URL slug',
+          'One clear H1 heading and logical subheadings',
+          'The page text, written for people first',
+          'Image alt text',
+          'Blog posts that answer customers’ questions',
+        ],
+        questions: [
+          [
+            'How do I redirect pages in Wix?',
+            'Open the URL Redirect Manager in your dashboard’s SEO tools, add the old URL and choose the new page. Wix then sends visitors and search engines there with a 301 redirect.',
+          ],
+        ],
+        link: ['Wix SEO services', '/platforms/wix/seo/'],
+      },
+      {
+        eyebrow: 'WIX FOR SMALL BUSINESS',
+        art: 'obj-booking',
+        flip: true,
+        questionsLeft: true,
+        title: 'Wix website builder for small business:',
+        accent: 'what it handles well.',
+        paragraphs: [
+          'Wix suits small businesses that want to edit their own site and run everyday tasks from one dashboard. Its built-in apps cover most small business needs without extra software, and I set each one up around how your customers actually book, buy or sign up.',
+        ],
+        points: [
+          'Bookings and appointments with Wix Bookings',
+          'An online shop with Wix Stores',
+          'Events and ticket sales',
+          'Restaurant menus, orders and reservations',
+          'Members areas and paid plans',
+          'A blog and CMS collections',
+        ],
+        questions: [
+          [
+            'Is Wix good for a small business website?',
+            'Yes, for most service businesses, shops with a modest catalogue and local trades. It is less suited to very large content sites or complex custom features.',
+          ],
+        ],
+        link: ['Wix booking website', '/platforms/wix/booking-website/'],
+      },
+      {
+        eyebrow: 'COMPARE PLATFORMS',
+        art: 'page-merge',
+        title: 'Wix vs Squarespace, Shopify,',
+        accent: 'WordPress and Webflow.',
+        paragraphs: [
+          'Wix, Squarespace and Shopify are hosted builders; WordPress and Webflow give you more control at the cost of more set-up or skill. The right one depends on what the site must do and who will edit it.',
+        ],
+        table: {
+          caption: 'Wix compared with other website platforms',
+          head: ['Platform', 'Best for', 'Main trade-off'],
+          rows: [
+            [
+              'Wix',
+              'Service businesses wanting easy editing and built-in apps',
+              'Content is hard to move to another platform',
+            ],
+            [
+              'Squarespace',
+              'Design-led brands and portfolios',
+              'Fewer apps and less layout freedom',
+            ],
+            ['Shopify', 'Stores where selling comes first', 'Monthly plan plus app costs'],
+            [
+              'WordPress',
+              'Content-heavy sites and full control',
+              'You look after hosting and updates',
+            ],
+            [
+              'Webflow',
+              'Design teams wanting custom CMS layouts',
+              'A steeper learning curve to edit',
+            ],
+          ],
+        },
+        questions: [
+          [
+            'Is Wix better than Squarespace?',
+            'Wix has more apps and layout freedom; Squarespace has tighter design defaults and a simpler editor. For bookings and many add-ons pick Wix; for a polished portfolio pick Squarespace.',
+          ],
+        ],
+        link: ['Wix vs Squarespace', '/wix-vs-squarespace/'],
+      },
+      {
+        eyebrow: 'HOSTING AND DOMAINS',
+        art: 'obj-platform',
+        flip: true,
+        title: 'Wix hosting, domains',
+        accent: 'and moving a site.',
+        paragraphs: [
+          'Hosting is included in every Wix plan, so there is no separate web host to pay or manage, but a Wix site cannot be hosted anywhere else. You can buy your domain through Wix, free for the first year with most yearly plans, or connect a domain you already own by changing its DNS settings. Either way, keep the domain registered in your own name.',
+          'If you outgrow Wix, the content is rebuilt on the new platform and every old URL is redirected. I handle moves from Wix to WordPress and from WordPress to Wix, and Wix stores to Shopify.',
+        ],
+        questions: [
+          [
+            'Can I transfer my domain away from Wix?',
+            'Yes. Once the 60-day lock after purchase has passed, you can unlock the domain and transfer it to another registrar using the transfer code from your Wix account.',
+          ],
+        ],
+        link: ['Wix to WordPress migration', '/wix-to-wordpress-migration/'],
+      },
+    ],
+    help: {
+      eyebrow: 'WIX LOGIN AND SUPPORT',
+      title: 'Looking for Wix',
+      accent: 'login or customer care?',
+      intro:
+        'These are Wix’s own pages. I am an independent Wix designer and developer, not Wix, so I cannot reach your account or billing through them. For hands-on help with your site, see Wix website maintenance.',
+      items: [
+        [
+          'Log in to Wix',
+          'Sign in to your Wix account and dashboard.',
+          'https://users.wix.com/signin',
+        ],
+        [
+          'Wix Help Center',
+          'Wix’s own guides, and the way to contact Wix Customer Care.',
+          'https://support.wix.com/',
+        ],
+        [
+          'Wix system status',
+          'Check whether Wix is having a service problem right now.',
+          'https://status.wix.com/',
+        ],
+        [
+          'Wix website maintenance',
+          'Hands-on help with changes, fixes and updates to your site.',
+          '/platforms/wix/website-maintenance/',
+        ],
+      ],
+    },
     relatedTitle: 'Stay on Wix or Move to WordPress?',
     relatedIntro:
       'A Wix redesign is often enough when the platform still supports the business. Migration becomes relevant when ownership, content architecture, plugins or custom development needs have materially changed.',
@@ -948,6 +1577,51 @@ export const servicePages: Record<string, ServicePageData> = {
         question: 'Should I use Wix Headless for a normal business website?',
         answer:
           'Usually not. A standard Wix or Wix Studio build is often faster and easier to maintain. Headless is most useful when a custom frontend, framework or integration requirement clearly justifies the added complexity.',
+      },
+      {
+        question: 'Is Wix free?',
+        answer:
+          'Wix has a free plan that lets you build and publish a site on a wixsite.com address with Wix branding. To use your own domain and remove the Wix ads you need a premium plan, from about $17 a month billed yearly on the Light plan; taking payments needs the Core plan or above. Prices vary by country.',
+      },
+      {
+        question: 'How much does a Wix website cost?',
+        answer:
+          'Two parts: the Wix premium plan, paid to Wix, and the design and build if you hire someone. My Wix and Wix Studio builds start from £400 for up to five pages, with extra pages from £50. Bookings, a store, members areas or copywriting add to the scope, and the price is fixed in writing before work starts.',
+      },
+      {
+        question: 'How long does it take to build a Wix website?',
+        answer:
+          'A five-page Wix or Wix Studio website usually takes two to four weeks from the day your content is ready. Bookings, a store or a members area add about one to two weeks, and a redesign usually takes two to three weeks. You get the schedule in your written proposal.',
+      },
+      {
+        question: 'Is Wix good for SEO?',
+        answer:
+          'Yes. Wix handles sitemaps, HTTPS, mobile layouts, structured data and redirects, and lets you edit every page title, description and URL. What decides rankings is the same on any platform: useful pages, a clear structure, speed and links from other sites.',
+      },
+      {
+        question: 'How do I add keywords to my Wix website?',
+        answer:
+          'Open the page in the editor, go to its SEO settings and put the main keyword in the SEO title, meta description and URL slug. Then use it naturally in the H1 heading, the opening paragraph, subheadings and image alt text. The Wix SEO Setup Checklist in your dashboard walks you through the basics.',
+      },
+      {
+        question: 'How do I redirect pages in Wix?',
+        answer:
+          'Use the URL Redirect Manager in your dashboard’s SEO tools. Add the old URL, choose the page it should go to, and Wix sets up a 301 redirect so visitors and search engines reach the new page. Always redirect old URLs when you rename or remove a page.',
+      },
+      {
+        question: 'Which is better, Wix or Squarespace?',
+        answer:
+          'Neither is better for everyone. Wix has more apps and more layout freedom, which suits bookings, events and service businesses. Squarespace has tighter design defaults and a simpler editor, which suits portfolios and design-led brands. Wix vs Squarespace compares them in detail.',
+      },
+      {
+        question: 'Do I own my Wix website and domain?',
+        answer:
+          'Yes. The Wix account, premium plan, domain, billing and all content and images are in your name and are your property. I work as a collaborator on your site, which you can remove at any time. Note that Wix sites cannot be exported to another platform, so a move means rebuilding.',
+      },
+      {
+        question: 'Can I edit my Wix site myself after launch?',
+        answer:
+          'Yes. The site is built so you can change text, images and pages yourself, and you get a recorded walkthrough of the edits you will make most. If you would rather hand changes over, Wix website maintenance covers them.',
       },
     ],
     ctaTitle: 'Not Sure Which Wix Option Fits Your Website?',

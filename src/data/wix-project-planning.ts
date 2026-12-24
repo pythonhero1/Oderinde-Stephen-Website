@@ -181,6 +181,31 @@ export const wixProjectPlans: Record<WixServiceSlug, WixProjectPlan> = {
       'https://support.wix.com/en/article/setting-up-a-301-redirect-for-a-page-on-your-site',
     ],
   },
+  'template-customisation': {
+    deliverables: [
+      [
+        'Template choice and page plan',
+        'Compare the template against your page list and the actions visitors need to take, so the starting point fits before any work begins.',
+      ],
+      [
+        'Customised site',
+        'Demo content replaced, site styles set once for fonts, colours and spacing, and your pages built from the template’s sections.',
+      ],
+      [
+        'Responsive checks and handover',
+        'Desktop, tablet and mobile layouts reviewed, apps tested and a walkthrough of adding new pages that still match.',
+      ],
+    ],
+    example: [
+      'A consultant starting from a Wix template',
+      'A consultant chose a Wix template for its layout but kept the demo pages. The site is rebuilt around their four services, set in their brand fonts and colours, with the mobile menu and contact form fixed.',
+    ],
+    check:
+      'Choose two or three templates you like and list the pages you need. Remember that the template cannot be switched later.',
+    costs:
+      'The quote depends on the number of pages, how much of the template is reused and which Wix apps are added.',
+    source: ['Wix website templates', 'https://www.wix.com/website/templates'],
+  },
   'booking-website': {
     deliverables: [
       [

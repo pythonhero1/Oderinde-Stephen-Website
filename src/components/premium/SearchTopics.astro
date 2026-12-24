@@ -17,7 +17,10 @@ const { topics, label, cloud = false } = Astro.props;
 <section class:list={['rx-section sv-searches', cloud && 'rx-cloud']} aria-label={label}>
   <div class="rx-wrap sv-searches__list">
     {topics.map((topic, index) => (
-      <article class="sv-search pm-card" aria-labelledby={`sv-search-${index}`}>
+      <article
+        class:list={['sv-search pm-card', topic.flip && 'sv-search--flip']}
+        aria-labelledby={`sv-search-${index}`}
+      >
         <div class="sv-search__head">
           <p class="rx-eyebrow">{topic.eyebrow}</p>
           <h2 id={`sv-search-${index}`}>
@@ -30,6 +33,35 @@ const { topics, label, cloud = false } = Astro.props;
           {topic.paragraphs.map((paragraph) => (
             <p>{paragraph}</p>
           ))}
+          {topic.table && (
+            <div
+              class="sv-search__table"
+              tabindex="0"
+              role="region"
+              aria-label={topic.table.caption}
+            >
+              <table>
+                <caption class="visually-hidden">{topic.table.caption}</caption>
+                <thead>
+                  <tr>
+                    {topic.table.head.map((cell) => (
+                      <th scope="col">{cell}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {topic.table.rows.map(([first, ...rest]) => (
+                    <tr>
+                      <th scope="row">{first}</th>
+                      {rest.map((cell) => (
+                        <td>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {topic.points && (
             <ul class="sv-search__points">
               {topic.points.map((point) => (
