@@ -783,6 +783,18 @@
     "socialImageAlt": "The Wrackney walkthrough opening: a hotel room window with the sea rising up the glass at sunset."
   },
   {
+    "path": "case-studies/foldaway-pop-up-restaurant",
+    "title": "Foldaway: a restaurant inside a pop-up book",
+    "description": "Foldaway is a concept restaurant website built as one paper pop-up book: turn the pages, change the season, set out a menu and book a paper table. Brand, illustration, 3D and a Next.js and three.js site.",
+    "type": "project",
+    "updated": "2026-12-24",
+    "component": "CaseStudyFoldawayPopUpRestaurant",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Foldaway Case Study: a Restaurant Website Inside a 3D Pop-Up Book",
+    "socialImage": "/images/foldaway-pop-up-restaurant-social.jpg",
+    "socialImageAlt": "The Foldaway home page: a red paper restaurant standing up from an open pop-up book on a yellow background."
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",

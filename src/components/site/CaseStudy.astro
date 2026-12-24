@@ -497,13 +497,15 @@ const length = film
             </SplitHead>
             {section.image && (
               <figure class="cs-shot rx-reveal">
-                <div class="cs-shot__frame">
-                  <span class="cs-bar" aria-hidden="true">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <small>{study.domain}</small>
-                  </span>
+                <div class:list={['cs-shot__frame', section.cutout && 'is-cutout']}>
+                  {!section.cutout && (
+                    <span class="cs-bar" aria-hidden="true">
+                      <i></i>
+                      <i></i>
+                      <i></i>
+                      <small>{study.domain}</small>
+                    </span>
+                  )}
                   <ResponsiveImage
                     source={section.image}
                     alt={section.alt}

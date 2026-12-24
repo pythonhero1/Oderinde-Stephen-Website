@@ -95,6 +95,8 @@ export type Section =
       image?: string;
       alt?: string;
       caption?: string;
+      /** `image` is a cut-out with a clear background: shown on a soft card, without the browser bar. */
+      cutout?: boolean;
       logo?: { src: string; alt: string; note: string; width?: number; height?: number };
       diagram?: 'light';
       /** More screenshots after `image`: a `wide` one fills the row; the others sit side by side. */
@@ -1954,7 +1956,7 @@ export const caseStudies: CaseStudy[] = [
       'Concept project. Wrackney is a made-up hotel on a made-up island: there was no client and there are no bookings. I designed the brand and built the site myself.',
     video: 'wrackney',
     code: 'https://github.com/pythonhero1/Wrackney',
-    next: 'emberlund-lighting-store',
+    next: 'foldaway-pop-up-restaurant',
     seoTitle: 'Wrackney Case Study: a Hotel Website Where the Sea Comes Up to Your Window',
     description:
       'Wrackney is a concept hotel website on a tidal island: pull the tide up the window, light four rooms and book around the sea. Brand, 3D, motion, sound and a Next.js and WebGL site.',
@@ -2184,6 +2186,243 @@ export const caseStudies: CaseStudy[] = [
       button: 'Get in touch',
       fit: [
         'Hotels, venues and places to stay',
+        'Interactive and 3D ideas',
+        'Brands that want to stand out',
+        'Fast, accessible builds',
+      ],
+    },
+  },
+  {
+    slug: 'foldaway-pop-up-restaurant',
+    client: 'Foldaway',
+    industry: 'Concept restaurant',
+    accent: '#d42714',
+    accent2: '#2a1238',
+    layout: 'split',
+    concept: true,
+    conceptNote:
+      'Concept project. Foldaway is a made-up restaurant: there was no client and there are no bookings. I designed the brand and built the site myself.',
+    video: 'foldaway',
+    code: 'https://github.com/pythonhero1/foldaway',
+    next: 'emberlund-lighting-store',
+    seoTitle: 'Foldaway Case Study: a Restaurant Website Inside a 3D Pop-Up Book',
+    description:
+      'Foldaway is a concept restaurant website built as one paper pop-up book: turn the pages, change the season, set out a menu and book a paper table. Brand, illustration, 3D and a Next.js and three.js site.',
+    title: 'Foldaway: a restaurant inside a pop-up book',
+    eyebrow: 'CASE STUDY · CONCEPT PROJECT · RESTAURANT WEBSITE',
+    h1: ['Foldaway:', 'a restaurant inside a pop-up book.'],
+    lead: 'Dinner unfolds here. The whole website is one paper book, and every page stands up when you turn it.',
+    chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'three.js'],
+    facts: [
+      ['Type', 'Concept project'],
+      ['What I did', 'Brand and logo, illustration, web design, 3D, motion, development'],
+      ['Built with', 'Next.js, React, TypeScript, Tailwind CSS, three.js'],
+      ['In the book', 'Six pop-up pages'],
+    ],
+    badges: ['Six pop-up pages', 'Concept project'],
+    url: 'https://foldaway-psi.vercel.app/',
+    domain: 'foldaway-psi.vercel.app',
+    live: {
+      button: 'Visit the live site',
+      tag: 'See it live',
+      text: 'Open the Foldaway concept restaurant in a new tab. The booking is a demo.',
+    },
+    image: 'foldaway-pop-up-restaurant-home.webp',
+    alt: 'The Foldaway home page: an open pop-up book on a yellow background, with a red paper restaurant, striped awnings and the word Foldaway standing up from a street of paper houses.',
+    card: {
+      title: 'A restaurant inside a pop-up book',
+      summary:
+        'A concept website for a made-up restaurant, built as one paper pop-up book: turn the pages, change the season, set out a menu and book a paper table.',
+      challenge: 'Restaurant websites give you a photo of a plate, a PDF menu and a phone number.',
+      solution:
+        'One paper book that folds and stands up as you scroll, built with Next.js and three.js.',
+      stats: [
+        { value: '6', label: 'pop-up pages in one book' },
+        { value: '0.8s', label: 'main words on screen, Lighthouse mobile' },
+        { value: '100', label: 'accessibility, Lighthouse mobile (home page)' },
+      ],
+      tags: ['Concept project', 'Next.js', 'three.js'],
+      proof: 'Concept project: a made-up restaurant, designed and built end to end by me.',
+    },
+    sections: [
+      {
+        type: 'story',
+        eyebrow: 'THE PROBLEM',
+        title: 'A photo of a plate is not a night out.',
+        text: 'Most restaurant websites give you a photo of a plate, a PDF menu and a phone number. Eating out is more fun than that. I wanted a site you would play with before you were even hungry.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'THE IDEA',
+        title: 'One book, from the street to the stage.',
+        text: 'Scroll and the pages turn. A street, a table, a kitchen, a garden, a dining room and a stage fold flat and stand up again. Then the book closes on its back cover.',
+        image: 'foldaway-pop-up-restaurant-home.webp',
+        alt: 'The Foldaway home page: an open pop-up book on a yellow background, with a red paper restaurant, striped awnings and the word Foldaway standing up from a street of paper houses.',
+        caption: 'The street: the first page of the book.',
+        gallery: [
+          {
+            image: 'foldaway-pop-up-restaurant-turn.webp',
+            alt: 'The book halfway through a page turn: the checked tablecloth page stands upright as the orange-tiled kitchen page opens behind it.',
+            caption: 'The table folding away as the kitchen appears.',
+            wide: true,
+          },
+        ],
+        logo: {
+          src: '/images/foldaway-logo.svg',
+          alt: 'Foldaway logo',
+          note: 'A red folded card with a white band, standing on its fold.',
+          width: 520,
+          height: 120,
+        },
+      },
+      {
+        type: 'story',
+        eyebrow: 'FOUR SEASONS AND AN EVENING',
+        title: 'Pull a tab, and the whole book is repainted.',
+        text: 'Pull a tab and everything is repainted: trees, rooftops, sky and the colour of the site itself. Press Evening and the windows light up.',
+        image: 'foldaway-pop-up-restaurant-evening.webp',
+        alt: 'The same street on a winter evening: snow on the roofs, a moon and stars over the book, the restaurant windows glowing and the page now deep blue.',
+        caption: 'Winter, in the evening.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'A MENU YOU CAN SET OUT',
+        title: 'Choose a dish, and it pops up on the table.',
+        text: 'Choose a starter, a main and a pudding. Each one pops up on the tablecloth and the bill adds itself up. The crab is very pleased to see you.',
+        gallery: [
+          {
+            image: 'foldaway-pop-up-restaurant-table.webp',
+            alt: 'A blue checked tablecloth in a pop-up book with a smiling paper crab on toast, a whole sea bream and a slice of chocolate cake, under the heading “Fold up your supper”.',
+            caption: 'Three dishes chosen, and the bill below.',
+          },
+          {
+            image: 'foldaway-pop-up-restaurant-menu.webp',
+            alt: 'The menu page: three paper starters, smoked tomato soup, beetroot parcels and crab on toast, each with a price and a button to put it on the table.',
+            caption: 'The full menu, with each dish in paper.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'A KITCHEN AND A GARDEN TO PLAY WITH',
+        title: 'Lift the lids, then turn the year.',
+        text: 'Open the oven, lift the lids and spin the spice wheel. Slide through the year and the garden changes what it grows.',
+        gallery: [
+          {
+            image: 'foldaway-pop-up-restaurant-kitchen.webp',
+            alt: 'A paper kitchen with an orange-tiled floor: steaming pots, a mushroom pie coming out of an open oven, a spice wheel, a cook and a black cat with a fish.',
+            caption: 'Lift every lid.',
+          },
+          {
+            image: 'foldaway-pop-up-restaurant-garden.webp',
+            alt: 'A paper garden in October around a glasshouse: pumpkins, beetroot, mushrooms and sweetcorn in raised beds, a scarecrow and a slider set to October.',
+            caption: 'October in the garden.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'BOOKING A PAPER TABLE',
+        title: 'Your name appears on a card in the room.',
+        text: 'Full tables already have people at them. Pick a free one, type your name, and it appears on a card in the room. The booking is a demo: it works all the way through, but no table is reserved.',
+        image: 'foldaway-pop-up-restaurant-book.webp',
+        alt: 'The booking page: a paper dining room with round tables, one showing the name Robin on a card, beside buttons to choose the number of guests, the day, the time and the table.',
+        caption: 'The booking page is a demo.',
+      },
+      {
+        type: 'details',
+        eyebrow: 'THE DETAILS',
+        title: 'The same paper, all the way down.',
+        text: 'Every page goes on below the book, with the same paper food and the people who cook it. The people and their lines are part of the made-up story.',
+        items: [
+          {
+            title: 'The people who work there, on a paper stage',
+            image: 'foldaway-pop-up-restaurant-people.webp',
+            alt: 'Five paper characters on a striped pop-up stage with red curtains: a cook with a frying pan, a baker with bread, a host in a bow tie, a gardener with a carrot and a pastry cook with a jelly.',
+          },
+          {
+            title: 'Each of them, larger, further down the page',
+            image: 'foldaway-pop-up-restaurant-cast.webp',
+            alt: 'A large paper cut-out of the cook, Ada Pell, holding a frying pan on a yellow band, with her name and her job, running the stove.',
+          },
+          {
+            title: 'On phones',
+            image: 'foldaway-pop-up-restaurant-mobile.webp',
+            alt: 'Four phone screens: the street, the menu table with dish buttons, the garden in January under snow and the booking page.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'HOW IT WORKS',
+        title: 'Opening the page is what lifts it.',
+        text: 'A real pop-up has no motor. Opening the page is what lifts it. This book works the same way: it takes the angle between two pages and works out where every wall, tree and pie must be. Every piece is a flat shape drawn in code and given the thickness of card, so the shadows between the layers are real.',
+        image: 'foldaway-pop-up-restaurant-layers.webp',
+        alt: 'A paper mushroom pie seen from the side, made of separate flat pieces of card: the crust, the filling, the dish, the plate and two curls of steam, each with its own thickness.',
+        caption: 'A pie from the kitchen: flat pieces, each with the thickness of card.',
+        cutout: true,
+      },
+      {
+        type: 'checks',
+        eyebrow: 'THE CHECKS',
+        title: 'What I tested, and how.',
+        text: 'These are the results of the tests I ran, with how each one was measured. They are not a full audit.',
+        items: [
+          {
+            value: '100',
+            label: 'Accessibility, best practices and SEO',
+            text: 'The home, menu and booking pages each score 100 in all three on Lighthouse’s mobile test, measured on a local production build.',
+          },
+          {
+            value: '0.8s',
+            label: 'Main words on screen',
+            text: 'On the same test, the main words appear on screen in 0.8 seconds.',
+          },
+          {
+            value: '0',
+            label: 'Movement while pages load',
+            text: 'On the same test, nothing on those three pages moves as they load.',
+          },
+          {
+            value: '61',
+            label: 'Home page performance',
+            text: 'The same test gives 60 for the menu and 61 for the booking page. The test machine has no graphics chip, so it had to draw the book without one.',
+          },
+          {
+            value: '0',
+            label: 'Problems found by automated checks',
+            text: 'Automated accessibility checks found no problems on seven pages, at phone and desktop sizes.',
+          },
+          {
+            value: 'Yes',
+            label: 'Keyboard, reduced motion and no 3D',
+            text: 'Everything in the picture can also be done with ordinary buttons and a keyboard. There is a calmer version for people who turn off motion, and still pictures for browsers without 3D graphics.',
+          },
+        ],
+        note: 'Automated checks catch many accessibility problems, but not all of them.',
+      },
+    ],
+    services: [
+      [
+        'Business website development',
+        'A website built around what your visitors need.',
+        '/business-website-development/',
+      ],
+      ['Booking systems', 'Online booking that fits how you take guests.', '/booking-systems/'],
+      ['Landing page design', 'One page that people want to play with.', '/landing-page-design/'],
+    ],
+    guides: [
+      'restaurant-menu-website-mobile',
+      'accessible-motion-design-reduced-motion',
+      'why-hero-image-lcp-is-still-slow',
+    ],
+    cta: {
+      eyebrow: 'START YOUR PROJECT',
+      title: 'Want a website people remember? Let’s build yours.',
+      text: 'Tell me about your restaurant, café or business and who it is for. I’ll reply with ideas for your website, a clear scope and a fixed price.',
+      button: 'Get in touch',
+      fit: [
+        'Restaurants, cafés and venues',
         'Interactive and 3D ideas',
         'Brands that want to stand out',
         'Fast, accessible builds',

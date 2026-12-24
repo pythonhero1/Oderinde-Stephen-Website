@@ -77,6 +77,21 @@ export const videos = {
     seconds: 81,
     uploadDate: '2026-12-24T00:00:00+00:00',
   },
+  foldaway: {
+    name: 'Foldaway: a restaurant inside a pop-up book',
+    description:
+      'A walkthrough of Foldaway, a concept restaurant website built as one paper pop-up book, designed and built by Oderinde Stephen: seasons, a menu that pops up on the table, a kitchen, a garden and booking a paper table.',
+    av1: '/videos/foldaway-walkthrough-av1.mp4',
+    mp4: '/videos/foldaway-walkthrough.mp4',
+    poster: '/videos/foldaway-walkthrough-poster.webp',
+    thumbnail: '/videos/foldaway-walkthrough-poster.jpg',
+    // The captions are part of the picture, so the page offers a transcript instead of a track.
+    captions: '',
+    page: 'case-studies/foldaway-pop-up-restaurant',
+    duration: 'PT1M10S',
+    seconds: 70,
+    uploadDate: '2026-12-24T00:00:00+00:00',
+  },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;
