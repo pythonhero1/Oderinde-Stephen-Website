@@ -2007,6 +2007,176 @@ export const compactServices: CompactService[] = [
         ],
       ],
     },
+    platforms: {
+      eyebrow: 'WOOCOMMERCE BY PAGE BUILDER',
+      title: 'WooCommerce with',
+      accent: 'your page builder.',
+      intro:
+        'WooCommerce runs inside WordPress, so the store has to work with the builder or theme your site already uses. I build and fix WooCommerce shops on all of these.',
+      items: [
+        [
+          'Block editor',
+          'WooCommerce blocks for product grids, cart and checkout, with no page builder plugin to keep updated.',
+          '/platforms/wordpress/block-editor/',
+          'Block editor development',
+        ],
+        [
+          'Elementor',
+          'Shop, product and checkout templates built with Elementor Pro, kept light so store pages stay fast.',
+          '/platforms/wordpress/elementor/',
+          'Elementor development',
+        ],
+        [
+          'Divi',
+          'Divi theme builder templates for the shop and product pages, styled to match the rest of the site.',
+          '/platforms/wordpress/divi/',
+          'Divi development',
+        ],
+        [
+          'Bricks',
+          'Fast WooCommerce templates in Bricks, with dynamic product data and clean markup.',
+          '/platforms/wordpress/bricks/',
+          'Bricks development',
+        ],
+        [
+          'Breakdance',
+          'Breakdance’s WooCommerce elements set up for product, cart, checkout and account pages.',
+          '/platforms/wordpress/breakdance/',
+          'Breakdance development',
+        ],
+        [
+          'Beaver Builder',
+          'Store layouts in Beaver Builder and Themer, with product pages that are easy to edit.',
+          '/platforms/wordpress/beaver-builder/',
+          'Beaver Builder development',
+        ],
+        [
+          'Oxygen',
+          'WooCommerce templates in Oxygen for stores that want full control of every product page.',
+          '/platforms/wordpress/oxygen/',
+          'Oxygen development',
+        ],
+        [
+          'Custom theme',
+          'A custom WordPress theme with WooCommerce support built in, and no builder overhead.',
+          '/platforms/wordpress/custom-theme-development/',
+          'Custom theme development',
+        ],
+      ],
+    },
+    topics: [
+      {
+        eyebrow: 'FREELANCER OR AGENCY',
+        art: 'page-agency',
+        questions: [
+          [
+            'Will I work with you directly?',
+            'Yes. You talk to the developer who builds your store, from the first call to launch and after.',
+          ],
+        ],
+        title: 'WooCommerce developers:',
+        accent: 'freelancer or agency?',
+        paragraphs: [
+          'A WooCommerce agency gives you a team: a project manager, designers and several developers. A freelance WooCommerce developer gives you one person who plans, builds and tests the store, and who you speak to directly. For most small and growing stores, a freelancer delivers the same build without agency overheads.',
+          'I work as a freelance WooCommerce developer. Stores start from £300 for up to 10 products and 3 pages, the price is fixed in writing, and hosting, the domain, licences and payment accounts are set up in your name. Agencies also hire me for white-label WooCommerce builds.',
+          'If you need several developers working at once or round-the-clock support, an agency may suit you better, and I will tell you so.',
+        ],
+        link: ['White-label development for agencies', '/white-label-website-development/'],
+      },
+      {
+        eyebrow: 'HIRE A WOOCOMMERCE DEVELOPER',
+        art: 'page-store',
+        questions: [
+          [
+            'What do I need to send a WooCommerce developer?',
+            'Your product list with prices and photos, your delivery and tax rules, access to your hosting and payment account, and your logo and brand colours.',
+          ],
+          [
+            'Can I add products myself after launch?',
+            'Yes. WooCommerce lets you add and edit products, stock and orders yourself, and training is part of the handover.',
+          ],
+        ],
+        title: 'What you get when you hire',
+        accent: 'a WooCommerce developer.',
+        paragraphs: [
+          'Hiring a WooCommerce developer should get you a store that is ready to take orders, not just a theme and a plugin installed. A complete build covers:',
+        ],
+        points: [
+          'Hosting checked or chosen for a store, not a brochure site',
+          'Products, variations, categories and filters set up',
+          'Payments, shipping zones and tax rules configured',
+          'Order emails, legal pages and customer accounts in place',
+          'Checkout tested on phones with real test orders',
+          'Training on orders, stock and safe updates',
+        ],
+        link: ['What a WooCommerce store costs', '/how-much-does-a-woocommerce-store-cost/'],
+      },
+      {
+        eyebrow: 'CUSTOM WOOCOMMERCE DEVELOPMENT',
+        art: 'obj-builder',
+        questions: [
+          [
+            'Will custom code break when WooCommerce updates?',
+            'It is built on WooCommerce’s own hooks and tested against new releases, so it is far less fragile than editing theme or plugin files.',
+          ],
+        ],
+        title: 'Custom WooCommerce development:',
+        accent: 'when extensions are not enough.',
+        paragraphs: [
+          'Extensions cover most stores. Custom WooCommerce development is for the parts they cannot do, or where stacking three extensions to fake one feature slows the store and makes updates risky.',
+          'I build these as a small, documented plugin kept separate from the theme, so the feature keeps working when the design changes.',
+        ],
+        points: [
+          'Custom product options and made-to-order fields',
+          'Pricing rules, trade prices and quantity discounts',
+          'Subscription, booking or deposit flows',
+          'Admin tools for orders, stock and reports',
+          'Connections to accounting, CRM or delivery systems',
+        ],
+        link: ['Custom plugin development', '/platforms/wordpress/custom-plugin-development/'],
+      },
+      {
+        eyebrow: 'WOOCOMMERCE SETUP',
+        art: 'obj-store',
+        questions: [
+          [
+            'Can you set up WooCommerce payments for me?',
+            'Yes. I connect WooPayments, Stripe or PayPal in your name, then place test orders to check payments, refunds and order emails.',
+          ],
+          [
+            'Can you set up subscriptions?',
+            'Yes. Recurring products, renewals, free trials and subscription emails are set up and tested before launch.',
+          ],
+        ],
+        title: 'WooCommerce setup,',
+        accent: 'done for you.',
+        paragraphs: [
+          'Installing WooCommerce takes minutes. Setting it up so orders, money and stock work properly takes longer: payment providers, shipping zones and rates, tax by region, order emails and what happens on a refund all have to agree with each other.',
+          'I set each of these up, then test real buying journeys on phones and desktops before the store goes live. If you already run WordPress, the shop can be added to your existing site after a check of the theme, hosting and plugins.',
+        ],
+        link: [
+          'Add WooCommerce to an existing WordPress site',
+          '/add-woocommerce-to-existing-wordpress-site/',
+        ],
+      },
+      {
+        eyebrow: 'WOOCOMMERCE COST',
+        art: 'obj-proposal',
+        questions: [
+          [
+            'Does WooCommerce take a cut of my sales?',
+            'No. WooCommerce charges no commission. The fee on each order comes from your payment provider, such as WooPayments, Stripe or PayPal.',
+          ],
+        ],
+        title: 'Is WooCommerce free?',
+        accent: 'The plugin is; the store is not.',
+        paragraphs: [
+          'WooCommerce is free to download and has no monthly licence fee or product limit. A working store still has costs: hosting and a domain, any paid themes or extensions, payment processing on each sale, and the time to build and look after it.',
+          'My WooCommerce builds start from £300 for up to 10 products and 3 pages, with paid extensions listed, priced and bought in your name only if you approve them.',
+        ],
+        link: ['How much a WooCommerce store costs', '/how-much-does-a-woocommerce-store-cost/'],
+      },
+    ],
     fitTitle: 'WooCommerce Suits Stores That Value Control.',
     fitCopy: [
       'It works well when content, custom products and ownership matter. You or your provider must look after hosting and updates.',
@@ -2038,6 +2208,18 @@ export const compactServices: CompactService[] = [
       [
         'Can you move my store from WooCommerce to Shopify, or the other way?',
         'Yes. Products, customers and orders are moved, the storefront is rebuilt on the new platform and old URLs are redirected. See the WooCommerce and Shopify migration service for what is included.',
+      ],
+      [
+        'Is WooCommerce safe for taking payments?',
+        'Yes, when it is looked after. Card details are handled by the payment provider, such as WooPayments, Stripe or PayPal, not stored on your site. The risks come from outdated plugins, weak passwords and cheap hosting, so every store I build gets SSL, a short list of trusted extensions, strong admin logins and a plan for updates and backups.',
+      ],
+      [
+        'Can you make my WooCommerce store faster?',
+        'Usually, yes. Slow stores are most often caused by hosting, heavy themes, too many plugins and large images. I measure the product, category and checkout pages first, fix the biggest causes and show the before-and-after results. See WordPress speed optimisation for how this works.',
+      ],
+      [
+        'Can WooCommerce connect to QuickBooks, Xero or my other tools?',
+        'Yes. Orders, customers, payments and stock can be sent to accounting software such as QuickBooks or Xero, and to CRM, email and delivery tools. I use a well-supported connector plugin where one fits, or build the connection as an automation when you need custom rules. See e-commerce automation for examples.',
       ],
     ],
     cta: 'Planning or Improving a WooCommerce Store?',
