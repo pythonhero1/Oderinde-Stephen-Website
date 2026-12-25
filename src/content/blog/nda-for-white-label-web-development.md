@@ -2,6 +2,7 @@
 title: 'Do You Need an NDA for White Label Web Development? A Guide for Agencies'
 slug: 'nda-for-white-label-web-development'
 description: 'Why agencies should use an NDA with a white label web developer, what it should cover, one-way or mutual, what an NDA cannot do, and a free checklist of points to agree.'
+seoDescription: 'Why agencies should use an NDA with a white label web developer: what it should cover, one-way or mutual, what it cannot do, and a free checklist.'
 category: 'Agency and Freelance'
 readingTime: 6
 image: nda-for-white-label-web-development-editorial.webp

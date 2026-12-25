@@ -2,6 +2,7 @@
 title: 'Is Shopify Worth It in 2027? Is It Legit, Safe and Good Value?'
 slug: 'is-shopify-worth-it'
 description: 'Is Shopify worth it for a small business? An honest look at whether Shopify is legit and safe, what it really costs each month, who it suits and when another platform is better.'
+seoDescription: 'Is Shopify worth it for a small business? An honest look at whether it is legit and safe, what it really costs each month, and when another platform is better.'
 category: 'E-commerce'
 readingTime: 7
 image: is-shopify-worth-it-editorial.webp

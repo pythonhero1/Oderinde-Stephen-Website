@@ -17,10 +17,11 @@ const blog = defineCollection({
     published: z.coerce.date(),
     draft: z.boolean().default(false),
     // Optional, per article. seoTitle: the search and social title when it should differ from
-    // the visible headline. summary: the visible intro under the headline (defaults to the
+    // the visible headline. seoDescription: the same for the search snippet. summary: the visible intro under the headline (defaults to the
     // description). socialImage: a 1200 × 630
     // image in public/ for link previews (defaults to the site-wide preview).
     seoTitle: z.string().min(1).optional(),
+    seoDescription: z.string().min(70).max(165).optional(),
     summary: z.string().min(20).optional(),
     socialImage: z
       .string()

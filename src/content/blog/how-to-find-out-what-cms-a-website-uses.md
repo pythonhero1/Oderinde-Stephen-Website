@@ -2,6 +2,7 @@
 title: 'How to Find Out What CMS a Website Uses (and What It Is Built With)'
 slug: 'how-to-find-out-what-cms-a-website-uses'
 description: 'Four ways to find out what CMS or platform a website is built with: a free CMS detector, the page source, the generator tag and response headers, plus how to tell if a site is WordPress, its version and theme.'
+seoDescription: 'Four ways to find out what CMS a website uses: a free CMS detector, the page source, the generator tag and response headers. Includes WordPress theme checks.'
 category: 'Design and Development'
 readingTime: 7
 image: how-to-find-out-what-cms-a-website-uses-editorial.webp

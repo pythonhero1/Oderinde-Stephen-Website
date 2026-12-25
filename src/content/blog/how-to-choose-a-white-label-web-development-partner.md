@@ -2,6 +2,7 @@
 title: 'How to Choose a White Label Web Development Partner: A 2027 Checklist for Agencies'
 slug: 'how-to-choose-a-white-label-web-development-partner'
 description: 'How agencies choose a white label web development partner: what to check on confidentiality, client contact, staging, ownership, pricing and capacity, with a free partner scorecard.'
+seoDescription: 'How agencies choose a white label web development partner: confidentiality, client contact, ownership, pricing and capacity, with a free partner scorecard.'
 category: 'Agency and Freelance'
 readingTime: 7
 image: how-to-choose-a-white-label-web-development-partner-editorial.webp

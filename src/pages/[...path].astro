@@ -35,6 +35,7 @@ export async function getStaticPaths() {
         updated: entry.data.updated?.toISOString().slice(0, 10),
         published: entry.data.published?.toISOString().slice(0, 10),
         seoTitle: entry.data.seoTitle,
+        seoDescription: entry.data.seoDescription,
         summary: entry.data.summary,
         socialImage: entry.data.socialImage,
         socialImageAlt: entry.data.socialImageAlt,

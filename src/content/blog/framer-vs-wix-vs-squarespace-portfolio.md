@@ -2,6 +2,7 @@
 title: 'Framer vs Wix vs Squarespace: Which Is Best for a Portfolio Website?'
 slug: 'framer-vs-wix-vs-squarespace-portfolio'
 description: 'Framer, Wix or Squarespace for a graphic design, photography or creative portfolio? Compare design freedom, motion, galleries, editing, SEO, cost and which creative each one suits.'
+seoDescription: 'Framer, Wix or Squarespace for a creative portfolio? Compare design freedom, motion, galleries, editing, SEO and cost, and see which creative each one suits.'
 category: 'Platform Guide'
 readingTime: 6
 image: framer-vs-wix-vs-squarespace-portfolio-editorial.webp

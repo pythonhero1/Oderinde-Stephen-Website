@@ -2,6 +2,7 @@
 title: 'How Much Does a Shopify Website Cost? Plans, Apps and Design (2027)'
 slug: 'how-much-does-a-shopify-website-cost'
 description: 'How much is a Shopify website? See Shopify’s plan prices, payment and app costs, what a Shopify designer or developer charges, and two worked budgets for a small store.'
+seoDescription: 'How much is a Shopify website? See Shopify’s plan prices, payment and app costs, what a designer or developer charges, and two worked small store budgets.'
 category: 'E-commerce'
 readingTime: 7
 image: how-much-does-a-shopify-website-cost-editorial.webp

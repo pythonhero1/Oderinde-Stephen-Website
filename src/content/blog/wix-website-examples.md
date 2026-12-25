@@ -2,6 +2,7 @@
 title: 'Wix Website Examples: Real Wix Sites for Small Businesses'
 slug: 'wix-website-examples'
 description: 'Real Wix website examples from my client work: a Wix store, a salon, a skincare clinic and a local plant gift shop, plus what makes each work and Wix examples by business type.'
+seoDescription: 'Real Wix website examples from my client work: a Wix store, a salon, a skincare clinic and a plant gift shop, plus what makes each one work.'
 category: 'Platform Guide'
 readingTime: 6
 image: wix-website-examples-editorial.webp
