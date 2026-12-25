@@ -2,7 +2,6 @@
 title: 'Shopify Store Examples: What the Best Shopify Websites Get Right'
 slug: 'shopify-store-examples'
 description: 'Shopify store examples by type, from single-product shops to large catalogues, with the design patterns the best Shopify websites share and real stores from my own Shopify work.'
-seoDescription: 'Shopify store examples by type, from single-product shops to large catalogues, with design patterns that work and real stores from my own Shopify projects.'
 category: 'E-commerce'
 readingTime: 7
 image: shopify-store-examples-editorial.webp

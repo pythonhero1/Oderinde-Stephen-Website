@@ -2,7 +2,6 @@
 title: 'What Is Squarespace? How It Works, What It Costs and Who It Is For'
 slug: 'what-is-squarespace'
 description: 'What is Squarespace and how does it work? A plain-English guide to the Squarespace website builder: templates, the editor, hosting, plans, what you can build and how to get started.'
-seoDescription: 'What is Squarespace and how does it work? A plain-English guide to the website builder: templates, the editor, hosting, plans and how to get started.'
 category: 'Platform Guide'
 readingTime: 6
 image: what-is-squarespace-editorial.webp

@@ -2,7 +2,6 @@
 title: 'Is Squarespace Good? An Honest Review for Small Businesses'
 slug: 'is-squarespace-good'
 description: 'Is Squarespace good for a business website? An honest Squarespace review from a designer: design, editing, SEO, stores, bookings, pricing, limits, and who should choose something else.'
-seoDescription: 'Is Squarespace good for a business website? An honest review from a designer: design, editing, SEO, stores, bookings, pricing, limits and who it suits.'
 category: 'Platform Guide'
 readingTime: 7
 image: is-squarespace-good-editorial.webp

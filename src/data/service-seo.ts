@@ -40,7 +40,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'A professional home for your services, portfolio or personal brand.'],
       [agencies, 'Client websites built from your brief or design, under your brand.'],
     ],
-    meta: 'Hire a website developer for your small business: clear service pages, enquiry forms, search-ready structure and an editable CMS. Fixed price from £450.',
+    meta: 'Hire a website developer for your small business: clear service pages, enquiry forms, search-ready structure and a CMS you can edit. Fixed price in writing, from £450.',
   },
   'platforms/wordpress': {
     keyword: 'WordPress website design and development',
@@ -160,7 +160,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'A fresher look for a portfolio, blog or personal brand.'],
       [agencies, 'Client redesigns from your design, under your brand.'],
     ],
-    meta: 'Freelance website redesign for small businesses: content and SEO audit, modern responsive design, 301 redirects and a tested launch. Fixed price from £400.',
+    meta: 'Freelance website redesign specialist for small businesses: content and SEO audit, modern responsive design, 301 redirects and a tested launch. Fixed price from £400.',
   },
   'ecommerce-development': {
     keyword: 'e-commerce website development services',
@@ -180,7 +180,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Sell merch, prints, courses or digital downloads.'],
       [agencies, 'Store builds for your clients, under your brand.'],
     ],
-    meta: 'Freelance e-commerce developer for small businesses: Shopify and WooCommerce stores with clear product pages, payments and mobile checkout. From £250.',
+    meta: 'Freelance e-commerce developer for small businesses: Shopify and WooCommerce stores with clear product pages, payments, shipping and a mobile checkout. Fixed price from £250.',
   },
   'landing-page-design': {
     keyword: 'landing page design services',
@@ -260,7 +260,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Moving a blog or portfolio to a better setup.'],
       [agencies, 'Client migrations handled end to end.'],
     ],
-    meta: 'Website migration to a new host, domain or platform: full backup, URL map, 301 redirects, safe DNS switch and post-launch checks. From £250.',
+    meta: 'Website migration to a new host, domain or platform: full backup, URL map, 301 redirects, safe DNS switch and post-launch checks of search, forms and email. From £250.',
   },
   'lead-generation-systems': {
     keyword: 'Lead generation website systems',
@@ -280,7 +280,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Grow a list or fill a coaching or service calendar.'],
       [agencies, 'Lead systems built for your clients.'],
     ],
-    meta: 'Lead generation website systems: offer-led pages, qualifying forms, instant follow-up and CRM routing, with tracking of which pages bring enquiries. From £700.',
+    meta: 'Lead generation website systems: offer-led pages, qualifying forms, instant follow-up and CRM routing, with tracking that shows which pages bring enquiries. From £700.',
   },
   'booking-systems': {
     keyword: 'Online booking system setup',
@@ -300,7 +300,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Coaching calls, workshops and classes.'],
       [agencies, 'Booking setups for client websites.'],
     ],
-    meta: 'Online booking system setup for appointments, classes and consultations: availability, deposits, reminders and calendar sync on your website. From £700.',
+    meta: 'Online booking system setup for appointments, classes and consultations: availability rules, deposits, reminders and calendar sync, embedded in your website. From £700.',
   },
   'membership-platforms': {
     keyword: 'Membership website development',
@@ -540,7 +540,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Portfolios and blogs that deserve more visitors.'],
       [agencies, 'Clean, search-ready builds delivered under your brand.'],
     ],
-    meta: 'SEO-ready website structure: page and keyword plan, headings, clean URLs, internal links, titles and technical basics built in. No ranking promises.',
+    meta: 'SEO-ready website structure: page and keyword plan, headings, clean URLs, internal links, titles and technical basics built into your site. No ranking promises, just solid foundations.',
   },
   'answer-ready-content': {
     keyword: 'Answer-ready content',
@@ -560,7 +560,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Guides and articles that are easy to quote.'],
       [agencies, 'Answer-first content structure for client sites.'],
     ],
-    meta: 'Answer-ready content for search and AI assistants: question research, answer-first pages, useful FAQs and matching structured data. No guarantees about AI results.',
+    meta: 'Answer-ready content for search and AI assistants: question research, answer-first service pages, useful FAQs and matching structured data. Clear writing, no guarantees about AI results.',
   },
   'structured-data': {
     keyword: 'Structured data and schema markup',
@@ -580,7 +580,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       [creators, 'Article and author markup for blogs and guides.'],
       [agencies, 'Clean JSON-LD for client sites, under your brand.'],
     ],
-    meta: 'Structured data and schema markup: JSON-LD for your business, services, FAQs, articles and products, tested on your pages. Rich results are not guaranteed.',
+    meta: 'Structured data and schema markup: JSON-LD for your business, services, FAQs, articles and products, tested and matched to your pages. Rich results are never guaranteed.',
   },
 };
 

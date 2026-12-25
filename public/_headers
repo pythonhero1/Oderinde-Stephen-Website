@@ -22,9 +22,6 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Strict-Transport-Security: max-age=15552000
-  X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://formspree.io
 
 # The Cloudflare preview addresses stay out of search results; only oderindestephen.com is listed.
 https://oderinde-stephen-preview.pages.dev/*

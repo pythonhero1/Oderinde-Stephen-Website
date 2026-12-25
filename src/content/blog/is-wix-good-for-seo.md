@@ -2,7 +2,6 @@
 title: 'Is Wix Good for SEO? How to Add Keywords and Rank a Wix Website'
 slug: 'is-wix-good-for-seo'
 description: 'Is Wix good for SEO? What Wix handles for you, where to add keywords on a Wix website, how to set up redirects, and the Wix SEO mistakes that hold small business sites back.'
-seoDescription: 'Is Wix good for SEO? What Wix handles for you, where to add keywords, how to set up redirects, and the Wix SEO mistakes that hold small business sites back.'
 category: 'Platform Guide'
 readingTime: 7
 image: is-wix-good-for-seo-editorial.webp

@@ -47,7 +47,7 @@
     "updated": "2026-12-18",
     "component": "BusinessWebsiteDevelopment",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoDescription": "Hire a website developer for your small business: clear service pages, enquiry forms, search-ready structure and an editable CMS. Fixed price from £450.",
+    "seoDescription": "Hire a website developer for your small business: clear service pages, enquiry forms, search-ready structure and a CMS you can edit. Fixed price in writing, from £450.",
     "seoTitle": "Website Developer for Small Business | Fixed Prices From £450",
     "socialImage": "/images/business-website-development-social.jpg",
     "socialImageAlt": "Business website development from a freelance website developer for small businesses, from £450"
@@ -77,7 +77,6 @@
     "path": "platforms/wordpress/block-editor",
     "title": "WordPress Block Editor Development",
     "description": "Build a WordPress site with the Block Editor and a block theme: reusable patterns, consistent global styles and templates your team can edit without a page builder plugin.",
-    "seoDescription": "WordPress sites built with the Block Editor and a block theme: reusable patterns, global styles and templates your team can edit without a page builder.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -108,7 +107,6 @@
     "path": "platforms/wordpress/bricks",
     "title": "Bricks Builder Development",
     "description": "Build a fast WordPress site with Bricks: clean structure, reusable components, dynamic data from custom fields and templates that are easy for your team to keep editing.",
-    "seoDescription": "Fast WordPress sites built with Bricks: clean structure, reusable components, dynamic data from custom fields and templates your team can keep editing.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -199,7 +197,6 @@
     "path": "platforms/wordpress/seo",
     "title": "WordPress SEO Services",
     "description": "Help your WordPress site get found in search and cited by AI tools: a technical audit, fixed on-page basics, structured data and content that answers what customers ask.",
-    "seoDescription": "WordPress SEO for search and AI tools: a technical audit, fixed on-page basics, structured data and content that answers what customers ask.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -220,7 +217,6 @@
     "path": "platforms/wordpress/migration",
     "title": "Migrate Your Website to WordPress",
     "description": "Move your website to WordPress, from another platform or another host, with content carried over, URLs redirected and the domain switched only when the new site is ready.",
-    "seoDescription": "Move your website to WordPress from another platform or host: content carried over, URLs redirected and the domain switched only when the site is ready.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -231,7 +227,6 @@
     "path": "platforms/wordpress/multilingual-website",
     "title": "WordPress Multilingual Website Development",
     "description": "Publish your WordPress site in more than one language: a multilingual plugin set up properly, reviewed translations, localised SEO and a language switcher visitors can find.",
-    "seoDescription": "Publish your WordPress site in more than one language: a multilingual plugin set up properly, reviewed translations, localised SEO and a clear switcher.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -252,7 +247,6 @@
     "path": "platforms/wordpress/booking-website",
     "title": "WordPress Booking Website Development",
     "description": "Let clients book online from your WordPress site: services, staff and availability set up properly, payments or deposits where needed, and confirmations that reduce no-shows.",
-    "seoDescription": "Let clients book online from your WordPress site: services, staff and availability, payments or deposits where needed, and confirmations and reminders.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -318,13 +312,12 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoDescription": "Hire a Shopify designer and developer: store setup, theme customisation, Shopify Plus, custom themes, migrations and Shopify SEO. Fixed prices from £250.",
-    "seoTitle": "Shopify Website Designer & Developer | Shopify Store Design"
+    "seoTitle": "Shopify Website Designer & Developer | Shopify Store Design Services"
   },
   {
     "path": "platforms/shopify/theme-customisation",
     "title": "Shopify Theme Customisation",
     "description": "Make a Shopify theme fit your brand and products: sections and blocks your team can edit, product pages that answer buyers’ questions and careful code changes where the editor stops.",
-    "seoDescription": "Make a Shopify theme fit your brand and products: sections your team can edit, clearer product pages and careful code changes where the editor stops.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -345,7 +338,6 @@
     "path": "platforms/shopify/headless",
     "title": "Headless Shopify Development",
     "description": "Build a custom frontend on top of Shopify: full control of design and content, with Shopify still running products, orders and checkout. Planned only when a theme cannot do the job.",
-    "seoDescription": "Headless Shopify development: a custom frontend with full control of design and content, while Shopify still runs products, orders and checkout.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -366,7 +358,6 @@
     "path": "platforms/shopify/checkout-customisation",
     "title": "Shopify Checkout Customisation",
     "description": "Customise your Shopify checkout within what your plan allows: branding, extra fields, trust messages and custom rules, built with Shopify’s upgrade-safe checkout extensibility.",
-    "seoDescription": "Customise your Shopify checkout within what your plan allows: branding, extra fields, trust messages and custom rules, built with upgrade-safe extensions.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -397,7 +388,6 @@
     "path": "platforms/shopify/speed-optimisation",
     "title": "Shopify Speed Optimisation",
     "description": "Make your Shopify store faster on phones: measure what slows it down, remove unused apps and scripts, optimise images and clean the theme, with results compared before and after.",
-    "seoDescription": "Make your Shopify store faster on phones: remove unused apps and scripts, optimise images and clean the theme, with results compared before and after.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -408,7 +398,6 @@
     "path": "platforms/shopify/seo",
     "title": "Shopify SEO Services",
     "description": "Help customers find your products in search and AI answers: collection structure, product content, structured data and technical fixes, built on Shopify’s own SEO settings.",
-    "seoDescription": "Shopify SEO that helps customers find your products in search and AI answers: collection structure, product content, structured data and technical fixes.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -419,7 +408,6 @@
     "path": "platforms/shopify/migration",
     "title": "Migrate to Shopify",
     "description": "Move your store to Shopify without losing customers or search traffic: products and customers imported, every old URL redirected and the domain switched only when the new store is ready.",
-    "seoDescription": "Move your store to Shopify while protecting customers and search traffic: products and customers imported, old URLs redirected and a planned domain switch.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -450,7 +438,6 @@
     "path": "platforms/shopify/b2b-wholesale",
     "title": "Shopify B2B & Wholesale Store Development",
     "description": "Let trade buyers order on their own: company accounts, wholesale catalogues and pricing, quantity rules and payment terms, set up in Shopify B2B beside your retail store.",
-    "seoDescription": "Let trade buyers order on their own with Shopify B2B: company accounts, wholesale catalogues and pricing, quantity rules and payment terms.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -465,13 +452,12 @@
     "updated": "2026-12-24",
     "component": "HubService",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Shopify Plus Development | Shopify Plus Developer for Brands"
+    "seoTitle": "Shopify Plus Development | Shopify Plus Developer for Growing Brands"
   },
   {
     "path": "platforms/shopify/subscription-store",
     "title": "Shopify Subscription Store Development",
     "description": "Sell products on repeat: subscribe-and-save options on product pages, flexible frequencies and a customer portal where subscribers can skip, pause or change their plan.",
-    "seoDescription": "Sell products on repeat with Shopify: subscribe-and-save options, flexible frequencies and a portal where customers can skip, pause or change their plan.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -492,7 +478,6 @@
     "path": "platforms/shopify/digital-products",
     "title": "Shopify Digital Products & Services Store",
     "description": "Sell downloads and services on Shopify: products without shipping, files or access delivered automatically after purchase and pages that explain exactly what buyers get.",
-    "seoDescription": "Sell downloads and services on Shopify: products without shipping, files delivered automatically after purchase, and pages that explain what buyers get.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -554,7 +539,6 @@
     "path": "platforms/wix/velo-development",
     "title": "Wix Velo Development",
     "description": "Add custom functionality to a Wix or Wix Studio site with Velo: dynamic interactions, data from Wix collections or external services, and backend logic your site can rely on.",
-    "seoDescription": "Add custom functionality to a Wix or Wix Studio site with Velo: dynamic interactions, data from Wix collections or external services, and backend logic.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -595,12 +579,11 @@
     "path": "platforms/wix/template-customisation",
     "title": "Wix Template Customisation",
     "description": "Start from a Wix or Wix Studio template and end with a site that looks like your brand, with your page structure, consistent styles and layouts checked on every screen size.",
-    "seoDescription": "Turn a Wix or Wix Studio template into a site that looks like your brand, with your page structure, consistent styles and layouts checked on every screen.",
     "type": "service",
     "updated": "2026-12-24",
     "component": "HubService",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Wix Template Customisation | Wix and Wix Studio Templates"
+    "seoTitle": "Wix Template Customisation | Wix and Wix Studio Templates Made Yours"
   },
   {
     "path": "platforms/wix/seo",
@@ -666,7 +649,6 @@
     "path": "platforms/wix/restaurant-website",
     "title": "Wix Restaurant Website Development",
     "description": "Build a Wix restaurant website with menus guests can read on a phone, online ordering for pickup or delivery, and table reservations that match how your kitchen runs.",
-    "seoDescription": "Wix restaurant websites with menus guests can read on a phone, online ordering for pickup or delivery, and table reservations that match your kitchen.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -723,7 +705,7 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "WooCommerce Migration Services | To and From Shopify",
-    "seoDescription": "WooCommerce to Shopify migration, or the reverse: products, customers and orders mapped, storefront rebuilt and redirects planned. From £450."
+    "seoDescription": "WooCommerce to Shopify (and Shopify to WooCommerce) migration: products, customers and orders mapped, storefront rebuilt, redirects planned and a controlled cutover. From £450."
   },
   {
     "path": "",
@@ -760,7 +742,6 @@
     "path": "case-studies/midwife-divi-template-system",
     "title": "A reusable Divi 5 website template for midwives",
     "description": "A reusable Divi 5 website template for German midwives: availability by month, service area tags, a DSGVO-ready contact form, header and footer variants and self-hosted fonts.",
-    "seoDescription": "A reusable Divi 5 website template for German midwives: availability by month, service area tags, a DSGVO-ready contact form and self-hosted fonts.",
     "type": "project",
     "updated": "2026-12-12",
     "component": "CaseStudyMidwifeDiviTemplateSystem",
@@ -771,7 +752,6 @@
     "path": "case-studies/glowbeat-women-fitness-studio-homepage",
     "title": "Glowbeat: a new homepage for a women-only training studio in Verona",
     "description": "A new Elementor homepage for Glowbeat, a personal training studio for women in Verona: a gym comparison, swipeable testimonials, real studio photos, a separate Holos page and SEO fixes.",
-    "seoDescription": "A new Elementor homepage for Glowbeat, a personal training studio for women in Verona: a gym comparison, testimonials, real studio photos and SEO fixes.",
     "type": "project",
     "updated": "2026-12-12",
     "component": "CaseStudyGlowbeatWomenFitnessStudioHomepage",
@@ -794,12 +774,11 @@
     "path": "case-studies/wrackney-tidal-hotel",
     "title": "Wrackney: a hotel where the sea comes up to your window",
     "description": "Wrackney is a concept hotel website on a tidal island: pull the tide up the window, light four rooms and book around the sea. Brand, 3D, motion, sound and a Next.js and WebGL site.",
-    "seoDescription": "Wrackney is a concept hotel website on a tidal island: pull the tide up the window, light four rooms and book around the sea. Built with Next.js and WebGL.",
     "type": "project",
     "updated": "2026-12-24",
     "component": "CaseStudyWrackneyTidalHotel",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Wrackney Case Study: a Hotel Website With a Rising Tide",
+    "seoTitle": "Wrackney Case Study: a Hotel Website Where the Sea Comes Up to Your Window",
     "socialImage": "/images/wrackney-tidal-hotel-social.jpg",
     "socialImageAlt": "The Wrackney walkthrough opening: a hotel room window with the sea rising up the glass at sunset."
   },
@@ -807,7 +786,6 @@
     "path": "case-studies/foldaway-pop-up-restaurant",
     "title": "Foldaway: a restaurant inside a pop-up book",
     "description": "Foldaway is a concept restaurant website built as one paper pop-up book: turn the pages, change the season, set out a menu and book a paper table. Brand, illustration, 3D and a Next.js and three.js site.",
-    "seoDescription": "Foldaway is a concept restaurant website built as a paper pop-up book: turn the pages, change the season and book a paper table. Next.js and three.js.",
     "type": "project",
     "updated": "2026-12-24",
     "component": "CaseStudyFoldawayPopUpRestaurant",
@@ -820,12 +798,11 @@
     "path": "case-studies/dropwise-perfume-house",
     "title": "Dropwise: mix a perfume you can see",
     "description": "Dropwise is a concept perfume website where three notes pour into a glass bottle as glowing ink you can stir. Brand, bottle design, 3D, a live liquid simulation and a Next.js and WebGL site.",
-    "seoDescription": "Dropwise is a concept perfume website where three notes pour into a glass bottle as glowing ink you can stir. Built with Next.js, WebGL and a live liquid simulation.",
     "type": "project",
     "updated": "2026-12-25",
     "component": "CaseStudyDropwisePerfumeHouse",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Dropwise Case Study: a Perfume Website With Scent You Can Mix",
+    "seoTitle": "Dropwise Case Study: a Perfume Website Where You Mix Scent You Can See",
     "socialImage": "/images/dropwise-perfume-house-social.jpg",
     "socialImageAlt": "The Dropwise home page: a square glass bottle with pink and blue ink swirling inside, under the words “Mix a perfume you can see”."
   },
@@ -888,7 +865,7 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Small Business Website Redesign Services | Fixed Price From £400",
-    "seoDescription": "Freelance website redesign for small businesses: content and SEO audit, modern responsive design, 301 redirects and a tested launch. Fixed price from £400.",
+    "seoDescription": "Freelance website redesign specialist for small businesses: content and SEO audit, modern responsive design, 301 redirects and a tested launch. Fixed price from £400.",
     "socialImage": "/images/website-redesign-social.jpg"
   },
   {
@@ -900,7 +877,7 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "E-commerce Website Development | Shopify & WooCommerce",
-    "seoDescription": "Freelance e-commerce developer for small businesses: Shopify and WooCommerce stores with clear product pages, payments and mobile checkout. From £250.",
+    "seoDescription": "Freelance e-commerce developer for small businesses: Shopify and WooCommerce stores with clear product pages, payments, shipping and a mobile checkout. Fixed price from £250.",
     "socialImage": "/images/ecommerce-development-social.jpg"
   },
   {
@@ -947,7 +924,7 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "SEO-Friendly Website Design | Technical SEO Structure",
-    "seoDescription": "SEO-ready website structure: page and keyword plan, headings, clean URLs, internal links, titles and technical basics built in. No ranking promises."
+    "seoDescription": "SEO-ready website structure: page and keyword plan, headings, clean URLs, internal links, titles and technical basics built into your site. No ranking promises, just solid foundations."
   },
   {
     "path": "answer-ready-content",
@@ -958,7 +935,7 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "AI Search Optimisation: Content for Google & AI Answers",
-    "seoDescription": "Answer-ready content for search and AI assistants: question research, answer-first pages, useful FAQs and matching structured data. No guarantees about AI results."
+    "seoDescription": "Answer-ready content for search and AI assistants: question research, answer-first service pages, useful FAQs and matching structured data. Clear writing, no guarantees about AI results."
   },
   {
     "path": "structured-data",
@@ -969,7 +946,7 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Schema Markup Services | Structured Data for SEO",
-    "seoDescription": "Structured data and schema markup: JSON-LD for your business, services, FAQs, articles and products, tested on your pages. Rich results are not guaranteed."
+    "seoDescription": "Structured data and schema markup: JSON-LD for your business, services, FAQs, articles and products, tested and matched to your pages. Rich results are never guaranteed."
   },
   {
     "path": "website-migration",
@@ -980,7 +957,7 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Website Migration Services | Platform & Hosting Migration",
-    "seoDescription": "Website migration to a new host, domain or platform: full backup, URL map, 301 redirects, safe DNS switch and post-launch checks. From £250."
+    "seoDescription": "Website migration to a new host, domain or platform: full backup, URL map, 301 redirects, safe DNS switch and post-launch checks of search, forms and email. From £250."
   },
   {
     "path": "lead-generation-systems",
@@ -991,7 +968,7 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Lead Generation Website Design | Forms & Follow-Up",
-    "seoDescription": "Lead generation website systems: offer-led pages, qualifying forms, instant follow-up and CRM routing, with tracking of which pages bring enquiries. From £700."
+    "seoDescription": "Lead generation website systems: offer-led pages, qualifying forms, instant follow-up and CRM routing, with tracking that shows which pages bring enquiries. From £700."
   },
   {
     "path": "booking-systems",
@@ -1002,7 +979,7 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Online Booking System for Websites | Appointment Booking",
-    "seoDescription": "Online booking system setup for appointments, classes and consultations: availability, deposits, reminders and calendar sync on your website. From £700."
+    "seoDescription": "Online booking system setup for appointments, classes and consultations: availability rules, deposits, reminders and calendar sync, embedded in your website. From £700."
   },
   {
     "path": "membership-platforms",
@@ -1057,7 +1034,7 @@
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
     "seoTitle": "Business Workflow Automation Services | n8n, Make, Zapier",
-    "seoDescription": "Workflow automation with n8n, Make, Zapier or Power Automate: CRM and lead follow-up, email, AI agents, orders and reports, with error alerts. From £700."
+    "seoDescription": "Workflow automation with n8n, Make, Zapier or Power Automate: CRM and lead follow-up, email, AI agents, store orders, documents and reports, with error alerts. From £700."
   },
   {
     "path": "workflow-automation/n8n",
@@ -1093,7 +1070,6 @@
     "path": "workflow-automation/power-automate",
     "title": "Microsoft Power Automate Development",
     "description": "Automate work inside Microsoft 365 with Power Automate: approvals in Teams and Outlook, SharePoint and Excel updates, and document processing that saves manual entry.",
-    "seoDescription": "Automate work inside Microsoft 365 with Power Automate: approvals in Teams and Outlook, SharePoint and Excel updates, and less manual data entry.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -1134,7 +1110,6 @@
     "path": "workflow-automation/ecommerce-automation",
     "title": "E-commerce Automation",
     "description": "Take repeated store tasks off your team: orders, stock, fulfilment, customer tags and review requests handled automatically, with alerts when something needs a person.",
-    "seoDescription": "E-commerce automation for orders, stock, fulfilment, customer tags and review requests, with alerts when something needs a person to step in.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -1145,7 +1120,6 @@
     "path": "workflow-automation/document-automation",
     "title": "Invoice & Document Automation",
     "description": "Stop retyping documents: invoices, forms and receipts read automatically, data sent to accounting, and quotes or contracts generated and filed, with checks along the way.",
-    "seoDescription": "Document automation: invoices, forms and receipts read automatically, data sent to accounting, and quotes or contracts generated and filed, with checks.",
     "type": "service",
     "updated": "2026-12-09",
     "component": "HubService",
@@ -1194,7 +1168,7 @@
     "updated": "2026-12-24",
     "component": "PlatformServicePage",
     "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
-    "seoTitle": "Squarespace Website Designer & Developer | Custom Design",
+    "seoTitle": "Squarespace Website Designer & Developer | Custom Squarespace Design",
     "seoDescription": "Hire a Squarespace website designer and developer: custom design, development and code, 7.1 upgrades, SEO, stores, weddings and portfolios. Fixed prices from £400."
   },
   {
@@ -1211,7 +1185,6 @@
     "path": "platforms/squarespace/version-upgrade",
     "title": "Squarespace 7.0 to 7.1 Upgrade",
     "description": "Move an older Squarespace 7.0 site to version 7.1: content carried over, the design rebuilt in Fluid Engine, URLs kept and the domain switched only when the new site is ready.",
-    "seoDescription": "Move a Squarespace 7.0 site to version 7.1: content carried over, the design rebuilt in Fluid Engine, URLs kept and the domain switched when it is ready.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -1222,7 +1195,6 @@
     "path": "platforms/squarespace/custom-code",
     "title": "Squarespace Custom Code & CSS",
     "description": "Go beyond the Squarespace editor with small, documented code changes: custom CSS for design details, embeds and scripts, tested so they do not break when Squarespace updates.",
-    "seoDescription": "Go beyond the Squarespace editor with small, documented code changes: custom CSS, embeds and scripts, tested to keep working when Squarespace updates.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -1386,7 +1358,6 @@
     "path": "platforms/framer/cms-website",
     "title": "Framer CMS Website Development",
     "description": "Publish repeated content without designing every page: CMS collections for blogs, case studies or jobs, one template for every detail page and SEO filled from your content.",
-    "seoDescription": "Framer CMS websites for blogs, case studies or jobs: publish repeated content from one template, with SEO details filled from your content.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -1397,7 +1368,6 @@
     "path": "platforms/framer/multilingual-website",
     "title": "Framer Multilingual Website & Localization",
     "description": "Publish your Framer site in more than one language: locales added to one site, pages and CMS content translated and reviewed, and visitors routed to the right language.",
-    "seoDescription": "Publish your Framer site in more than one language: locales added to one site, content translated and reviewed, and visitors routed to the right language.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -1408,7 +1378,6 @@
     "path": "platforms/framer/animations",
     "title": "Framer Animations & Interactions",
     "description": "Add motion that guides visitors: scroll and hover effects, transitions and animated components, built on the canvas and checked for speed and reduced-motion settings.",
-    "seoDescription": "Framer animations that guide visitors: scroll and hover effects, transitions and animated components, checked for speed and reduced-motion settings.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -1449,7 +1418,6 @@
     "path": "platforms/framer/maintenance",
     "title": "Framer Website Maintenance & Support",
     "description": "Keep your Framer site current without doing it yourself: CMS and page updates, form and link checks, component fixes, SEO settings reviewed and small improvements each month.",
-    "seoDescription": "Framer website maintenance: CMS and page updates, form and link checks, component fixes, SEO settings reviewed and small improvements each month.",
     "type": "service",
     "updated": "2026-12-20",
     "component": "HubService",
@@ -1521,7 +1489,6 @@
     "path": "platforms/figma/figma-sites",
     "title": "Figma Sites Website Development",
     "description": "Publish a simple website straight from Figma: designed with responsive breakpoints, published with Figma Sites and connected to your domain, after checking it fits your needs.",
-    "seoDescription": "Publish a simple website straight from Figma with Figma Sites: responsive breakpoints, your own domain, and a check first that it fits your needs.",
     "type": "service",
     "updated": "2026-12-10",
     "component": "HubService",
@@ -1657,7 +1624,6 @@
     "path": "tools",
     "title": "Free Tools",
     "description": "Free website and business tools that run in your browser: image background remover, image compressor, QR code generator, PDF merger, JPG to PDF, screenshots and a website checklist.",
-    "seoDescription": "Free website and business tools: image background remover, image compressor, QR code generator, PDF merger, JPG to PDF, screenshots and a website checklist.",
     "type": "page",
     "updated": "2026-12-17",
     "component": "ToolsHub",
@@ -1692,7 +1658,6 @@
     "path": "image-background-remover",
     "title": "Image Background Remover",
     "description": "Free image background remover: cut out the subject of a photo in your browser, fix the edges by hand and download a transparent PNG. No sign-up, no watermark and no upload.",
-    "seoDescription": "Free image background remover: cut out a photo’s subject in your browser, fix the edges by hand and download a transparent PNG. No sign-up or watermark.",
     "type": "page",
     "updated": "2026-12-17",
     "component": "FreeTool",
@@ -1753,7 +1718,6 @@
     "path": "cookies",
     "title": "Cookie Policy",
     "description": "Learn what this website stores on your device and how to control it.",
-    "seoDescription": "Learn what this website stores on your device, why it is stored, and how to change or withdraw your cookie choices.",
     "type": "page",
     "updated": "2026-12-11",
     "component": "Cookies",
