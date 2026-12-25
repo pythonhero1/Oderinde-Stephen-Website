@@ -116,4 +116,11 @@ export const videoChapters: Record<VideoKey, { name: string; start: number; text
       text: 'Does this top go with those trousers? And will they fit me? Meet Otherhalf, a fashion app cut at the waist. Swipe the top. Swipe the bottom. Stop when they match. Now, make that person you. Your age, your skin, your hair, and a different size above and below. Every piece is draped in 3D, on real body shapes, so it folds and fits the way cloth does. Found a match? Step into the studio, and see it from every side. Come in close, on the top or the bottom. Get both, and the pair costs a tenth less, even from two different shops. While you wait, the two halves travel towards each other, and meet at your door. It opens from a link, on any phone or computer. Otherhalf is designed and built by Oderinde Stephen. Want an app people love to use? Visit oderindestephen.com.',
     },
   ],
+  pearmain: [
+    {
+      name: 'Walkthrough',
+      start: 0,
+      text: 'This is Pearmain, a website for a made-up dental practice. And this is where it was built: Squarespace. Every section sits in the normal editor, from the apple to the booking form. The big moments, like the bitten photos, are custom code. The form, menu and footer are standard Squarespace, so the owner can change them. And the phone version is one click away. On the finished site, visitors pick what’s wrong. They get an answer, a time and a price. And as they scroll, every photo gets bitten. Designed and built by Oderinde Stephen. Want a Squarespace site with this much character? Visit oderindestephen.com.',
+    },
+  ],
 };

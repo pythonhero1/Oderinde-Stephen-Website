@@ -152,6 +152,20 @@ export const videos = {
     seconds: 63,
     uploadDate: '2026-12-25T00:00:00+00:00',
   },
+  pearmain: {
+    name: 'Pearmain: a dental website built in Squarespace',
+    description:
+      'A walkthrough of Pearmain, a concept dental website designed and built in Squarespace by Oderinde Stephen, edited from real screenshots: the pages in the Squarespace editor, the custom code behind the bitten photos, the worry picker with an answer, a time and a price, and the phone version.',
+    av1: '/videos/pearmain-walkthrough-av1.mp4',
+    mp4: '/videos/pearmain-walkthrough.mp4',
+    poster: '/videos/pearmain-walkthrough-poster.webp',
+    thumbnail: '/videos/pearmain-walkthrough-poster.jpg',
+    captions: '/videos/pearmain-walkthrough.vtt',
+    page: 'case-studies/pearmain-dental-website',
+    duration: 'PT1M',
+    seconds: 60,
+    uploadDate: '2026-12-26T00:00:00+00:00',
+  },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;

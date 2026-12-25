@@ -92,6 +92,9 @@ const length = film
             >
               <source src={film.av1} type={av1Type} />
               <source src={film.mp4} type="video/mp4" />
+              {film.captions && (
+                <track kind="captions" src={film.captions} srclang="en" label="English" />
+              )}
             </video>
             <button class="cs-film__play" type="button" data-cs-play hidden>
               <span class="cs-film__icon" aria-hidden="true">

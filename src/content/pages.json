@@ -843,6 +843,18 @@
     "socialImageAlt": "The Otherhalf name on yellow and pink beside a 3D woman in a striped tee and spotted skirt, split at the waist."
   },
   {
+    "path": "case-studies/pearmain-dental-website",
+    "title": "Pearmain: a dental website with a bite taken out of it",
+    "description": "Pearmain is a concept dental website built in Squarespace: visitors pick their worry and get an answer, a time and a price, and every photo has a bite taken out of it. Name, words, design and build.",
+    "type": "project",
+    "updated": "2026-12-26",
+    "component": "CaseStudyPearmainDentalWebsite",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Pearmain Case Study: a Squarespace Dental Website Design",
+    "socialImage": "/images/pearmain-social.jpg",
+    "socialImageAlt": "The words “Built in Squarespace” beside the Squarespace editor showing the Pearmain home page with a bitten green apple."
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",
