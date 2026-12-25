@@ -2,6 +2,7 @@
 title: 'Squarespace Website Examples: Ideas for Small Businesses and Creatives'
 slug: 'squarespace-website-examples'
 description: 'Squarespace website examples by type, for photographers, artists, authors, restaurants, studios and weddings, with what the best Squarespace websites get right and design samples from my portfolio.'
+seoDescription: 'Squarespace website examples for photographers, artists, authors, restaurants, studios and weddings, with what the best sites get right and my own samples.'
 category: 'Platform Guide'
 readingTime: 6
 image: squarespace-website-examples-editorial.webp

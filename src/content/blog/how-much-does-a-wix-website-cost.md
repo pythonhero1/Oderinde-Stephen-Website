@@ -2,6 +2,7 @@
 title: 'How Much Does a Wix Website Cost? Is Wix Free? (2027 Guide)'
 slug: 'how-much-does-a-wix-website-cost'
 description: 'How much is Wix? See what the free plan includes, Wix premium plan prices, the free domain, what a Wix designer costs and a worked budget for a five-page small business site.'
+seoDescription: 'How much is Wix? See what the free plan includes, Wix premium plan prices, what a Wix designer costs and a worked budget for a five-page small business site.'
 category: 'Platform Guide'
 readingTime: 6
 image: how-much-does-a-wix-website-cost-editorial.webp

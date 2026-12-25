@@ -1957,7 +1957,7 @@ export const caseStudies: CaseStudy[] = [
     video: 'wrackney',
     code: 'https://github.com/pythonhero1/Wrackney',
     next: 'foldaway-pop-up-restaurant',
-    seoTitle: 'Wrackney Case Study: a Hotel Website Where the Sea Comes Up to Your Window',
+    seoTitle: 'Wrackney Case Study: a Hotel Website With a Rising Tide',
     description:
       'Wrackney is a concept hotel website on a tidal island: pull the tide up the window, light four rooms and book around the sea. Brand, 3D, motion, sound and a Next.js and WebGL site.',
     title: 'Wrackney: a hotel where the sea comes up to your window',
@@ -2442,7 +2442,7 @@ export const caseStudies: CaseStudy[] = [
     video: 'dropwise',
     code: 'https://github.com/pythonhero1/dropwise',
     next: 'emberlund-lighting-store',
-    seoTitle: 'Dropwise Case Study: a Perfume Website Where You Mix Scent You Can See',
+    seoTitle: 'Dropwise Case Study: a Perfume Website With Scent You Can Mix',
     description:
       'Dropwise is a concept perfume website where three notes pour into a glass bottle as glowing ink you can stir. Brand, bottle design, 3D, a live liquid simulation and a Next.js and WebGL site.',
     title: 'Dropwise: mix a perfume you can see',

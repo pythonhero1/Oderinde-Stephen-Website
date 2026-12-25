@@ -10,7 +10,7 @@ socialImage: /images/elementor-plan-check-social.jpg
 socialImageAlt: 'A developer reviewing a page layout in a visual builder with a widget panel and an update dialog.'
 published: '2026-12-12'
 draft: false
-seoTitle: 'Free Elementor Pro Download Jan 2027 | Latest Original License or GPL'
+seoTitle: 'Free Elementor Pro Download Jan 2027 | Original License or GPL'
 summary: 'Get the latest Elementor Pro as a GPL download for staging and test sites, or request the original licensed plugin installed on your website. Updated every month.'
 updated: '2026-12-22'
 related:

@@ -2,6 +2,7 @@
 title: 'How Much Does Website Maintenance Cost? A 2027 Guide for Small Businesses'
 slug: 'how-much-does-website-maintenance-cost'
 description: 'What website maintenance costs a small business in 2027: what a monthly package covers, what changes the price, running costs to budget for and a free sheet to compare maintenance quotes.'
+seoDescription: 'What website maintenance costs a small business in 2027: what a monthly package covers, what changes the price, and a free sheet to compare quotes.'
 category: 'Website Maintenance'
 readingTime: 7
 image: how-much-does-website-maintenance-cost-editorial.webp

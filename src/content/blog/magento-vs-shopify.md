@@ -2,6 +2,7 @@
 title: 'Magento vs Shopify: Which Is Better for Your Online Store?'
 slug: 'magento-vs-shopify'
 description: 'Magento (Adobe Commerce) or Shopify? Compare hosting, costs, features, flexibility, SEO and upkeep, see which store each suits, and how a move from Magento to Shopify is planned.'
+seoDescription: 'Magento (Adobe Commerce) or Shopify? Compare hosting, costs, features, flexibility and SEO, see which store each suits, and how a migration is planned.'
 category: 'E-commerce'
 readingTime: 7
 image: magento-vs-shopify-editorial.webp
