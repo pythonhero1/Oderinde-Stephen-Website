@@ -807,6 +807,30 @@
     "socialImageAlt": "The Dropwise home page: a square glass bottle with pink and blue ink swirling inside, under the words “Mix a perfume you can see”."
   },
   {
+    "path": "case-studies/wholehouse-business-dashboards",
+    "title": "Wholehouse: ten business dashboards in one app",
+    "description": "Wholehouse is a concept app with ten business dashboards, from a hospital to a record label, in one frame. Product and interface design, hand-drawn charts and a Next.js build.",
+    "type": "project",
+    "updated": "2026-12-25",
+    "component": "CaseStudyWholehouseBusinessDashboards",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Wholehouse Case Study: Ten Business Dashboards in One App",
+    "socialImage": "/images/wholehouse-social.jpg",
+    "socialImageAlt": "The Wholehouse name and the line “Ten business dashboards in one app” beside tilted screens of several dashboards."
+  },
+  {
+    "path": "case-studies/hotfoot-food-delivery-app",
+    "title": "Hotfoot: a food delivery app you order from by spinning the table",
+    "description": "Hotfoot is a concept food delivery web app: spin a table of dishes, build a basket that works like a paper ticket and follow the rider home on a live map. Design and a Next.js build.",
+    "type": "project",
+    "updated": "2026-12-25",
+    "component": "CaseStudyHotfootFoodDeliveryApp",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Hotfoot Case Study: a Food Delivery App Built Around a Spinning Table",
+    "socialImage": "/images/hotfoot-social.jpg",
+    "socialImageAlt": "The Hotfoot logo beside a phone showing “Spin the table” with a bowl of prawn ramen and plates of food around it."
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",

@@ -42,11 +42,11 @@ const ratio = (source: string) => {
 // Gallery rows: three pictures, then the rest.
 const rows = <T,>(items: T[]) => [items.slice(0, 3), items.slice(3)].filter((row) => row.length);
 // A story's extra screenshots: each wide one gets its own row; the others share a row.
-type Shot = { image: string; alt: string; caption?: string; wide?: boolean };
+type Shot = { image: string; alt: string; caption?: string; wide?: boolean; newRow?: boolean };
 const shotRows = (items: Shot[]) =>
   items.reduce<Shot[][]>((all, item) => {
     const last = all[all.length - 1];
-    if (!item.wide && last && !last[0].wide) last.push(item);
+    if (!item.wide && !item.newRow && last && !last[0].wide) last.push(item);
     else all.push([item]);
     return all;
   }, []);
@@ -119,6 +119,7 @@ const length = film
             </a>
           )}
         </div>
+        {study.live?.hint && <p class="cs-hero__hint">{study.live.hint}</p>}
         <ul class="pm-chip-row cs-hero__chips" aria-label="Built with">
           {study.chips.map((chip) => (
             <li>{chip}</li>
@@ -498,7 +499,7 @@ const length = film
             {section.image && (
               <figure class="cs-shot rx-reveal">
                 <div class:list={['cs-shot__frame', section.cutout && 'is-cutout']}>
-                  {!section.cutout && (
+                  {!section.cutout && !study.plainShots && (
                     <span class="cs-bar" aria-hidden="true">
                       <i></i>
                       <i></i>
@@ -520,12 +521,14 @@ const length = film
                 row.length === 1 ? (
                   <figure class="cs-shot rx-reveal">
                     <div class="cs-shot__frame">
-                      <span class="cs-bar" aria-hidden="true">
-                        <i></i>
-                        <i></i>
-                        <i></i>
-                        <small>{study.domain}</small>
-                      </span>
+                      {!study.plainShots && (
+                        <span class="cs-bar" aria-hidden="true">
+                          <i></i>
+                          <i></i>
+                          <i></i>
+                          <small>{study.domain}</small>
+                        </span>
+                      )}
                       <ResponsiveImage
                         source={row[0].image}
                         alt={row[0].alt}
@@ -633,7 +636,12 @@ const length = film
             <SplitHead eyebrow={section.eyebrow} lead={section.text}>
               {section.title}
             </SplitHead>
-            <ul class:list={['cs-checks', section.items.length % 3 === 0 && 'cs-checks--3']}>
+            <ul
+              class:list={[
+                'cs-checks',
+                (section.items.length % 3 === 0 || section.items.length === 5) && 'cs-checks--3',
+              ]}
+            >
               {section.items.map((item, at) => (
                 <li class="pm-card rx-reveal" style={`--d:${at}`}>
                   <span class="cs-checks__value">{item.value}</span>
@@ -711,7 +719,7 @@ const length = film
     <div class="rx-wrap">
       <SplitHead
         eyebrow="KEEP EXPLORING"
-        lead={`The services behind this project, practical guides on the same problems and the ${study.concept ? 'live concept store' : study.live ? 'template demo' : 'live website'}.`}
+        lead={`The services behind this project, practical guides on the same problems and the ${study.concept ? `live concept ${study.live?.noun ?? 'store'}` : study.live ? 'template demo' : 'live website'}.`}
       >
         From this project <span class="pm-grad">to your next step.</span>
       </SplitHead>

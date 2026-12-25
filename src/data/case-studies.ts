@@ -99,8 +99,15 @@ export type Section =
       cutout?: boolean;
       logo?: { src: string; alt: string; note: string; width?: number; height?: number };
       diagram?: 'light';
-      /** More screenshots after `image`: a `wide` one fills the row; the others sit side by side. */
-      gallery?: { image: string; alt: string; caption?: string; wide?: boolean }[];
+      /** More screenshots after `image`: a `wide` one fills the row; the others sit side by side.
+       * `newRow` starts a new row of side-by-side pictures. */
+      gallery?: {
+        image: string;
+        alt: string;
+        caption?: string;
+        wide?: boolean;
+        newRow?: boolean;
+      }[];
     }
   | {
       type: 'details';
@@ -146,7 +153,9 @@ export type CaseStudy = {
   url: string;
   domain: string;
   // Optional wording for projects whose link is a demo rather than the client's live website.
-  live?: { button: string; tag: string; text: string };
+  // `hint` is a line under the hero buttons, shown on computers only. `noun` names the live demo in
+  // the "Keep exploring" lead (default: store).
+  live?: { button: string; tag: string; text: string; hint?: string; noun?: string };
   // A concept project: the owner's own build for a made-up brand. `conceptNote` is shown near the
   // top of the page.
   concept?: boolean;
@@ -155,6 +164,8 @@ export type CaseStudy = {
   video?: VideoKey;
   // Public source code.
   code?: string;
+  /** Screenshots are self-contained pictures (such as phones on a coloured backdrop): no browser bar. */
+  plainShots?: boolean;
   /** Slug of the case study linked as "next", when it should not follow the list order. */
   next?: string;
   image: string;
@@ -2441,7 +2452,7 @@ export const caseStudies: CaseStudy[] = [
       'Concept project. Dropwise is a made-up perfume house: there was no client, and the perfumes cannot be bought. I designed the brand and the bottles, and built the site myself.',
     video: 'dropwise',
     code: 'https://github.com/pythonhero1/dropwise',
-    next: 'emberlund-lighting-store',
+    next: 'wholehouse-business-dashboards',
     seoTitle: 'Dropwise Case Study: a Perfume Website Where You Mix Scent You Can See',
     description:
       'Dropwise is a concept perfume website where three notes pour into a glass bottle as glowing ink you can stir. Brand, bottle design, 3D, a live liquid simulation and a Next.js and WebGL site.',
@@ -2672,6 +2683,429 @@ export const caseStudies: CaseStudy[] = [
         'Beauty, fragrance and product brands',
         'Interactive and 3D ideas',
         'Brands that want to stand out',
+        'Fast, accessible builds',
+      ],
+    },
+  },
+  {
+    slug: 'wholehouse-business-dashboards',
+    client: 'Wholehouse',
+    industry: 'Concept dashboard app',
+    accent: '#0f766e',
+    accent2: '#5b3fd6',
+    layout: 'split',
+    concept: true,
+    conceptNote:
+      'Concept project. Every business, person and figure in Wholehouse is made up: there was no client, and the numbers in the dashboards are samples. I designed and built the app myself.',
+    video: 'wholehouse',
+    next: 'hotfoot-food-delivery-app',
+    seoTitle: 'Wholehouse Case Study: Ten Business Dashboards in One App',
+    description:
+      'Wholehouse is a concept app with ten business dashboards, from a hospital to a record label, in one frame. Product and interface design, hand-drawn charts and a Next.js build.',
+    title: 'Wholehouse: ten business dashboards in one app',
+    eyebrow: 'CASE STUDY · CONCEPT PROJECT · DASHBOARD APP',
+    h1: ['Wholehouse:', 'ten business dashboards in one app.'],
+    lead: 'A hospital, a record label, an online shop and seven more. Ten businesses, ten dashboards, one app that feels the same to use wherever you are.',
+    chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    facts: [
+      ['Type', 'Concept project'],
+      ['What I did', 'Product design, interface design, charts, motion, development'],
+      ['Built with', 'Next.js, React, TypeScript, Tailwind CSS'],
+      ['Inside', 'Ten dashboards in one frame'],
+    ],
+    badges: ['Ten dashboards, one frame', 'Concept project'],
+    url: 'https://wholehouse.vercel.app/',
+    domain: 'wholehouse.vercel.app',
+    live: {
+      button: 'Visit the live site',
+      tag: 'See it live',
+      text: 'Open the Wholehouse concept app in a new tab. Changes you make stay in your own browser.',
+      noun: 'app',
+    },
+    image: 'wholehouse-business-dashboards-poster.webp',
+    alt: 'The Wholehouse name and the line “Ten business dashboards in one app” beside tilted screens of the analytics, online shop, general, hospital, music, university and social media dashboards.',
+    card: {
+      title: 'Ten business dashboards in one app',
+      summary:
+        'A concept app with ten dashboards, from a hospital to a record label, in one frame: things you can do rather than only look at, and a real page behind every menu item.',
+      challenge: 'Most dashboards are a wall of charts with menus that lead nowhere.',
+      solution:
+        'Ten businesses designed again from the start, each with its own colour, menu and tools inside one shared frame.',
+      stats: [
+        { value: '10', label: 'dashboards in one app' },
+        { value: '0.9s', label: 'first words on screen, Lighthouse mobile' },
+        { value: '100', label: 'accessibility, Lighthouse mobile (five pages)' },
+      ],
+      tags: ['Concept project', 'Next.js', 'Dashboards'],
+      proof: 'Concept project: ten made-up businesses, designed and built end to end by me.',
+    },
+    sections: [
+      {
+        type: 'story',
+        eyebrow: 'THE PROBLEM',
+        title: 'Most dashboards are a wall of charts.',
+        text: 'Most dashboards are a wall of charts. They look busy, but the menus lead nowhere and nothing on the page answers the question you came with. I took the ten areas a classic admin template covers and designed each one again from the start.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'ONE FRAME, TEN CHARACTERS',
+        title: 'Learn one, and you know them all.',
+        text: 'Every business gets its own colour, its own menu and the tools its people need. The frame around them never changes, so learning one means knowing them all.',
+        gallery: [
+          {
+            image: 'wholehouse-business-dashboards-dashboards.webp',
+            alt: 'Eight of the dashboards side by side, each with its own sidebar colour: general in slate, analytics in blue, music in purple, social media in red, freelance in magenta, university in rust, online shop in teal blue and blog in olive.',
+            caption: 'Eight of the ten dashboards, each in its own colour.',
+          },
+          {
+            image: 'wholehouse-business-dashboards-hospital.webp',
+            alt: 'The hospital dashboard in green: patients seen, beds taken, medicines given and lab tests, a chart of patients in and out, and a plan of the beds in each ward.',
+            caption: 'The hospital, with its beds ward by ward.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'THINGS YOU CAN DO',
+        title: 'Not only things to look at.',
+        text: 'Point at a bed to see who is in it. Send them home and the bed is free. Drag a deal to Won and the money moves with it. Every change can be undone.',
+        gallery: [
+          {
+            image: 'wholehouse-business-dashboards-crm.webp',
+            alt: 'The sales dashboard in green: a board of deals in four columns, New, Talking, Quoted and Won, with the total for each column and an arrow on every card to move it along.',
+            caption: 'Drag a deal, or use its arrow.',
+          },
+          {
+            image: 'wholehouse-business-dashboards-form.webp',
+            alt: 'The hospital’s patient list with a New patient panel open on the right, asking for name, age, ward, bed, doctor, reason, arrival date, recovery and state.',
+            caption: 'Adding a patient.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'A REAL PAGE BEHIND EVERY MENU ITEM',
+        title: 'Every link goes somewhere.',
+        text: 'Tables, boards, a calendar, mail, invoices, a ward plan and a live page. Reports are written as a sentence: show me the total worth of deals by stage.',
+        image: 'wholehouse-business-dashboards-pages.webp',
+        alt: 'Six pages from different dashboards: the hospital ward plan, a month calendar, an invoice, an album gallery, a social media activity feed and a board of blog posts.',
+        caption: 'A ward plan, a calendar, an invoice, albums, a feed and a board.',
+        cutout: true,
+      },
+      {
+        type: 'story',
+        eyebrow: 'PICTURES WHERE THEY HELP',
+        title: 'Spot it by sight, not by name.',
+        text: 'Albums, products, stories and people are easier to spot by sight than by name, so lists can turn into pictures.',
+        gallery: [
+          {
+            image: 'wholehouse-business-dashboards-products.webp',
+            alt: 'The online shop’s products as pictures: a desk lamp, a tea set, a wool throw, a notebook and a mirror, each with its category and price, above a chart of products by category.',
+            caption: 'Products.',
+          },
+          {
+            image: 'wholehouse-business-dashboards-artists.webp',
+            alt: 'The record label’s artists as pictures of microphones, instruments and stages, each with a made-up artist name, genre and city.',
+            caption: 'Artists.',
+          },
+          {
+            image: 'wholehouse-business-dashboards-posts.webp',
+            alt: 'The blog’s posts on a board in four columns, Idea, Draft, Scheduled and Published, each post with a picture, its writer and its readers this week.',
+            caption: 'Stories on a board.',
+            newRow: true,
+          },
+          {
+            image: 'wholehouse-business-dashboards-social.webp',
+            alt: 'The social media dashboard’s most liked posts as pictures of a city skyline, a cabin in a forest, a mountain walk and a wall of books, above a chart of the best time to post.',
+            caption: 'Most liked posts.',
+          },
+        ],
+      },
+      {
+        type: 'details',
+        eyebrow: 'THE DETAILS',
+        title: 'Day or night, desk or phone.',
+        text: 'Every dashboard works in dark colours and on phones. Changes you make are kept only in your own browser.',
+        items: [
+          {
+            title: 'Every dashboard in dark colours',
+            image: 'wholehouse-business-dashboards-dark.webp',
+            alt: 'The online shop dashboard in dark colours: sales, orders, visits that buy and refunds, a chart of sales and a list of orders coming in.',
+          },
+          {
+            title: 'On phones',
+            image: 'wholehouse-business-dashboards-mobile.webp',
+            alt: 'Four phone screens: the analytics dashboard, the music dashboard in dark colours, a social media activity feed and the university dashboard’s menu.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'HOW IT WORKS',
+        title: 'One set of figures, so the numbers agree.',
+        text: 'Every total, change and chart on a dashboard is worked out from the same daily figures, so the numbers always agree. The charts are drawn from scratch, with no chart library, and can be read with a pointer, a finger or the arrow keys.',
+      },
+      {
+        type: 'checks',
+        eyebrow: 'THE CHECKS',
+        title: 'What I tested, and how.',
+        text: 'These are the results of the tests I ran, with how each one was measured. They are not a full audit.',
+        items: [
+          {
+            value: '100',
+            label: 'Accessibility, best practices and SEO',
+            text: 'Five pages were measured with Lighthouse’s mobile test, on a local production build. All five scored 100 in all three.',
+          },
+          {
+            value: '86–100',
+            label: 'Performance on the same test',
+            text: 'Patients 100, products 99, hospital dashboard 93, social media dashboard 92 and analytics dashboard 86.',
+          },
+          {
+            value: '0.9s',
+            label: 'First words on screen',
+            text: 'On the same test, the first words appeared within 0.9 seconds on those pages.',
+          },
+          {
+            value: '0',
+            label: 'Movement while pages load',
+            text: 'On the same test, nothing on those pages moved as they loaded.',
+          },
+          {
+            value: '0',
+            label: 'Problems found by automated checks',
+            text: 'Automated accessibility checks found no problems on all ten dashboards and on one page of every kind, in light and dark, at phone and desktop sizes.',
+          },
+        ],
+        note: 'Automated checks catch many accessibility problems, but not all of them.',
+      },
+    ],
+    services: [
+      [
+        'Analytics dashboards',
+        'Dashboards that answer the question you came with.',
+        '/analytics-dashboards/',
+      ],
+      ['Client portals', 'Pages your customers and staff actually use.', '/client-portals/'],
+      ['Website performance', 'Fast pages on real phones.', '/website-performance/'],
+    ],
+    guides: [
+      'how-to-design-useful-empty-and-loading-states',
+      'how-to-test-navigation-labels-before-designing-menus',
+      'small-business-website-accessibility-check',
+    ],
+    cta: {
+      eyebrow: 'START YOUR PROJECT',
+      title: 'Need a dashboard people enjoy using? Let’s build it.',
+      text: 'Tell me about your business, your people and the questions they need answered. I’ll reply with ideas for your dashboard, a clear scope and a fixed price.',
+      button: 'Get in touch',
+      fit: [
+        'Admin panels and internal tools',
+        'Reports and charts people can read',
+        'Teams that juggle many tools',
+        'Fast, accessible builds',
+      ],
+    },
+  },
+  {
+    slug: 'hotfoot-food-delivery-app',
+    client: 'Hotfoot',
+    industry: 'Concept food delivery app',
+    accent: '#d9361a',
+    accent2: '#e0a400',
+    layout: 'split',
+    concept: true,
+    conceptNote:
+      'Concept project. The Hotfoot brand, town, restaurants, riders, prices and reviews are made up: there was no client, and nothing is charged or delivered. I designed and built the web app myself.',
+    video: 'hotfoot',
+    code: 'https://github.com/pythonhero1/hotfoot',
+    plainShots: true,
+    next: 'emberlund-lighting-store',
+    seoTitle: 'Hotfoot Case Study: a Food Delivery App Built Around a Spinning Table',
+    description:
+      'Hotfoot is a concept food delivery web app: spin a table of dishes, build a basket that works like a paper ticket and follow the rider home on a live map. Design and a Next.js build.',
+    title: 'Hotfoot: a food delivery app you order from by spinning the table',
+    eyebrow: 'CASE STUDY · CONCEPT PROJECT · FOOD DELIVERY WEB APP',
+    h1: ['Hotfoot:', 'order dinner by spinning the table.'],
+    lead: 'Eight plates on a turning table. Spin it, stop on what you fancy, and the restaurants nearby come up.',
+    chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    facts: [
+      ['Type', 'Concept project'],
+      ['What I did', 'Product design, interface design, motion, development'],
+      ['Built with', 'Next.js, React, TypeScript, Tailwind CSS'],
+      ['Opens in', 'Any browser, and on a phone’s home screen'],
+    ],
+    badges: ['Eight plates on a table', 'Concept project'],
+    url: 'https://hotfoot-lac.vercel.app/',
+    domain: 'hotfoot-lac.vercel.app',
+    live: {
+      button: 'Open the app',
+      tag: 'Try it',
+      text: 'Open the Hotfoot concept web app in a new tab. Payment is pretend and nothing is delivered.',
+      hint: 'On a computer, scan the code on the page to open it on your phone.',
+      noun: 'app',
+    },
+    image: 'hotfoot-food-delivery-app-poster.webp',
+    alt: 'The Hotfoot logo on a dark plum background beside a phone showing “Spin the table” with a bowl of prawn ramen, surrounded by plates of pasta, pizza, tacos and curry.',
+    card: {
+      title: 'A food delivery app you order from by spinning the table',
+      summary:
+        'A concept web app that opens on the food, not a list of restaurants: spin a table of dishes, build a basket that works like a paper ticket and follow the rider home on a live map.',
+      challenge:
+        'Food apps start with a long list of restaurants, but people start with a craving.',
+      solution:
+        'A turning table of dishes, with the basket, deals, tracking and address all built around it.',
+      stats: [
+        { value: '8', label: 'plates on the table' },
+        { value: '0.8s', label: 'first content on screen, Lighthouse mobile' },
+        { value: '100', label: 'accessibility, Lighthouse mobile (five pages)' },
+      ],
+      tags: ['Concept project', 'Next.js', 'Web app'],
+      proof: 'Concept project: a made-up delivery app, designed and built end to end by me.',
+    },
+    sections: [
+      {
+        type: 'story',
+        eyebrow: 'THE IDEA',
+        title: 'Start with the craving.',
+        text: 'Most food apps start with a long list of restaurants. People usually start with a craving. So Hotfoot opens on the food, laid out on a table you can turn with your thumb.',
+        image: 'hotfoot-food-delivery-app-spin.webp',
+        alt: 'Three phones showing “Spin the table” with a different dish at the front of each: noodles, tacos and pasta, and the restaurants that serve it listed underneath.',
+        caption: 'Stop on noodles, tacos or pasta, and the places nearby come up.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'THE PLATE COMES TO YOU',
+        title: 'Tap a dish, and the plate grows.',
+        text: 'Tap a dish and its small plate grows into the big one. Choose how hot it is, add an egg and leave a note for the kitchen.',
+        image: 'hotfoot-food-delivery-app-dish.webp',
+        alt: 'Two phones on a yellow background: a restaurant page with a list of ramen bowls, and the prawn ramen page with a large bowl, a choice of how hot it is and extras such as a soft egg.',
+        caption: 'From the menu to the dish.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'A BASKET THAT FEELS LIKE A TICKET',
+        title: 'Slide to order, and it tears off.',
+        text: 'The basket is a paper ticket, with a promo code, a tip and the total. Slide to order and it tears off. Deals work the same way.',
+        gallery: [
+          {
+            image: 'hotfoot-food-delivery-app-basket.webp',
+            alt: 'Two phones showing the basket as a paper ticket with two dishes, the address, payment, a promo code and a tip for the rider, and a panel of promo codes to choose from.',
+            caption: 'The basket, and its promo codes.',
+          },
+          {
+            image: 'hotfoot-food-delivery-app-deals.webp',
+            alt: 'Two phones on a pink and yellow background: a list of deals shaped like tickets, and the Two pizzas deal with a large pizza and a button to tear it off and add it.',
+            caption: 'Deals are tickets too.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'FOLLOW IT HOME',
+        title: 'Watch the rider come to you.',
+        text: 'The rider takes the shortest way along the town’s own roads while the map closes in on your door. You can send them a message, or cancel before the kitchen starts.',
+        image: 'hotfoot-food-delivery-app-track.webp',
+        alt: 'Three phones showing the delivery on a map: 24 minutes while the food cooks, 9 minutes with the rider on the way, and a message thread with the rider.',
+        caption: 'From the stove to your door.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'YOUR DOOR, ON THE MAP',
+        title: 'Slide the map, and the address follows.',
+        text: 'Slide the map under the pin, and the street and number follow. Delivery fees and times depend on the distance.',
+        image: 'hotfoot-food-delivery-app-address.webp',
+        alt: 'Two phones on a green background: a map with a pin and the address 14 Quay Street underneath, and a Deliver to panel for choosing between a home and a work address.',
+        caption: 'Picking a door on the map.',
+      },
+      {
+        type: 'details',
+        eyebrow: 'EVERYTHING AROUND IT',
+        title: 'The rest of a delivery app, all there.',
+        text: 'Payment, calls and the phone code are pretend, and a delivery minute lasts three seconds. Everything is kept only in your own browser.',
+        items: [
+          {
+            title: 'Search, favourites and past orders',
+            image: 'hotfoot-food-delivery-app-search.webp',
+            alt: 'Three phones: a search for pizza places, a list of favourite restaurants and a past order shown as a receipt with buttons to rate it or order again.',
+          },
+          {
+            title: 'Sign up, account and payment',
+            image: 'hotfoot-food-delivery-app-account.webp',
+            alt: 'Four phones: choosing a delivery address, entering a four-digit code, the account page and a payment page with a card and cash on delivery.',
+          },
+          {
+            title: 'On a computer, with a code to open it on your phone',
+            image: 'hotfoot-food-delivery-app-desktop.webp',
+            alt: 'Hotfoot on a computer screen: the logo, the line “Order food by spinning the table” and a code to scan, beside the app running inside a phone.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'HOW IT WORKS',
+        title: 'One route decides everything.',
+        text: 'The town has a real road network behind it. One route decides the fee, the delivery time and the path the rider takes, so they always agree. The table, the map and the motion are written from scratch, with no animation or map library.',
+      },
+      {
+        type: 'checks',
+        eyebrow: 'THE CHECKS',
+        title: 'What I tested, and how.',
+        text: 'These are the results of the tests I ran, with how each one was measured. They are not a full audit.',
+        items: [
+          {
+            value: '100',
+            label: 'Accessibility, best practices and SEO',
+            text: 'Five pages were measured with Lighthouse’s mobile test, on a local production build. All five scored 100 in all three.',
+          },
+          {
+            value: '97–99',
+            label: 'Performance on the same test',
+            text: 'The five pages scored between 97 and 99.',
+          },
+          {
+            value: '0.8s',
+            label: 'First content on screen',
+            text: 'On the same test, the first content appeared within 0.8 seconds on those pages.',
+          },
+          {
+            value: '0',
+            label: 'Movement while pages load',
+            text: 'On the same test, nothing on those pages moved as they loaded.',
+          },
+          {
+            value: '0',
+            label: 'Problems found by automated checks',
+            text: 'Automated accessibility checks found no problems on 26 pages, the basket’s panels and the live map, at phone and desktop sizes.',
+          },
+          {
+            value: '15 + 88',
+            label: 'Unit and browser tests that pass',
+            text: '15 unit tests and 88 browser tests pass.',
+          },
+        ],
+        note: 'Automated checks catch many accessibility problems, but not all of them.',
+      },
+    ],
+    services: [
+      ['E-commerce development', 'Ordering and checkout people enjoy.', '/ecommerce-development/'],
+      ['Booking systems', 'Orders, slots and tracking in one place.', '/booking-systems/'],
+      ['Website performance', 'Fast pages on real phones.', '/website-performance/'],
+    ],
+    guides: [
+      'restaurant-menu-website-mobile',
+      'accessible-motion-design-reduced-motion',
+      'responsive-images-mobile-art-direction',
+    ],
+    cta: {
+      eyebrow: 'START YOUR PROJECT',
+      title: 'Need an app people enjoy using? Let’s build it.',
+      text: 'Tell me about your business, your customers and what they come to do. I’ll reply with ideas for your app, a clear scope and a fixed price.',
+      button: 'Get in touch',
+      fit: [
+        'Restaurants and food brands',
+        'Ordering and delivery ideas',
+        'Web apps for phones',
         'Fast, accessible builds',
       ],
     },

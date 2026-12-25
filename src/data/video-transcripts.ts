@@ -95,4 +95,18 @@ export const videoChapters: Record<VideoKey, { name: string; start: number; text
       text: "This is Dropwise, a concept perfume house where you can see what you smell. Pick three notes, and each one becomes a coloured ink. Light ones rise. Heavy ones sink. Drag inside the bottle, and you stir it yourself. Name it, and the name is engraved on the glass. Scroll through a day of wearing it. The first note fades, the heart opens, and the last one stays. Twelve notes wait on the shelf, each with its own moving ink. Not sure what you like? Search by feeling. Six perfumes come ready mixed, and each one changes the colour of the room. In the mixing room, count the drops, and change the glass. The house shows how a perfume is built, one layer at a time. Then add it to your basket, and check out. It's a demo, but it works all the way through. It's built for phones, for keyboards, and for screen readers. Dropwise was designed and built by Oderinde Stephen. If you want a website people remember, let's build yours. Visit oderindestephen.com, and get in touch.",
     },
   ],
+  wholehouse: [
+    {
+      name: 'Walkthrough',
+      start: 0,
+      text: "This is Wholehouse, a concept project with ten business dashboards in one app. One menu takes you from a hospital to a record label. Every business has its own colour, and its own tools. Change the dates, and every number and chart follows. In the hospital, pick a bed to see who's in it. Send them home, and the bed is free. In sales, drag a deal to Won, and the money moves with it. The record label has its albums. The shop has its products. And the blog plans its stories on a board. Need a report? Finish the sentence, and the chart is ready. Search finds any person, page or job in seconds. And at night, turn the lights down. It's built for phones, for keyboards, and for screen readers. Wholehouse was designed and built by Oderinde Stephen. If your business needs a dashboard people enjoy using, let's build it. Visit oderindestephen.com, and get in touch.",
+    },
+  ],
+  hotfoot: [
+    {
+      name: 'Walkthrough',
+      start: 0,
+      text: "This is Hotfoot, a concept food delivery app. To choose dinner, you spin the table. Stop on tacos, and the taco places nearby come up. Tap a dish, and the plate grows to meet you. Choose how hot it is, and add a soft egg. Your basket is a paper ticket. Add a promo code, tip your rider, and slide to order. Then watch your rider come to you, street by street. If you need to tell them something, send a message. To add an address, slide the map to your door. The street and number follow along. Deals are tickets too. Tear one off, and it goes straight in your basket. Hotfoot opens in any browser. On a computer, scan the code to open it on your phone. Search, favourites and past orders are one tap away. It's built for keyboards and screen readers too. Hotfoot was designed and built by Oderinde Stephen. If your business needs an app people enjoy using, let's build it. Visit oderindestephen.com, and get in touch.",
+    },
+  ],
 };

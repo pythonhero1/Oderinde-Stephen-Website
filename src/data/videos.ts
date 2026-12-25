@@ -107,6 +107,36 @@ export const videos = {
     seconds: 75,
     uploadDate: '2026-12-25T00:00:00+00:00',
   },
+  wholehouse: {
+    name: 'Wholehouse: ten business dashboards in one app',
+    description:
+      'A walkthrough of Wholehouse, a concept app with ten business dashboards designed and built by Oderinde Stephen: a hospital ward plan, a sales board, a record label, an online shop, a blog board, reports written as a sentence, search and dark colours.',
+    av1: '/videos/wholehouse-walkthrough-av1.mp4',
+    mp4: '/videos/wholehouse-walkthrough.mp4',
+    poster: '/videos/wholehouse-walkthrough-poster.webp',
+    thumbnail: '/videos/wholehouse-walkthrough-poster.jpg',
+    // The captions are part of the picture, so the page offers a transcript instead of a track.
+    captions: '',
+    page: 'case-studies/wholehouse-business-dashboards',
+    duration: 'PT1M9S',
+    seconds: 69,
+    uploadDate: '2026-12-25T00:00:00+00:00',
+  },
+  hotfoot: {
+    name: 'Hotfoot: a food delivery app you order from by spinning the table',
+    description:
+      'A walkthrough of Hotfoot, a concept food delivery web app designed and built by Oderinde Stephen: spin the table to choose a dish, a basket that works like a paper ticket, live rider tracking, an address picked on the map and deals you tear off.',
+    av1: '/videos/hotfoot-walkthrough-av1.mp4',
+    mp4: '/videos/hotfoot-walkthrough.mp4',
+    poster: '/videos/hotfoot-walkthrough-poster.webp',
+    thumbnail: '/videos/hotfoot-walkthrough-poster.jpg',
+    // The spoken words are part of the picture, so the page offers a transcript instead of a track.
+    captions: '',
+    page: 'case-studies/hotfoot-food-delivery-app',
+    duration: 'PT1M13S',
+    seconds: 73,
+    uploadDate: '2026-12-25T00:00:00+00:00',
+  },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;

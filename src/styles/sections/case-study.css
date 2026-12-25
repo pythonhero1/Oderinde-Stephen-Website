@@ -1781,6 +1781,18 @@ html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
 .cs-hero__actions {
   justify-content: center;
 }
+.cs-hero__hint {
+  margin: 12px 0 0;
+  color: var(--pm-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+@media (hover: none), (max-width: 680px) {
+  .cs-hero__hint {
+    display: none;
+  }
+}
 .cs-hero.is-film .cs-hero__chips {
   justify-content: center;
   margin-top: 18px;
