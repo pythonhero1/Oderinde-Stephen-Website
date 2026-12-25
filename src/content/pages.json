@@ -831,6 +831,18 @@
     "socialImageAlt": "The Hotfoot logo beside a phone showing “Spin the table” with a bowl of prawn ramen and plates of food around it."
   },
   {
+    "path": "case-studies/otherhalf-fashion-app",
+    "title": "Otherhalf: a fashion app cut at the waist",
+    "description": "Otherhalf is a concept fashion web app cut at the waist: swipe the top and the bottom on a 3D person until they match, with separate sizes for each half. Design, 3D and a Next.js build.",
+    "type": "project",
+    "updated": "2026-12-25",
+    "component": "CaseStudyOtherhalfFashionApp",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Otherhalf Case Study: a 3D Fashion App That Mixes Tops and Bottoms",
+    "socialImage": "/images/otherhalf-social.jpg",
+    "socialImageAlt": "The Otherhalf name on yellow and pink beside a 3D woman in a striped tee and spotted skirt, split at the waist."
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",

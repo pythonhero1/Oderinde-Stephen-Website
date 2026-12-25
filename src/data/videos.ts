@@ -137,6 +137,21 @@ export const videos = {
     seconds: 73,
     uploadDate: '2026-12-25T00:00:00+00:00',
   },
+  otherhalf: {
+    name: 'Otherhalf: a fashion app cut at the waist',
+    description:
+      'A walkthrough of Otherhalf, a concept fashion web app designed and built by Oderinde Stephen: swipe the top and the bottom on a 3D person until they match, choose a size for each half, turn the outfit in the studio, buy the pair and watch both halves meet at the door.',
+    av1: '/videos/otherhalf-walkthrough-av1.mp4',
+    mp4: '/videos/otherhalf-walkthrough.mp4',
+    poster: '/videos/otherhalf-walkthrough-poster.webp',
+    thumbnail: '/videos/otherhalf-walkthrough-poster.jpg',
+    // The spoken words are part of the picture, so the page offers a transcript instead of a track.
+    captions: '',
+    page: 'case-studies/otherhalf-fashion-app',
+    duration: 'PT1M3S',
+    seconds: 63,
+    uploadDate: '2026-12-25T00:00:00+00:00',
+  },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;

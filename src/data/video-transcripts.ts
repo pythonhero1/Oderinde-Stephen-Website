@@ -109,4 +109,11 @@ export const videoChapters: Record<VideoKey, { name: string; start: number; text
       text: "This is Hotfoot, a concept food delivery app. To choose dinner, you spin the table. Stop on tacos, and the taco places nearby come up. Tap a dish, and the plate grows to meet you. Choose how hot it is, and add a soft egg. Your basket is a paper ticket. Add a promo code, tip your rider, and slide to order. Then watch your rider come to you, street by street. If you need to tell them something, send a message. To add an address, slide the map to your door. The street and number follow along. Deals are tickets too. Tear one off, and it goes straight in your basket. Hotfoot opens in any browser. On a computer, scan the code to open it on your phone. Search, favourites and past orders are one tap away. It's built for keyboards and screen readers too. Hotfoot was designed and built by Oderinde Stephen. If your business needs an app people enjoy using, let's build it. Visit oderindestephen.com, and get in touch.",
     },
   ],
+  otherhalf: [
+    {
+      name: 'Walkthrough',
+      start: 0,
+      text: 'Does this top go with those trousers? And will they fit me? Meet Otherhalf, a fashion app cut at the waist. Swipe the top. Swipe the bottom. Stop when they match. Now, make that person you. Your age, your skin, your hair, and a different size above and below. Every piece is draped in 3D, on real body shapes, so it folds and fits the way cloth does. Found a match? Step into the studio, and see it from every side. Come in close, on the top or the bottom. Get both, and the pair costs a tenth less, even from two different shops. While you wait, the two halves travel towards each other, and meet at your door. It opens from a link, on any phone or computer. Otherhalf is designed and built by Oderinde Stephen. Want an app people love to use? Visit oderindestephen.com.',
+    },
+  ],
 };
