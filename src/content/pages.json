@@ -771,6 +771,18 @@
     "socialImageAlt": "Plated website case study title with the home page: “Tailored Menus for Timeless Moments” over a set dinner table."
   },
   {
+    "path": "case-studies/author-website-redesign",
+    "title": "Six mysteries, one shelf: an author website readers can actually shop",
+    "description": "See how a cozy mystery author’s Wix site went from eight scattered pages to five clear ones, with every book easy to buy.",
+    "type": "project",
+    "updated": "2026-12-26",
+    "component": "CaseStudyAuthorWebsiteRedesign",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Author Website Redesign in Wix: M. E. Bakos Case Study",
+    "socialImage": "/images/bakos-social.jpg",
+    "socialImageAlt": "“A mystery author’s website, redesigned” beside the new M. E. Bakos home page with Twisted Flip in front of a full moon."
+  },
+  {
     "path": "case-studies/emberlund-lighting-store",
     "title": "Emberlund: a lighting store that opens in the dark",
     "description": "Emberlund is a concept lighting store that starts in the dark: pull a cord and the lamps come on. Brand, web design, 3D, motion and a Next.js and three.js site.",
@@ -877,6 +889,18 @@
     "seoTitle": "Halfstorey Case Study: a Squarespace Architecture Website",
     "socialImage": "/images/halfstorey-social.jpg",
     "socialImageAlt": "“Look up” in huge white letters behind orange walls against a blue sky, beside a lift panel of floor buttons."
+  },
+  {
+    "path": "case-studies/aforesaid-law-firm-website",
+    "title": "Aforesaid: a law firm website in plain words",
+    "description": "Aforesaid is a concept law firm website built in Squarespace: red tape covers the legal wording until only the plain answer is left. Name, words, design and build.",
+    "type": "project",
+    "updated": "2026-12-26",
+    "component": "CaseStudyAforesaidLawFirmWebsite",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Aforesaid Case Study: a Squarespace Law Firm Website in Plain Words",
+    "socialImage": "/images/aforesaid-social.jpg",
+    "socialImageAlt": "A legal clause on pink covered in red tape except for “you keep the dog”, with “You keep the dog.” in large letters beside a terrier."
   },
   {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",

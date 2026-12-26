@@ -197,6 +197,34 @@ export const videos = {
     seconds: 108,
     uploadDate: '2026-12-26T00:00:00+00:00',
   },
+  aforesaid: {
+    name: 'Aforesaid: a Squarespace law firm website walkthrough',
+    description:
+      'A walkthrough of Aforesaid, a concept law firm website Oderinde Stephen named, wrote, designed and built in Squarespace: red tape over legal wording, tape that tears away on scroll, plain words, fixed prices and the phone layout. The Squarespace scene is edited from real screenshots.',
+    av1: '/videos/aforesaid-walkthrough-av1.mp4',
+    mp4: '/videos/aforesaid-walkthrough.mp4',
+    poster: '/videos/aforesaid-walkthrough-poster.webp',
+    thumbnail: '/videos/aforesaid-walkthrough-poster.jpg',
+    captions: '/videos/aforesaid-walkthrough.vtt',
+    page: 'case-studies/aforesaid-law-firm-website',
+    duration: 'PT58S',
+    seconds: 58,
+    uploadDate: '2026-12-26T00:00:00+00:00',
+  },
+  bakos: {
+    name: 'M. E. Bakos: an author website redesign in Wix, walkthrough',
+    description:
+      'A walkthrough of the Wix redesign Oderinde Stephen made for cozy mystery author M. E. Bakos: the old pages, the new home page, a Books page with Amazon, Barnes & Noble and Kobo buttons for every book, the newsletter sign-up, the About and News pages and the phone layout.',
+    av1: '/videos/bakos-walkthrough-av1.mp4',
+    mp4: '/videos/bakos-walkthrough.mp4',
+    poster: '/videos/bakos-walkthrough-poster.webp',
+    thumbnail: '/videos/bakos-walkthrough-poster.jpg',
+    captions: '/videos/bakos-walkthrough.vtt',
+    page: 'case-studies/author-website-redesign',
+    duration: 'PT1M56S',
+    seconds: 116,
+    uploadDate: '2026-12-26T00:00:00+00:00',
+  },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;
