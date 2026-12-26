@@ -99,6 +99,8 @@ export type Section =
       cutout?: boolean;
       /** With `cutout`: a tall, narrow `image` (such as one phone screen), shown at phone width. */
       tall?: boolean;
+      /** A very long `image` (such as a whole page): shown in a fixed-height frame that scrolls. */
+      scroll?: boolean;
       logo?: { src: string; alt: string; note: string; width?: number; height?: number };
       diagram?: 'light';
       /** More screenshots after `image`: a `wide` one fills the row; the others sit side by side.
@@ -1766,6 +1768,200 @@ export const caseStudies: CaseStudy[] = [
         'Studios, clinics and local services',
         'Mobile layouts that convert',
         'Rounds of feedback included',
+      ],
+    },
+  },
+  {
+    slug: 'plated-catering-website',
+    client: 'Plated',
+    industry: 'Catering company website',
+    accent: '#2f5a2d',
+    accent2: '#a8873f',
+    layout: 'split',
+    video: 'plated',
+    seoTitle: 'Plated: Wix Catering Website Case Study',
+    description:
+      'How a Southern catering company in Tallahassee got a five page Wix website with quote, consultation and invoice payment forms.',
+    title: 'Plated: a catering website that sets the table first',
+    eyebrow: 'CASE STUDY · CATERING WEBSITE DESIGN · WIX',
+    h1: ['Plated:', 'a catering website that sets the table first.'],
+    lead: 'Plated is a Southern catering company serving Tallahassee and North Florida. I designed and built its first website in Wix: five pages, four forms, and one clear path from first look to quote request.',
+    chips: ['Wix', 'Catering website', 'Quote and payment forms', 'Mobile layout'],
+    facts: [
+      ['Client', 'Plated, full service and drop-off catering'],
+      ['Location', 'Tallahassee and North Florida'],
+      ['Platform', 'Wix'],
+      ['My role', 'Design, build, forms, mobile layout'],
+      ['Pages', 'Home, Service, About & Contact, FAQ, Booking & Payment'],
+      ['Timeline', 'First message December 8, 2026, delivered December 25, 2026'],
+    ],
+    badges: ['5 / 5 review', 'Ready for a January launch'],
+    url: 'https://plated-smoky.vercel.app/',
+    domain: 'plated-smoky.vercel.app',
+    image: 'plated-catering-website-poster.webp',
+    alt: 'Plated website case study title with the home page: “Tailored Menus for Timeless Moments” over a set dinner table.',
+    card: {
+      title: 'A catering website that sets the table first',
+      summary:
+        'A five page Wix website for a Southern catering company, with a quote form that asks the right questions and an invoice form for deposits and balances.',
+      challenge:
+        'A logo, brand colours and finished wording, but no website and no food photography of its own.',
+      solution:
+        'Five pages, four forms and one clear path from first look to quote request, built in Wix.',
+      stats: [
+        { value: '5', label: 'pages' },
+        { value: '4', label: 'forms' },
+        { value: '5/5', label: 'Fiverr review' },
+      ],
+      tags: ['Wix', 'Catering website', 'Forms'],
+      proof: 'Five stars for communication, quality and value on Fiverr.',
+    },
+    sections: [
+      {
+        type: 'brief',
+        eyebrow: 'THE BRIEF',
+        title: 'Clean, polished and ready for a January launch.',
+        text: 'The owner came with a logo, three brand colors, a slogan and finished wording for every page. What was missing was a live website and professional food photography. The request was simple: something clean and polished, ready for a January launch.',
+        goal: [
+          'The challenge',
+          'Catering sells on appetite and trust, and both had to come through without a single photo from Plated’s own kitchen. The site also had to do practical work: collect enough detail to price an event, book consultations, and let customers pay an invoice.',
+        ],
+        delivered: [
+          'What I delivered',
+          'A five page Wix website with a quote form, a consultation form and an invoice payment form, a look built from the brand, matching stock photos and a phone layout of its own.',
+        ],
+        stack: ['Wix', 'Five pages', 'Four forms', 'Mobile layout'],
+      },
+      {
+        type: 'story',
+        eyebrow: 'WHAT I BUILT',
+        title: 'A home page that leads with the promise.',
+        text: 'The slogan, “Tailored Menus for Timeless Moments”, opens over a set table, with a quote button on the first screen. Black, green and gold sit on warm ivory, with an elegant serif for headings and a clean sans serif for buttons and lists.',
+        image: 'plated-catering-website-home-full.webp',
+        alt: 'The full Plated home page, from the slogan over a set dinner table to the footer.',
+        caption: 'The whole home page. Scroll inside the frame to see it from slogan to footer.',
+        scroll: true,
+      },
+      {
+        type: 'story',
+        eyebrow: 'PHOTOS CHOSEN TO MATCH',
+        title: 'Appetite, before Plated has its own photos.',
+        text: 'Stock photos of buffets, plated starters and desserts stand in until Plated has its own, and the owner can swap them later.',
+        image: 'plated-catering-website-gallery.webp',
+        alt: 'Six catering photos in the home page gallery under the heading “Feast your eyes.”: buffets, plated starters and desserts.',
+        caption: 'The home page gallery.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'A QUOTE FORM THAT ASKS THE RIGHT QUESTIONS',
+        title: 'Every quote request arrives ready to price.',
+        text: 'Event type, date, guest count, catering style, location, budget and dietary needs arrive in one request. Visitors who would rather talk can book a consultation beside it.',
+        image: 'plated-catering-website-quote-form.webp',
+        alt: 'The quote request form with event type, date, guest count, catering style, location, budget and dietary needs, beside a Book a consultation form and a Pay an invoice button.',
+        caption: 'The quote form, the consultation form and the way to pay.',
+        cutout: true,
+      },
+      {
+        type: 'details',
+        eyebrow: 'EVERY PAGE',
+        title: 'The service, the story and the answers.',
+        text: 'The service page explains full service and drop-off catering, the about page tells the story, and the FAQ is sorted by topic: general, menu and service questions each have their own group.',
+        items: [
+          {
+            title: 'Plated service page',
+            image: 'plated-catering-website-service.webp',
+            alt: 'The Plated service page, explaining full service and drop-off catering.',
+          },
+          {
+            title: 'Plated about and contact page',
+            image: 'plated-catering-website-about-contact.webp',
+            alt: 'The Plated about and contact page, with the company story and a contact form.',
+          },
+          {
+            title: 'Plated FAQ page, sorted by topic',
+            image: 'plated-catering-website-faq.webp',
+            alt: 'The Plated FAQ page with general, menu and service questions in their own groups.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'THE DETAIL THAT MADE IT THEIRS',
+        title: 'Pay a deposit or the balance, by invoice number.',
+        text: 'The owner had a specific idea: let customers enter an invoice number and their event last name, then pay a deposit or the remaining balance. The Booking & Payment page now has an invoice form that asks for exactly that. The customer chooses deposit, remaining balance or full payment, enters the amount on the invoice, and continues to payment.',
+        image: 'plated-catering-website-invoice-form.webp',
+        alt: 'The Pay an invoice form with invoice number, event last name and email, a choice of deposit, remaining balance or full payment, the amount and a Continue to payment button.',
+        caption: 'The invoice form on the Booking & Payment page.',
+        cutout: true,
+      },
+      {
+        type: 'story',
+        eyebrow: 'A PHONE LAYOUT OF ITS OWN',
+        title: 'One column, with buttons that are easy to tap.',
+        text: 'On a phone, content stacks into one column with full width buttons.',
+        image: 'plated-catering-website-phones.webp',
+        alt: 'Two phones side by side: the Plated home page with full width quote and services buttons, and the start of the quote form.',
+        caption: 'The home page and the quote form on a phone.',
+        cutout: true,
+      },
+      {
+        type: 'outcome',
+        eyebrow: 'THE OUTCOME',
+        title: 'From a logo and a text document to a complete website.',
+        text: 'Plated went from a logo and a text document to a complete website, ready ahead of its January launch. The owner can edit the wording alone, without calling a developer.',
+        headline: {
+          value: '5 / 5',
+          label: 'Fiverr review',
+          text: 'Five stars for communication, quality and value.',
+        },
+        items: [
+          ['Pages', 'Five, from home to booking'],
+          ['Forms', 'Quote, consultation and invoice, tested before launch'],
+          ['Editing', 'The owner edits the wording alone'],
+          ['Mobile', 'A phone layout of its own'],
+        ],
+      },
+      {
+        type: 'quote',
+        quote:
+          'Would highly recommend Stephen and their services! Attention to detail, communication, and response time was very much appreciated.',
+        name: 'Owner of Plated',
+        role: '5 star review on Fiverr, December 2026',
+        scores: [
+          ['Communication', '5 / 5'],
+          ['Quality', '5 / 5'],
+          ['Value', '5 / 5'],
+        ],
+      },
+    ],
+    services: [
+      ['Wix website design', 'Wix sites that look finished.', '/platforms/wix/website-design/'],
+      [
+        'Wix restaurant websites',
+        'Menus, catering and bookings on Wix.',
+        '/platforms/wix/restaurant-website/',
+      ],
+      [
+        'Wix booking websites',
+        'Quotes, consultations and payments.',
+        '/platforms/wix/booking-website/',
+      ],
+    ],
+    guides: [
+      'restaurant-menu-website-mobile',
+      'prepare-website-content-before-design',
+      'how-to-prioritise-the-first-five-pages-of-a-new-website',
+    ],
+    cta: {
+      eyebrow: 'START YOUR PROJECT',
+      title: 'Need a website that works as hard as you do?',
+      text: 'Tell me about your business and I’ll show you what your site could do.',
+      button: 'Start your project',
+      fit: [
+        'Caterers and food businesses',
+        'Wix websites',
+        'Quote and payment forms',
+        'Sites the owner can edit',
       ],
     },
   },

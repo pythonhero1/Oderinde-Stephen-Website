@@ -130,4 +130,11 @@ export const videoChapters: Record<VideoKey, { name: string; start: number; text
       text: 'This is Halfstorey, a website for a made-up architecture studio. It’s built in Squarespace. The header, form and footer are standard parts, so the owner can change them. The page is a building, and the menu is a lift. Press a floor, and ride down. On the third floor, steel doors slide open to show the library. On the second, visitors pick their stairs. The words, the drawing and the measurements all change. And on a phone, the lift sits right under your thumb. Designed and built by Oderinde Stephen. Want a website people want to explore? Visit oderindestephen.com.',
     },
   ],
+  plated: [
+    {
+      name: 'Walkthrough',
+      start: 0,
+      text: 'A catering business is judged by its website before anyone tastes the food. This is Plated: a Southern catering company in Tallahassee, Florida. The owner came with a logo, three brand colors, and finished wording, but no live website, and no professional food photography. The goal was something clean and polished, in time for a January launch. So the home page sets the table first. Black, green and gold, warm ivory, and elegant type. The slogan leads, and the first button asks for a quote. Further down, visitors see the two ways to order, the menu style, and the kinds of events Plated caters. A gallery of catering photos closes the page. The service page explains full service and drop off catering. The about page tells the story. And the FAQ answers the questions people ask before they call. The booking page does the real work. One form collects the event type, the date, the guest count and the catering style. So every quote request arrives with the details that matter. The owner also had a specific idea. Let customers enter an invoice number and their event last name, then pay a deposit, or the remaining balance. So the page has its own invoice form, built for exactly that. On a phone, everything stacks into one clean column, with buttons that are easy to tap. Five pages, four forms, and one clear path from first look to booked event. Need a website that works as hard as you do? Visit oderindestephen.com.',
+    },
+  ],
 };

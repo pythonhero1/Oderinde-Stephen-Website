@@ -11,6 +11,8 @@ export interface SiteVideo {
   poster: string;
   thumbnail: string;
   captions: string;
+  /** Show the captions track by default (when the owner asks for captions on). */
+  captionsOn?: boolean;
   /** Watch page path, without slashes. */
   page: string;
   duration: string; // ISO 8601
@@ -178,6 +180,21 @@ export const videos = {
     page: 'case-studies/halfstorey-architecture-website',
     duration: 'PT56S',
     seconds: 56,
+    uploadDate: '2026-12-26T00:00:00+00:00',
+  },
+  plated: {
+    name: 'Plated: a Wix catering website walkthrough',
+    description:
+      'A walkthrough of the Wix website Oderinde Stephen designed and built for Plated, a Southern catering company in Tallahassee, Florida: the home page, the service, about and FAQ pages, the quote form and the invoice payment form, and the phone layout.',
+    av1: '/videos/plated-walkthrough-av1.mp4',
+    mp4: '/videos/plated-walkthrough.mp4',
+    poster: '/videos/plated-walkthrough-poster.webp',
+    thumbnail: '/videos/plated-walkthrough-poster.jpg',
+    captions: '/videos/plated-walkthrough.vtt',
+    captionsOn: true,
+    page: 'case-studies/plated-catering-website',
+    duration: 'PT1M48S',
+    seconds: 108,
     uploadDate: '2026-12-26T00:00:00+00:00',
   },
 } satisfies Record<string, SiteVideo>;

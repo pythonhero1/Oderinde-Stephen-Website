@@ -93,7 +93,13 @@ const length = film
               <source src={film.av1} type={av1Type} />
               <source src={film.mp4} type="video/mp4" />
               {film.captions && (
-                <track kind="captions" src={film.captions} srclang="en" label="English" />
+                <track
+                  kind="captions"
+                  src={film.captions}
+                  srclang="en"
+                  label="English"
+                  default={film.captionsOn}
+                />
               )}
             </video>
             <button class="cs-film__play" type="button" data-cs-play hidden>
@@ -516,11 +522,26 @@ const length = film
                       <small>{study.domain}</small>
                     </span>
                   )}
-                  <ResponsiveImage
-                    source={section.image}
-                    alt={section.alt}
-                    sizes={section.tall ? '340px' : '(max-width: 1240px) 94vw, 1160px'}
-                  />
+                  {section.scroll ? (
+                    <div
+                      class="cs-shot__scroll"
+                      tabindex="0"
+                      role="region"
+                      aria-label={`${section.alt} Scroll to see the whole page.`}
+                    >
+                      <ResponsiveImage
+                        source={section.image}
+                        alt={section.alt}
+                        sizes="(max-width: 1240px) 94vw, 1160px"
+                      />
+                    </div>
+                  ) : (
+                    <ResponsiveImage
+                      source={section.image}
+                      alt={section.alt}
+                      sizes={section.tall ? '340px' : '(max-width: 1240px) 94vw, 1160px'}
+                    />
+                  )}
                 </div>
                 {section.caption && <figcaption>{section.caption}</figcaption>}
               </figure>

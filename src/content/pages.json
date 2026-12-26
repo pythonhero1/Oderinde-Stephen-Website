@@ -759,6 +759,18 @@
     "seoTitle": "Elementor Homepage Case Study: Glowbeat Fitness Studio, Verona"
   },
   {
+    "path": "case-studies/plated-catering-website",
+    "title": "Plated: a catering website that sets the table first",
+    "description": "How a Southern catering company in Tallahassee got a five page Wix website with quote, consultation and invoice payment forms.",
+    "type": "project",
+    "updated": "2026-12-26",
+    "component": "CaseStudyPlatedCateringWebsite",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Plated: Wix Catering Website Case Study",
+    "socialImage": "/images/plated-social.jpg",
+    "socialImageAlt": "Plated website case study title with the home page: “Tailored Menus for Timeless Moments” over a set dinner table."
+  },
+  {
     "path": "case-studies/emberlund-lighting-store",
     "title": "Emberlund: a lighting store that opens in the dark",
     "description": "Emberlund is a concept lighting store that starts in the dark: pull a cord and the lamps come on. Brand, web design, 3D, motion and a Next.js and three.js site.",
