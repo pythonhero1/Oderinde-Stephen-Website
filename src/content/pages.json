@@ -855,6 +855,18 @@
     "socialImageAlt": "The words “Built in Squarespace” beside the Squarespace editor showing the Pearmain home page with a bitten green apple."
   },
   {
+    "path": "case-studies/halfstorey-architecture-website",
+    "title": "Halfstorey: a website you travel through by lift",
+    "description": "Halfstorey is a concept architecture website built in Squarespace: the page is a building, the menu is a lift, and you ride from the roof down to the front door. Name, words, design and build.",
+    "type": "project",
+    "updated": "2026-12-26",
+    "component": "CaseStudyHalfstoreyArchitectureWebsite",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Halfstorey Case Study: a Squarespace Architecture Website",
+    "socialImage": "/images/halfstorey-social.jpg",
+    "socialImageAlt": "“Look up” in huge white letters behind orange walls against a blue sky, beside a lift panel of floor buttons."
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",

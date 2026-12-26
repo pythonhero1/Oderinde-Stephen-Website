@@ -166,6 +166,20 @@ export const videos = {
     seconds: 60,
     uploadDate: '2026-12-26T00:00:00+00:00',
   },
+  halfstorey: {
+    name: 'Halfstorey: an architecture website you travel through by lift',
+    description:
+      'A walkthrough of Halfstorey, a concept architecture website designed and built in Squarespace by Oderinde Stephen, with the Squarespace scene edited from real screenshots: the standard header, form and footer, a lift for a menu, steel doors that open on the library, a stair picker and the phone version.',
+    av1: '/videos/halfstorey-walkthrough-av1.mp4',
+    mp4: '/videos/halfstorey-walkthrough.mp4',
+    poster: '/videos/halfstorey-walkthrough-poster.webp',
+    thumbnail: '/videos/halfstorey-walkthrough-poster.jpg',
+    captions: '/videos/halfstorey-walkthrough.vtt',
+    page: 'case-studies/halfstorey-architecture-website',
+    duration: 'PT56S',
+    seconds: 56,
+    uploadDate: '2026-12-26T00:00:00+00:00',
+  },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;

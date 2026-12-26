@@ -123,4 +123,11 @@ export const videoChapters: Record<VideoKey, { name: string; start: number; text
       text: 'This is Pearmain, a website for a made-up dental practice. And this is where it was built: Squarespace. Every section sits in the normal editor, from the apple to the booking form. The big moments, like the bitten photos, are custom code. The form, menu and footer are standard Squarespace, so the owner can change them. And the phone version is one click away. On the finished site, visitors pick what’s wrong. They get an answer, a time and a price. And as they scroll, every photo gets bitten. Designed and built by Oderinde Stephen. Want a Squarespace site with this much character? Visit oderindestephen.com.',
     },
   ],
+  halfstorey: [
+    {
+      name: 'Walkthrough',
+      start: 0,
+      text: 'This is Halfstorey, a website for a made-up architecture studio. It’s built in Squarespace. The header, form and footer are standard parts, so the owner can change them. The page is a building, and the menu is a lift. Press a floor, and ride down. On the third floor, steel doors slide open to show the library. On the second, visitors pick their stairs. The words, the drawing and the measurements all change. And on a phone, the lift sits right under your thumb. Designed and built by Oderinde Stephen. Want a website people want to explore? Visit oderindestephen.com.',
+    },
+  ],
 };

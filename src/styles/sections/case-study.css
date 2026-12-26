@@ -1828,6 +1828,9 @@ html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
   max-width: 760px;
   margin-inline: auto;
 }
+.cs-shot__frame.is-tall img {
+  max-width: min(340px, 100%);
+}
 .cs-shot figcaption,
 .cs-light figcaption {
   margin-top: 12px;

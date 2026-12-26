@@ -97,6 +97,8 @@ export type Section =
       caption?: string;
       /** `image` is a cut-out with a clear background: shown on a soft card, without the browser bar. */
       cutout?: boolean;
+      /** With `cutout`: a tall, narrow `image` (such as one phone screen), shown at phone width. */
+      tall?: boolean;
       logo?: { src: string; alt: string; note: string; width?: number; height?: number };
       diagram?: 'light';
       /** More screenshots after `image`: a `wide` one fills the row; the others sit side by side.
@@ -3318,7 +3320,7 @@ export const caseStudies: CaseStudy[] = [
     video: 'pearmain',
     code: 'https://github.com/pythonhero1/Pearmain',
     plainShots: true,
-    next: 'emberlund-lighting-store',
+    next: 'halfstorey-architecture-website',
     seoTitle: 'Pearmain Case Study: a Squarespace Dental Website Design',
     description:
       'Pearmain is a concept dental website built in Squarespace: visitors pick their worry and get an answer, a time and a price, and every photo has a bite taken out of it. Name, words, design and build.',
@@ -3498,6 +3500,197 @@ export const caseStudies: CaseStudy[] = [
       button: 'Get in touch',
       fit: [
         'Dental and health practices',
+        'Squarespace sites',
+        'Sites the owner can edit',
+        'Fast, accessible builds',
+      ],
+    },
+  },
+  {
+    slug: 'halfstorey-architecture-website',
+    client: 'Halfstorey',
+    industry: 'Concept architecture studio website',
+    accent: '#1f6fb2',
+    accent2: '#e8731a',
+    layout: 'split',
+    concept: true,
+    conceptNote:
+      'Concept project. The Halfstorey studio, its projects and its figures are made up: there was no client. The buildings in the photos are real ones by other architects, from stock photos on Pexels. I named, wrote, designed and built the site in Squarespace myself.',
+    video: 'halfstorey',
+    code: 'https://github.com/pythonhero1/Halfstorey',
+    plainShots: true,
+    next: 'emberlund-lighting-store',
+    seoTitle: 'Halfstorey Case Study: a Squarespace Architecture Website',
+    description:
+      'Halfstorey is a concept architecture website built in Squarespace: the page is a building, the menu is a lift, and you ride from the roof down to the front door. Name, words, design and build.',
+    title: 'Halfstorey: a website you travel through by lift',
+    eyebrow: 'CASE STUDY · CONCEPT PROJECT · SQUARESPACE WEBSITE',
+    h1: ['Halfstorey:', 'a website you travel through by lift.'],
+    lead: 'Most architects’ websites are a grid of photos. Halfstorey is a building. You start on the roof and take the lift down to the front door.',
+    chips: ['Squarespace', 'HTML', 'CSS'],
+    facts: [
+      ['Type', 'Concept project'],
+      ['What I did', 'Name, words, design, Squarespace build'],
+      ['Built with', 'Squarespace, HTML, CSS'],
+      ['Live link', 'A static copy of the design; the Squarespace site is private'],
+    ],
+    badges: ['The menu is a lift', 'Concept project'],
+    url: 'https://halfstorey.vercel.app/',
+    domain: 'halfstorey.vercel.app',
+    live: {
+      button: 'See the site',
+      tag: 'Look around',
+      text: 'Open a static copy of the Halfstorey design in a new tab. The Squarespace site itself is private.',
+      noun: 'site',
+    },
+    image: 'halfstorey-architecture-website-poster.webp',
+    alt: 'The Halfstorey home page: the words “Look up” in huge white letters behind orange walls against a blue sky, with a lift panel of floor buttons from R to G.',
+    card: {
+      title: 'A website you travel through by lift',
+      summary:
+        'A concept Squarespace site for a made-up architecture studio: the page is a building, the menu is a lift, and visitors ride from the roof down to the front door.',
+      challenge: 'Most architects’ websites are a grid of photos.',
+      solution:
+        'A page built like a building, with a lift for a menu, steel doors and a stair picker, made in Squarespace.',
+      stats: [
+        { value: '6', label: 'floors, from the roof to the ground' },
+        { value: '320–1920', label: 'pixels wide, with no sideways scrolling' },
+        { value: '0', label: 'JavaScript in the lift, the doors and the stair picker' },
+      ],
+      tags: ['Concept project', 'Squarespace', 'Custom code'],
+      proof:
+        'Concept project: a made-up architecture studio, named, written, designed and built by me.',
+    },
+    sections: [
+      {
+        type: 'story',
+        eyebrow: 'THE MENU IS A LIFT',
+        title: 'Press a floor, and ride down.',
+        text: 'Six buttons float beside the page, from R to G. Press one and you ride to that floor. The button for your floor lights up as you go.',
+        image: 'halfstorey-architecture-website-roof.webp',
+        alt: 'The roof of the Halfstorey site: “Look up” in huge white letters behind orange walls against a blue sky, with the lift panel beside it and R lit up.',
+        caption: 'The roof, with R lit on the lift.',
+        gallery: [
+          {
+            image: 'halfstorey-architecture-website-houses.webp',
+            alt: 'The fourth floor: four house projects on orange, each with a photo, a name, a short line and its size, with 4 lit on the lift panel.',
+            caption: 'The fourth floor: the houses, with 4 lit.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'BEHIND THE WALL',
+        title: '“Look up.” stands behind the walls.',
+        text: '“Look up.” stands behind the orange walls. It is real text, held between two copies of one photo, and the top copy has its sky cut away.',
+        image: 'halfstorey-architecture-website-layers.webp',
+        alt: 'A diagram titled “Behind the wall”: the photo of orange walls, the words “Look up” above it and a second copy of the walls with the sky cut away, shown as three tilted layers.',
+        caption: 'The photo, the words, then the walls again.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'DOORS WORTH WAITING FOR',
+        title: 'The doors open on the third floor.',
+        text: 'On the third floor, steel doors slide open to show the library.',
+        image: 'halfstorey-architecture-website-library.webp',
+        alt: 'The third floor: a large 3 behind a photo of a library with curved timber walls, revealed as the doors slide apart, with 3 lit on the lift panel.',
+        caption: 'The library, as the doors part.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'PICK YOUR STAIRS',
+        title: 'Five stairs, five feelings.',
+        text: 'Five stairs, each with its own feeling. The line drawings use the real height and depth of every step.',
+        image: 'halfstorey-architecture-website-stairs.webp',
+        alt: 'The stair picker: five photos of staircases side by side with “The sweep” open, a line drawing of its steps and their measurements, 150 mm up and 330 mm deep.',
+        caption: 'The sweep, drawn to its real step size.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'BUILT IN SQUARESPACE',
+        title: 'One building in the normal editor.',
+        text: 'The building is one piece of custom code in the normal editor. The header, form and footer are standard Squarespace parts, so the owner can change them.',
+        image: 'halfstorey-architecture-website-squarespace.webp',
+        alt: 'The Squarespace editor open on the Halfstorey site header, with the Start a project button’s text and link ready to change.',
+        caption: 'The header, edited like any Squarespace header.',
+        gallery: [
+          {
+            image: 'halfstorey-architecture-website-studio.webp',
+            alt: 'The first floor: “One step at a time”, with the studio’s steps from walking the site to asking permission laid out like a staircase.',
+            caption: 'The first floor: how the studio works.',
+          },
+          {
+            image: 'halfstorey-architecture-website-door.webp',
+            alt: 'The ground floor: the words “Come in.” on a pink wall either side of an arched doorway with blue stairs, and G lit on the lift panel.',
+            caption: 'The ground floor: the front door.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'ON A PHONE',
+        title: 'The lift, under your thumb.',
+        text: 'The lift moves to the bottom of the screen, under your thumb.',
+        image: 'halfstorey-architecture-website-phone.webp',
+        alt: 'Halfstorey on a phone: “Look up.” above the orange walls, with the lift buttons from R to G in a row at the bottom of the screen.',
+        caption: 'The roof on a phone.',
+        cutout: true,
+        tall: true,
+      },
+      {
+        type: 'checks',
+        eyebrow: 'THE CHECKS',
+        title: 'What I tested, and how.',
+        text: 'These are the results of the tests I ran, with how each one was measured. They are not a full audit.',
+        items: [
+          {
+            value: '320–1920',
+            label: 'Pixels wide, with no sideways scrolling',
+            text: 'The design fits screens from 320 to 1920 pixels wide with no sideways scrolling.',
+          },
+          {
+            value: '0',
+            label: 'Problems found by an automatic check',
+            text: 'An automatic accessibility check found no problems on the home page and the case study page.',
+          },
+          {
+            value: '0',
+            label: 'JavaScript in the building',
+            text: 'The lift, the doors, the stair picker and the scroll effects use no JavaScript.',
+          },
+        ],
+        note: 'Automatic checks catch many accessibility problems, but not all of them.',
+      },
+    ],
+    services: [
+      [
+        'Squarespace website design',
+        'Squarespace sites with character.',
+        '/platforms/squarespace/website-design/',
+      ],
+      [
+        'Squarespace custom code',
+        'Custom sections in the normal editor.',
+        '/platforms/squarespace/custom-code/',
+      ],
+      [
+        'Squarespace portfolio websites',
+        'Work shown the way it deserves.',
+        '/platforms/squarespace/portfolio-website/',
+      ],
+    ],
+    guides: [
+      'is-squarespace-good',
+      'squarespace-website-examples',
+      'how-to-test-navigation-labels-before-designing-menus',
+    ],
+    cta: {
+      eyebrow: 'START YOUR PROJECT',
+      title: 'Want a website people want to explore? Let’s build it.',
+      text: 'Tell me about your studio, your work and the people you want to reach. I’ll reply with ideas for your site, a clear scope and a fixed price.',
+      button: 'Get in touch',
+      fit: [
+        'Architects and design studios',
         'Squarespace sites',
         'Sites the owner can edit',
         'Fast, accessible builds',
