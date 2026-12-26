@@ -1772,19 +1772,19 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'plated-catering-website',
+    slug: 'wix-catering-website',
     client: 'Plated',
     industry: 'Catering company website',
     accent: '#2f5a2d',
     accent2: '#a8873f',
     layout: 'split',
     video: 'plated',
-    seoTitle: 'Plated: Wix Catering Website Case Study',
+    seoTitle: 'Wix Catering Website Design Case Study: Plated',
     description:
-      'How a Southern catering company in Tallahassee got a five page Wix website with quote, consultation and invoice payment forms.',
-    title: 'Plated: a catering website that sets the table first',
-    eyebrow: 'CASE STUDY · CATERING WEBSITE DESIGN · WIX',
-    h1: ['Plated:', 'a catering website that sets the table first.'],
+      'How I designed a five-page Wix catering website for Plated in Tallahassee, with a quote form, consultation booking and invoice payments. See the full build.',
+    title: 'Plated: Wix catering website design',
+    eyebrow: 'CASE STUDY · WIX CATERING WEBSITE DESIGN',
+    h1: ['Wix catering website design:', 'a site that sets the table first.'],
     lead: 'Plated is a Southern catering company serving Tallahassee and North Florida. I designed and built its first website in Wix: five pages, four forms, and one clear path from first look to quote request.',
     chips: ['Wix', 'Catering website', 'Quote and payment forms', 'Mobile layout'],
     facts: [
@@ -1799,7 +1799,7 @@ export const caseStudies: CaseStudy[] = [
     url: 'https://plated-smoky.vercel.app/',
     domain: 'plated-smoky.vercel.app',
     image: 'plated-catering-website-poster.webp',
-    alt: 'Plated website case study title with the home page: “Tailored Menus for Timeless Moments” over a set dinner table.',
+    alt: 'Plated Wix catering website home page: “Tailored Menus for Timeless Moments” over a set dinner table, beside the case study title.',
     card: {
       title: 'A catering website that sets the table first',
       summary:
@@ -1966,19 +1966,19 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'author-website-redesign',
+    slug: 'wix-author-website-redesign',
     client: 'M. E. Bakos',
     industry: 'Author website redesign',
     accent: '#0e4da4',
     accent2: '#a51d4d',
     layout: 'split',
     video: 'bakos',
-    seoTitle: 'Author Website Redesign in Wix: M. E. Bakos Case Study',
+    seoTitle: 'Wix Author Website Redesign Case Study: M. E. Bakos',
     description:
-      'See how a cozy mystery author’s Wix site went from eight scattered pages to five clear ones, with every book easy to buy.',
-    title: 'Six mysteries, one shelf: an author website readers can actually shop',
-    eyebrow: 'CASE STUDY · AUTHOR WEBSITE REDESIGN · WIX',
-    h1: ['Six mysteries, one shelf:', 'an author website readers can actually shop.'],
+      'A Wix author website redesign for a cozy mystery writer: eight pages became five, every book got buy buttons and the newsletter got one clear offer.',
+    title: 'M. E. Bakos: Wix author website redesign',
+    eyebrow: 'CASE STUDY · WIX AUTHOR WEBSITE REDESIGN',
+    h1: ['Wix author website redesign:', 'six mysteries readers can actually shop.'],
     lead: 'M. E. Bakos writes cozy mysteries about a house flipper who keeps finding trouble behind the drywall. Her books were good at pulling readers in. Her website made them hunt. I redesigned it in Wix so the newest book leads, every title is easy to buy, and one clear offer grows her newsletter.',
     chips: ['Wix', 'Author website', 'Buy buttons', 'Newsletter sign-up'],
     facts: [
@@ -1992,7 +1992,7 @@ export const caseStudies: CaseStudy[] = [
     url: 'https://mebakos.wixsite.com/author',
     domain: 'mebakos.wixsite.com/author',
     image: 'author-website-redesign-devices.webp',
-    alt: 'The redesigned M. E. Bakos website on a laptop and a phone, with Twisted Flip in front of a full moon and buttons for Amazon, Barnes & Noble and Kobo.',
+    alt: 'The M. E. Bakos Wix author website redesign on a laptop and a phone: Twisted Flip in front of a full moon, with Amazon, Barnes & Noble and Kobo buy buttons.',
     card: {
       title: 'An author website readers can actually shop',
       summary:
@@ -2203,7 +2203,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'emberlund-lighting-store',
+    slug: '3d-ecommerce-website-example',
     client: 'Emberlund',
     industry: 'Concept lighting store',
     accent: '#e2622b',
@@ -2214,13 +2214,13 @@ export const caseStudies: CaseStudy[] = [
       'Concept project. Emberlund is a made-up brand: there was no client and there are no sales results. I designed the brand and built the store myself.',
     video: 'emberlund',
     code: 'https://github.com/pythonhero1/emberlund-lighting-store',
-    next: 'wrackney-tidal-hotel',
-    seoTitle: 'Emberlund Case Study: a 3D Lighting Store That Opens in the Dark',
+    next: 'hotel-website-design-example',
+    seoTitle: '3D Ecommerce Website Example: Emberlund Lighting Store',
     description:
-      'Emberlund is a concept lighting store that starts in the dark: pull a cord and the lamps come on. Brand, web design, 3D, motion and a Next.js and three.js site.',
-    title: 'Emberlund: a lighting store that opens in the dark',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · ONLINE STORE',
-    h1: ['Emberlund:', 'a lighting store that opens in the dark.'],
+      'A 3D ecommerce website example: a lighting store that starts in the dark until you pull the cord. Design, three.js and Next.js build, with a video walkthrough.',
+    title: 'Emberlund: 3D ecommerce website example',
+    eyebrow: 'CONCEPT CASE STUDY · 3D ECOMMERCE WEBSITE',
+    h1: ['3D ecommerce website:', 'a lighting store that opens in the dark.'],
     lead: 'Most lamp shops never turn the lamp on. Emberlund starts in the dark and hands you the switch.',
     chips: ['Next.js', 'React', 'Tailwind CSS', 'three.js', 'Blender'],
     facts: [
@@ -2238,7 +2238,7 @@ export const caseStudies: CaseStudy[] = [
       text: 'Open the Emberlund concept store in a new tab. The checkout is a demo.',
     },
     image: 'emberlund-lighting-store-home.webp',
-    alt: 'The Emberlund home page twice: in the dark before the cord is pulled, and with every lamp switched on.',
+    alt: 'The Emberlund 3D lighting store website shown twice: in the dark before the pull cord is pulled, and with every lamp switched on.',
     card: {
       title: 'A lighting store that opens in the dark',
       summary:
@@ -2391,7 +2391,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'wrackney-tidal-hotel',
+    slug: 'hotel-website-design-example',
     client: 'Wrackney',
     industry: 'Concept hotel',
     accent: '#ffb454',
@@ -2402,13 +2402,13 @@ export const caseStudies: CaseStudy[] = [
       'Concept project. Wrackney is a made-up hotel on a made-up island: there was no client and there are no bookings. I designed the brand and built the site myself.',
     video: 'wrackney',
     code: 'https://github.com/pythonhero1/Wrackney',
-    next: 'foldaway-pop-up-restaurant',
-    seoTitle: 'Wrackney Case Study: a Hotel Website Where the Sea Comes Up to Your Window',
+    next: 'restaurant-website-design-example',
+    seoTitle: 'Hotel Website Design Example: Wrackney Tidal Hotel',
     description:
-      'Wrackney is a concept hotel website on a tidal island: pull the tide up the window, light four rooms and book around the sea. Brand, 3D, motion, sound and a Next.js and WebGL site.',
-    title: 'Wrackney: a hotel where the sea comes up to your window',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · HOTEL WEBSITE',
-    h1: ['Wrackney:', 'a hotel where the sea comes up to your window.'],
+      'An interactive hotel website design example: bring the tide up the window, explore four rooms and book around the sea. 3D and WebGL, with a video walkthrough.',
+    title: 'Wrackney: hotel website design example',
+    eyebrow: 'CONCEPT CASE STUDY · HOTEL WEBSITE DESIGN',
+    h1: ['Hotel website design:', 'the sea comes up to your window.'],
     lead: 'Twice a day, the only road to this hotel goes under the sea. On the website, you bring the tide in yourself.',
     chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Blender'],
     facts: [
@@ -2426,7 +2426,7 @@ export const caseStudies: CaseStudy[] = [
       text: 'Open the Wrackney concept hotel in a new tab. The booking is a demo.',
     },
     image: 'wrackney-tidal-hotel-home.webp',
-    alt: 'The Wrackney home page: a bathroom with an arched window, the sea halfway up the glass over the word Wrackney, and the heading “The sea comes up to your window”.',
+    alt: 'The Wrackney hotel website home page: the sea halfway up an arched bathroom window over the word Wrackney, with the heading “The sea comes up to your window”.',
     card: {
       title: 'A hotel where the sea comes up to your window',
       summary:
@@ -2639,7 +2639,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'foldaway-pop-up-restaurant',
+    slug: 'restaurant-website-design-example',
     client: 'Foldaway',
     industry: 'Concept restaurant',
     accent: '#d42714',
@@ -2650,13 +2650,13 @@ export const caseStudies: CaseStudy[] = [
       'Concept project. Foldaway is a made-up restaurant: there was no client and there are no bookings. I designed the brand and built the site myself.',
     video: 'foldaway',
     code: 'https://github.com/pythonhero1/foldaway',
-    next: 'dropwise-perfume-house',
-    seoTitle: 'Foldaway Case Study: a Restaurant Website Inside a 3D Pop-Up Book',
+    next: 'perfume-website-design-example',
+    seoTitle: 'Restaurant Website Design Example: Foldaway Pop-Up Book',
     description:
-      'Foldaway is a concept restaurant website built as one paper pop-up book: turn the pages, change the season, set out a menu and book a paper table. Brand, illustration, 3D and a Next.js and three.js site.',
-    title: 'Foldaway: a restaurant inside a pop-up book',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · RESTAURANT WEBSITE',
-    h1: ['Foldaway:', 'a restaurant inside a pop-up book.'],
+      'A creative restaurant website design example built as a 3D pop-up book: turn the pages, read the seasonal menu and book a table. With a video walkthrough.',
+    title: 'Foldaway: restaurant website design example',
+    eyebrow: 'CONCEPT CASE STUDY · RESTAURANT WEBSITE DESIGN',
+    h1: ['Restaurant website design:', 'dinner inside a pop-up book.'],
     lead: 'Dinner unfolds here. The whole website is one paper book, and every page stands up when you turn it.',
     chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'three.js'],
     facts: [
@@ -2674,7 +2674,7 @@ export const caseStudies: CaseStudy[] = [
       text: 'Open the Foldaway concept restaurant in a new tab. The booking is a demo.',
     },
     image: 'foldaway-pop-up-restaurant-home.webp',
-    alt: 'The Foldaway home page: an open pop-up book on a yellow background, with a red paper restaurant, striped awnings and the word Foldaway standing up from a street of paper houses.',
+    alt: 'The Foldaway restaurant website home page: an open 3D pop-up book on yellow, with a red paper restaurant, striped awnings and a street of paper houses.',
     card: {
       title: 'A restaurant inside a pop-up book',
       summary:
@@ -2876,7 +2876,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'dropwise-perfume-house',
+    slug: 'perfume-website-design-example',
     client: 'Dropwise',
     industry: 'Concept perfume house',
     accent: '#c41740',
@@ -2887,13 +2887,13 @@ export const caseStudies: CaseStudy[] = [
       'Concept project. Dropwise is a made-up perfume house: there was no client, and the perfumes cannot be bought. I designed the brand and the bottles, and built the site myself.',
     video: 'dropwise',
     code: 'https://github.com/pythonhero1/dropwise',
-    next: 'wholehouse-business-dashboards',
-    seoTitle: 'Dropwise Case Study: a Perfume Website Where You Mix Scent You Can See',
+    next: 'dashboard-design-examples',
+    seoTitle: 'Perfume Website Design Example: Dropwise Scent Mixer',
     description:
-      'Dropwise is a concept perfume website where three notes pour into a glass bottle as glowing ink you can stir. Brand, bottle design, 3D, a live liquid simulation and a Next.js and WebGL site.',
-    title: 'Dropwise: mix a perfume you can see',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · PERFUME WEBSITE',
-    h1: ['Dropwise:', 'mix a perfume you can see.'],
+      'A perfume website design example where shoppers mix three notes into a bottle as glowing ink they can stir. 3D and WebGL build, with a video walkthrough.',
+    title: 'Dropwise: perfume website design example',
+    eyebrow: 'CONCEPT CASE STUDY · PERFUME WEBSITE DESIGN',
+    h1: ['Perfume website design:', 'mix a scent you can see.'],
     lead: 'Pick three notes and they pour into a glass bottle as glowing ink. Light ones rise, heavy ones sink, and you can stir them yourself.',
     chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebGL', 'Blender'],
     facts: [
@@ -2911,7 +2911,7 @@ export const caseStudies: CaseStudy[] = [
       text: 'Open the Dropwise concept perfume house in a new tab. The basket and checkout are a demo.',
     },
     image: 'dropwise-perfume-house-home.webp',
-    alt: 'The Dropwise home page: a square glass bottle on a deep red background, with pink, blue and amber ink swirling inside its round window, the name Red Weather engraved on the glass and twelve coloured note buttons beside it.',
+    alt: 'The Dropwise perfume website: a glass bottle on deep red with pink, blue and amber ink swirling inside, beside twelve scent note buttons for mixing a fragrance.',
     card: {
       title: 'A perfume you can see',
       summary:
@@ -3123,7 +3123,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'wholehouse-business-dashboards',
+    slug: 'dashboard-design-examples',
     client: 'Wholehouse',
     industry: 'Concept dashboard app',
     accent: '#0f766e',
@@ -3133,13 +3133,13 @@ export const caseStudies: CaseStudy[] = [
     conceptNote:
       'Concept project. Every business, person and figure in Wholehouse is made up: there was no client, and the numbers in the dashboards are samples. I designed and built the app myself.',
     video: 'wholehouse',
-    next: 'hotfoot-food-delivery-app',
-    seoTitle: 'Wholehouse Case Study: Ten Business Dashboards in One App',
+    next: 'food-delivery-app-design-example',
+    seoTitle: 'Dashboard Design Examples: 10 Business Dashboards in One App',
     description:
-      'Wholehouse is a concept app with ten business dashboards, from a hospital to a record label, in one frame. Product and interface design, hand-drawn charts and a Next.js build.',
-    title: 'Wholehouse: ten business dashboards in one app',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · DASHBOARD APP',
-    h1: ['Wholehouse:', 'ten business dashboards in one app.'],
+      'Ten dashboard design examples in one app, from a hospital to an online shop, with hand-drawn charts and one shared layout. Built in Next.js, with a video walkthrough.',
+    title: 'Wholehouse: dashboard design examples',
+    eyebrow: 'CONCEPT CASE STUDY · DASHBOARD DESIGN',
+    h1: ['Dashboard design examples:', 'ten businesses in one app.'],
     lead: 'A hospital, a record label, an online shop and seven more. Ten businesses, ten dashboards, one app that feels the same to use wherever you are.',
     chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     facts: [
@@ -3158,7 +3158,7 @@ export const caseStudies: CaseStudy[] = [
       noun: 'app',
     },
     image: 'wholehouse-business-dashboards-poster.webp',
-    alt: 'The Wholehouse name and the line “Ten business dashboards in one app” beside tilted screens of the analytics, online shop, general, hospital, music, university and social media dashboards.',
+    alt: 'Wholehouse business dashboard designs: tilted screens of the analytics, online shop, general, hospital, music, university and social media dashboards in one app.',
     card: {
       title: 'Ten business dashboards in one app',
       summary:
@@ -3343,7 +3343,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'hotfoot-food-delivery-app',
+    slug: 'food-delivery-app-design-example',
     client: 'Hotfoot',
     industry: 'Concept food delivery app',
     accent: '#d9361a',
@@ -3355,13 +3355,13 @@ export const caseStudies: CaseStudy[] = [
     video: 'hotfoot',
     code: 'https://github.com/pythonhero1/hotfoot',
     plainShots: true,
-    next: 'otherhalf-fashion-app',
-    seoTitle: 'Hotfoot Case Study: a Food Delivery App Built Around a Spinning Table',
+    next: 'fashion-app-design-example',
+    seoTitle: 'Food Delivery App Design Example: Hotfoot Case Study',
     description:
-      'Hotfoot is a concept food delivery web app: spin a table of dishes, build a basket that works like a paper ticket and follow the rider home on a live map. Design and a Next.js build.',
-    title: 'Hotfoot: a food delivery app you order from by spinning the table',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · FOOD DELIVERY WEB APP',
-    h1: ['Hotfoot:', 'order dinner by spinning the table.'],
+      'A food delivery app design example: spin a table of dishes to choose, build a basket like a paper ticket and track the rider on a live map. With a video walkthrough.',
+    title: 'Hotfoot: food delivery app design example',
+    eyebrow: 'CONCEPT CASE STUDY · FOOD DELIVERY APP DESIGN',
+    h1: ['Food delivery app design:', 'order dinner by spinning the table.'],
     lead: 'Eight plates on a turning table. Spin it, stop on what you fancy, and the restaurants nearby come up.',
     chips: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     facts: [
@@ -3381,7 +3381,7 @@ export const caseStudies: CaseStudy[] = [
       noun: 'app',
     },
     image: 'hotfoot-food-delivery-app-poster.webp',
-    alt: 'The Hotfoot logo on a dark plum background beside a phone showing “Spin the table” with a bowl of prawn ramen, surrounded by plates of pasta, pizza, tacos and curry.',
+    alt: 'The Hotfoot food delivery app design: a phone showing “Spin the table” with a bowl of prawn ramen, surrounded by plates of pasta, pizza, tacos and curry.',
     card: {
       title: 'A food delivery app you order from by spinning the table',
       summary:
@@ -3546,7 +3546,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'otherhalf-fashion-app',
+    slug: 'fashion-app-design-example',
     client: 'Otherhalf',
     industry: 'Concept fashion app',
     accent: '#e8326f',
@@ -3558,13 +3558,13 @@ export const caseStudies: CaseStudy[] = [
     video: 'otherhalf',
     code: 'https://github.com/pythonhero1/otherhalf',
     plainShots: true,
-    next: 'pearmain-dental-website',
-    seoTitle: 'Otherhalf Case Study: a 3D Fashion App That Mixes Tops and Bottoms',
+    next: 'squarespace-dental-website-example',
+    seoTitle: 'Fashion App Design Example: Otherhalf 3D Outfit Mixer',
     description:
-      'Otherhalf is a concept fashion web app cut at the waist: swipe the top and the bottom on a 3D person until they match, with separate sizes for each half. Design, 3D and a Next.js build.',
-    title: 'Otherhalf: a fashion app cut at the waist',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · FASHION WEB APP',
-    h1: ['Otherhalf:', 'a fashion app cut at the waist.'],
+      'A fashion app design example that splits the screen at the waist: swipe tops and bottoms on a 3D model until they match, with a size for each half. Video included.',
+    title: 'Otherhalf: fashion app design example',
+    eyebrow: 'CONCEPT CASE STUDY · FASHION APP DESIGN',
+    h1: ['Fashion app design:', 'outfits cut at the waist.'],
     lead: 'Does this top go with those trousers? Otherhalf cuts the screen at the waist, so you can swipe each half until they match.',
     chips: ['Next.js', 'React', 'TypeScript', 'three.js'],
     facts: [
@@ -3584,7 +3584,7 @@ export const caseStudies: CaseStudy[] = [
       noun: 'app',
     },
     image: 'otherhalf-fashion-app-poster.webp',
-    alt: 'The Otherhalf name on a background split into yellow above and pink below, beside a 3D woman wearing a pink striped tee and a red spotted skirt, with the line at her waist.',
+    alt: 'The Otherhalf fashion app design: a 3D woman in a pink striped tee and a red spotted skirt, split at the waist on a yellow and pink background.',
     card: {
       title: 'A fashion app cut at the waist',
       summary:
@@ -3741,7 +3741,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'pearmain-dental-website',
+    slug: 'squarespace-dental-website-example',
     client: 'Pearmain',
     industry: 'Concept dental practice website',
     accent: '#17724a',
@@ -3753,13 +3753,13 @@ export const caseStudies: CaseStudy[] = [
     video: 'pearmain',
     code: 'https://github.com/pythonhero1/Pearmain',
     plainShots: true,
-    next: 'halfstorey-architecture-website',
-    seoTitle: 'Pearmain Case Study: a Squarespace Dental Website Design',
+    next: 'squarespace-architecture-website-example',
+    seoTitle: 'Squarespace Dental Website Example: Pearmain Case Study',
     description:
-      'Pearmain is a concept dental website built in Squarespace: visitors pick their worry and get an answer, a time and a price, and every photo has a bite taken out of it. Name, words, design and build.',
-    title: 'Pearmain: a dental website with a bite taken out of it',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · SQUARESPACE WEBSITE',
-    h1: ['Pearmain:', 'a dental website with a bite taken out of it.'],
+      'A Squarespace dental website example: patients pick their worry and see the answer, the time and the price before they call. Custom code, with a video walkthrough.',
+    title: 'Pearmain: Squarespace dental website example',
+    eyebrow: 'CONCEPT CASE STUDY · SQUARESPACE DENTAL WEBSITE',
+    h1: ['Squarespace dental website:', 'with a bite taken out of it.'],
     lead: 'People avoid the dentist because of the bill, the lecture and the waiting. Pearmain answers all three before anyone picks up the phone.',
     chips: ['Squarespace', 'HTML', 'CSS'],
     facts: [
@@ -3778,7 +3778,7 @@ export const caseStudies: CaseStudy[] = [
       noun: 'site',
     },
     image: 'pearmain-dental-website-poster.webp',
-    alt: 'The words “Built in Squarespace” beside the Squarespace page editor showing the Pearmain home page: a bitten green apple and the headline “Bite into anything.”',
+    alt: 'The Pearmain Squarespace dental website open in the Squarespace editor: a bitten green apple and the headline “Bite into anything.”',
     card: {
       title: 'A dental website with a bite taken out of it',
       summary:
@@ -3940,7 +3940,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'halfstorey-architecture-website',
+    slug: 'squarespace-architecture-website-example',
     client: 'Halfstorey',
     industry: 'Concept architecture studio website',
     accent: '#1f6fb2',
@@ -3952,13 +3952,13 @@ export const caseStudies: CaseStudy[] = [
     video: 'halfstorey',
     code: 'https://github.com/pythonhero1/Halfstorey',
     plainShots: true,
-    next: 'aforesaid-law-firm-website',
-    seoTitle: 'Halfstorey Case Study: a Squarespace Architecture Website',
+    next: 'squarespace-law-firm-website-example',
+    seoTitle: 'Squarespace Architecture Website Example: Halfstorey',
     description:
-      'Halfstorey is a concept architecture website built in Squarespace: the page is a building, the menu is a lift, and you ride from the roof down to the front door. Name, words, design and build.',
-    title: 'Halfstorey: a website you travel through by lift',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · SQUARESPACE WEBSITE',
-    h1: ['Halfstorey:', 'a website you travel through by lift.'],
+      'A Squarespace architecture website example: the page is a building and the menu is a lift, from the roof to the front door. Custom code, with a video walkthrough.',
+    title: 'Halfstorey: Squarespace architecture website example',
+    eyebrow: 'CONCEPT CASE STUDY · SQUARESPACE ARCHITECTURE WEBSITE',
+    h1: ['Squarespace architecture website:', 'travel through it by lift.'],
     lead: 'Most architects’ websites are a grid of photos. Halfstorey is a building. You start on the roof and take the lift down to the front door.',
     chips: ['Squarespace', 'HTML', 'CSS'],
     facts: [
@@ -3977,7 +3977,7 @@ export const caseStudies: CaseStudy[] = [
       noun: 'site',
     },
     image: 'halfstorey-architecture-website-poster.webp',
-    alt: 'The Halfstorey home page: the words “Look up” in huge white letters behind orange walls against a blue sky, with a lift panel of floor buttons from R to G.',
+    alt: 'The Halfstorey Squarespace architecture website home page: “Look up” in huge white letters behind orange walls and blue sky, with a lift panel of floor buttons.',
     card: {
       title: 'A website you travel through by lift',
       summary:
@@ -4131,7 +4131,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'aforesaid-law-firm-website',
+    slug: 'squarespace-law-firm-website-example',
     client: 'Aforesaid',
     industry: 'Concept law firm website',
     accent: '#c3161d',
@@ -4143,13 +4143,13 @@ export const caseStudies: CaseStudy[] = [
     video: 'aforesaid',
     code: 'https://github.com/pythonhero1/Aforesaid',
     plainShots: true,
-    next: 'elbow-room-pilates-website',
-    seoTitle: 'Aforesaid Case Study: a Squarespace Law Firm Website in Plain Words',
+    next: 'squarespace-pilates-website-example',
+    seoTitle: 'Squarespace Law Firm Website Example: Aforesaid',
     description:
-      'Aforesaid is a concept law firm website built in Squarespace: red tape covers the legal wording until only the plain answer is left. Name, words, design and build.',
-    title: 'Aforesaid: a law firm website in plain words',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · SQUARESPACE WEBSITE',
-    h1: ['Aforesaid:', 'a law firm website in plain words.'],
+      'A Squarespace law firm website example in plain words: red tape covers the legal jargon until only the answer is left. Custom code, with a video walkthrough.',
+    title: 'Aforesaid: Squarespace law firm website example',
+    eyebrow: 'CONCEPT CASE STUDY · SQUARESPACE LAW FIRM WEBSITE',
+    h1: ['Squarespace law firm website:', 'written in plain words.'],
     lead: 'People visit a lawyer’s website on a bad day, and most of them read like a contract. Aforesaid covers the legal wording in red tape until only the plain answer is left.',
     chips: ['Squarespace', 'HTML', 'CSS'],
     facts: [
@@ -4168,7 +4168,7 @@ export const caseStudies: CaseStudy[] = [
       noun: 'site',
     },
     image: 'aforesaid-law-firm-website-poster.webp',
-    alt: 'The Aforesaid home page: a legal clause on pink, covered in red tape except for the words “you keep the dog”, with “You keep the dog.” in large letters below and a terrier beside it.',
+    alt: 'The Aforesaid Squarespace law firm website: a legal clause covered in red tape except the words “you keep the dog”, with a terrier beside the plain answer.',
     card: {
       title: 'A law firm website in plain words',
       summary:
@@ -4342,7 +4342,7 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: 'elbow-room-pilates-website',
+    slug: 'squarespace-pilates-website-example',
     client: 'Elbow Room',
     industry: 'Concept Pilates studio website',
     accent: '#5b4bd1',
@@ -4354,13 +4354,13 @@ export const caseStudies: CaseStudy[] = [
     video: 'elbowroom',
     code: 'https://github.com/pythonhero1/Elbow-Room',
     plainShots: true,
-    next: 'emberlund-lighting-store',
-    seoTitle: 'Elbow Room Case Study: a Squarespace Pilates Studio Website',
+    next: '3d-ecommerce-website-example',
+    seoTitle: 'Squarespace Pilates Studio Website Example: Elbow Room',
     description:
-      'Elbow Room is a concept Pilates studio website built in Squarespace: the headline breathes, springs clip onto the machine and a giant number counts the hundred as you scroll. Name, words, design and build.',
-    title: 'Elbow Room: a Pilates website that breathes',
-    eyebrow: 'CASE STUDY · CONCEPT PROJECT · SQUARESPACE WEBSITE',
-    h1: ['Elbow Room:', 'a Pilates website that breathes.'],
+      'A Squarespace Pilates studio website example: the headline breathes, springs clip onto the reformer and a counter runs the hundred as you scroll. Video included.',
+    title: 'Elbow Room: Squarespace Pilates website example',
+    eyebrow: 'CONCEPT CASE STUDY · SQUARESPACE PILATES WEBSITE',
+    h1: ['Squarespace Pilates website:', 'a page that breathes.'],
     lead: 'Most Pilates websites show you people who are already good at it. Elbow Room is for the rest of us, so the page does the first stretch.',
     chips: ['Squarespace', 'HTML', 'CSS'],
     facts: [
@@ -4379,7 +4379,7 @@ export const caseStudies: CaseStudy[] = [
       noun: 'site',
     },
     image: 'elbow-room-pilates-website-poster.webp',
-    alt: 'The Elbow Room home page: the words “Make room.” in huge dark letters on lilac, behind a woman stretching her arms above her head.',
+    alt: 'The Elbow Room Squarespace Pilates studio website home page: “Make room.” in huge letters on lilac behind a woman stretching her arms overhead.',
     card: {
       title: 'A Pilates website that breathes',
       summary:

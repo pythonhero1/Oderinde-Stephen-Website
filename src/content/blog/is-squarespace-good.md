@@ -9,7 +9,7 @@ imageAlt: 'Paper-craft illustration of a laptop showing a Squarespace review sco
 socialImage: /images/is-squarespace-good-social.jpg
 socialImageAlt: 'Paper-craft illustration of a laptop showing a Squarespace review scorecard'
 published: '2026-12-24'
-updated: '2026-12-24'
+updated: '2026-12-26'
 draft: false
 seoTitle: 'Is Squarespace Good? Honest Squarespace Review (2027)'
 summary: 'Squarespace is good at what most small businesses need: a polished site, hosting handled and an editor that is hard to break. Its limits are apps, layout logic and large stores. Here is an honest review from someone who builds on it.'
@@ -43,6 +43,8 @@ I design and build Squarespace sites as an independent [Squarespace designer and
 - **Hosting and security handled.** No servers, plugins or security updates to manage.
 - **Built-in essentials.** Commerce, scheduling with Acuity, member sites, email campaigns, donations and analytics come from Squarespace itself.
 - **Clear pricing.** Three website plans, Basic, Core and Advanced, from $12 a month paid yearly. [How much does a Squarespace website cost?](/how-much-does-a-squarespace-website-cost/) lists every fee.
+
+For what custom code can add on top, see [Pearmain, a Squarespace dental website example](/case-studies/squarespace-dental-website-example/), where custom sections sit inside the normal editor.
 
 ## Where Squarespace falls short
 

@@ -1180,8 +1180,8 @@ export const servicePages: Record<string, ServicePageData> = {
     portfolioIntro:
       'These projects show the range of Wix work, from a new catering website and an author website redesign to stores, booking-led businesses and focused homepage redesigns.',
     projects: [
-      { ...pick('plated-catering-website'), tag: 'Wix catering website' },
-      { ...pick('author-website-redesign'), tag: 'Wix author website redesign' },
+      { ...pick('wix-catering-website'), tag: 'Wix catering website' },
+      { ...pick('wix-author-website-redesign'), tag: 'Wix author website redesign' },
       {
         title: 'The Skin Lab',
         description:

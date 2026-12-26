@@ -61,13 +61,20 @@ export const workLibrary = {
   samuel: { ...pick('samuel-edmond-stone-author-website'), tag: 'Author landing page' },
 } satisfies Record<string, ServiceProject>;
 
-// Platform builds shown only on their platform's service pages (not in the general workLibrary
+// Concept builds shown only on the service pages they fit (not in the general workLibrary
 // that location, results and testimonial pages list).
 const platformWork = {
-  elbowRoom: { ...pick('elbow-room-pilates-website'), tag: 'Concept Squarespace website' },
-  pearmain: { ...pick('pearmain-dental-website'), tag: 'Concept Squarespace website' },
-  halfstorey: { ...pick('halfstorey-architecture-website'), tag: 'Concept Squarespace website' },
-  aforesaid: { ...pick('aforesaid-law-firm-website'), tag: 'Concept Squarespace website' },
+  elbowRoom: { ...pick('squarespace-pilates-website-example'), tag: 'Concept Squarespace website' },
+  pearmain: { ...pick('squarespace-dental-website-example'), tag: 'Concept Squarespace website' },
+  halfstorey: {
+    ...pick('squarespace-architecture-website-example'),
+    tag: 'Concept Squarespace website',
+  },
+  aforesaid: {
+    ...pick('squarespace-law-firm-website-example'),
+    tag: 'Concept Squarespace website',
+  },
+  wholehouse: { ...pick('dashboard-design-examples'), tag: 'Concept dashboard app' },
 } satisfies Record<string, ServiceProject>;
 
 const serviceWork = { ...workLibrary, ...platformWork };
@@ -1929,7 +1936,11 @@ export const compactServices: CompactService[] = [
       ],
     ],
     cta: 'Want Website Numbers You Can Understand?',
-    projects: ['born', 'baumgaertner', 'pipePatch'],
+    projects: ['wholehouse', 'born', 'baumgaertner'],
+    portfolio: [
+      'Dashboards and related work.',
+      'Wholehouse is a concept app I designed and built with ten business dashboards. The other two are real client projects; read each case study for the exact work delivered.',
+    ],
   },
   {
     path: 'platforms/wordpress/woocommerce',

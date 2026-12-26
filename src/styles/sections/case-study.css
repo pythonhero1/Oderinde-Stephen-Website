@@ -1654,20 +1654,7 @@ html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
   font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem);
 }
 
-/* ───────── Video hero (a study with a walkthrough video) ───────── */
-.cs-hero.is-film .cs-hero__stack {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-.cs-hero.is-film .cs-hero__copy {
-  max-width: 860px;
-}
-.cs-hero.is-film .cs-hero__glow {
-  inset: -10% auto auto 50%;
-  transform: translateX(-50%);
-}
+/* ───────── Walkthrough video (a study with a video) ───────── */
 .cs-concept {
   display: inline-flex;
   align-items: flex-start;
@@ -1683,6 +1670,9 @@ html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
   line-height: 1.55;
   text-align: left;
 }
+.cs-hero__copy .cs-concept {
+  margin: 0 0 22px !important;
+}
 .cs-concept i {
   flex: none;
   width: 9px;
@@ -1695,7 +1685,7 @@ html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
 .cs-film {
   width: 100%;
   max-width: 1080px;
-  margin: clamp(28px, 4vw, 44px) 0 0;
+  margin: clamp(28px, 4vw, 44px) auto 0;
 }
 .cs-film__screen {
   position: relative;
@@ -1778,24 +1768,16 @@ html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
   font-size: 15px;
   line-height: 1.75;
 }
-.cs-hero__actions {
-  justify-content: center;
-}
 .cs-hero__hint {
   margin: 12px 0 0;
   color: var(--pm-soft);
   font-size: 14px;
   line-height: 1.5;
-  text-align: center;
 }
 @media (hover: none), (max-width: 680px) {
   .cs-hero__hint {
     display: none;
   }
-}
-.cs-hero.is-film .cs-hero__chips {
-  justify-content: center;
-  margin-top: 18px;
 }
 
 /* ───────── Story screenshot, logo and light diagram ───────── */
@@ -2016,14 +1998,6 @@ html[data-theme] #site-root .cs-cta .rx-btn-line:focus-visible {
   }
 }
 @media (max-width: 680px) {
-  .cs-hero.is-film .cs-hero__stack {
-    justify-items: stretch;
-    text-align: left;
-  }
-  .cs-hero__actions,
-  .cs-hero.is-film .cs-hero__chips {
-    justify-content: flex-start;
-  }
   .cs-film__screen {
     border-radius: 16px;
   }

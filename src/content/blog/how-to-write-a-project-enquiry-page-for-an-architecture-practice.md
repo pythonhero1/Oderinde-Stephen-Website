@@ -10,7 +10,7 @@ draft: false
 seoTitle: 'Architecture Project Enquiry Form With Example Copy'
 summary: 'Give a homeowner with an early idea and a developer with a deadline a practical way to start the conversation.'
 published: '2026-12-06'
-updated: '2026-12-15'
+updated: '2026-12-26'
 socialImage: /images/architecture-enquiry-fields-social.jpg
 socialImageAlt: 'A clipboard enquiry form with icons for project type, location, stage and dates, beside a model house, sketches and plans'
 related:
@@ -24,6 +24,8 @@ A useful architecture enquiry helps the practice determine whether it can help a
 ## Start with the question the prospect can answer
 
 A homeowner considering an extension may have no formal brief. A developer commissioning a feasibility study may already know the site and decision deadline. Give both a usable route. Ask whether the project is at idea, feasibility, design or delivery stage, with an option for someone who is unsure.
+
+For a whole site built around reaching that enquiry, see [Halfstorey, a Squarespace architecture website example](/case-studies/squarespace-architecture-website-example/): a concept studio site where visitors ride a lift from the roof down to the front door and a Start a project button.
 
 ### Example copy for an architecture practice
 

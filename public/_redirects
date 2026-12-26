@@ -151,6 +151,49 @@
 /blog/ /insights/ 301
 /blog /insights/ 301
 
+# Recent case studies moved to keyword-led addresses (December 2026).
+/case-studies/plated-catering-website/ /case-studies/wix-catering-website/ 301
+/case-studies/plated-catering-website /case-studies/wix-catering-website/ 301
+/case-studies/author-website-redesign/ /case-studies/wix-author-website-redesign/ 301
+/case-studies/author-website-redesign /case-studies/wix-author-website-redesign/ 301
+/case-studies/emberlund-lighting-store/ /case-studies/3d-ecommerce-website-example/ 301
+/case-studies/emberlund-lighting-store /case-studies/3d-ecommerce-website-example/ 301
+/case-studies/wrackney-tidal-hotel/ /case-studies/hotel-website-design-example/ 301
+/case-studies/wrackney-tidal-hotel /case-studies/hotel-website-design-example/ 301
+/case-studies/foldaway-pop-up-restaurant/ /case-studies/restaurant-website-design-example/ 301
+/case-studies/foldaway-pop-up-restaurant /case-studies/restaurant-website-design-example/ 301
+/case-studies/dropwise-perfume-house/ /case-studies/perfume-website-design-example/ 301
+/case-studies/dropwise-perfume-house /case-studies/perfume-website-design-example/ 301
+/case-studies/wholehouse-business-dashboards/ /case-studies/dashboard-design-examples/ 301
+/case-studies/wholehouse-business-dashboards /case-studies/dashboard-design-examples/ 301
+/case-studies/hotfoot-food-delivery-app/ /case-studies/food-delivery-app-design-example/ 301
+/case-studies/hotfoot-food-delivery-app /case-studies/food-delivery-app-design-example/ 301
+/case-studies/otherhalf-fashion-app/ /case-studies/fashion-app-design-example/ 301
+/case-studies/otherhalf-fashion-app /case-studies/fashion-app-design-example/ 301
+/case-studies/pearmain-dental-website/ /case-studies/squarespace-dental-website-example/ 301
+/case-studies/pearmain-dental-website /case-studies/squarespace-dental-website-example/ 301
+/case-studies/halfstorey-architecture-website/ /case-studies/squarespace-architecture-website-example/ 301
+/case-studies/halfstorey-architecture-website /case-studies/squarespace-architecture-website-example/ 301
+/case-studies/aforesaid-law-firm-website/ /case-studies/squarespace-law-firm-website-example/ 301
+/case-studies/aforesaid-law-firm-website /case-studies/squarespace-law-firm-website-example/ 301
+/case-studies/elbow-room-pilates-website/ /case-studies/squarespace-pilates-website-example/ 301
+/case-studies/elbow-room-pilates-website /case-studies/squarespace-pilates-website-example/ 301
+
+# Their old social images point to the new social cards.
+/images/plated-social.jpg /images/wix-catering-website-social.jpg 301
+/images/bakos-social.jpg /images/wix-author-website-redesign-social.jpg 301
+/images/emberlund-lighting-store-social.jpg /images/3d-ecommerce-website-example-social.jpg 301
+/images/wrackney-tidal-hotel-social.jpg /images/hotel-website-design-example-social.jpg 301
+/images/foldaway-pop-up-restaurant-social.jpg /images/restaurant-website-design-example-social.jpg 301
+/images/dropwise-perfume-house-social.jpg /images/perfume-website-design-example-social.jpg 301
+/images/wholehouse-social.jpg /images/dashboard-design-examples-social.jpg 301
+/images/hotfoot-social.jpg /images/food-delivery-app-design-example-social.jpg 301
+/images/otherhalf-social.jpg /images/fashion-app-design-example-social.jpg 301
+/images/pearmain-social.jpg /images/squarespace-dental-website-example-social.jpg 301
+/images/halfstorey-social.jpg /images/squarespace-architecture-website-example-social.jpg 301
+/images/aforesaid-social.jpg /images/squarespace-law-firm-website-example-social.jpg 301
+/images/elbow-room-social.jpg /images/squarespace-pilates-website-example-social.jpg 301
+
 # Wildcard rules. Keep every rule with * or :placeholder below this line: Cloudflare counts
 # every rule after the first wildcard as dynamic and allows only 100 of those.
 /how-much-does-a-professional-business-website-cost-in-2026/ /how-much-does-a-professional-business-website-cost-in-2027/ 301

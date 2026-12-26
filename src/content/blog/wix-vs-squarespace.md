@@ -9,7 +9,7 @@ imageAlt: 'Paper-craft illustration of a laptop comparing Wix and Squarespace si
 socialImage: /images/wix-vs-squarespace-social.jpg
 socialImageAlt: 'Paper-craft illustration of a laptop comparing Wix and Squarespace'
 published: '2026-12-24'
-updated: '2026-12-24'
+updated: '2026-12-26'
 draft: false
 seoTitle: 'Wix vs Squarespace (2027): Honest Comparison From a Designer'
 summary: 'Wix gives you more apps and layout freedom; Squarespace gives you tighter design defaults and a calmer editor. I build on both. Here is how they compare on the things that decide a business website.'
@@ -75,6 +75,8 @@ Both run small and medium stores well. Wix Stores suits shops that sit beside bo
 - You want fewer settings to manage.
 
 **Consider something else if:** you sell hundreds of products (Shopify), run a large content site (WordPress), or want motion-rich custom layouts (Framer). [Framer vs Wix vs Squarespace for a portfolio](/framer-vs-wix-vs-squarespace-portfolio/) compares the design-led options.
+
+To see each platform in practice, compare [Plated, a Wix catering website](/case-studies/wix-catering-website/) with quote and payment forms, and [Elbow Room, a Squarespace Pilates studio website](/case-studies/squarespace-pilates-website-example/) with custom motion.
 
 ## Can I switch from Wix to Squarespace, or back?
 

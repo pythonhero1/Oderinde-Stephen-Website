@@ -223,7 +223,7 @@ const children: HubChild[] = [
     costs: 'The quote depends on the number and complexity of changes.',
     source: fluidEngine,
     pairs: ['fluid-engine', 'maintenance', 'website-design'],
-    project: concept('pearmain-dental-website'),
+    project: concept('squarespace-dental-website-example'),
     capabilities: {
       can: [
         'Custom CSS for design details',
@@ -295,7 +295,7 @@ const children: HubChild[] = [
     costs: 'The quote depends on the number of pages, features and content support.',
     source: fluidEngine,
     pairs: ['fluid-engine', 'seo', 'maintenance'],
-    project: concept('aforesaid-law-firm-website'),
+    project: concept('squarespace-law-firm-website-example'),
     related: ['Business website development', '/business-website-development/'],
     priceKey: 'platforms/squarespace',
   },
@@ -644,7 +644,7 @@ const children: HubChild[] = [
       'https://support.squarespace.com/hc/en-us/articles/206545577-Scheduling-blocks',
     ],
     pairs: ['website-design', 'seo', 'member-site'],
-    project: concept('elbow-room-pilates-website'),
+    project: concept('squarespace-pilates-website-example'),
     related: ['Booking systems', '/booking-systems/'],
   },
   {
@@ -825,7 +825,7 @@ const children: HubChild[] = [
     costs: 'The quote depends on projects, pages and image preparation.',
     source: fluidEngine,
     pairs: ['website-design', 'seo', 'fluid-engine'],
-    project: concept('halfstorey-architecture-website'),
+    project: concept('squarespace-architecture-website-example'),
     related: ['Framer portfolio website', '/platforms/framer/portfolio-website/'],
   },
   {

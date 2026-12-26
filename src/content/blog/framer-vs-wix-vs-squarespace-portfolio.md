@@ -9,7 +9,7 @@ imageAlt: 'Paper-craft illustration of a laptop comparing Framer, Wix and Square
 socialImage: /images/framer-vs-wix-vs-squarespace-portfolio-social.jpg
 socialImageAlt: 'Paper-craft illustration of a laptop comparing Framer, Wix and Squarespace for a portfolio'
 published: '2026-12-24'
-updated: '2026-12-24'
+updated: '2026-12-26'
 draft: false
 seoTitle: 'Framer vs Wix vs Squarespace for a Portfolio Website (2027)'
 summary: 'Framer suits designers who want motion and custom layouts, Squarespace suits clean image-led portfolios, and Wix suits portfolios that also take bookings or sell. Here is how to choose for your kind of creative work.'
@@ -41,7 +41,7 @@ Framer feels like a design tool that publishes websites. Designers can build cus
 
 ## Squarespace for portfolios
 
-Squarespace’s galleries and typography make images look their best with little effort, and its grid keeps every page tidy on phones. It suits photographers, illustrators, artists and architects who want the work to speak and the site to stay simple. Client galleries, bookings and print sales can be added later. [Squarespace portfolio websites](/platforms/squarespace/portfolio-website/) shows the approach.
+Squarespace’s galleries and typography make images look their best with little effort, and its grid keeps every page tidy on phones. It suits photographers, illustrators, artists and architects who want the work to speak and the site to stay simple. Client galleries, bookings and print sales can be added later. [Squarespace portfolio websites](/platforms/squarespace/portfolio-website/) shows the approach, and [Halfstorey](/case-studies/squarespace-architecture-website-example/) is a concept architecture portfolio I built in Squarespace.
 
 ## Wix for portfolios
 

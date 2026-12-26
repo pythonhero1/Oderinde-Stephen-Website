@@ -1,8 +1,9 @@
 ---
 // One case-study page, built from src/data/case-studies.ts. Each study picks its own hero layout,
 // accent colours and mix of story sections, so the pages share a system without looking the same.
-// A study with a `video` opens with the title, then the video (poster first; the file loads only
-// when played) with its transcript, then the buttons.
+// Every study opens with the same two-column hero (copy left, featured image right). A study with a
+// `video` follows it with a walkthrough section (poster first; the file loads only when played)
+// and its transcript.
 import PageFaqSection from '../premium/PageFaqSection.astro';
 import { getCollection } from 'astro:content';
 import type { ImageMetadata } from 'astro';
@@ -63,23 +64,92 @@ const length = film
   class:list={['rx cs', `cs--${study.layout}`]}
   style={`--cs-a:${study.accent};--cs-b:${study.accent2}`}
 >
-  {film ? (
-    <section class="cs-hero is-film">
-      <span class="cs-hero__glow" aria-hidden="true"></span>
-      <div class="rx-wrap cs-hero__stack">
-        <div class="cs-hero__copy">
-          <p class="rx-eyebrow">{study.eyebrow}</p>
-          <h1>
-            {study.h1[0]} <span class="cs-grad">{study.h1[1]}</span>
-          </h1>
-          <p class="cs-hero__lead">{study.lead}</p>
-          {study.conceptNote && (
-            <p class="cs-concept">
-              <i aria-hidden="true"></i>
-              {study.conceptNote}
-            </p>
+  <section class="cs-hero">
+    <span class="cs-hero__glow" aria-hidden="true"></span>
+    <div class="rx-wrap cs-hero__grid">
+      <div class="cs-hero__copy">
+        <p class="rx-eyebrow">{study.eyebrow}</p>
+        <h1>
+          {study.h1[0]} <span class="cs-grad">{study.h1[1]}</span>
+        </h1>
+        <p class="cs-hero__lead">{study.lead}</p>
+        {study.conceptNote && (
+          <p class="cs-concept">
+            <i aria-hidden="true"></i>
+            {study.conceptNote}
+          </p>
+        )}
+        <ul class="pm-chip-row" aria-label="Built with">
+          {study.chips.map((chip) => (
+            <li>{chip}</li>
+          ))}
+        </ul>
+        <div class="rx-actions">
+          <a class="rx-btn" href={study.url} {...external}>
+            {study.live?.button ?? 'Visit the live website'}
+          </a>
+          {study.code ? (
+            <a class="rx-btn rx-btn-line" href={study.code} {...external}>
+              See the code
+            </a>
+          ) : (
+            <a class="rx-btn rx-btn-line" href="/proposal/">
+              Get a proposal
+            </a>
           )}
         </div>
+        {study.live?.hint && <p class="cs-hero__hint">{study.live.hint}</p>}
+      </div>
+      <figure class="cs-device" data-no-tilt>
+        <div class="cs-device__frame">
+          <span class="cs-bar" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+            <small>{study.domain}</small>
+          </span>
+          <div class="cs-device__screen">
+            <ResponsiveImage
+              source={study.image}
+              alt={study.alt}
+              priority
+              sizes="(max-width: 1020px) 92vw, 680px"
+            />
+            <span class="cs-device__shine" aria-hidden="true"></span>
+          </div>
+        </div>
+        <span class="cs-float is-a" aria-hidden="true">
+          <i></i>
+          {study.badges[0]}
+        </span>
+        <span class="cs-float is-b" aria-hidden="true">
+          <i></i>
+          {study.badges[1]}
+        </span>
+      </figure>
+    </div>
+    <div class="rx-wrap">
+      <dl class="cs-facts">
+        {study.facts.map(([label, value], index) => (
+          <div style={`--d:${index}`}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  {film && (
+    <section class="rx-section cs-watch" aria-labelledby="cs-watch-title">
+      <div class="rx-wrap">
+        <SplitHead
+          eyebrow="WALKTHROUGH VIDEO"
+          id="cs-watch-title"
+          lead={`A ${length} screen recording of ${study.client} in use, from the first screen to the last.${film.captions ? ' Captions and' : ' A'} full transcript ${film.captions ? 'are' : 'is'} included.`}
+        >
+          See it working, <span class="pm-grad">start to finish.</span>
+        </SplitHead>
         <figure class="cs-film">
           <div class="cs-film__screen pm-dark" data-theme-artwork>
             <video
@@ -118,95 +188,6 @@ const length = film
             </details>
           </figcaption>
         </figure>
-        <div class="rx-actions cs-hero__actions">
-          <a class="rx-btn" href={study.url} {...external}>
-            {study.live?.button ?? 'Visit the live website'}
-          </a>
-          {study.code && (
-            <a class="rx-btn rx-btn-line" href={study.code} {...external}>
-              See the code
-            </a>
-          )}
-        </div>
-        {study.live?.hint && <p class="cs-hero__hint">{study.live.hint}</p>}
-        <ul class="pm-chip-row cs-hero__chips" aria-label="Built with">
-          {study.chips.map((chip) => (
-            <li>{chip}</li>
-          ))}
-        </ul>
-      </div>
-      <div class="rx-wrap">
-        <dl class="cs-facts">
-          {study.facts.map(([label, value], index) => (
-            <div style={`--d:${index}`}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  ) : (
-    <section class="cs-hero">
-      <span class="cs-hero__glow" aria-hidden="true"></span>
-      <div class="rx-wrap cs-hero__grid">
-        <div class="cs-hero__copy">
-          <p class="rx-eyebrow">{study.eyebrow}</p>
-          <h1>
-            {study.h1[0]} <span class="cs-grad">{study.h1[1]}</span>
-          </h1>
-          <p class="cs-hero__lead">{study.lead}</p>
-          <ul class="pm-chip-row" aria-label="Built with">
-            {study.chips.map((chip) => (
-              <li>{chip}</li>
-            ))}
-          </ul>
-          <div class="rx-actions">
-            <a class="rx-btn" href={study.url} {...external}>
-              {study.live?.button ?? 'Visit the live website'}
-            </a>
-            <a class="rx-btn rx-btn-line" href="/proposal/">
-              Get a proposal
-            </a>
-          </div>
-        </div>
-        <figure class="cs-device" data-no-tilt>
-          <div class="cs-device__frame">
-            <span class="cs-bar" aria-hidden="true">
-              <i></i>
-              <i></i>
-              <i></i>
-              <small>{study.domain}</small>
-            </span>
-            <div class="cs-device__screen">
-              <ResponsiveImage
-                source={study.image}
-                alt={study.alt}
-                priority
-                sizes="(max-width: 1020px) 92vw, 680px"
-              />
-              <span class="cs-device__shine" aria-hidden="true"></span>
-            </div>
-          </div>
-          <span class="cs-float is-a" aria-hidden="true">
-            <i></i>
-            {study.badges[0]}
-          </span>
-          <span class="cs-float is-b" aria-hidden="true">
-            <i></i>
-            {study.badges[1]}
-          </span>
-        </figure>
-      </div>
-      <div class="rx-wrap">
-        <dl class="cs-facts">
-          {study.facts.map(([label, value], index) => (
-            <div style={`--d:${index}`}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   )}

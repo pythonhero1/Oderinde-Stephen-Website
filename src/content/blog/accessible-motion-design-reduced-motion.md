@@ -12,7 +12,7 @@ published: '2026-12-06'
 draft: false
 seoTitle: 'Accessible Motion Design With prefers-reduced-motion'
 summary: 'Keep every action understandable when movement stops, including when someone changes their preference mid task.'
-updated: '2026-12-16'
+updated: '2026-12-26'
 related:
   - figma-developer-handoff-component-states
   - how-to-design-useful-empty-and-loading-states
@@ -57,6 +57,8 @@ Do this review with a designer and developer together. A designer can explain th
 A visitor who has never set a motion preference may still need to stop a rotating promotion to read it. The [W3C pause, stop, hide guidance](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) covers movement that starts automatically, lasts more than five seconds and appears alongside other content, subject to the essential activity exception. Auto updating information has a separate rule without that five second threshold.
 
 Keep the pause control in a stable position as slides change. Test it by keyboard and make sure the carousel stays paused when focus moves away.
+
+In [Elbow Room, a Squarespace Pilates website example](/case-studies/squarespace-pilates-website-example/), the breathing headline never starts for visitors who ask their device for less motion, and the movement uses no JavaScript.
 
 ## Make motion an enhancement in the implementation
 

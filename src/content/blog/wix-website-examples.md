@@ -25,13 +25,13 @@ related:
 
 ### Plated: a catering website with quote and payment forms
 
-Plated is a Southern catering company in Tallahassee. I designed and built its first website in Wix: five pages, a quote form that asks the right questions, a consultation form and an invoice form for deposits and balances. [Read the Plated case study](/case-studies/plated-catering-website/).
+Plated is a Southern catering company in Tallahassee. I designed and built its first website in Wix: five pages, a quote form that asks the right questions, a consultation form and an invoice form for deposits and balances. [Read the Plated case study](/case-studies/wix-catering-website/).
 
 **What to borrow:** ask for the event date, guest count and catering style in the quote form, so every enquiry arrives ready to price.
 
 ### M. E. Bakos: an author website redesign
 
-M. E. Bakos writes cozy mysteries. I redesigned her Wix site from eight scattered pages to five clear ones, with all six books on one page, a buy button for every store and one clear newsletter offer. [Read the M. E. Bakos case study](/case-studies/author-website-redesign/).
+M. E. Bakos writes cozy mysteries. I redesigned her Wix site from eight scattered pages to five clear ones, with all six books on one page, a buy button for every store and one clear newsletter offer. [Read the M. E. Bakos case study](/case-studies/wix-author-website-redesign/).
 
 **What to borrow:** lead with the newest book and give every title the same card with the same buy buttons, so readers never hunt for a store.
 

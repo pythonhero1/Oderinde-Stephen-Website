@@ -12,7 +12,7 @@ published: '2026-12-06'
 draft: false
 seoTitle: 'Hotel Direct Bookings and Booking Engine Handoff Checklist'
 summary: 'Follow a two-night stay from the room page to reception’s reservation record and find out where the price or guest details change.'
-updated: '2026-12-16'
+updated: '2026-12-26'
 related:
   - how-to-design-useful-empty-and-loading-states
   - local-business-location-pages
@@ -58,6 +58,8 @@ Use the provider’s supported booking links. Ask reservations to confirm the pr
 “Deluxe” is an internal label until the page says what the guest gets. Specify bed arrangement, occupancy and the differences a guest would actually pay for. Where accessible features affect the decision, describe the verified features and provide a direct way to ask about individual requirements. Use photographs of the room category offered rather than the property's best room on every card.
 
 A clear rate comparison can be short. For two nights, show the selected dates, whether breakfast is included, when payment is due and what rate conditions apply. State extra charges accurately and keep the price basis clear throughout. A guest who cannot tell whether a number is nightly or for the entire stay has to do work the interface should have done.
+
+For a design-led take on showing rooms before the booking step, see [Wrackney, a hotel website design example](/case-studies/hotel-website-design-example/), a concept I designed where guests explore four rooms and book around the tide.
 
 ### Does the price still describe the same stay?
 

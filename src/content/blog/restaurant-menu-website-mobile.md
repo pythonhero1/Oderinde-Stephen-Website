@@ -10,7 +10,7 @@ draft: false
 seoTitle: 'Mobile Restaurant Menu Website and QR Code Setup'
 summary: 'Test what a diner sees after scanning a table card, including a lunch price change and the last portion selling out.'
 published: '2026-12-06'
-updated: '2026-12-15'
+updated: '2026-12-26'
 socialImage: /images/restaurant-menu-checks-social.jpg
 socialImageAlt: 'A guest reading a menu on a phone while a chef and host review it on a tablet, with a laptop menu and a checklist'
 related:
@@ -28,6 +28,8 @@ Publish the current core menu as a mobile-friendly web page with readable text, 
 A customer often wants to know which menu is available now, whether the group can eat there and what a typical meal will cost. Put the venue and service period near the top. Use ordinary headings such as lunch, dinner and drinks. Make the individual dishes and prices selectable text so people can zoom and assistive technology can read them.
 
 For a small menu, three anchored sections may be easier than multiple pages. For two branches with different kitchens, make the branch explicit before showing its menu. Linking the same “Dinner menu” button to different PDFs without an identifying label can cause somebody to choose a dish the local kitchen never serves.
+
+Two examples from my own work: [Foldaway](/case-studies/restaurant-website-design-example/), a concept restaurant website with a seasonal menu and table booking inside a pop-up book, and [Plated](/case-studies/wix-catering-website/), a Wix catering website where the menus lead to a quote request.
 
 | Menu detail                                  | Owner           | When to change it                         |
 | -------------------------------------------- | --------------- | ----------------------------------------- |

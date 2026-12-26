@@ -10,7 +10,7 @@ draft: false
 seoTitle: 'Healthcare Appointment Page Design and Booking Flow'
 summary: 'Show patients the difference between asking for a time and securing a slot. Check what reception sees at each step.'
 published: '2026-12-06'
-updated: '2026-12-15'
+updated: '2026-12-26'
 socialImage: /images/clinic-booking-checks-social.jpg
 socialImageAlt: 'A paper-craft clinic web page with coloured booking, repeat request, form and message cards above a send, confirm, date and email sequence'
 related:
@@ -40,6 +40,8 @@ Here is a fictional example for a practice that reviews new requests and allows 
 > **Need a letter or a copy of a document?** Send an administrative request.
 
 Use the practice’s approved wording for urgent help and any requests that cannot wait for an online reply. Keep this route visible before the form opens. A website designer should never invent a clinical rule or a response deadline.
+
+[Pearmain, a Squarespace dental website example](/case-studies/squarespace-dental-website-example/), shows one way to answer patients first: a concept practice site where visitors pick what is worrying them and see the answer, the appointment time and the price before they call.
 
 ### Match each choice to the actual diary
 

@@ -57,19 +57,19 @@ These four are concept projects: I named, wrote, designed and built each one in 
 
 ### Elbow Room: a Pilates studio website
 
-The headline breathes in and out, springs clip onto the machine and a giant number counts the hundred as you scroll, all in Squarespace. [Read the Elbow Room case study](/case-studies/elbow-room-pilates-website/).
+The headline breathes in and out, springs clip onto the machine and a giant number counts the hundred as you scroll, all in Squarespace. [Read the Elbow Room case study](/case-studies/squarespace-pilates-website-example/).
 
 ### Pearmain: a dental website
 
-Visitors pick what’s worrying them and get an answer, a time and a price, using custom code inside the normal Squarespace editor. [Read the Pearmain case study](/case-studies/pearmain-dental-website/).
+Visitors pick what’s worrying them and get an answer, a time and a price, using custom code inside the normal Squarespace editor. [Read the Pearmain case study](/case-studies/squarespace-dental-website-example/).
 
 ### Halfstorey: an architecture studio website
 
-The page is a building and the menu is a lift, so visitors ride from the roof down to the front door. [Read the Halfstorey case study](/case-studies/halfstorey-architecture-website/).
+The page is a building and the menu is a lift, so visitors ride from the roof down to the front door. [Read the Halfstorey case study](/case-studies/squarespace-architecture-website-example/).
 
 ### Aforesaid: a law firm website
 
-Red tape covers the legal wording in every clause until only the plain answer is left. [Read the Aforesaid case study](/case-studies/aforesaid-law-firm-website/).
+Red tape covers the legal wording in every clause until only the plain answer is left. [Read the Aforesaid case study](/case-studies/squarespace-law-firm-website-example/).
 
 ## Design samples from my portfolio
 

@@ -12,7 +12,7 @@ published: '2026-12-06'
 draft: false
 seoTitle: 'Freelance Case Study Template Without Client Metrics'
 summary: 'Turn a handover recording, a rejected design option and an approved screenshot into a story a prospective client can check.'
-updated: '2026-12-16'
+updated: '2026-12-26'
 related:
   - how-to-give-a-client-a-website-they-can-maintain
   - where-to-find-business-website-images
@@ -94,7 +94,7 @@ Track each answer separately. A public website does not establish that a private
 
 ## What if the project is confidential?
 
-Ask what can be shared: a project category, a redrawn diagram, a process description or an anonymised example. If approval is unavailable, create a clearly labelled demonstration project. A short, truthful case study with one verifiable improvement gives a prospective client more to assess than a long account of results nobody can check.
+Ask what can be shared: a project category, a redrawn diagram, a process description or an anonymised example. If approval is unavailable, create a clearly labelled demonstration project, as in my [Squarespace law firm website example](/case-studies/squarespace-law-firm-website-example/), which says up front that the firm is made up. A short, truthful case study with one verifiable improvement gives a prospective client more to assess than a long account of results nobody can check.
 
 ## Can I use a testimonial in place of performance data?
 

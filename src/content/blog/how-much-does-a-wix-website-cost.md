@@ -9,7 +9,7 @@ imageAlt: 'Paper-craft illustration of a laptop showing a Wix website budget wit
 socialImage: /images/wix-website-cost-social.jpg
 socialImageAlt: 'Paper-craft illustration of a laptop showing a Wix website budget'
 published: '2026-12-24'
-updated: '2026-12-24'
+updated: '2026-12-26'
 draft: false
 seoTitle: 'How Much Does a Wix Website Cost? Is Wix Free? (2027)'
 summary: 'Wix is free to start, but a business website needs a premium plan for your own domain and an ad-free site. Here is what the free plan includes, what each premium plan costs, and what a Wix designer charges.'
@@ -82,6 +82,8 @@ A local consultancy wants five pages, a contact form and online booking for call
 | Copywriting (optional) | Your designer | £35 × 5 pages = £175                  |
 
 In year two the build fee disappears, the plan renews and the domain renews at the normal rate.
+
+For a real five-page build, see the [Plated Wix catering website case study](/case-studies/wix-catering-website/): five pages and four forms, including quote requests and invoice payments.
 
 ## Wix or another platform?
 
