@@ -2,9 +2,15 @@
 // types. Facts reviewed against Squarespace's Help Center in December 2026.
 import type { Hub, HubChild } from './types';
 import { platformGuides } from '../platforms';
+import { projectCard } from '../case-studies';
 
 const hubPath = 'platforms/squarespace';
 const href = (slug: string) => `/${hubPath}/${slug}/`;
+// A concept Squarespace build of mine, shown as the child page's related project.
+const concept = (slug: string) => {
+  const { title, client, description, url, image, caseStudy } = projectCard(slug);
+  return { title, client, description, url, image, caseStudy, tag: 'Concept Squarespace website' };
+};
 const fluidEngine = [
   'Squarespace Help Center: edit your site with Fluid Engine',
   'https://support.squarespace.com/hc/en-us/articles/6421525446541-Edit-your-site-with-Fluid-Engine',
@@ -217,6 +223,7 @@ const children: HubChild[] = [
     costs: 'The quote depends on the number and complexity of changes.',
     source: fluidEngine,
     pairs: ['fluid-engine', 'maintenance', 'website-design'],
+    project: concept('pearmain-dental-website'),
     capabilities: {
       can: [
         'Custom CSS for design details',
@@ -288,6 +295,7 @@ const children: HubChild[] = [
     costs: 'The quote depends on the number of pages, features and content support.',
     source: fluidEngine,
     pairs: ['fluid-engine', 'seo', 'maintenance'],
+    project: concept('aforesaid-law-firm-website'),
     related: ['Business website development', '/business-website-development/'],
     priceKey: 'platforms/squarespace',
   },
@@ -636,6 +644,7 @@ const children: HubChild[] = [
       'https://support.squarespace.com/hc/en-us/articles/206545577-Scheduling-blocks',
     ],
     pairs: ['website-design', 'seo', 'member-site'],
+    project: concept('elbow-room-pilates-website'),
     related: ['Booking systems', '/booking-systems/'],
   },
   {
@@ -816,6 +825,7 @@ const children: HubChild[] = [
     costs: 'The quote depends on projects, pages and image preparation.',
     source: fluidEngine,
     pairs: ['website-design', 'seo', 'fluid-engine'],
+    project: concept('halfstorey-architecture-website'),
     related: ['Framer portfolio website', '/platforms/framer/portfolio-website/'],
   },
   {

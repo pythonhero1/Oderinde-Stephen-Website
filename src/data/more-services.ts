@@ -29,7 +29,9 @@ export type CompactService = {
   fit: string[];
   faqs: Pair[];
   cta: string;
-  projects: (keyof typeof workLibrary)[];
+  projects: (keyof typeof serviceWork)[];
+  /** Overrides the default portfolio heading and intro, e.g. for pages that show concept projects. */
+  portfolio?: [title: string, intro: string];
   existing?: ServicePageData['existing'];
   platforms?: ServicePageData['platforms'];
   topics?: ServicePageData['topics'];
@@ -58,6 +60,17 @@ export const workLibrary = {
   },
   samuel: { ...pick('samuel-edmond-stone-author-website'), tag: 'Author landing page' },
 } satisfies Record<string, ServiceProject>;
+
+// Platform builds shown only on their platform's service pages (not in the general workLibrary
+// that location, results and testimonial pages list).
+const platformWork = {
+  elbowRoom: { ...pick('elbow-room-pilates-website'), tag: 'Concept Squarespace website' },
+  pearmain: { ...pick('pearmain-dental-website'), tag: 'Concept Squarespace website' },
+  halfstorey: { ...pick('halfstorey-architecture-website'), tag: 'Concept Squarespace website' },
+  aforesaid: { ...pick('aforesaid-law-firm-website'), tag: 'Concept Squarespace website' },
+} satisfies Record<string, ServiceProject>;
+
+const serviceWork = { ...workLibrary, ...platformWork };
 
 export const compactServices: CompactService[] = [
   {
@@ -2600,7 +2613,11 @@ export const compactServices: CompactService[] = [
       ],
     ],
     cta: 'Want a Squarespace Site That Feels Like Yours?',
-    projects: ['agentur', 'samuel', 'bauhelden'],
+    projects: ['elbowRoom', 'pearmain', 'halfstorey', 'aforesaid'],
+    portfolio: [
+      'Squarespace sites I designed and built.',
+      'Four concept Squarespace websites I named, wrote, designed and built myself, each with a walkthrough video. The businesses are made up; the Squarespace builds and custom code are real.',
+    ],
   },
   {
     path: 'platforms/framer',
@@ -3266,10 +3283,11 @@ export function buildService(s: CompactService): ServicePageData {
       outcome,
       ...(guide && { guide }),
     })),
-    portfolioTitle: 'Real projects with related work.',
+    portfolioTitle: s.portfolio?.[0] ?? 'Real projects with related work.',
     portfolioIntro:
+      s.portfolio?.[1] ??
       'These are real website projects. They show related design and development skills; read each case study for the exact platform and work delivered.',
-    projects: s.projects.map((key) => workLibrary[key]),
+    projects: s.projects.map((key) => serviceWork[key]),
     processTitle: 'Clear steps from idea to launch.',
     processIntro: 'You know what is happening, what comes next and what needs your approval.',
     process: processes[s.group].map(([title, description, outcome]) => ({

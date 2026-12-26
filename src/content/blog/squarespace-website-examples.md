@@ -9,7 +9,7 @@ imageAlt: 'Paper-craft illustration of a laptop showing a gallery of Squarespace
 socialImage: /images/squarespace-website-examples-social.jpg
 socialImageAlt: 'Paper-craft illustration of a laptop showing a gallery of Squarespace website examples'
 published: '2026-12-24'
-updated: '2026-12-24'
+updated: '2026-12-26'
 draft: false
 seoTitle: 'Squarespace Website Examples: Best Squarespace Sites by Type'
 summary: 'The best Squarespace websites use the platform’s strengths, clean galleries and strong typography, with a clear purpose for every page. Here are Squarespace examples by type, what they share and design samples from my portfolio.'
@@ -51,9 +51,29 @@ The day’s details, travel, an RSVP form, registry links and a gallery, often b
 
 A modest catalogue with Squarespace Commerce, or courses and paid content in a member area. See [Squarespace online stores](/platforms/squarespace/online-store/) and [Squarespace member sites](/platforms/squarespace/member-site/).
 
+## Squarespace websites I designed and built
+
+These four are concept projects: I named, wrote, designed and built each one in Squarespace myself. The businesses are made up, but the builds are real, and each case study has a walkthrough video.
+
+### Elbow Room: a Pilates studio website
+
+The headline breathes in and out, springs clip onto the machine and a giant number counts the hundred as you scroll, all in Squarespace. [Read the Elbow Room case study](/case-studies/elbow-room-pilates-website/).
+
+### Pearmain: a dental website
+
+Visitors pick what’s worrying them and get an answer, a time and a price, using custom code inside the normal Squarespace editor. [Read the Pearmain case study](/case-studies/pearmain-dental-website/).
+
+### Halfstorey: an architecture studio website
+
+The page is a building and the menu is a lift, so visitors ride from the roof down to the front door. [Read the Halfstorey case study](/case-studies/halfstorey-architecture-website/).
+
+### Aforesaid: a law firm website
+
+Red tape covers the legal wording in every clause until only the plain answer is left. [Read the Aforesaid case study](/case-studies/aforesaid-law-firm-website/).
+
 ## Design samples from my portfolio
 
-These projects were built on other platforms, but they show the kind of site Squarespace suits and the planning I bring to every build. I will add Squarespace builds here as they launch.
+These projects were built on other platforms, but they show the kind of site Squarespace suits and the planning I bring to every build.
 
 ### Samuel Edmond Stone: an author website
 

@@ -781,7 +781,7 @@ export const wixPageDetails: Record<
       'Record the current URLs and enquiry flows before launch. Check the agreed redirects, navigation, forms and analytics after the new version goes live.',
     enquiry:
       'Send your existing URL, important pages and the problems you want the redesign to solve.',
-    project: 'Blu Blu',
+    project: 'An author website readers can actually shop',
     faqs: [
       [
         'Should I redesign my Wix site or start a new one?',
@@ -941,6 +941,7 @@ export const wixPageDetails: Record<
       'Place a pickup order and make a table reservation from a phone. Check what the guest receives, what staff see and how an order is marked ready.',
     enquiry:
       'Share your menus, opening hours, ordering and delivery rules, and how you take reservations today.',
+    project: 'A catering website that sets the table first',
     faqs: [
       [
         'Do I need a paid Wix plan for online orders?',

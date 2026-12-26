@@ -6,6 +6,7 @@ import HubSections from '../../components/premium/HubSections.astro';
 import PageHero from '../../components/premium/PageHero.astro';
 import ServiceScene from '../../components/premium/ServiceScene.astro';
 import LottieArt from '../../components/site/LottieArt.astro';
+import ResponsiveImage from '../../components/content/ResponsiveImage.astro';
 import FaqBlock from '../../components/premium/FaqBlock.astro';
 import ClosingCta from '../../components/premium/ClosingCta.astro';
 import AuthorCard from '../../components/trust/AuthorCard.astro';
@@ -384,10 +385,10 @@ const updated = page.updated
         <article class="wx-project pm-card">
           <a
             class="sv-work__media"
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${project.title}: visit the website`}
+            href={project.caseStudy ?? project.url}
+            target={project.caseStudy ? undefined : '_blank'}
+            rel={project.caseStudy ? undefined : 'noopener noreferrer'}
+            aria-label={`${project.client ?? project.title}: ${project.caseStudy ? 'read the case study' : 'visit the website'}`}
           >
             <span class="sv-work__bar" aria-hidden="true">
               <i></i>
@@ -395,21 +396,36 @@ const updated = page.updated
               <i></i>
               <small>{new URL(project.url).hostname.replace(/^www\./, '')}</small>
             </span>
-            <img
-              src={screenshotUrl(project.url)}
-              alt={`${project.title} website homepage preview`}
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              referrerpolicy="no-referrer"
-            />
+            {project.image ? (
+              <ResponsiveImage
+                source={project.image}
+                alt={`${project.client ?? project.title} website preview`}
+                sizes="(max-width: 767px) 90vw, 560px"
+              />
+            ) : (
+              <img
+                src={screenshotUrl(project.url)}
+                alt={`${project.title} website homepage preview`}
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            )}
           </a>
           <div class="wx-project__body">
             <p class="rx-eyebrow">RELATED {hub.eyebrow} PROJECT</p>
-            <span class="pm-num">{project.tag}</span>
+            <span class="pm-num">
+              {project.client ? `${project.client} · ${project.tag}` : project.tag}
+            </span>
             <h2 id="wx-project-title">{project.title}</h2>
             <p>{project.description}</p>
+            {project.caseStudy && (
+              <a class="pm-link" href={project.caseStudy}>
+                Read the case study →
+              </a>
+            )}
             <a class="pm-link" href={project.url} target="_blank" rel="noopener noreferrer">
               Visit the project website ↗
             </a>

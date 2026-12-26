@@ -9,7 +9,7 @@ imageAlt: 'Paper-craft illustration of a laptop showing a gallery of Wix website
 socialImage: /images/wix-website-examples-social.jpg
 socialImageAlt: 'Paper-craft illustration of a laptop showing a gallery of Wix website examples'
 published: '2026-12-24'
-updated: '2026-12-24'
+updated: '2026-12-26'
 draft: false
 seoTitle: 'Wix Website Examples: Real Wix Sites and What Makes Them Work'
 summary: 'Four real Wix websites from my client work, from a single-product store to a salon and a skin clinic, with what each gets right, plus Wix website examples by business type and what the best Wix sites share.'
@@ -19,9 +19,21 @@ related:
   - is-wix-good-for-seo
 ---
 
-**Short answer:** the best Wix websites are simple to use, not crowded with effects. They say what the business does in the first screen, make the next step (book, buy or enquire) obvious, and work properly on phones. Below are four real Wix sites from my [Wix design and development](/platforms/wix/) work, what each gets right, and Wix examples by business type.
+**Short answer:** the best Wix websites are simple to use, not crowded with effects. They say what the business does in the first screen, make the next step (book, buy or enquire) obvious, and work properly on phones. Below are six real Wix sites from my [Wix design and development](/platforms/wix/) work, what each gets right, and Wix examples by business type.
 
 ## Real Wix website examples from my client work
+
+### Plated: a catering website with quote and payment forms
+
+Plated is a Southern catering company in Tallahassee. I designed and built its first website in Wix: five pages, a quote form that asks the right questions, a consultation form and an invoice form for deposits and balances. [Read the Plated case study](/case-studies/plated-catering-website/).
+
+**What to borrow:** ask for the event date, guest count and catering style in the quote form, so every enquiry arrives ready to price.
+
+### M. E. Bakos: an author website redesign
+
+M. E. Bakos writes cozy mysteries. I redesigned her Wix site from eight scattered pages to five clear ones, with all six books on one page, a buy button for every store and one clear newsletter offer. [Read the M. E. Bakos case study](/case-studies/author-website-redesign/).
+
+**What to borrow:** lead with the newest book and give every title the same card with the same buy buttons, so readers never hunt for a store.
 
 ### Kocozee: a Wix store for one hero product
 
