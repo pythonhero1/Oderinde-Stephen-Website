@@ -225,6 +225,20 @@ export const videos = {
     seconds: 116,
     uploadDate: '2026-12-26T00:00:00+00:00',
   },
+  elbowroom: {
+    name: 'Elbow Room: a Squarespace Pilates website walkthrough',
+    description:
+      'A walkthrough of Elbow Room, a concept Pilates studio website Oderinde Stephen named, wrote, designed and built in Squarespace: a headline that breathes, a stretch that pushes the desk away, springs that clip onto the machine, the hundred counted as you scroll, classes shown as bars and the phone layout. The Squarespace scene is edited from real screenshots.',
+    av1: '/videos/elbow-room-walkthrough-av1.mp4',
+    mp4: '/videos/elbow-room-walkthrough.mp4',
+    poster: '/videos/elbow-room-walkthrough-poster.webp',
+    thumbnail: '/videos/elbow-room-walkthrough-poster.jpg',
+    captions: '/videos/elbow-room-walkthrough.vtt',
+    page: 'case-studies/elbow-room-pilates-website',
+    duration: 'PT56S',
+    seconds: 56,
+    uploadDate: '2026-12-26T00:00:00+00:00',
+  },
 } satisfies Record<string, SiteVideo>;
 
 export type VideoKey = keyof typeof videos;

@@ -903,6 +903,18 @@
     "socialImageAlt": "A legal clause on pink covered in red tape except for “you keep the dog”, with “You keep the dog.” in large letters beside a terrier."
   },
   {
+    "path": "case-studies/elbow-room-pilates-website",
+    "title": "Elbow Room: a Pilates website that breathes",
+    "description": "Elbow Room is a concept Pilates studio website built in Squarespace: the headline breathes, springs clip onto the machine and a giant number counts the hundred as you scroll. Name, words, design and build.",
+    "type": "project",
+    "updated": "2026-12-26",
+    "component": "CaseStudyElbowRoomPilatesWebsite",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Elbow Room Case Study: a Squarespace Pilates Studio Website",
+    "socialImage": "/images/elbow-room-social.jpg",
+    "socialImageAlt": "“Make room.” in huge dark letters on lilac behind a woman stretching her arms above her head."
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",
