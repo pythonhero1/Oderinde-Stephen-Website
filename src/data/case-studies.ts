@@ -4354,7 +4354,7 @@ export const caseStudies: CaseStudy[] = [
     video: 'elbowroom',
     code: 'https://github.com/pythonhero1/Elbow-Room',
     plainShots: true,
-    next: '3d-ecommerce-website-example',
+    next: 'squarespace-wedding-photography-website-example',
     seoTitle: 'Squarespace Pilates Studio Website Example: Elbow Room',
     description:
       'A Squarespace Pilates studio website example: the headline breathes, springs clip onto the reformer and a counter runs the hundred as you scroll. Video included.',
@@ -4539,6 +4539,432 @@ export const caseStudies: CaseStudy[] = [
       button: 'Get in touch',
       fit: [
         'Fitness and wellness studios',
+        'Squarespace sites',
+        'Sites the owner can edit',
+        'Fast, accessible builds',
+      ],
+    },
+  },
+  {
+    slug: 'squarespace-wedding-photography-website-example',
+    client: 'Meanwhile',
+    industry: 'Concept wedding photography website',
+    accent: '#1d4a35',
+    accent2: '#ef5a2c',
+    layout: 'split',
+    concept: true,
+    conceptNote:
+      'Concept project. The Meanwhile photographers, their prices and the photo captions are made up: there was no client. The people in the photos are models from stock photos on Pexels, not real couples or guests, and I did not take the photos. I named, wrote, designed and built the site in Squarespace myself.',
+    video: 'meanwhile',
+    code: 'https://github.com/pythonhero1/Meanwhile',
+    plainShots: true,
+    next: 'squarespace-building-company-website-example',
+    seoTitle: 'Squarespace Wedding Photography Website Example: Meanwhile',
+    description:
+      'A Squarespace wedding photography website example: a shutter opens on what the couple missed, two reels share one clock and the price list has a sunset.',
+    title: 'Meanwhile: Squarespace wedding photography website example',
+    eyebrow: 'CONCEPT CASE STUDY · WEDDING PHOTOGRAPHY WEBSITE',
+    h1: ['Squarespace wedding photography website:', 'see what you missed.'],
+    lead: 'You’ll never see most of your own wedding, because you’re busy getting married. Meanwhile is a made-up pair of photographers who go and find the rest.',
+    chips: ['Squarespace', 'HTML', 'CSS'],
+    facts: [
+      ['Type', 'Concept project'],
+      ['What I did', 'Name, words, design, Squarespace build'],
+      ['Built with', 'Squarespace, HTML, CSS'],
+      ['Live link', 'A static copy of the design; the Squarespace site is private'],
+    ],
+    badges: ['See what you missed', 'Concept project'],
+    url: 'https://meanwhile-red.vercel.app/',
+    domain: 'meanwhile-red.vercel.app',
+    live: {
+      button: 'See the site',
+      tag: 'Look around',
+      text: 'Open a static copy of the Meanwhile design in a new tab. The Squarespace site itself is private.',
+      noun: 'site',
+    },
+    image: 'meanwhile-wedding-photography-website-poster.webp',
+    alt: 'The Meanwhile Squarespace wedding photography website home page: a couple laughing at the altar, an eight-sided window onto a guest in tears, and “Meanwhile,” in large white script.',
+    card: {
+      title: 'A wedding website that shows what you missed',
+      summary:
+        'A concept Squarespace site for made-up wedding photographers: a shutter opens on what the couple missed, two reels share one clock, visitors circle the keepers and the price list has a sunset.',
+      challenge: 'You’ll never see most of your own wedding, because you’re busy getting married.',
+      solution:
+        'An eight-sided shutter, two reels on one clock, red rings around the keepers and a price list whose sky changes with the hours, built in Squarespace.',
+      stats: [
+        { value: '2', label: 'reels on one clock' },
+        { value: '320–1920', label: 'pixels wide, with no sideways scrolling' },
+        { value: '0', label: 'JavaScript in the shutter, reels, clock and rings' },
+      ],
+      tags: ['Concept project', 'Squarespace', 'Custom code'],
+      proof:
+        'Concept project: made-up wedding photographers, named, written, designed and built by me.',
+    },
+    sections: [
+      {
+        type: 'story',
+        eyebrow: 'PRESS THE SHUTTER',
+        title: 'See what you missed.',
+        text: 'The couple laugh at the altar. Press the button, and an eight-sided shutter opens onto a guest in row two, in tears.',
+        gallery: [
+          {
+            image: 'meanwhile-wedding-photography-website-couple.webp',
+            alt: 'The Meanwhile home page: a groom and bride laughing under a flower arch, an eight-sided window onto a guest wiping her eyes, “14:20, you” in the corner and a See what you missed button.',
+            caption: 'At the altar: you.',
+          },
+          {
+            image: 'meanwhile-wedding-photography-website-guest.webp',
+            alt: 'After the shutter opens: the guest wiping her eyes with a tissue fills the page, labelled “14:20, row two”, with a Back to you button.',
+            caption: 'Meanwhile: row two, in tears.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'TWO REELS, ONE CLOCK',
+        title: 'The same minute, twice.',
+        text: 'Your day runs up the left side. Everyone else’s runs down the right. When the clock stops, you see the same minute twice.',
+        gallery: [
+          {
+            image: 'meanwhile-wedding-photography-website-day.webp',
+            alt: 'Two photos split by a green clock reading 14:35: on the left, labelled You, the groom wipes a tear as the bride arrives, “You both hold it together. Almost.”; on the right, labelled Meanwhile, a flower girl on a red aisle, “The flower girl has run out of petals.”',
+            caption: '14:35, twice.',
+          },
+          {
+            image: 'meanwhile-wedding-photography-website-dance.webp',
+            alt: 'The clock at 21:10: on the left the couple’s first dance under falling sparks, “You have your first dance.”; on the right an older couple dancing, “Two people by the window have theirs.”',
+            caption: '21:10, twice.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'CIRCLE THE KEEPERS',
+        title: 'Red rings around the ones you’d keep.',
+        text: 'Visitors draw red rings around the photos they like, and the page keeps count.',
+        image: 'meanwhile-wedding-photography-website-keepers.webp',
+        alt: 'Three strips of numbered film frames from a wedding, with red rings drawn around five photos: the bouquet, guests cheering the couple, a dance, the couple under sparks and the couple outside.',
+        caption: 'Five keepers circled.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'THE PRICE LIST HAS A SUNSET',
+        title: 'A later finish changes the sky.',
+        text: 'Couples pay for hours, so a later finish changes the sky.',
+        gallery: [
+          {
+            image: 'meanwhile-wedding-photography-website-late0.webp',
+            alt: '“How late should we stay?” on pale green with a red sun high in the sky: Till the cake, until 17:00, is chosen at $1,900, “Two of us from breakfast until the cake is cut. About 350 photos.”',
+            caption: 'Till the cake.',
+          },
+          {
+            image: 'meanwhile-wedding-photography-website-late1.webp',
+            alt: 'The same price list on peach with the sun going down: Till the dance, until 21:30, at $2,600, “We stay for the speeches and the first few songs. About 500 photos.”',
+            caption: 'Till the dance.',
+          },
+          {
+            image: 'meanwhile-wedding-photography-website-late2.webp',
+            alt: 'The price list on dark green under a crescent moon: Till the taxis, until 1:00, at $3,400, “The whole thing, including whoever is asleep on the coats. About 700 photos.”',
+            caption: 'Till the taxis.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'BUILT IN SQUARESPACE',
+        title: 'One piece of custom code in the normal editor.',
+        text: 'The main page is one piece of custom code in the normal editor. The header, form and footer are standard Squarespace parts, so the owner can change them.',
+        image: 'meanwhile-wedding-photography-website-squarespace.webp',
+        alt: 'The Squarespace editor open on the Meanwhile home page, with the standard header above and the page’s custom code open in an HTML code block.',
+        caption:
+          'The Meanwhile page in the Squarespace editor. This scene is edited from real screenshots.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'ON A PHONE',
+        title: 'Two sides, stacked.',
+        text: 'The two sides stack, with the clock still between them.',
+        gallery: [
+          {
+            image: 'meanwhile-wedding-photography-website-phone.webp',
+            alt: 'Meanwhile on a phone: the couple at the altar with the eight-sided window onto the guest in tears, “Meanwhile,” and a See what you missed button.',
+            caption: 'The home page on a phone.',
+          },
+          {
+            image: 'meanwhile-wedding-photography-website-phoneday.webp',
+            alt: 'The reels on a phone: the groom and bride labelled You at the top, the 14:35 clock in the middle and the flower girl labelled Meanwhile below.',
+            caption: 'The clock, still between the two sides.',
+          },
+        ],
+      },
+      {
+        type: 'checks',
+        eyebrow: 'THE CHECKS',
+        title: 'What I tested, and how.',
+        text: 'These are the results of the tests I ran, with how each one was measured. They are not a full audit.',
+        items: [
+          {
+            value: '320–1920',
+            label: 'Pixels wide, with no sideways scrolling',
+            text: 'The design fits screens from 320 to 1920 pixels wide with no sideways scrolling.',
+          },
+          {
+            value: '0',
+            label: 'Problems found by an automatic check',
+            text: 'An automatic accessibility check found no problems on the home page and the case study page.',
+          },
+          {
+            value: '0',
+            label: 'JavaScript in the movement',
+            text: 'The shutter, reels, clock and red rings use no JavaScript.',
+          },
+          {
+            value: 'Still',
+            label: 'For people who ask for less motion',
+            text: 'For people who ask their device for less motion, the reels stop and the day reads from top to bottom.',
+          },
+        ],
+        note: 'Automatic checks catch many accessibility problems, but not all of them.',
+      },
+    ],
+    services: [
+      [
+        'Squarespace website design',
+        'Squarespace sites with character.',
+        '/platforms/squarespace/website-design/',
+      ],
+      [
+        'Squarespace wedding websites',
+        'Wedding sites and wedding businesses.',
+        '/platforms/squarespace/wedding-website/',
+      ],
+      [
+        'Squarespace custom code',
+        'Custom sections in the normal editor.',
+        '/platforms/squarespace/custom-code/',
+      ],
+    ],
+    guides: [
+      'squarespace-website-examples',
+      'framer-vs-wix-vs-squarespace-portfolio',
+      'is-squarespace-good',
+    ],
+    cta: {
+      eyebrow: 'START YOUR PROJECT',
+      title: 'Want a website people remember? Let’s build it.',
+      text: 'Tell me about your studio, your work and the couples you want to reach. I’ll reply with ideas for your site, a clear scope and a fixed price.',
+      button: 'Get in touch',
+      fit: [
+        'Wedding and portrait photographers',
+        'Squarespace sites',
+        'Sites the owner can edit',
+        'Fast, accessible builds',
+      ],
+    },
+  },
+  {
+    slug: 'squarespace-building-company-website-example',
+    client: 'Thud',
+    industry: 'Concept building company website',
+    accent: '#7c2d12',
+    accent2: '#c2410c',
+    layout: 'split',
+    concept: true,
+    conceptNote:
+      'Concept project. Thud, its prices and its timings are made up: there was no client. The people in the photos are models from stock photos on Pexels, not real builders or customers, and I did not take the photos. I named, wrote, designed and built the site in Squarespace myself.',
+    video: 'thud',
+    code: 'https://github.com/pythonhero1/Thud',
+    plainShots: true,
+    next: '3d-ecommerce-website-example',
+    seoTitle: 'Squarespace Building Company Website Example: Thud',
+    description:
+      'A Squarespace building company website example: knock the brick wall down, live through nine weeks of work in one scroll and check the dust forecast.',
+    title: 'Thud: Squarespace building company website example',
+    eyebrow: 'CONCEPT CASE STUDY · BUILDING COMPANY WEBSITE',
+    h1: ['Squarespace building company website:', 'knock it down.'],
+    lead: 'Most builders’ websites show you the finished kitchen. Thud is a made-up building company that hands you the hammer first.',
+    chips: ['Squarespace', 'HTML', 'CSS'],
+    facts: [
+      ['Type', 'Concept project'],
+      ['What I did', 'Name, words, design, Squarespace build'],
+      ['Built with', 'Squarespace, HTML, CSS'],
+      ['Live link', 'A static copy of the design; the Squarespace site is private'],
+    ],
+    badges: ['Knock here', 'Concept project'],
+    url: 'https://thud-alpha.vercel.app/',
+    domain: 'thud-alpha.vercel.app',
+    live: {
+      button: 'Knock the wall down',
+      tag: 'Try it',
+      text: 'Open a static copy of the Thud design in a new tab. The Squarespace site itself is private.',
+      noun: 'site',
+    },
+    image: 'thud-building-company-website-poster.webp',
+    alt: 'The Thud Squarespace building company website home page mid-demolition: red bricks tumbling away to show a family in their kitchen, under a lime header with a Knock knock button.',
+    card: {
+      title: 'A building company website you knock down',
+      summary:
+        'A concept Squarespace site for a made-up building company: visitors knock a brick wall down, live through nine weeks of work in one scroll and check a dust forecast before they call.',
+      challenge:
+        'Most builders’ websites show you the finished kitchen, not what living through the work is like.',
+      solution:
+        'A brick wall visitors knock down, nine weeks of work in one scroll, a dust forecast with prices and a heading that settles level, built in Squarespace.',
+      stats: [
+        { value: '9', label: 'weeks of work in one scroll' },
+        { value: '320–1920', label: 'pixels wide, with no sideways scrolling' },
+        { value: '0', label: 'JavaScript in the wall, weeks, forecast and level' },
+      ],
+      tags: ['Concept project', 'Squarespace', 'Custom code'],
+      proof:
+        'Concept project: a made-up building company, named, written, designed and built by me.',
+    },
+    sections: [
+      {
+        type: 'story',
+        eyebrow: 'KNOCK HERE',
+        title: 'Click a brick and it falls out.',
+        text: 'Click a brick and it falls out. Press the button and the whole wall comes down, with a family cooking behind it.',
+        gallery: [
+          {
+            image: 'thud-building-company-website-wall.webp',
+            alt: 'The Thud home page: a red brick wall with “Knock here.” in large chalky letters, a few bricks knocked out to show a man behind them, and a Knock it all through button.',
+            caption: 'A few bricks out.',
+          },
+          {
+            image: 'thud-building-company-website-falling.webp',
+            alt: 'The brick wall falling apart, with bricks tumbling away to show a family in a white kitchen behind it.',
+            caption: 'The wall coming down.',
+          },
+          {
+            image: 'thud-building-company-website-tada.webp',
+            alt: 'The wall gone: a family preparing food around a kitchen island, “Ta-da.” in large lime letters and a Put the wall back button.',
+            caption: 'Ta-da.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'NINE WEEKS IN ONE SCROLL',
+        title: 'From the loud week to the week the boots come off.',
+        text: 'People want to know what living through it is like. So the page walks them through each stage, from the loud week to the week the boots come off.',
+        image: 'thud-building-company-website-weeks.webp',
+        alt: 'Six photo panels labelled Week 1, 3, 5, 7, 8 and 9, from bare brick and open joists to fresh plaster and paint, ending on a finished living room with “Yours. This is the week we start taking our boots off at the door.”',
+        caption: 'Week 1 to week 9.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'SAY THE AWKWARD THING FIRST',
+        title: 'Dust, forecast like the weather.',
+        text: 'Everybody worries about dust, so Thud forecasts it like the weather. Pick a job and see the worst weeks and the price.',
+        image: 'thud-building-company-website-dust.webp',
+        alt: 'The Dust forecast on pale blue: dotted white bars for weeks 1 to 16 peaking in week 3, buttons for Kitchen, Loft and Extension with Kitchen chosen, and “Clearing by week nine” below.',
+        caption: 'The kitchen forecast.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'NEAR ENOUGH ISN’T LEVEL',
+        title: 'Crooked at first, then level.',
+        text: 'The heading and the photo arrive crooked, then settle as you scroll. It says “we’re careful” without a paragraph about being careful.',
+        gallery: [
+          {
+            image: 'thud-building-company-website-crooked.webp',
+            alt: 'The heading “Near enough isn’t level” tilted above a tilted red spirit level, under the forecast summary: you get the kettle back in week 9, the loudest day is the first Tuesday and prices start at $38,000.',
+            caption: 'Crooked on the way in.',
+          },
+          {
+            image: 'thud-building-company-website-level.webp',
+            alt: 'The spirit level now straight, with its bubble centred, above a photo of a blue loft bedroom with two roof windows.',
+            caption: 'Level once it settles.',
+          },
+        ],
+      },
+      {
+        type: 'story',
+        eyebrow: 'BUILT IN SQUARESPACE',
+        title: 'One piece of custom code in the normal editor.',
+        text: 'The main page is one piece of custom code in the normal editor. The header, form and footer are standard Squarespace parts, so the owner can change them.',
+        image: 'thud-building-company-website-squarespace.webp',
+        alt: 'The Squarespace editor open on the Thud Knock knock section, with the standard form selected and its fields, Who’s there?, Email and What are we knocking down?, listed in the Edit Form Fields panel.',
+        caption:
+          'The Thud form in the Squarespace editor. This scene is edited from real screenshots.',
+      },
+      {
+        type: 'story',
+        eyebrow: 'ON A PHONE',
+        title: 'A taller wall, stacked weeks.',
+        text: 'The wall is rebuilt for a tall screen, and the weeks stack from top to bottom.',
+        gallery: [
+          {
+            image: 'thud-building-company-website-phone.webp',
+            alt: 'Thud on a phone: a tall brick wall with “Knock here.”, a gap showing a woman behind it, and a Knock it all through button.',
+            caption: 'The wall on a phone.',
+          },
+          {
+            image: 'thud-building-company-website-phoneweeks.webp',
+            alt: 'The weeks on a phone: strips for Week 1, 3, 5, 7 and 8 stacked above week 9, a finished living room labelled “Yours”.',
+            caption: 'The weeks, top to bottom.',
+          },
+        ],
+      },
+      {
+        type: 'checks',
+        eyebrow: 'THE CHECKS',
+        title: 'What I tested, and how.',
+        text: 'These are the results of the tests I ran, with how each one was measured. They are not a full audit.',
+        items: [
+          {
+            value: '320–1920',
+            label: 'Pixels wide, with no sideways scrolling',
+            text: 'The design fits screens from 320 to 1920 pixels wide with no sideways scrolling.',
+          },
+          {
+            value: '0',
+            label: 'Problems found by an automatic check',
+            text: 'An automatic accessibility check found no problems on the home page and the case study page.',
+          },
+          {
+            value: '0',
+            label: 'JavaScript in the movement',
+            text: 'The wall, weeks, dust forecast and spirit level use no JavaScript.',
+          },
+          {
+            value: 'Open',
+            label: 'For people who ask for less motion',
+            text: 'For people who ask their device for less motion, the wall simply opens, without the falling bricks.',
+          },
+        ],
+        note: 'Automatic checks catch many accessibility problems, but not all of them.',
+      },
+    ],
+    services: [
+      [
+        'Squarespace website design',
+        'Squarespace sites with character.',
+        '/platforms/squarespace/website-design/',
+      ],
+      [
+        'Squarespace custom code',
+        'Custom sections in the normal editor.',
+        '/platforms/squarespace/custom-code/',
+      ],
+      [
+        'Squarespace website redesign',
+        'A fresh site without losing what works.',
+        '/platforms/squarespace/website-redesign/',
+      ],
+    ],
+    guides: [
+      'squarespace-website-examples',
+      'how-much-does-a-squarespace-website-cost',
+      'is-squarespace-good',
+    ],
+    cta: {
+      eyebrow: 'START YOUR PROJECT',
+      title: 'Want a website people remember? Let’s build it.',
+      text: 'Tell me about your firm, the jobs you want more of and the customers you want to reach. I’ll reply with ideas for your site, a clear scope and a fixed price.',
+      button: 'Get in touch',
+      fit: [
+        'Builders and trades',
         'Squarespace sites',
         'Sites the owner can edit',
         'Fast, accessible builds',

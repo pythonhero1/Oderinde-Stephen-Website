@@ -146,7 +146,7 @@ const length = film
         <SplitHead
           eyebrow="WALKTHROUGH VIDEO"
           id="cs-watch-title"
-          lead={`A ${length} screen recording of ${study.client} in use, from the first screen to the last.${film.captions ? ' Captions and' : ' A'} full transcript ${film.captions ? 'are' : 'is'} included.`}
+          lead={`A ${length} ${film.edited ? 'walkthrough' : 'screen recording'} of ${study.client} in use, from the first screen to the last.${film.captions ? ' Captions and' : ' A'} full transcript ${film.captions ? 'are' : 'is'} included.`}
         >
           See it working, <span class="pm-grad">start to finish.</span>
         </SplitHead>
@@ -549,7 +549,12 @@ const length = film
                     {row[0].caption && <figcaption>{row[0].caption}</figcaption>}
                   </figure>
                 ) : (
-                  <div class="cs-details cs-gallery">
+                  <div
+                    class:list={[
+                      'cs-details cs-gallery',
+                      row.every((item) => ratio(item.image) < 0.7) && 'is-phones',
+                    ]}
+                  >
                     <ul
                       class="cs-details__row"
                       style={`grid-template-columns:${row.map((item) => `${ratio(item.image).toFixed(3)}fr`).join(' ')}`}

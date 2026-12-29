@@ -915,6 +915,30 @@
     "socialImageAlt": "Squarespace Pilates Studio Website Example: the Elbow Room concept project by Oderinde Stephen, with a screenshot of the site in a browser window."
   },
   {
+    "path": "case-studies/squarespace-wedding-photography-website-example",
+    "title": "Meanwhile: Squarespace wedding photography website example",
+    "description": "A Squarespace wedding photography website example: a shutter opens on what the couple missed, two reels share one clock and the price list has a sunset.",
+    "type": "project",
+    "updated": "2026-12-28",
+    "component": "CaseStudyMeanwhileWeddingPhotographyWebsite",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Wedding Photography Website Example: Meanwhile",
+    "socialImage": "/images/squarespace-wedding-photography-website-example-social.jpg",
+    "socialImageAlt": "Squarespace Wedding Photography Website Example: the Meanwhile concept project by Oderinde Stephen, with a screenshot of the site in a browser window."
+  },
+  {
+    "path": "case-studies/squarespace-building-company-website-example",
+    "title": "Thud: Squarespace building company website example",
+    "description": "A Squarespace building company website example: knock the brick wall down, live through nine weeks of work in one scroll and check the dust forecast.",
+    "type": "project",
+    "updated": "2026-12-29",
+    "component": "CaseStudyThudBuildingCompanyWebsite",
+    "bodyClass": "site-background has-site-header with-button-icons without-default-button-icons layout-cover-background custom-page styled-page",
+    "seoTitle": "Squarespace Building Company Website Example: Thud",
+    "socialImage": "/images/squarespace-building-company-website-example-social.jpg",
+    "socialImageAlt": "Squarespace Building Company Website Example: the Thud concept project by Oderinde Stephen, with a screenshot of the site in a browser window."
+  },
+  {
     "path": "case-studies/einbruchschutz-baumgaertner-website-redesign",
     "title": "Einbruchschutz Baumgaertner: an 11-page security website redesign",
     "description": "How an 11-page German security company website was redesigned on staging, given on-page SEO and Google reviews, and migrated live while keeping its red brand.",

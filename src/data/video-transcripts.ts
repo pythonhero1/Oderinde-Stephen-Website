@@ -158,4 +158,18 @@ export const videoChapters: Record<VideoKey, { name: string; start: number; text
       text: 'This is Elbow Room, a website for a made-up Pilates studio. The headline breathes in, and out. It’s built in Squarespace. The header, form and footer are standard parts, so the owner can change them. Scroll, and one good stretch pushes the desk out of the way. Clip on the red spring, then the yellow, and the machine slides to match. Keep scrolling, and you’ve done the hundred without leaving your chair. Each bar fills up to show how long the class is. On a phone, there’s still room to stretch. Designed and built by Oderinde Stephen. Want a website people remember? Visit oderindestephen.com.',
     },
   ],
+  meanwhile: [
+    {
+      name: 'Walkthrough',
+      start: 0,
+      text: 'This is Meanwhile, a website for made-up wedding photographers. Press the shutter, and see what you missed. It’s built in Squarespace. The header, form and footer are standard parts, so the owner can change them. The same minute plays twice. You’re on one side, and everyone else is on the other. Circle the photos you’d keep, and the page counts them. The later they stay, the lower the sun, and the higher the price. On a phone, the two sides stack up. Designed and built by Oderinde Stephen. Want a website people remember? Visit oderindestephen.com.',
+    },
+  ],
+  thud: [
+    {
+      name: 'Walkthrough',
+      start: 0,
+      text: 'This is Thud, a website for a made-up building company. Knock out a brick, or knock it all through. It’s built in Squarespace. The header, form and footer are standard parts, so the owner can change them. Scroll, and nine weeks of work slide in, one over the next. The dust forecast shows how messy it gets, and what it costs. Everything starts a bit crooked, then settles level. On a phone, the wall still comes down. Designed and built by Oderinde Stephen. Want a website people remember? Visit oderindestephen.com.',
+    },
+  ],
 };

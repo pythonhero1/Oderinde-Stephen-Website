@@ -74,6 +74,14 @@ const platformWork = {
     ...pick('squarespace-law-firm-website-example'),
     tag: 'Concept Squarespace website',
   },
+  meanwhile: {
+    ...pick('squarespace-wedding-photography-website-example'),
+    tag: 'Concept Squarespace website',
+  },
+  thud: {
+    ...pick('squarespace-building-company-website-example'),
+    tag: 'Concept Squarespace website',
+  },
   wholehouse: { ...pick('dashboard-design-examples'), tag: 'Concept dashboard app' },
 } satisfies Record<string, ServiceProject>;
 
@@ -2624,10 +2632,10 @@ export const compactServices: CompactService[] = [
       ],
     ],
     cta: 'Want a Squarespace Site That Feels Like Yours?',
-    projects: ['elbowRoom', 'pearmain', 'halfstorey', 'aforesaid'],
+    projects: ['elbowRoom', 'pearmain', 'halfstorey', 'aforesaid', 'meanwhile', 'thud'],
     portfolio: [
       'Squarespace sites I designed and built.',
-      'Four concept Squarespace websites I named, wrote, designed and built myself, each with a walkthrough video. The businesses are made up; the Squarespace builds and custom code are real.',
+      'Six concept Squarespace websites I named, wrote, designed and built myself, each with a walkthrough video. The businesses are made up; the Squarespace builds and custom code are real.',
     ],
   },
   {

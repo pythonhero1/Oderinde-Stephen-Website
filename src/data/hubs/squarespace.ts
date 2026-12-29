@@ -883,8 +883,9 @@ const children: HubChild[] = [
       ['Wedding website', 'Details, RSVP, registry and gallery built.'],
       ['Launch', 'RSVP tested, domain connected, updates shown.'],
     ],
-    // Wedding sample: the owner will send a real wedding website example. When it arrives, add it
-    // here as `project` (a ServiceProject) and update `example` to describe it.
+    // Meanwhile (a concept wedding photography site) is shown until the owner sends a real
+    // wedding website example; then swap `project` and update `example` to describe it.
+    project: concept('squarespace-wedding-photography-website-example'),
     example: [
       'A destination wedding with guests travelling',
       'A couple with guests flying in needs travel, hotel and schedule pages, plus an RSVP that asks about meals and airport transfers, all behind one password shared on the invitation.',

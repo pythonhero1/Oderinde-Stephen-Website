@@ -13,6 +13,8 @@ export interface SiteVideo {
   captions: string;
   /** Show the captions track by default (when the owner asks for captions on). */
   captionsOn?: boolean;
+  /** Edited from screenshots rather than one live screen recording: call it a walkthrough. */
+  edited?: boolean;
   /** Watch page path, without slashes. */
   page: string;
   duration: string; // ISO 8601
@@ -163,6 +165,7 @@ export const videos = {
     poster: '/videos/pearmain-walkthrough-poster.webp',
     thumbnail: '/videos/pearmain-walkthrough-poster.jpg',
     captions: '/videos/pearmain-walkthrough.vtt',
+    edited: true,
     page: 'case-studies/squarespace-dental-website-example',
     duration: 'PT1M',
     seconds: 60,
@@ -177,6 +180,7 @@ export const videos = {
     poster: '/videos/halfstorey-walkthrough-poster.webp',
     thumbnail: '/videos/halfstorey-walkthrough-poster.jpg',
     captions: '/videos/halfstorey-walkthrough.vtt',
+    edited: true,
     page: 'case-studies/squarespace-architecture-website-example',
     duration: 'PT56S',
     seconds: 56,
@@ -206,6 +210,7 @@ export const videos = {
     poster: '/videos/aforesaid-walkthrough-poster.webp',
     thumbnail: '/videos/aforesaid-walkthrough-poster.jpg',
     captions: '/videos/aforesaid-walkthrough.vtt',
+    edited: true,
     page: 'case-studies/squarespace-law-firm-website-example',
     duration: 'PT58S',
     seconds: 58,
@@ -234,10 +239,41 @@ export const videos = {
     poster: '/videos/elbow-room-walkthrough-poster.webp',
     thumbnail: '/videos/elbow-room-walkthrough-poster.jpg',
     captions: '/videos/elbow-room-walkthrough.vtt',
+    edited: true,
     page: 'case-studies/squarespace-pilates-website-example',
     duration: 'PT56S',
     seconds: 56,
     uploadDate: '2026-12-26T00:00:00+00:00',
+  },
+  meanwhile: {
+    name: 'Meanwhile: a Squarespace wedding photography website walkthrough',
+    description:
+      'A walkthrough of Meanwhile, a concept wedding photography website Oderinde Stephen named, wrote, designed and built in Squarespace: a shutter that opens on what the couple missed, two reels on one clock, red rings around the keepers, a price list whose sky changes with the hours and the phone layout. The Squarespace scene is edited from real screenshots.',
+    av1: '/videos/meanwhile-walkthrough-av1.mp4',
+    mp4: '/videos/meanwhile-walkthrough.mp4',
+    poster: '/videos/meanwhile-walkthrough-poster.webp',
+    thumbnail: '/videos/meanwhile-walkthrough-poster.jpg',
+    captions: '/videos/meanwhile-walkthrough.vtt',
+    edited: true,
+    page: 'case-studies/squarespace-wedding-photography-website-example',
+    duration: 'PT51S',
+    seconds: 51,
+    uploadDate: '2026-12-28T00:00:00+00:00',
+  },
+  thud: {
+    name: 'Thud: a Squarespace building company website walkthrough',
+    description:
+      'A walkthrough of Thud, a concept building company website Oderinde Stephen named, wrote, designed and built in Squarespace: a brick wall visitors knock down, nine weeks of work in one scroll, a dust forecast with prices, a heading that settles level and the phone layout. The Squarespace scene is edited from real screenshots.',
+    av1: '/videos/thud-walkthrough-av1.mp4',
+    mp4: '/videos/thud-walkthrough.mp4',
+    poster: '/videos/thud-walkthrough-poster.webp',
+    thumbnail: '/videos/thud-walkthrough-poster.jpg',
+    captions: '/videos/thud-walkthrough.vtt',
+    edited: true,
+    page: 'case-studies/squarespace-building-company-website-example',
+    duration: 'PT50S',
+    seconds: 50,
+    uploadDate: '2026-12-29T00:00:00+00:00',
   },
 } satisfies Record<string, SiteVideo>;
 
