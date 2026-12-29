@@ -5,9 +5,9 @@ description: 'Define a qualified enquiry, plan service pages and write a short q
 category: 'Website Strategy'
 readingTime: 7
 image: how-to-plan-a-business-website-that-generates-qualified-leads-editorial.webp
-imageAlt: 'A model shopfront with trust badges and an enquiry panel, with wooden figures walking along a lit path towards it and a wireframe plan in the foreground'
-socialImage: /images/qualified-lead-plan-social.jpg
-socialImageAlt: 'A model shopfront with trust badges and an enquiry panel, with wooden figures walking along a lit path towards it and a wireframe plan in the foreground'
+imageAlt: 'Build a website that generates leads: a business services website with an enquiry form, linked through service, proof and enquiry steps to a qualified lead.'
+socialImage: /images/blog/how-to-plan-a-business-website-that-generates-qualified-leads.jpg
+socialImageAlt: 'Build a website that generates leads: a business services website with an enquiry form, linked through service, proof and enquiry steps to a qualified lead.'
 published: '2026-11-17'
 draft: false
 seoTitle: 'How to Plan a Website That Generates Qualified Leads'

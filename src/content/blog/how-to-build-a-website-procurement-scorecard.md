@@ -5,9 +5,9 @@ description: 'Compare web design agencies with a weighted website procurement sc
 category: 'Business Systems'
 readingTime: 4
 image: how-to-build-a-website-procurement-scorecard-editorial.webp
-imageAlt: 'A woman scoring a clipboard checklist at a desk beside a laptop and a stack of sealed envelopes'
-socialImage: /images/website-procurement-scorecard-social.jpg
-socialImageAlt: 'A woman scoring a clipboard checklist at a desk beside a laptop and a stack of sealed envelopes'
+imageAlt: 'Website procurement scorecard: a clipboard scorecard comparing agency A and agency B on scope, support and fit, beside their proposals.'
+socialImage: /images/blog/how-to-build-a-website-procurement-scorecard.jpg
+socialImageAlt: 'Website procurement scorecard: a clipboard scorecard comparing agency A and agency B on scope, support and fit, beside their proposals.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Website Procurement Scorecard Template for Agency Bids'

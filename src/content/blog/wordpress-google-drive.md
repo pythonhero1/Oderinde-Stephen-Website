@@ -5,9 +5,9 @@ description: 'Choose between a public Google Drive link, restricted sharing and 
 category: 'WordPress'
 readingTime: 5
 image: wordpress-google-drive-photo-editorial.webp
-imageAlt: 'A laptop showing the expiration settings for a shared folder link.'
-socialImage: /images/drive-access-checks-social.jpg
-socialImageAlt: 'A laptop showing the expiration settings for a shared folder link.'
+imageAlt: 'Share files with expiring links: WordPress and Google Drive logos linked to a locked file with access and expiry settings and a download card.'
+socialImage: /images/blog/wordpress-google-drive.jpg
+socialImageAlt: 'Share files with expiring links: WordPress and Google Drive logos linked to a locked file with access and expiry settings and a download card.'
 published: '2026-12-12'
 draft: false
 seoTitle: 'WordPress and Google Drive | Links, Access and Expiry'

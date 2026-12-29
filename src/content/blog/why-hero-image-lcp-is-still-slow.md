@@ -5,14 +5,14 @@ description: Diagnose slow hero image LCP after compression. Use the calculator 
 category: 'Design and Development'
 readingTime: 8
 image: why-hero-image-lcp-is-still-slow-editorial.webp
-imageAlt: 'A blurry and a sharp mountain photograph joined by an arrow, above four wooden blocks marked with a stopwatch, a magnifying glass, a download cloud and an image'
+imageAlt: 'Why is your hero image still slow: a landscape hero image on a laptop beside a page load waterfall, a stopwatch and an LCP diagnostic card.'
 draft: false
 seoTitle: 'Slow Hero Image LCP After Compression? 4 Fixes to Test'
 summary: A 110 KB hero can finish downloading at 3.1 seconds and still take another 1.3 seconds to appear. Enter your own timings to see where to start.
 published: '2026-12-06'
 updated: '2026-12-14'
-socialImage: /images/hero-image-lcp-diagnosis.jpg
-socialImageAlt: 'Four wooden blocks marked with a stopwatch, a magnifying glass, a download cloud and an image, below a blurry and a sharp mountain photograph joined by an arrow'
+socialImage: /images/blog/why-hero-image-lcp-is-still-slow.jpg
+socialImageAlt: 'Why is your hero image still slow: a landscape hero image on a laptop beside a page load waterfall, a stopwatch and an LCP diagnostic card.'
 ---
 
 A homepage hero image shrinks from 900 KB to 150 KB. The speed test barely moves. Before spending another afternoon compressing it, check when the browser asked for the file and when visitors could actually see it.

@@ -5,14 +5,14 @@ description: 'Plan location pages for multiple branches. Cover local services, h
 category: 'Business Systems'
 readingTime: 5
 image: local-business-location-pages-editorial.webp
-imageAlt: 'A miniature brick corner building with three shopfronts, a blue map pin at one entrance, paths leading away along the street and a blank sign'
+imageAlt: 'Build better location pages: a multi-branch business website on a desktop with a map and three branch cards with opening hours.'
 draft: false
 seoTitle: 'Local SEO Location Pages for Multi-Location Businesses'
 summary: 'A Leeds collection point and a nearby delivery area need different information. Test each route from search to confirmation.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/branch-page-audit-social.jpg
-socialImageAlt: 'A miniature brick corner building with three shopfronts and a blue map pin marking one entrance, with paths leading away'
+socialImage: /images/blog/local-business-location-pages.jpg
+socialImageAlt: 'Build better location pages: a multi-branch business website on a desktop with a map and three branch cards with opening hours.'
 related:
   - how-to-structure-appointment-pages-for-a-healthcare-practice
   - restaurant-menu-website-mobile

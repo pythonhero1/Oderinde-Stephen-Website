@@ -5,9 +5,9 @@ description: 'Check forms, redirects, campaign links and search settings after a
 category: 'Website Delivery'
 readingTime: 5
 image: first-72-hours-after-website-launch-editorial.webp
-imageAlt: 'A paper-craft scene with a launched rocket, an hourglass and a clipboard checklist for forms, redirects, crawling and location pages, beside a board of team members with ticks'
-socialImage: /images/launch-watch-social.jpg
-socialImageAlt: 'A paper-craft scene with a launched rocket, an hourglass and a clipboard checklist for forms, redirects, crawling and location pages, beside a board of team members with ticks'
+imageAlt: 'The first 72 hours after a redesign: a new website on a laptop and phone with a stopwatch, a forms, redirects and tracking checklist, and 0–24h, 24–48h and 48–72h steps.'
+socialImage: /images/blog/first-72-hours-after-website-launch.jpg
+socialImageAlt: 'The first 72 hours after a redesign: a new website on a laptop and phone with a stopwatch, a forms, redirects and tracking checklist, and 0–24h, 24–48h and 48–72h steps.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'First 72 Hours After Website Launch | A Checklist'

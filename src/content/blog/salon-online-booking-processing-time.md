@@ -5,14 +5,14 @@ description: 'Plan a salon booking calendar around stylist availability, process
 category: 'Industry Websites'
 readingTime: 5
 image: salon-online-booking-processing-time-editorial.webp
-imageAlt: 'A salon booking board with coloured appointment blocks, stylist figures and model chairs, beside an hourglass, a colour bowl, a brush and hair swatches'
+imageAlt: 'Smarter salon bookings: a salon booking schedule on a tablet with stylists, chairs and processing time, and an appointment confirmed message on a phone.'
 draft: false
 seoTitle: 'Salon Online Booking for Processing Time and Chairs'
 summary: 'A stylist has 35 minutes free. Compare two requests that look almost identical until you allow time to reset the chair.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/salon-resource-schedule-social.jpg
-socialImageAlt: 'A salon booking board with coloured appointment blocks, stylist figures and model chairs, next to an hourglass and a colour bowl'
+socialImage: /images/blog/salon-online-booking-processing-time.jpg
+socialImageAlt: 'Smarter salon bookings: a salon booking schedule on a tablet with stylists, chairs and processing time, and an appointment confirmed message on a phone.'
 related:
   - how-to-structure-appointment-pages-for-a-healthcare-practice
   - test-a-cms-before-you-buy

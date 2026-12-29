@@ -5,14 +5,14 @@ description: Compare free stock photos, paid libraries and original photography 
 category: 'Website Planning'
 readingTime: 6
 image: where-to-find-business-website-images-editorial.webp
-imageAlt: 'A paper-craft illustration of a café owner at a laptop beside a binder of ticked photographs, a phone previewing a cropped coastal photo and boxes of filed prints'
+imageAlt: 'Find the right website images: a camera and landscape photos beside free stock, paid library and original photo options and a licence checklist.'
 draft: false
 seoTitle: Where to Find Business Website Images for Commercial Use
 summary: Choose a source for each page, check the permission behind each photograph and plan crops that still work on a phone.
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/website-image-rights-social.jpg
-socialImageAlt: 'Paper-craft café owner at a laptop with a binder of approved photos and a phone showing a cropped image preview'
+socialImage: /images/blog/where-to-find-business-website-images.jpg
+socialImageAlt: 'Find the right website images: a camera and landscape photos beside free stock, paid library and original photo options and a licence checklist.'
 related:
   - responsive-images-mobile-art-direction
   - why-hero-image-lcp-is-still-slow

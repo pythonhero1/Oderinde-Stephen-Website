@@ -5,9 +5,9 @@ description: 'Choose a free WordPress theme and the plugins your site needs. Che
 category: 'WordPress'
 readingTime: 5
 image: free-wordpress-themes-and-plugins-photo-editorial.webp
-imageAlt: 'A developer reviewing plugin listings and theme previews on a desktop monitor.'
-socialImage: /images/wordpress-free-stack-social.jpg
-socialImageAlt: 'A developer reviewing plugin listings and theme previews on a desktop monitor.'
+imageAlt: 'Free WordPress themes and plugins: a WordPress site on a laptop with theme, plugins, check and compatible badges around a WordPress logo.'
+socialImage: /images/blog/free-wordpress-themes-and-plugins.jpg
+socialImageAlt: 'Free WordPress themes and plugins: a WordPress site on a laptop with theme, plugins, check and compatible badges around a WordPress logo.'
 published: '2026-12-12'
 draft: false
 seoTitle: 'Free WordPress Themes and Plugins | A Starter Checklist'

@@ -5,9 +5,9 @@ description: 'What a small business e-commerce website costs in 2027: the build,
 category: 'E-commerce'
 readingTime: 8
 image: how-much-does-an-ecommerce-website-cost-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing an online store budget with the store build, extra products, platform plan, payment fees and apps, beside a price tag, a shipping box and a notepad'
-socialImage: /images/ecommerce-website-cost-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing an online store budget with the store build, extra products, platform plan, payment fees and apps'
+imageAlt: 'E-commerce website costs: a homeware store on a laptop with a shipping box, a shopping cart and build, apps and fees buttons.'
+socialImage: /images/blog/how-much-does-an-ecommerce-website-cost.jpg
+socialImageAlt: 'E-commerce website costs: a homeware store on a laptop with a shipping box, a shopping cart and build, apps and fees buttons.'
 published: '2026-12-18'
 updated: '2026-12-18'
 draft: false

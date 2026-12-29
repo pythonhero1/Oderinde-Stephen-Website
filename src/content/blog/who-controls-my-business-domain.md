@@ -5,14 +5,14 @@ description: Find your domain registrar, read a public lookup and check who cont
 category: 'Website Planning'
 readingTime: 5
 image: who-controls-my-business-domain-editorial.webp
-imageAlt: 'A laptop and globe under a glass dome, linked by glowing lines to a contact card, site map, server and email icons, beside a clipboard of checks and a hand passing over a set of keys'
+imageAlt: 'Who controls your domain: a large key and padlock beside an example.com panel listing registrar, DNS, renewal and email.'
 draft: false
 seoTitle: 'Who Controls My Domain? Check Registrar and DNS Access'
 summary: A renewal invoice, a public registration record and a working website each tell you something different. Find out who can act before you change providers.
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/domain-control-check-social.jpg
-socialImageAlt: 'A laptop under a glass dome connected to contact, site map, server and email icons, with a checklist clipboard and a hand handing over keys'
+socialImage: /images/blog/who-controls-my-business-domain.jpg
+socialImageAlt: 'Who controls your domain: a large key and padlock beside an example.com panel listing registrar, DNS, renewal and email.'
 related:
   - who-should-own-your-website-accounts
   - what-moves-wix-to-wordpress

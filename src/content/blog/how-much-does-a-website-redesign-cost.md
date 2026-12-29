@@ -5,9 +5,9 @@ description: 'What a small business website redesign costs in 2027: the base pri
 category: 'Website Redesign'
 readingTime: 7
 image: how-much-does-a-website-redesign-cost-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a website redesign budget with the base price for 5 pages, extra pages, content rewriting, redirects and new features, beside a price tag, a wrench and a notepad'
-socialImage: /images/website-redesign-cost-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a website redesign budget with the base price, extra pages, content rewriting, redirects and new features'
+imageAlt: 'Website redesign costs in 2027: an old website and its redesigned version with a before and after arrow, a price tag and a calculator.'
+socialImage: /images/blog/how-much-does-a-website-redesign-cost.jpg
+socialImageAlt: 'Website redesign costs in 2027: an old website and its redesigned version with a before and after arrow, a price tag and a calculator.'
 published: '2026-12-18'
 updated: '2026-12-18'
 draft: false

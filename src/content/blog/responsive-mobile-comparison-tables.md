@@ -5,14 +5,14 @@ description: 'Compare sticky columns, cards and switchers for mobile pricing tab
 category: 'Design and Development'
 readingTime: 5
 image: responsive-mobile-comparison-tables-editorial.webp
-imageAlt: 'A laptop showing a three-plan comparison table with ticks, a phone showing the same table one plan at a time, and a clipboard of keyboard, zoom and screen reader checks'
+imageAlt: 'Comparison tables that work on mobile: a basic, plus and pro pricing table on a laptop and the same plans stacked on a phone.'
 draft: false
 seoTitle: 'Responsive Comparison Tables for Mobile and Desktop'
 summary: 'Can you find the plan with weekend support on a phone? Give two table builders the same test before you choose.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/mobile-table-test-social.jpg
-socialImageAlt: 'A three-plan comparison table on a laptop and the same table on a phone, with a checklist for keyboard, zoom and audio tests'
+socialImage: /images/blog/responsive-mobile-comparison-tables.jpg
+socialImageAlt: 'Comparison tables that work on mobile: a basic, plus and pro pricing table on a laptop and the same plans stacked on a phone.'
 related:
   - figma-developer-handoff-component-states
   - small-business-website-accessibility-check

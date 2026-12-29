@@ -5,9 +5,9 @@ description: 'Shopify store examples by type, from single-product shops to large
 category: 'E-commerce'
 readingTime: 7
 image: shopify-store-examples-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a gallery of Shopify store examples for a single-product shop, a large catalogue, a brand store and an international store, beside a shopping bag and a magnifying glass'
-socialImage: /images/shopify-store-examples-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a gallery of Shopify store examples'
+imageAlt: 'Shopify store examples: apparel, skincare and homeware Shopify stores on desktop and phone screens.'
+socialImage: /images/blog/shopify-store-examples.jpg
+socialImageAlt: 'Shopify store examples: apparel, skincare and homeware Shopify stores on desktop and phone screens.'
 published: '2026-12-24'
 updated: '2026-12-24'
 draft: false

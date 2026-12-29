@@ -5,14 +5,14 @@ description: Download a WooCommerce to Shopify redirect map CSV template. Map pr
 category: 'Website Migration'
 readingTime: 10
 image: woocommerce-to-shopify-redirect-map-editorial.webp
-imageAlt: 'Two miniature shopfronts, a purple WooCommerce store and a green Shopify store, with a clipboard of old pages mapped by arrows to new ones'
+imageAlt: 'WooCommerce to Shopify redirects: the same leather bag product on WooCommerce and Shopify linked by a 301, above a redirect map of old and new URLs.'
 draft: false
 seoTitle: 'WooCommerce to Shopify Redirect Map: 301 CSV Template'
 summary: Follow a stoneware mug from its old WooCommerce link to the right Shopify product. Download the CSV template, check restricted paths and test the move before customers do.
 published: '2026-12-06'
 updated: '2026-12-14'
-socialImage: /images/woocommerce-shopify-redirect-map.jpg
-socialImageAlt: 'A clipboard mapping old WooCommerce pages to new Shopify pages with green arrows, between a purple shopfront and a green shopfront'
+socialImage: /images/blog/woocommerce-to-shopify-redirect-map.jpg
+socialImageAlt: 'WooCommerce to Shopify redirects: the same leather bag product on WooCommerce and Shopify linked by a 301, above a redirect map of old and new URLs.'
 ---
 
 A customer finds a link to your most popular mug in a two-year-old gift guide. After the store moves to Shopify, that link still points to the old WooCommerce address. The mug survived the import. The route that brought the customer to it did not.

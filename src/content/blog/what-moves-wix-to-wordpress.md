@@ -5,14 +5,14 @@ description: Compare Wix to WordPress migration options for pages, posts, images
 category: 'Business Systems'
 readingTime: 6
 image: what-moves-wix-to-wordpress-editorial.webp
-imageAlt: 'Two laptops joined by an arrow, showing a website moving to a new layout, with a clipboard grid of pages, data and settings marked as moved, adjusted or pending'
+imageAlt: 'Wix to WordPress: a home décor website moving from Wix to WordPress, with posts, media, redirects and bookings checks.'
 draft: false
 seoTitle: 'Move Wix to WordPress: What Transfers and What to Rebuild'
 summary: Choose a migration route, count the posts it brings across and test a real booking journey before moving the domain.
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/wix-migration-inventory-social.jpg
-socialImageAlt: 'A website moving from one laptop to another along an arrow, beside a clipboard grid tracking pages, data and settings'
+socialImage: /images/blog/what-moves-wix-to-wordpress.jpg
+socialImageAlt: 'Wix to WordPress: a home décor website moving from Wix to WordPress, with posts, media, redirects and bookings checks.'
 related:
   - who-controls-my-business-domain
   - how-to-test-website-redirects-before-deployment

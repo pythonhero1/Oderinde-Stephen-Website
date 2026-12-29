@@ -5,9 +5,9 @@ description: 'See how loading delays, slow taps and shifting layouts affect buye
 category: 'Performance'
 readingTime: 6
 image: why-website-speed-matters-for-seo-conversions-and-customer-trust-editorial.webp
-imageAlt: 'A paper-craft laptop with a speed gauge, surrounded by a stopwatch, a search magnifier, a shopping basket, a handshake shield and a ticked checklist'
-socialImage: /images/speed-and-enquiries-social.jpg
-socialImageAlt: 'A paper-craft laptop with a speed gauge, surrounded by a stopwatch, a search magnifier, a shopping basket, a handshake shield and a ticked checklist'
+imageAlt: 'Why website speed matters: a travel website on a phone beside a speedometer and LCP, INP and CLS tiles.'
+socialImage: /images/blog/why-website-speed-matters-for-seo-conversions-and-customer-trust.jpg
+socialImageAlt: 'Why website speed matters: a travel website on a phone beside a speedometer and LCP, INP and CLS tiles.'
 published: '2026-11-14'
 draft: false
 seoTitle: 'Website Speed, SEO and Conversions | What to Measure'

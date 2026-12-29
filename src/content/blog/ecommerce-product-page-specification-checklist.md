@@ -5,9 +5,9 @@ description: 'Show buyers exactly what fits, what ships and which pack is availa
 category: 'E-commerce'
 readingTime: 4
 image: ecommerce-product-page-specification-checklist-editorial.webp
-imageAlt: 'A laptop showing a headphone product page with colour options, specifications, a delivery line and a basket button, beside a checklist and material swatches'
-socialImage: /images/product-spec-tests-social.jpg
-socialImageAlt: 'A laptop showing a headphone product page with colour options, specifications, a delivery line and a basket button, beside a checklist and material swatches'
+imageAlt: 'Build a better product page: a desk lamp product page with variants and specifications, plus dimension, delivery and returns cards.'
+socialImage: /images/blog/ecommerce-product-page-specification-checklist.jpg
+socialImageAlt: 'Build a better product page: a desk lamp product page with variants and specifications, plus dimension, delivery and returns cards.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Ecommerce Product Page Checklist for Specs and Variants'

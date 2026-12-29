@@ -5,14 +5,14 @@ description: 'Test 301 and 308 redirects on staging with curl. Check the first r
 category: 'Design and Development'
 readingTime: 4
 image: how-to-test-website-redirects-before-deployment-editorial.webp
-imageAlt: 'A paper-craft conveyor carrying link and redirect-arrow cards towards a web page, past a stack of link tags, with a checklist of server, globe and page checks'
+imageAlt: 'Test website redirects: an old URL showing a 404 sent by a 301 redirect to a new URL, with chain, loop and final URL checks and a curl terminal.'
 draft: false
 seoTitle: 'How to Test Website Redirects Before Launch With curl'
 summary: 'Follow an old product link through its first response and final page. Catch a wrong destination even when the status is 200.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/redirect-test-cases-social.jpg
-socialImageAlt: 'A paper-craft conveyor carrying link and redirect arrow cards towards a web page, with a checklist of server, globe and page checks'
+socialImage: /images/blog/how-to-test-website-redirects-before-deployment.jpg
+socialImageAlt: 'Test website redirects: an old URL showing a 404 sent by a 301 redirect to a new URL, with chain, loop and final URL checks and a curl terminal.'
 related:
   - woocommerce-to-shopify-redirect-map
   - first-72-hours-after-website-launch

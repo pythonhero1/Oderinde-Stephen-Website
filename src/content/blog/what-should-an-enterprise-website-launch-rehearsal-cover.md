@@ -5,14 +5,14 @@ description: Rehearse an enterprise website launch with a timed cutover plan, na
 category: 'Business Systems'
 readingTime: 5
 image: what-should-an-enterprise-website-launch-rehearsal-cover-editorial.webp
-imageAlt: 'A launch team gathered around a table model of servers, routes and a laptop with a red warning light, while one member points to the fault, beside an hourglass and a model rocket'
+imageAlt: 'Rehearse your website launch: an enterprise website on a monitor beside a launch runbook for timeline, owners, CRM routing and rollback and a go or no-go card.'
 draft: false
 seoTitle: 'Enterprise Website Launch Rehearsal: Go or No Go Checklist'
 summary: A form can show success while the enquiry goes to the wrong team. Use this timed exercise to test your launch decision.
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/launch-rehearsal-social.jpg
-socialImageAlt: 'A launch team around a table model of servers and routes with a red warning light, an hourglass and a model rocket'
+socialImage: /images/blog/what-should-an-enterprise-website-launch-rehearsal-cover.jpg
+socialImageAlt: 'Rehearse your website launch: an enterprise website on a monitor beside a launch runbook for timeline, owners, CRM routing and rollback and a go or no-go card.'
 related:
   - first-72-hours-after-website-launch
   - when-should-two-corporate-websites-merge

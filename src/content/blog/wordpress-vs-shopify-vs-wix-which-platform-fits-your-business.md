@@ -5,9 +5,9 @@ description: 'Compare WordPress, Shopify and Wix with real editing, checkout and
 category: 'Platform Guide'
 readingTime: 6
 image: wordpress-vs-shopify-vs-wix-which-platform-fits-your-business-editorial.webp
-imageAlt: 'Three model buildings for a service office, a clothing shop and a studio stand behind a notebook grid comparing each option row by row'
-socialImage: /images/platform-trial-social.jpg
-socialImageAlt: 'Three model buildings for a service office, a clothing shop and a studio stand behind a notebook grid comparing each option row by row'
+imageAlt: 'WordPress vs Shopify vs Wix: a cleaning services site on WordPress, a menswear store on Shopify and a photography site on Wix.'
+socialImage: /images/blog/wordpress-vs-shopify-vs-wix-which-platform-fits-your-business.jpg
+socialImageAlt: 'WordPress vs Shopify vs Wix: a cleaning services site on WordPress, a menswear store on Shopify and a photography site on Wix.'
 published: '2026-11-16'
 draft: false
 seoTitle: 'WordPress vs Shopify vs Wix | Compare Costs and Fit'

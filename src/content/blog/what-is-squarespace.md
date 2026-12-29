@@ -5,9 +5,9 @@ description: 'What is Squarespace and how does it work? A plain-English guide to
 category: 'Platform Guide'
 readingTime: 6
 image: what-is-squarespace-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a Squarespace site being built from a template with pages, a gallery, a store and a booking calendar, beside a fan of colour swatches and a mug'
-socialImage: /images/what-is-squarespace-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a Squarespace site being built'
+imageAlt: 'What is Squarespace: a design-led portfolio site on a laptop with gallery, store and bookings cards and a Squarespace logo block.'
+socialImage: /images/blog/what-is-squarespace.jpg
+socialImageAlt: 'What is Squarespace: a design-led portfolio site on a laptop with gallery, store and bookings cards and a Squarespace logo block.'
 published: '2026-12-24'
 updated: '2026-12-24'
 draft: false

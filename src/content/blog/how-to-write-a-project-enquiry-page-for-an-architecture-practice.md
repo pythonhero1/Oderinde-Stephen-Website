@@ -5,14 +5,14 @@ description: 'Write an architecture project enquiry page with sample questions a
 category: 'Industry Websites'
 readingTime: 4
 image: how-to-write-a-project-enquiry-page-for-an-architecture-practice-editorial.webp
-imageAlt: 'A clipboard enquiry form with icons for project type, location, stage, dates, people and direction, beside an architectural model of a house, sketches, plans and material samples'
+imageAlt: 'Architecture project enquiries: an architecture studio website with a project enquiry form, a building photo and rolled plans.'
 draft: false
 seoTitle: 'Architecture Project Enquiry Form With Example Copy'
 summary: 'Give a homeowner with an early idea and a developer with a deadline a practical way to start the conversation.'
 published: '2026-12-06'
 updated: '2026-12-26'
-socialImage: /images/architecture-enquiry-fields-social.jpg
-socialImageAlt: 'A clipboard enquiry form with icons for project type, location, stage and dates, beside a model house, sketches and plans'
+socialImage: /images/blog/how-to-write-a-project-enquiry-page-for-an-architecture-practice.jpg
+socialImageAlt: 'Architecture project enquiries: an architecture studio website with a project enquiry form, a building photo and rolled plans.'
 related:
   - manufacturing-rfq-website-form
   - trade-website-quote-request-form

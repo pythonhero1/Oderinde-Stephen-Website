@@ -5,9 +5,9 @@ description: 'Use CSS and JavaScript to respect reduced motion. Check focus, ani
 category: 'Design and Development'
 readingTime: 6
 image: accessible-motion-design-reduced-motion-editorial.webp
-imageAlt: 'Editorial illustration of website cards and a diagram that move gently, with a calm static version for reduced motion'
-socialImage: /images/reduced-motion-tests-social.jpg
-socialImageAlt: 'Editorial illustration of website cards and a diagram that move gently, with a calm static version for reduced motion'
+imageAlt: 'Website motion with accessibility: two laptops show the same architecture site with motion on and motion off, beside a Reduced Motion toggle switch.'
+socialImage: /images/blog/accessible-motion-design-reduced-motion.jpg
+socialImageAlt: 'Website motion with accessibility: two laptops show the same architecture site with motion on and motion off, beside a Reduced Motion toggle switch.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Accessible Motion Design With prefers-reduced-motion'

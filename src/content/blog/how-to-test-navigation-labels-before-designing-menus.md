@@ -5,14 +5,14 @@ description: 'Run a text-only tree test before designing your menu. Get sample t
 category: 'Design and Development'
 readingTime: 4
 image: how-to-test-navigation-labels-before-designing-menus-editorial.webp
-imageAlt: 'Three people around an architectural model with blank labels along its roof, one pointing at a label, with a notebook checklist, post-it notes and a stopwatch on the table'
+imageAlt: 'Test your navigation labels: a navigation tree test with home, services, about and support, a find opening hours task and choices, backtracking and success results.'
 draft: false
 seoTitle: 'How to Test Website Navigation Labels With Tree Testing'
 summary: 'Five people look for the same information. Trace where they start, where they turn back and what to change first.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/navigation-tree-test-social.jpg
-socialImageAlt: 'Three people around a building model with blank labels along the roof, one pointing at a label, beside a notebook checklist'
+socialImage: /images/blog/how-to-test-navigation-labels-before-designing-menus.jpg
+socialImageAlt: 'Test your navigation labels: a navigation tree test with home, services, about and support, a find opening hours task and choices, backtracking and success results.'
 related:
   - how-to-improve-category-navigation-in-a-large-catalogue
   - figma-developer-handoff-component-states

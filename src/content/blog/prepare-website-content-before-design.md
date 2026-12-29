@@ -5,14 +5,14 @@ description: 'Turn sales calls and service notes into website copy. Download a c
 category: 'Website Planning'
 readingTime: 5
 image: prepare-website-content-before-design-editorial.webp
-imageAlt: 'A paper-craft clipboard register linking speech bubbles, a document folder and customer photos to page sections, owners and ticks, beside a laptop page layout and an approval stamp'
+imageAlt: 'Prepare your website content: a notebook of service, audience and question notes turning into a first draft page and a wireframe, with draft, review and approve steps.'
 draft: false
 seoTitle: 'How to Prepare Website Content Before Design Begins'
 summary: 'Turn an answer about after-hours cleaning into a page a designer can use and an operations manager can approve.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/website-content-register-social.jpg
-socialImageAlt: 'A paper-craft content register on a clipboard, with notes and photos feeding rows of page sections, owners and ticks, beside a laptop layout'
+socialImage: /images/blog/prepare-website-content-before-design.jpg
+socialImageAlt: 'Prepare your website content: a notebook of service, audience and question notes turning into a first draft page and a wireframe, with draft, review and approve steps.'
 related:
   - how-to-write-a-website-brief
   - landing-page-or-full-website

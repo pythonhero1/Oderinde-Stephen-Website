@@ -5,9 +5,9 @@ description: 'Compare Horizon, Dawn and other free Shopify themes using your own
 category: 'Shopify'
 readingTime: 5
 image: free-shopify-themes-photo-editorial.webp
-imageAlt: 'A laptop in a ceramics shop comparing three online storefront layouts.'
-socialImage: /images/shopify-theme-trial-social.jpg
-socialImageAlt: 'A laptop in a ceramics shop comparing three online storefront layouts.'
+imageAlt: 'Free Shopify themes: homeware, apparel and skincare store themes above free and premium labels and a Shopify bag.'
+socialImage: /images/blog/free-shopify-themes.jpg
+socialImageAlt: 'Free Shopify themes: homeware, apparel and skincare store themes above free and premium labels and a Shopify bag.'
 published: '2026-12-12'
 draft: false
 seoTitle: 'Free Shopify Themes | Horizon vs Dawn and When to Pay'

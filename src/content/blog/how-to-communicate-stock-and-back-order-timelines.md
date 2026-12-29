@@ -5,9 +5,9 @@ description: 'Write clear backorder messages for product pages, checkout and ema
 category: 'E-commerce'
 readingTime: 4
 image: how-to-communicate-stock-and-back-order-timelines-editorial.webp
-imageAlt: 'A shopkeeper and a customer at a wooden counter beside a board pairing products with tick, warning and clock symbols, boxes and calendar dates'
-socialImage: /images/backorder-message-log-social.jpg
-socialImageAlt: 'A shopkeeper and a customer at a wooden counter beside a board pairing products with tick, warning and clock symbols, boxes and calendar dates'
+imageAlt: 'Stock and back-order timelines: a ceramic vase product card with in stock and back-order options, a dispatch date calendar and a parcel.'
+socialImage: /images/blog/how-to-communicate-stock-and-back-order-timelines.jpg
+socialImageAlt: 'Stock and back-order timelines: a ceramic vase product card with in stock and back-order options, a dispatch date calendar and a parcel.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Backorder Messages and Shipping Delay Email Templates'

@@ -5,14 +5,14 @@ description: 'Build a manufacturing RFQ form that captures quantities, drawing r
 category: 'Industry Websites'
 readingTime: 5
 image: manufacturing-rfq-website-form-editorial.webp
-imageAlt: 'A laptop showing a machined aluminium enclosure model beside the finished part, technical drawings, metal finish samples, a calliper and a calendar, with a CNC machine in the background'
+imageAlt: 'Manufacturing RFQ pages: a manufacturing RFQ form with quantity, drawing revision and quote deadline fields beside a machined part, a drawing and callipers.'
 draft: false
 seoTitle: 'Manufacturing RFQ Form Template for Buyers and Estimators'
 summary: 'See how one mismatched drawing can hold up a quote and what the buyer should receive while the estimator checks it.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/manufacturing-rfq-fields-social.jpg
-socialImageAlt: 'A laptop showing an aluminium enclosure model beside the machined part, technical drawings, finish samples and a calliper'
+socialImage: /images/blog/manufacturing-rfq-website-form.jpg
+socialImageAlt: 'Manufacturing RFQ pages: a manufacturing RFQ form with quantity, drawing revision and quote deadline fields beside a machined part, a drawing and callipers.'
 related:
   - trade-website-quote-request-form
   - how-to-write-a-project-enquiry-page-for-an-architecture-practice

@@ -5,14 +5,14 @@ description: Compare audiences, leads and search traffic before merging corporat
 category: 'Business Systems'
 readingTime: 4
 image: when-should-two-corporate-websites-merge-editorial.webp
-imageAlt: 'Two laptops showing different corporate building websites, with arrows merging them into a third laptop showing one combined site, beside a notebook with a Venn diagram and a chain link'
+imageAlt: 'When should two websites merge: two corporate websites combining into one site on a laptop, with audiences, leads and URL map tiles.'
 draft: false
 seoTitle: 'Should You Merge Two Websites? A Corporate SEO Checklist'
 summary: Try one combined section before retiring either domain. Check the sales, support and certification routes buyers still rely on.
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/website-merger-map-social.jpg
-socialImageAlt: 'Two corporate websites on separate laptops merging by arrows into one combined website on a third laptop, next to a Venn diagram notebook'
+socialImage: /images/blog/when-should-two-corporate-websites-merge.jpg
+socialImageAlt: 'When should two websites merge: two corporate websites combining into one site on a laptop, with audiences, leads and URL map tiles.'
 related:
   - what-should-an-enterprise-website-launch-rehearsal-cover
   - how-to-test-website-redirects-before-deployment

@@ -5,9 +5,9 @@ description: 'Diagnose zero-result searches on an ecommerce site. Check synonyms
 category: 'Design and Development'
 readingTime: 7
 image: fix-website-search-no-results-editorial.webp
-imageAlt: 'Editorial illustration of an online store search that returns no results and the routes that help a shopper recover'
-socialImage: /images/zero-result-search-tests-social.jpg
-socialImageAlt: 'Editorial illustration of an online store search that returns no results and the routes that help a shopper recover'
+imageAlt: 'No results found: an ecommerce search for ceramic mugs that returns nothing, redirected to a results page showing three mugs.'
+socialImage: /images/blog/fix-website-search-no-results.jpg
+socialImageAlt: 'No results found: an ecommerce search for ceramic mugs that returns nothing, redirected to a results page showing three mugs.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Fix No Results Found in Ecommerce Site Search'

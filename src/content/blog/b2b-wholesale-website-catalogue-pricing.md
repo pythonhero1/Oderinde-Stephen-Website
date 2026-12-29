@@ -5,9 +5,9 @@ description: 'Plan trade accounts, carton sizes, minimum orders and quantity dis
 category: 'Business Systems'
 readingTime: 5
 image: b2b-wholesale-website-catalogue-pricing-editorial.webp
-imageAlt: 'A laptop showing a wholesale order form with quantity steppers, beside a map of delivery points, stacked boxes and panels of buyers in an office and warehouse'
-socialImage: /images/wholesale-order-checks-social.jpg
-socialImageAlt: 'A laptop showing a wholesale order form with quantity steppers, beside a map of delivery points, stacked boxes and panels of buyers in an office and warehouse'
+imageAlt: 'B2B trade and wholesale: wholesale cartons, an open wholesale catalogue and an invoice on a clipboard.'
+socialImage: /images/blog/b2b-wholesale-website-catalogue-pricing.jpg
+socialImageAlt: 'B2B trade and wholesale: wholesale cartons, an open wholesale catalogue and an invoice on a clipboard.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'B2B Wholesale Website Pricing and Catalogue Checklist'

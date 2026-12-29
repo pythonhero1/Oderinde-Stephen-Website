@@ -5,9 +5,9 @@ description: 'What website maintenance costs a small business in 2027: what a mo
 category: 'Website Maintenance'
 readingTime: 7
 image: how-much-does-website-maintenance-cost-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a monthly website maintenance budget with updates, backups, security checks and content edits, beside a calendar, a wrench and a shield'
-socialImage: /images/website-maintenance-cost-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a monthly website maintenance budget with updates, backups, security checks and content edits'
+imageAlt: 'Website maintenance costs: a business website on a laptop with an annual budget notebook for hosting, updates and backups, tools and a calculator.'
+socialImage: /images/blog/how-much-does-website-maintenance-cost.jpg
+socialImageAlt: 'Website maintenance costs: a business website on a laptop with an annual budget notebook for hosting, updates and backups, tools and a calculator.'
 published: '2026-12-20'
 updated: '2026-12-20'
 draft: false

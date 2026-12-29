@@ -5,9 +5,9 @@ description: 'Write a freelance portfolio case study without sales figures. Use 
 category: 'Agency and Freelance'
 readingTime: 6
 image: freelance-portfolio-case-study-without-metrics-editorial.webp
-imageAlt: 'A laptop showing a project page beside ticked photo cards, a clipboard checklist and a crossed-out chart'
-socialImage: /images/portfolio-evidence-map-social.jpg
-socialImageAlt: 'A laptop showing a project page beside ticked photo cards, a clipboard checklist and a crossed-out chart'
+imageAlt: 'Freelance case studies: a laptop showing a case study layout, before and after website prints and a case study evidence checklist beside a coffee.'
+socialImage: /images/blog/freelance-portfolio-case-study-without-metrics.jpg
+socialImageAlt: 'Freelance case studies: a laptop showing a case study layout, before and after website prints and a case study evidence checklist beside a coffee.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Freelance Case Study Template Without Client Metrics'

@@ -5,9 +5,9 @@ description: 'Is Shopify worth it for a small business? An honest look at whethe
 category: 'E-commerce'
 readingTime: 7
 image: is-shopify-worth-it-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop weighing up Shopify with checks for managed hosting, secure checkout and app store against the monthly plan and app costs, beside a shopping bag and a price tag'
-socialImage: /images/is-shopify-worth-it-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop weighing up whether Shopify is worth it'
+imageAlt: 'Is Shopify worth it: an online shop on a laptop behind a balance scale weighing value against costs, with a security shield.'
+socialImage: /images/blog/is-shopify-worth-it.jpg
+socialImageAlt: 'Is Shopify worth it: an online shop on a laptop behind a balance scale weighing value against costs, with a security shield.'
 published: '2026-12-24'
 updated: '2026-12-24'
 draft: false

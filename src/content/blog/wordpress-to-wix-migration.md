@@ -5,9 +5,9 @@ description: 'Plan a WordPress to Wix move with a sample URL map. Check blog imp
 category: 'Website Migration'
 readingTime: 6
 image: wordpress-to-wix-migration-photo-editorial.webp
-imageAlt: 'A designer compares a bakery website in a content editor and a rebuilt page layout while holding a printed page plan.'
-socialImage: /images/wordpress-wix-map-social.jpg
-socialImageAlt: 'A designer compares a bakery website in a content editor and a rebuilt page layout while holding a printed page plan.'
+imageAlt: 'WordPress to Wix: a travel website moving from WordPress to Wix, with content, images and URLs feeding a migration plan.'
+socialImage: /images/blog/wordpress-to-wix-migration.jpg
+socialImageAlt: 'WordPress to Wix: a travel website moving from WordPress to Wix, with content, images and URLs feeding a migration plan.'
 published: '2026-12-13'
 draft: false
 seoTitle: 'WordPress to Wix Migration Checklist | What Transfers'

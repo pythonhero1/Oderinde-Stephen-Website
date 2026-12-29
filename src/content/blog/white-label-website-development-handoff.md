@@ -5,14 +5,14 @@ description: Give your development partner the client brief, design decisions an
 category: 'Agency and Freelance'
 readingTime: 5
 image: white-label-website-development-handoff-editorial.webp
-imageAlt: 'Two people lifting a laptop showing a finished website out of a blue presentation box, beside a checklist clipboard, a notebook of wireframes, an hourglass and a set of keys'
+imageAlt: 'White-label website handoff: a folder of brief, design decisions and acceptance tests beside a tablet wireframe and a handoff card.'
 draft: false
 seoTitle: White Label Website Development Handoff Checklist
 summary: Take one page from design to sign off, record the decisions and check whether another developer can take it over.
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/agency-handoff-social.jpg
-socialImageAlt: 'A laptop showing a finished website being lifted from a presentation box, next to a handoff checklist, wireframe notebook and hourglass'
+socialImage: /images/blog/white-label-website-development-handoff.jpg
+socialImageAlt: 'White-label website handoff: a folder of brief, design decisions and acceptance tests beside a tablet wireframe and a handoff card.'
 related:
   - figma-developer-handoff-component-states
   - when-to-build-a-client-portal

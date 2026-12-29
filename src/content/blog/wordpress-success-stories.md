@@ -5,9 +5,9 @@ description: 'Explore five WordPress projects, from a product guide to a bilingu
 category: 'WordPress'
 readingTime: 7
 image: wordpress-success-stories-photo-editorial.webp
-imageAlt: 'A desktop monitor and tablet display two examples of business websites.'
-socialImage: /images/wordpress-case-evidence-social.jpg
-socialImageAlt: 'A desktop monitor and tablet display two examples of business websites.'
+imageAlt: 'WordPress success stories: home services, product guide and bilingual community websites built with WordPress.'
+socialImage: /images/blog/wordpress-success-stories.jpg
+socialImageAlt: 'WordPress success stories: home services, product guide and bilingual community websites built with WordPress.'
 published: '2026-12-12'
 draft: false
 seoTitle: 'WordPress Success Stories | 5 Small Business Examples'

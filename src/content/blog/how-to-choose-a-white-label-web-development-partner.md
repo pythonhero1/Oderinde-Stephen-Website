@@ -5,9 +5,9 @@ description: 'How agencies choose a white label web development partner: what to
 category: 'Agency and Freelance'
 readingTime: 7
 image: how-to-choose-a-white-label-web-development-partner-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a white label partner scorecard with NDA signed, staging you control, no client contact and handover notes, beside a padlock, an envelope and a notepad'
-socialImage: /images/white-label-partner-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a white label partner scorecard with NDA, staging, client contact and handover checks'
+imageAlt: 'White label web development: two hands working on a laptop website beside a partner checklist and a puzzle piece.'
+socialImage: /images/blog/how-to-choose-a-white-label-web-development-partner.jpg
+socialImageAlt: 'White label web development: two hands working on a laptop website beside a partner checklist and a puzzle piece.'
 published: '2026-12-20'
 updated: '2026-12-20'
 draft: false

@@ -5,9 +5,9 @@ description: 'Hand off Figma components with a free state matrix. Specify focus,
 category: 'Agency and Freelance'
 readingTime: 6
 image: figma-developer-handoff-component-states-editorial.webp
-imageAlt: 'A glass case of interface buttons beside a lit confirmation button, a row of form-field cards and a magnifying glass'
-socialImage: /images/figma-component-states-social.jpg
-socialImageAlt: 'A glass case of interface buttons beside a lit confirmation button, a row of form-field cards and a magnifying glass'
+imageAlt: 'Figma component handoff: a Figma component library linked to code, with a service card shown in default, focus, loading and error states.'
+socialImage: /images/blog/figma-developer-handoff-component-states.jpg
+socialImageAlt: 'Figma component handoff: a Figma component library linked to code, with a service card shown in default, focus, loading and error states.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Figma Developer Handoff Checklist for Component States'

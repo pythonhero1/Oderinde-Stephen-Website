@@ -5,9 +5,9 @@ description: 'Collect website design feedback in one review log. See how to desc
 category: 'Agency and Freelance'
 readingTime: 5
 image: collect-actionable-website-design-feedback-editorial.webp
-imageAlt: 'A laptop showing two phone screens with one button circled in red, beside a notebook feedback table and sticky notes with marked items'
-socialImage: /images/design-feedback-log-social.jpg
-socialImageAlt: 'A laptop showing two phone screens with one button circled in red, beside a notebook feedback table and sticky notes with marked items'
+imageAlt: 'Website design feedback that works: an architecture site on a laptop and phone with sticky-note comments, beside a review log for layout, contrast and mobile consistency.'
+socialImage: /images/blog/collect-actionable-website-design-feedback.jpg
+socialImageAlt: 'Website design feedback that works: an architecture site on a laptop and phone with sticky-note comments, beside a review log for layout, contrast and mobile consistency.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Website Design Feedback Template With Worked Examples'

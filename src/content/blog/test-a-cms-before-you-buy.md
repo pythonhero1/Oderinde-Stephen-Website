@@ -5,14 +5,14 @@ description: 'Test a CMS before you buy. Compare editor tasks, approval permissi
 category: 'Website Planning'
 readingTime: 5
 image: test-a-cms-before-you-buy-editorial.webp
-imageAlt: 'Three people trying the same editing task on three screens, with glowing icons for editing, undo and approval and a scorecard being ticked off on a clipboard'
+imageAlt: 'Test your CMS before you buy: two CMS editors showing the same news page, with a CMS evaluation task list for edit, approval, rollback and staff time.'
 draft: false
 seoTitle: 'CMS Evaluation Checklist and Editor Testing Scorecard'
 summary: 'Time the same real edit on two systems and see why the quicker demo can still cost more every month.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/cms-evaluation-scorecard-social.jpg
-socialImageAlt: 'Three people testing the same edit on three screens, with edit, undo and approval icons and a scorecard on a clipboard'
+socialImage: /images/blog/test-a-cms-before-you-buy.jpg
+socialImageAlt: 'Test your CMS before you buy: two CMS editors showing the same news page, with a CMS evaluation task list for edit, approval, rollback and staff time.'
 related:
   - prepare-website-content-before-design
   - how-to-give-a-client-a-website-they-can-maintain

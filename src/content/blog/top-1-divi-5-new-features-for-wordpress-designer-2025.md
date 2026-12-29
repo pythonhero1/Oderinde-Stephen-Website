@@ -5,9 +5,9 @@ description: 'Explore eight Divi 5 changes with a service card example. See wher
 category: 'WordPress'
 readingTime: 5
 image: top-1-divi-5-new-features-for-wordpress-designer-2025-photo-editorial.webp
-imageAlt: 'An overhead view of a visual page builder on a tablet, with printed wireframes and colour swatches on the desk.'
-socialImage: /images/divi-component-review-social.jpg
-socialImageAlt: 'An overhead view of a visual page builder on a tablet, with printed wireframes and colour swatches on the desk.'
+imageAlt: 'Divi 5, what’s new: the Divi 5 builder on a laptop and phone with variables, presets, loops and flexbox feature tiles.'
+socialImage: /images/blog/top-1-divi-5-new-features-for-wordpress-designer-2025.jpg
+socialImageAlt: 'Divi 5, what’s new: the Divi 5 builder on a laptop and phone with variables, presets, loops and flexbox feature tiles.'
 published: '2026-12-12'
 draft: false
 seoTitle: 'Divi 5 Features | 8 Design Tools and a Migration Test'

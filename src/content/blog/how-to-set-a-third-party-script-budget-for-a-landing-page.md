@@ -5,9 +5,9 @@ description: 'Set a third-party JavaScript budget for a landing page. Compare re
 category: 'Design and Development'
 readingTime: 4
 image: how-to-set-a-third-party-script-budget-for-a-landing-page-editorial.webp
-imageAlt: 'A clipboard checklist of script icons with small coin stacks, beside a laptop, a calculator and glowing icons for analytics, chat and tracking'
-socialImage: /images/landing-page-script-budget-social.jpg
-socialImageAlt: 'A clipboard checklist of script icons with small coin stacks, beside a laptop, a calculator and glowing icons for analytics, chat and tracking'
+imageAlt: 'Set a script budget: a landing page with a speed gauge, a script budget for booking, chat and analytics, and request, transfer and main-thread time gauges.'
+socialImage: /images/blog/how-to-set-a-third-party-script-budget-for-a-landing-page.jpg
+socialImageAlt: 'Set a script budget: a landing page with a speed gauge, a script budget for booking, chat and analytics, and request, transfer and main-thread time gauges.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Third-Party Script Budget for Landing Pages With Example'

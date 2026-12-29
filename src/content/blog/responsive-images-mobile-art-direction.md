@@ -5,14 +5,14 @@ description: 'Choose picture or srcset for mobile images. Work out the image slo
 category: 'Design and Development'
 readingTime: 5
 image: responsive-images-mobile-art-direction-editorial.webp
-imageAlt: 'A mountain photograph shown in wide, medium and tall crops on a laptop, a phone and printed proofs, with a camera and a magnifying glass over a tablet'
+imageAlt: 'Better mobile image crops: a wide lighthouse photo on a desktop recropped to a tall version on a phone, with picture, srcset and sizes tiles.'
 draft: false
 seoTitle: 'Responsive Images for Mobile Crops With srcset and sizes'
 summary: 'Keep the chef’s hands in frame on a narrow phone, then check which file the browser actually chose.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/responsive-image-test-social.jpg
-socialImageAlt: 'One mountain photograph in wide, medium and tall crops on a laptop, phone and prints, with a camera and magnifying glass'
+socialImage: /images/blog/responsive-images-mobile-art-direction.jpg
+socialImageAlt: 'Better mobile image crops: a wide lighthouse photo on a desktop recropped to a tall version on a phone, with picture, srcset and sizes tiles.'
 related:
   - why-hero-image-lcp-is-still-slow
   - where-to-find-business-website-images

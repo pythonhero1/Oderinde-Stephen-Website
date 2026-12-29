@@ -5,9 +5,9 @@ description: 'Use 12 warning signs to decide whether your business site needs a 
 category: 'Website Redesign'
 readingTime: 6
 image: website-redesign-checklist-signs-your-business-site-needs-an-update-editorial.webp
-imageAlt: 'A model building half covered in crumbling old plaster and half rebuilt as a modern website, beside a checklist of mobile, messaging, speed, trust, content and checkout'
-socialImage: /images/redesign-evidence-social.jpg
-socialImageAlt: 'A model building half covered in crumbling old plaster and half rebuilt as a modern website, beside a checklist of mobile, messaging, speed, trust, content and checkout'
+imageAlt: 'Does your website need a redesign: an old company site turning into a modern one, beside a redesign checklist for speed, mobile and content.'
+socialImage: /images/blog/website-redesign-checklist-signs-your-business-site-needs-an-update.jpg
+socialImageAlt: 'Does your website need a redesign: an old company site turning into a modern one, beside a redesign checklist for speed, mobile and content.'
 published: '2026-11-15'
 draft: false
 seoTitle: 'Website Redesign Checklist | 12 Signs and What to Fix'

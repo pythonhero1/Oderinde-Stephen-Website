@@ -5,9 +5,9 @@ description: 'Magento (Adobe Commerce) or Shopify? Compare hosting, costs, featu
 category: 'E-commerce'
 readingTime: 7
 image: magento-vs-shopify-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop comparing Magento and Shopify side by side on hosting, cost, flexibility and upkeep, beside a shipping box and a magnifying glass'
-socialImage: /images/magento-vs-shopify-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop comparing Magento and Shopify'
+imageAlt: 'Magento vs Shopify: two online stores selling leather goods and homeware on matching monitors, with a VS badge between them.'
+socialImage: /images/blog/magento-vs-shopify.jpg
+socialImageAlt: 'Magento vs Shopify: two online stores selling leather goods and homeware on matching monitors, with a VS badge between them.'
 published: '2026-12-24'
 updated: '2026-12-24'
 draft: false

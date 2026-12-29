@@ -5,9 +5,9 @@ description: 'Plan your second year of website costs with a free CSV. Check rene
 category: 'Website Planning'
 readingTime: 4
 image: how-to-set-a-website-budget-for-year-two-editorial.webp
-imageAlt: 'A woman ticking items on a clipboard of service icons at a desk with a calculator, a box of tools, colour swatches and a coffee cup'
-socialImage: /images/year-two-website-budget-social.jpg
-socialImageAlt: 'A woman ticking items on a clipboard of service icons at a desk with a calculator, a box of tools, colour swatches and a coffee cup'
+imageAlt: 'Your website year two budget: an annual website budget planner, a calculator, renewals, maintenance, improvements and reserve cards and a monthly timeline.'
+socialImage: /images/blog/how-to-set-a-website-budget-for-year-two.jpg
+socialImageAlt: 'Your website year two budget: an annual website budget planner, a calculator, renewals, maintenance, improvements and reserve cards and a monthly timeline.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Year Two Website Budget Template and Renewal Calendar'

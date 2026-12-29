@@ -5,14 +5,14 @@ description: 'Design a donation page for one-time and monthly gifts, covering am
 category: 'Industry Websites'
 readingTime: 5
 image: nonprofit-recurring-donation-page-editorial.webp
-imageAlt: 'A miniature path past arches for gift amounts, a repeating calendar and a receipt, with a blocked card route and a confirmed tick, leading to a building with a heart and a donor settings panel'
+imageAlt: 'Design a better donation page: a phone donation form with one-time and monthly options and a Donate Securely button, beside a donation receipt and a heart ribbon.'
 draft: false
 seoTitle: 'Nonprofit Donation Page Design for Monthly Giving'
 summary: 'Follow a £20 gift through the form, receipt and cancellation route. Catch the moment a one-off gift could become monthly.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/donation-page-checklist-social.jpg
-socialImageAlt: 'A miniature donor path past arches for gift amounts, a monthly calendar and a receipt, with a blocked card route and a confirmation tick'
+socialImage: /images/blog/nonprofit-recurring-donation-page.jpg
+socialImageAlt: 'Design a better donation page: a phone donation form with one-time and monthly options and a Donate Securely button, beside a donation receipt and a heart ribbon.'
 related:
   - accessible-form-error-messages
   - shopify-checkout-abandonment-audit

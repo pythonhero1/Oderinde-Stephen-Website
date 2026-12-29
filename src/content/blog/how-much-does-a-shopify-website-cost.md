@@ -5,9 +5,9 @@ description: 'How much is a Shopify website? See Shopify’s plan prices, paymen
 category: 'E-commerce'
 readingTime: 7
 image: how-much-does-a-shopify-website-cost-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a Shopify store budget with the build, Shopify plan, apps, theme and payment fees, beside a shopping bag, a price tag and a notepad'
-socialImage: /images/shopify-website-cost-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a Shopify store budget'
+imageAlt: 'How much does Shopify cost: a Shopify store selling a leather tote on a laptop, with plans, apps and design cost tiles and a calculator.'
+socialImage: /images/blog/how-much-does-a-shopify-website-cost.jpg
+socialImageAlt: 'How much does Shopify cost: a Shopify store selling a leather tote on a laptop, with plans, apps and design cost tiles and a calculator.'
 published: '2026-12-24'
 updated: '2026-12-24'
 draft: false

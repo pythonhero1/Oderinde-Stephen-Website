@@ -5,14 +5,14 @@ description: 'Put your restaurant menu online with readable prices, service hour
 category: 'Industry Websites'
 readingTime: 5
 image: restaurant-menu-website-mobile-editorial.webp
-imageAlt: 'A guest reading a restaurant menu on a phone while a chef and a host check the same menu on a tablet, with a laptop showing the menu and a checklist notebook'
+imageAlt: 'Restaurant menus that work on mobile: a phone showing a bistro menu with starters, mains, desserts and drinks, beside a QR code table card and a plated dish.'
 draft: false
 seoTitle: 'Mobile Restaurant Menu Website and QR Code Setup'
 summary: 'Test what a diner sees after scanning a table card, including a lunch price change and the last portion selling out.'
 published: '2026-12-06'
 updated: '2026-12-26'
-socialImage: /images/restaurant-menu-checks-social.jpg
-socialImageAlt: 'A guest reading a menu on a phone while a chef and host review it on a tablet, with a laptop menu and a checklist'
+socialImage: /images/blog/restaurant-menu-website-mobile.jpg
+socialImageAlt: 'Restaurant menus that work on mobile: a phone showing a bistro menu with starters, mains, desserts and drinks, beside a QR code table card and a plated dish.'
 related:
   - local-business-location-pages
   - responsive-images-mobile-art-direction

@@ -5,14 +5,14 @@ description: 'Write a website brief with sample scope, budget, content owners an
 category: 'Website Planning'
 readingTime: 5
 image: how-to-write-a-website-brief-editorial.webp
-imageAlt: 'A clipboard brief with rows for audience, pages, content, responsibilities and testing beside matching laptop mock-ups, a calculator and a green desk lamp'
+imageAlt: 'Write a better website brief: a project brief notebook with scope, budget, content and acceptance sections beside quotation A and quotation B.'
 draft: false
 seoTitle: 'Website Brief Template for Comparing Web Design Quotes'
 summary: 'Send suppliers the same six-page brief and see why the cheaper headline quote can cost more over twelve months.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/website-quote-comparison-social.jpg
-socialImageAlt: 'A clipboard website brief with rows for audience, pages, content, roles and testing, beside three laptops and a calculator'
+socialImage: /images/blog/how-to-write-a-website-brief.jpg
+socialImageAlt: 'Write a better website brief: a project brief notebook with scope, budget, content and acceptance sections beside quotation A and quotation B.'
 related:
   - website-project-change-requests
   - test-a-cms-before-you-buy

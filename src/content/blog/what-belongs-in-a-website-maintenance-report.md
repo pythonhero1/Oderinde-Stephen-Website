@@ -5,14 +5,14 @@ description: 'Download a monthly website maintenance report template. Show clien
 category: 'Agency and Freelance'
 readingTime: 4
 image: what-belongs-in-a-website-maintenance-report-editorial.webp
-imageAlt: 'A paper-craft clipboard report with ticked items for updates, security and performance and an open question, beside a laptop, an hourglass and a cup of coffee'
+imageAlt: 'Website maintenance report: a report listing updates, checks, backup restore and next actions beside a tablet showing the website.'
 draft: false
 seoTitle: 'Monthly Website Maintenance Report Template and Example'
 summary: 'See how a month of maintenance becomes a short client update with evidence and one decision to make.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/monthly-maintenance-report-social.jpg
-socialImageAlt: 'A paper-craft maintenance report on a clipboard with ticked update, security and performance items, beside a laptop and an hourglass'
+socialImage: /images/blog/what-belongs-in-a-website-maintenance-report.jpg
+socialImageAlt: 'Website maintenance report: a report listing updates, checks, backup restore and next actions beside a tablet showing the website.'
 related:
   - who-should-own-your-website-accounts
   - website-project-change-requests

@@ -5,14 +5,14 @@ description: Check who can renew your domain, recover email and manage GA4, host
 category: 'Website Planning'
 readingTime: 5
 image: who-should-own-your-website-accounts-editorial.webp
-imageAlt: 'An open steel strongbox holding tiles for website, email, cloud, database and team accounts, beside a clipboard checklist ticking off the same accounts'
+imageAlt: 'Who should own your website accounts: a website accounts panel linking the business owner to domain, hosting, analytics and email, with an owner keycard and secure recovery envelope.'
 draft: false
 seoTitle: Website Account Ownership Checklist for Business Owners
 summary: Can your team renew the domain, recover email and keep taking payments if the agency leaves? Check each account with one practical task.
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/website-account-register-social.jpg
-socialImageAlt: 'An open strongbox of website, email, cloud, database and team account tiles next to a clipboard checklist of the same accounts'
+socialImage: /images/blog/who-should-own-your-website-accounts.jpg
+socialImageAlt: 'Who should own your website accounts: a website accounts panel linking the business owner to domain, hosting, analytics and email, with an owner keycard and secure recovery envelope.'
 related:
   - who-controls-my-business-domain
   - white-label-website-development-handoff

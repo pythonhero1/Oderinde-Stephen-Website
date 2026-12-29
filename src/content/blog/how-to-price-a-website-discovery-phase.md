@@ -5,9 +5,9 @@ description: 'Price a website discovery phase with a worked fee example. Compare
 category: 'Agency and Freelance'
 readingTime: 4
 image: how-to-price-a-website-discovery-phase-editorial.webp
-imageAlt: 'A paper-craft balance weighing a magnifying glass and planning icons against stacked coins, with a path to an approval arch and bundled documents'
-socialImage: /images/website-discovery-quote-social.jpg
-socialImageAlt: 'A paper-craft balance weighing a magnifying glass and planning icons against stacked coins, with a path to an approval arch and bundled documents'
+imageAlt: 'Price your discovery phase: a discovery workshop notebook with goals and requirements, a quote card, a calculator, a sitemap and a pen.'
+socialImage: /images/blog/how-to-price-a-website-discovery-phase.jpg
+socialImageAlt: 'Price your discovery phase: a discovery workshop notebook with goals and requirements, a quote card, a calculator, a sitemap and a pen.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Website Discovery Phase Pricing With a Sample Quote'

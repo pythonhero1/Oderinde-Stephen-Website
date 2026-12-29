@@ -5,9 +5,9 @@ description: 'Use 20 practical WordPress tips for editing, images, plugins and r
 category: 'WordPress'
 readingTime: 5
 image: wordpress-tips-and-tricks-photo-editorial.webp
-imageAlt: 'A developer reviews a site health dashboard with a maintenance checklist on the desk.'
-socialImage: /images/wordpress-task-log-social.jpg
-socialImageAlt: 'A developer reviews a site health dashboard with a maintenance checklist on the desk.'
+imageAlt: '20 WordPress tips and tricks: a WordPress site on a laptop circled by images, updates, plugins, speed, security and backup icons.'
+socialImage: /images/blog/wordpress-tips-and-tricks.jpg
+socialImageAlt: '20 WordPress tips and tricks: a WordPress site on a laptop circled by images, updates, plugins, speed, security and backup icons.'
 published: '2026-12-12'
 draft: false
 seoTitle: '20 WordPress Tips and Tricks for Business Websites'

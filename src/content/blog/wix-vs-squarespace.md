@@ -5,9 +5,9 @@ description: 'Wix or Squarespace? Compare design, editing, apps, SEO, online sto
 category: 'Platform Guide'
 readingTime: 7
 image: wix-vs-squarespace-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop comparing Wix and Squarespace side by side on design, apps, SEO, stores and price, beside a fan of colour swatches and a potted plant'
-socialImage: /images/wix-vs-squarespace-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop comparing Wix and Squarespace'
+imageAlt: 'Wix vs Squarespace: a professional services site built on Wix and a creative portfolio built on Squarespace, side by side with a VS badge.'
+socialImage: /images/blog/wix-vs-squarespace.jpg
+socialImageAlt: 'Wix vs Squarespace: a professional services site built on Wix and a creative portfolio built on Squarespace, side by side with a VS badge.'
 published: '2026-12-24'
 updated: '2026-12-26'
 draft: false

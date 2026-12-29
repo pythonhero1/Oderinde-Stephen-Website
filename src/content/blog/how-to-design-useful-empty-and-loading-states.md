@@ -5,9 +5,9 @@ description: 'Write empty, loading and error states for a booking calendar, with
 category: 'Design and Development'
 readingTime: 4
 image: how-to-design-useful-empty-and-loading-states-editorial.webp
-imageAlt: 'Three glass domes on a dark desk holding a magnifying glass, a glowing hourglass and a cracked tile with tools, each above a status button'
-socialImage: /images/booking-ui-states-social.jpg
-socialImageAlt: 'Three glass domes on a dark desk holding a magnifying glass, a glowing hourglass and a cracked tile with tools, each above a status button'
+imageAlt: 'Empty and loading states: a phone booking calendar between a no slots available card, a loading spinner and a try again error card.'
+socialImage: /images/blog/how-to-design-useful-empty-and-loading-states.jpg
+socialImageAlt: 'Empty and loading states: a phone booking calendar between a no slots available card, a loading spinner and a try again error card.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Empty and Loading States UX With Booking UI Examples'

@@ -5,9 +5,9 @@ description: 'Track successful form submissions in GA4 with generate_lead. Compa
 category: 'Analytics and Automation'
 readingTime: 8
 image: ga4-form-submission-tracking-editorial.webp
-imageAlt: 'A laptop showing an analytics chart and a form-to-event flow, beside a screen of ticked form checks and a sand timer'
-socialImage: /images/ga4-form-tracking-tests-social.jpg
-socialImageAlt: 'A laptop showing an analytics chart and a form-to-event flow, beside a screen of ticked form checks and a sand timer'
+imageAlt: 'Track real leads in GA4: a contact form sending a generate_lead event to a GA4 analytics chart and a CRM contact, with an enquiry submitted confirmation.'
+socialImage: /images/blog/ga4-form-submission-tracking.jpg
+socialImageAlt: 'Track real leads in GA4: a contact form sending a generate_lead event to a GA4 analytics chart and a CRM contact, with an enquiry submitted confirmation.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'GA4 Form Submission Tracking for Confirmed Leads'

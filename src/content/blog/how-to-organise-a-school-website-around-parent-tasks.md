@@ -5,9 +5,9 @@ description: 'Plan school website navigation around admissions, term dates and a
 category: 'Industry Websites'
 readingTime: 4
 image: how-to-organise-a-school-website-around-parent-tasks-editorial.webp
-imageAlt: 'A board of parent task icons for the calendar, meals, contacts and transport beside a family photo, a teddy bear and a picture of a school'
-socialImage: /images/school-parent-tasks-social.jpg
-socialImageAlt: 'A board of parent task icons for the calendar, meals, contacts and transport beside a family photo, a teddy bear and a picture of a school'
+imageAlt: 'A school website built for parents: a school site with a Parents’ Hub on a laptop and phone, with admissions, term dates and report absence buttons.'
+socialImage: /images/blog/how-to-organise-a-school-website-around-parent-tasks.jpg
+socialImageAlt: 'A school website built for parents: a school site with a Parents’ Hub on a laptop and phone, with admissions, term dates and report absence buttons.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'School Website Navigation for Parents and Admissions'

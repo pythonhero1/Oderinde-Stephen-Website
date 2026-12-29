@@ -5,9 +5,9 @@ description: 'Why agencies should use an NDA with a white label web developer, w
 category: 'Agency and Freelance'
 readingTime: 6
 image: nda-for-white-label-web-development-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing an NDA checklist for white label web development with confidential information, no portfolio use, no client contact and deletion after the project, beside a padlock, a pen and a notepad'
-socialImage: /images/white-label-nda-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing an NDA checklist for white label web development'
+imageAlt: 'An NDA for white label work: a non-disclosure agreement with a padlock and pen beside a tablet showing a website.'
+socialImage: /images/blog/nda-for-white-label-web-development.jpg
+socialImageAlt: 'An NDA for white label work: a non-disclosure agreement with a padlock and pen beside a tablet showing a website.'
 published: '2026-12-20'
 updated: '2026-12-20'
 draft: false

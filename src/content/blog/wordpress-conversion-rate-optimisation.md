@@ -5,9 +5,9 @@ description: 'Find where WordPress visitors drop out of a quote form or checkout
 category: 'WordPress'
 readingTime: 5
 image: wordpress-conversion-rate-optimisation-photo-editorial.webp
-imageAlt: 'Two landing-page variants appear side by side on a desktop monitor, with a mobile preview next to them.'
-socialImage: /images/wordpress-cro-test-social.jpg
-socialImageAlt: 'Two landing-page variants appear side by side on a desktop monitor, with a mobile preview next to them.'
+imageAlt: 'WordPress conversion checklist: a WordPress services site above a visit, form and enquiry funnel with a drop-off warning on the form and a test and improve loop.'
+socialImage: /images/blog/wordpress-conversion-rate-optimisation.jpg
+socialImageAlt: 'WordPress conversion checklist: a WordPress services site above a visit, form and enquiry funnel with a drop-off warning on the form and a test and improve loop.'
 published: '2026-12-12'
 draft: false
 seoTitle: 'WordPress Conversion Rate Optimisation | CRO Checklist'

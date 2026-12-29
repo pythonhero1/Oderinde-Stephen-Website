@@ -5,9 +5,9 @@ description: 'Decide whether to fix one page, change a shared template or rebuil
 category: 'Website Planning'
 readingTime: 4
 image: can-i-improve-my-website-without-rebuilding-it-editorial.webp
-imageAlt: 'A paper-craft laptop showing page sections being adjusted, with a wrench, a search icon, a checklist and an hourglass around it'
-socialImage: /images/website-repair-plan-social.jpg
-socialImageAlt: 'A paper-craft laptop showing page sections being adjusted, with a wrench, a search icon, a checklist and an hourglass around it'
+imageAlt: 'Improve your site without a rebuild: an architecture website with one section being swapped for a café section, and a wrench.'
+socialImage: /images/blog/can-i-improve-my-website-without-rebuilding-it.jpg
+socialImageAlt: 'Improve your site without a rebuild: an architecture website with one section being swapped for a café section, and a wrench.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Improve Your Website Without a Rebuild | Repair Checklist'

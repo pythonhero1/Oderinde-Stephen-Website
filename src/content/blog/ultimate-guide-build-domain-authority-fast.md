@@ -5,9 +5,9 @@ description: 'Learn how DA and DR differ from Google rankings. Find a useful res
 category: 'SEO'
 readingTime: 5
 image: ultimate-guide-build-domain-authority-fast-photo-editorial.webp
-imageAlt: 'A small business owner marking up printed website pages and search research at a desk.'
-socialImage: /images/authority-outreach-social.jpg
-socialImageAlt: 'A small business owner marking up printed website pages and search research at a desk.'
+imageAlt: 'Build your domain authority: an industry blog, resource site and niche publication linking to a useful guide, with a domain authority gauge.'
+socialImage: /images/blog/ultimate-guide-build-domain-authority-fast.jpg
+socialImageAlt: 'Build your domain authority: an industry blog, resource site and niche publication linking to a useful guide, with a domain authority gauge.'
 published: '2026-12-12'
 draft: false
 seoTitle: 'How to Build Domain Authority and Earn Relevant Links'

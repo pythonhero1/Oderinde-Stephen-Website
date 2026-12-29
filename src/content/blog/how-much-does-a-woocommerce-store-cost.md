@@ -5,9 +5,9 @@ description: 'WooCommerce itself is free, but a working store is not. See every 
 category: 'E-commerce'
 readingTime: 8
 image: how-much-does-a-woocommerce-store-cost-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a WooCommerce store budget with the free plugin, hosting, extensions, payment fees and build costs, beside a price tag and shipping boxes'
-socialImage: /images/woocommerce-store-cost-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a WooCommerce store budget with the free plugin, hosting, extensions, payment fees and build costs'
+imageAlt: 'WooCommerce store costs: a tech store with a WooCommerce badge and hosting, build, extensions and payments tiles beside a calculator.'
+socialImage: /images/blog/how-much-does-a-woocommerce-store-cost.jpg
+socialImageAlt: 'WooCommerce store costs: a tech store with a WooCommerce badge and hosting, build, extensions and payments tiles beside a calculator.'
 published: '2026-12-17'
 updated: '2026-12-17'
 draft: false

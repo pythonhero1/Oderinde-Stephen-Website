@@ -5,9 +5,9 @@ description: 'Compare a course website with a membership site using a worked rev
 category: 'Business Systems'
 readingTime: 5
 image: course-website-or-membership-editorial.webp
-imageAlt: 'A woman thinking at a desk between a numbered lesson path and a looping membership symbol, with workout videos on two screens'
-socialImage: /images/course-access-plan-social.jpg
-socialImageAlt: 'A woman thinking at a desk between a numbered lesson path and a looping membership symbol, with workout videos on two screens'
+imageAlt: 'Online course vs membership site: a course library with lessons and a members-only content library, side by side with a VS badge.'
+socialImage: /images/blog/course-website-or-membership.jpg
+socialImageAlt: 'Online course vs membership site: a course library with lessons and a members-only content library, side by side with a VS badge.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Online Course vs Membership Site | Which to Build First'

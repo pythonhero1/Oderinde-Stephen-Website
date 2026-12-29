@@ -5,9 +5,9 @@ description: 'Is Squarespace good for a business website? An honest Squarespace 
 category: 'Platform Guide'
 readingTime: 7
 image: is-squarespace-good-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a Squarespace review scorecard rating design, ease of editing, SEO, stores and apps, beside a gold trophy and a potted plant'
-socialImage: /images/is-squarespace-good-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a Squarespace review scorecard'
+imageAlt: 'Is Squarespace good: a ceramics studio website beside a Squarespace review card ticking design, editing, SEO, booking and stores.'
+socialImage: /images/blog/is-squarespace-good.jpg
+socialImageAlt: 'Is Squarespace good: a ceramics studio website beside a Squarespace review card ticking design, editing, SEO, booking and stores.'
 published: '2026-12-24'
 updated: '2026-12-26'
 draft: false

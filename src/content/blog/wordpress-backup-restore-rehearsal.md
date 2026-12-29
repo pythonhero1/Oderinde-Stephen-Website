@@ -5,9 +5,9 @@ description: 'Test a WordPress backup away from the live site. Match files to th
 category: 'Website Maintenance'
 readingTime: 4
 image: wordpress-backup-restore-rehearsal-editorial.webp
-imageAlt: 'A woman watching a laptop restore a WordPress shop site, with backup drives and server units on the desk and a checklist for users, pages and orders'
-socialImage: /images/restore-rehearsal-social.jpg
-socialImageAlt: 'A woman watching a laptop restore a WordPress shop site, with backup drives and server units on the desk and a checklist for users, pages and orders'
+imageAlt: 'Can your backup be restored: a WordPress backup drive restoring a site on a laptop, with files and database checks ticked.'
+socialImage: /images/blog/wordpress-backup-restore-rehearsal.jpg
+socialImageAlt: 'Can your backup be restored: a WordPress backup drive restoring a site on a laptop, with files and database checks ticked.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'WordPress Backup Restore Test | A Rehearsal Checklist'

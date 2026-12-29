@@ -5,14 +5,14 @@ description: 'Handle website change requests with a sample client reply and chan
 category: 'Agency and Freelance'
 readingTime: 5
 image: website-project-change-requests-editorial.webp
-imageAlt: 'Product page mock-ups on a desk moving from a catalogue view to a purchase view, beside a project timeline with a flagged milestone, option cards and an hourglass'
+imageAlt: 'Handle website change requests: a website design on a laptop with fix and new request notes, a change log for scope, cost and timeline and an approval stamp.'
 draft: false
 seoTitle: 'Website Change Request Template for Scope and Cost'
 summary: 'A client wants checkout on a catalogue site. Here is how to price the change and agree what happens to launch day.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/website-change-log-social.jpg
-socialImageAlt: 'Catalogue page mock-ups changing into a purchase page, next to a project timeline with a flagged milestone and an hourglass'
+socialImage: /images/blog/website-project-change-requests.jpg
+socialImageAlt: 'Handle website change requests: a website design on a laptop with fix and new request notes, a change log for scope, cost and timeline and an approval stamp.'
 related:
   - how-to-write-a-website-brief
   - what-belongs-in-a-website-maintenance-report

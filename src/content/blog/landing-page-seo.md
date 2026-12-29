@@ -5,9 +5,9 @@ description: 'When a landing page should rank on Google and when it should not, 
 category: 'SEO'
 readingTime: 8
 image: landing-page-seo-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a landing page SEO checklist with one topic, title tag, useful content, mobile speed and indexing, beside a magnifying glass and a notepad'
-socialImage: /images/landing-page-seo-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a landing page SEO checklist with one topic, title tag, useful content, mobile speed and indexing'
+imageAlt: 'Landing page SEO: a landing page with a magnifying glass over a Landing Page SEO search and a title, content and indexability checklist.'
+socialImage: /images/blog/landing-page-seo.jpg
+socialImageAlt: 'Landing page SEO: a landing page with a magnifying glass over a Landing Page SEO search and a title, content and indexability checklist.'
 published: '2026-12-19'
 updated: '2026-12-19'
 draft: false

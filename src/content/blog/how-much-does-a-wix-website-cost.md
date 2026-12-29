@@ -5,9 +5,9 @@ description: 'How much is Wix? See what the free plan includes, Wix premium plan
 category: 'Platform Guide'
 readingTime: 6
 image: how-much-does-a-wix-website-cost-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a Wix website budget with the free plan, premium plan, domain, design and build, beside a calendar, a price tag and a pen'
-socialImage: /images/wix-website-cost-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a Wix website budget'
+imageAlt: 'How much does Wix cost: a Wix business website above three pricing plan cards and a blue calculator.'
+socialImage: /images/blog/how-much-does-a-wix-website-cost.jpg
+socialImageAlt: 'How much does Wix cost: a Wix business website above three pricing plan cards and a blue calculator.'
 published: '2026-12-24'
 updated: '2026-12-26'
 draft: false

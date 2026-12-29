@@ -5,9 +5,9 @@ description: 'Calculate website ROI using contribution per sale and full website
 category: 'Website Strategy'
 readingTime: 4
 image: how-to-calculate-business-website-roi-editorial.webp
-imageAlt: 'A laptop showing a landscaping business website beside a notebook that adds the website build cost and ongoing cost to a total, with a calculator and tape measure'
-socialImage: /images/website-roi-scenarios-social.jpg
-socialImageAlt: 'A laptop showing a landscaping business website beside a notebook that adds the website build cost and ongoing cost to a total, with a calculator and tape measure'
+imageAlt: 'What is your website ROI: a laptop showing a business dashboard and rising chart, a calculator and costs and returns blocks.'
+socialImage: /images/blog/how-to-calculate-business-website-roi.jpg
+socialImageAlt: 'What is your website ROI: a laptop showing a business dashboard and rising chart, a calculator and costs and returns blocks.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Website ROI Formula and Calculator for Small Businesses'

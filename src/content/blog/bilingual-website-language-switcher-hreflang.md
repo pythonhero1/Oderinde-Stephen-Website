@@ -5,9 +5,9 @@ description: 'Pair English and German URLs, copy a reciprocal hreflang example a
 category: 'Business Systems'
 readingTime: 5
 image: bilingual-website-language-switcher-hreflang-editorial.webp
-imageAlt: 'Two miniature houses flying British and German flags linked by a path, above a plan that pairs matching pages in each language'
-socialImage: /images/language-pairs-social.jpg
-socialImageAlt: 'Two miniature houses flying British and German flags linked by a path, above a plan that pairs matching pages in each language'
+imageAlt: 'English and German bilingual websites: the same architecture site in English and German, linked by an EN and DE language switch.'
+socialImage: /images/blog/bilingual-website-language-switcher-hreflang.jpg
+socialImageAlt: 'English and German bilingual websites: the same architecture site in English and German, linked by an EN and DE language switch.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Bilingual Website SEO | Language Switcher and hreflang'

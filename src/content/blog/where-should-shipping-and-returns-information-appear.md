@@ -5,14 +5,14 @@ description: 'See where to put delivery costs, return fees and policy links on p
 category: 'E-commerce'
 readingTime: 5
 image: where-should-shipping-and-returns-information-appear-editorial.webp
-imageAlt: 'A miniature shopper with a trolley walking from a laptop product page showing headphones to a shopfront with delivery and returns panels, past a toy delivery lorry and an open parcel'
+imageAlt: 'Shipping and returns where buyers need them: a table lamp product page with delivery and returns links, a parcel and a returns tag.'
 draft: false
 seoTitle: Where to Show Shipping and Returns on Product Pages
 summary: Follow a lamp from product page to checkout and see how delivery charges and return terms change with the order.
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/shipping-returns-audit-social.jpg
-socialImageAlt: 'A miniature shopper walking from a product page on a laptop to a shopfront showing delivery and returns details, with a toy lorry and parcel'
+socialImage: /images/blog/where-should-shipping-and-returns-information-appear.jpg
+socialImageAlt: 'Shipping and returns where buyers need them: a table lamp product page with delivery and returns links, a parcel and a returns tag.'
 related:
   - ecommerce-product-page-specification-checklist
   - shopify-checkout-abandonment-audit

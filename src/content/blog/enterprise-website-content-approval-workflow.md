@@ -5,9 +5,9 @@ description: 'Set up website content approvals with a free ownership matrix. Ass
 category: 'Agency and Freelance'
 readingTime: 6
 image: enterprise-website-content-approval-workflow-editorial.webp
-imageAlt: 'Four colleagues at a table reviewing printed page drafts, with colour-coded status cards and an hourglass marking the approval stages'
-socialImage: /images/website-content-approval-social.jpg
-socialImageAlt: 'Four colleagues at a table reviewing printed page drafts, with colour-coded status cards and an hourglass marking the approval stages'
+imageAlt: 'Content ownership and approvals: a website update card with content owner, reviewer and approver roles flowing through draft, review and publish.'
+socialImage: /images/blog/enterprise-website-content-approval-workflow.jpg
+socialImageAlt: 'Content ownership and approvals: a website update card with content owner, reviewer and approver roles flowing through draft, review and publish.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Website Content Approval Workflow and Ownership Matrix'

@@ -5,9 +5,9 @@ description: 'Is Wix good for SEO? What Wix handles for you, where to add keywor
 category: 'Platform Guide'
 readingTime: 7
 image: is-wix-good-for-seo-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a Wix SEO checklist with page titles, URL slugs, headings, alt text and redirects, beside a magnifying glass and a notepad'
-socialImage: /images/is-wix-good-for-seo-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a Wix SEO checklist'
+imageAlt: 'Wix SEO that works: an interior design site on Wix with a magnifying glass over a wix seo search bar and a rising chart.'
+socialImage: /images/blog/is-wix-good-for-seo.jpg
+socialImageAlt: 'Wix SEO that works: an interior design site on Wix with a magnifying glass over a wix seo search bar and a rising chart.'
 published: '2026-12-24'
 updated: '2026-12-24'
 draft: false

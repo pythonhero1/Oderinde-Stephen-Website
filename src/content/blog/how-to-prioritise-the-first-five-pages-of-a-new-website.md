@@ -5,9 +5,9 @@ description: 'Choose the first five pages for a small business website. Use a fr
 category: 'Website Planning'
 readingTime: 4
 image: how-to-prioritise-the-first-five-pages-of-a-new-website-editorial.webp
-imageAlt: 'Five upright picture cards on a desk above an open binder showing a sitemap sketch and a ticked checklist'
-socialImage: /images/first-five-website-pages-social.jpg
-socialImageAlt: 'Five upright picture cards on a desk above an open binder showing a sitemap sketch and a ticked checklist'
+imageAlt: 'Your first five website pages: a business site on a laptop with a home page branching into services, about, work and contact.'
+socialImage: /images/blog/how-to-prioritise-the-first-five-pages-of-a-new-website.jpg
+socialImageAlt: 'Your first five website pages: a business site on a laptop with a home page branching into services, about, work and contact.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'First Five Pages for a Small Business Website Checklist'

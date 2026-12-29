@@ -5,9 +5,9 @@ description: 'Use a weekly, monthly and quarterly Wix maintenance plan. Check bo
 category: 'Website Maintenance'
 readingTime: 5
 image: wix-website-maintenance-checklist-photo-editorial.webp
-imageAlt: 'A printed website maintenance checklist beside a desk calendar and a phone showing a booking page.'
-socialImage: /images/wix-maintenance-log-social.jpg
-socialImageAlt: 'A printed website maintenance checklist beside a desk calendar and a phone showing a booking page.'
+imageAlt: 'Wix website maintenance: a boutique Wix site on a laptop with a monthly calendar and a forms, bookings and renewals checklist.'
+socialImage: /images/blog/wix-website-maintenance-checklist.jpg
+socialImageAlt: 'Wix website maintenance: a boutique Wix site on a laptop with a monthly calendar and a forms, bookings and renewals checklist.'
 published: '2026-12-13'
 draft: false
 seoTitle: 'Wix Website Maintenance Checklist for Business Owners'

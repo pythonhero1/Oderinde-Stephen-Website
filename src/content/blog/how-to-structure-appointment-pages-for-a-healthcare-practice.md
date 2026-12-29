@@ -5,14 +5,14 @@ description: 'Plan a healthcare appointment page for new and returning patients,
 category: 'Industry Websites'
 readingTime: 4
 image: how-to-structure-appointment-pages-for-a-healthcare-practice-editorial.webp
-imageAlt: 'A paper-craft practice web page with a building photo, clinicians and coloured cards for booking, repeat requests, forms and messages, above a send, confirm, date and email sequence'
+imageAlt: 'Healthcare appointment pages: a clinic website with a doctor, an appointment calendar and a phone showing a Book Appointment form.'
 draft: false
 seoTitle: 'Healthcare Appointment Page Design and Booking Flow'
 summary: 'Show patients the difference between asking for a time and securing a slot. Check what reception sees at each step.'
 published: '2026-12-06'
 updated: '2026-12-26'
-socialImage: /images/clinic-booking-checks-social.jpg
-socialImageAlt: 'A paper-craft clinic web page with coloured booking, repeat request, form and message cards above a send, confirm, date and email sequence'
+socialImage: /images/blog/how-to-structure-appointment-pages-for-a-healthcare-practice.jpg
+socialImageAlt: 'Healthcare appointment pages: a clinic website with a doctor, an appointment calendar and a phone showing a Book Appointment form.'
 related:
   - salon-online-booking-processing-time
   - local-business-location-pages

@@ -5,14 +5,14 @@ description: 'Calculate Shopify checkout abandonment from sessions, test deliver
 category: 'E-commerce'
 readingTime: 8
 image: shopify-checkout-abandonment-audit-editorial.webp
-imageAlt: 'Miniature shoppers walking a path past cart, delivery, payment and confirmation stops, with a red route peeling away mid-journey, beside a phone checkout and an audit clipboard'
+imageAlt: 'Shopify checkout abandonment: a Shopify checkout on a phone stopping at the payment step, with a complete your purchase reminder email, a cart and shopping bag.'
 draft: false
 seoTitle: 'Shopify Checkout Abandonment Rate and Audit Checklist'
 summary: 'Trace a £42 order through delivery, payment and recovery. Find out what the abandoned checkout list can tell you.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/shopify-checkout-audit-social.jpg
-socialImageAlt: 'Miniature shoppers on a path of cart, delivery, payment and confirmation stops, with a red route leaving midway and a phone checkout'
+socialImage: /images/blog/shopify-checkout-abandonment-audit.jpg
+socialImageAlt: 'Shopify checkout abandonment: a Shopify checkout on a phone stopping at the payment step, with a complete your purchase reminder email, a cart and shopping bag.'
 related:
   - where-should-shipping-and-returns-information-appear
   - shopify-collections-vs-filters-seo

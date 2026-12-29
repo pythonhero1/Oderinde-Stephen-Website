@@ -5,9 +5,9 @@ description: 'Test the handoff from a hotel website to its booking engine. Check
 category: 'Industry Websites'
 readingTime: 5
 image: hotel-direct-booking-website-handoff-editorial.webp
-imageAlt: 'A laptop showing a hotel room booking page beside a tablet calendar, a phone confirmation, a reception bell and a sketched booking flow'
-socialImage: /images/hotel-booking-handoff-social.jpg
-socialImageAlt: 'A laptop showing a hotel room booking page beside a tablet calendar, a phone confirmation, a reception bell and a sketched booking flow'
+imageAlt: 'More direct hotel bookings: a boutique hotel website on a laptop linked to a phone booking engine with dates and a Book Now button.'
+socialImage: /images/blog/hotel-direct-booking-website-handoff.jpg
+socialImageAlt: 'More direct hotel bookings: a boutique hotel website on a laptop linked to a phone booking engine with dates and a Book Now button.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Hotel Direct Bookings and Booking Engine Handoff Checklist'

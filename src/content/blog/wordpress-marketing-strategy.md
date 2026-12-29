@@ -5,9 +5,9 @@ description: 'Build a 30 day WordPress marketing plan around one service. Connec
 category: 'WordPress'
 readingTime: 5
 image: wordpress-marketing-strategy-photo-editorial.webp
-imageAlt: 'A small team reviews a website and maps the steps a visitor takes before making an enquiry.'
-socialImage: /images/wordpress-marketing-plan-social.jpg
-socialImageAlt: 'A small team reviews a website and maps the steps a visitor takes before making an enquiry.'
+imageAlt: 'Turn WordPress into a lead engine: a digital marketing site with service and case study pages feeding an enquiry form, a qualified lead and a CRM.'
+socialImage: /images/blog/wordpress-marketing-strategy.jpg
+socialImageAlt: 'Turn WordPress into a lead engine: a digital marketing site with service and case study pages feeding an enquiry form, a qualified lead and a CRM.'
 published: '2026-12-12'
 draft: false
 seoTitle: 'WordPress Marketing Strategy | A 30 Day Content Plan'

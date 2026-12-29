@@ -5,9 +5,9 @@ description: 'Choose the right website developer for your small business. The qu
 category: 'Website Planning'
 readingTime: 8
 image: how-to-choose-a-website-developer-for-your-small-business-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop comparing two website developers against a checklist of live work, written quote, account ownership and support, beside a magnifying glass and a notepad'
-socialImage: /images/choose-website-developer-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop comparing two website developers against a checklist'
+imageAlt: 'Choose the right website developer: three developer portfolios with one selected, above a developer candidate checklist on a clipboard.'
+socialImage: /images/blog/how-to-choose-a-website-developer-for-your-small-business.jpg
+socialImageAlt: 'Choose the right website developer: three developer portfolios with one selected, above a developer candidate checklist on a clipboard.'
 published: '2026-12-18'
 updated: '2026-12-18'
 draft: false

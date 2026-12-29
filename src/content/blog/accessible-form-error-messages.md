@@ -5,9 +5,9 @@ description: 'Write form errors that explain how to recover. See a linked HTML e
 category: 'Design and Development'
 readingTime: 5
 image: accessible-form-error-messages-editorial.webp
-imageAlt: 'A person in a wheelchair with a guide dog using a keyboard in front of a form with one field flagged in red, beside a checklist of fixed and outstanding errors'
-socialImage: /images/form-recovery-tests-social.jpg
-socialImageAlt: 'A person in a wheelchair with a guide dog using a keyboard in front of a form with one field flagged in red, beside a checklist of fixed and outstanding errors'
+imageAlt: 'Accessible form errors: a sign-up form showing an email error message, then the corrected form after pressing Tab.'
+socialImage: /images/blog/accessible-form-error-messages.jpg
+socialImageAlt: 'Accessible form errors: a sign-up form showing an email error message, then the corrected form after pressing Tab.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Accessible Form Error Messages | HTML and Copy Examples'

@@ -5,9 +5,9 @@ description: 'Four ways to find out what CMS or platform a website is built with
 category: 'Design and Development'
 readingTime: 7
 image: how-to-find-out-what-cms-a-website-uses-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a CMS detection report that lists WordPress, WooCommerce, Elementor and Cloudflare as detected, beside a magnifying glass, a notepad and a pen'
-socialImage: /images/cms-detector-guide-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a CMS detection report'
+imageAlt: 'What CMS does it use: a magnifying glass over an architecture website revealing its CMS, theme and platform layers and code.'
+socialImage: /images/blog/how-to-find-out-what-cms-a-website-uses.jpg
+socialImageAlt: 'What CMS does it use: a magnifying glass over an architecture website revealing its CMS, theme and platform layers and code.'
 published: '2026-12-21'
 updated: '2026-12-21'
 draft: false

@@ -5,9 +5,9 @@ description: 'How much does a website cost in the UK in 2027? See what changes t
 category: 'Website Planning'
 readingTime: 7
 image: how-much-does-a-professional-business-website-cost-in-2027-editorial.webp
-imageAlt: 'A miniature house with a website panel beside stacked coins, a balance scale, an hourglass, a calculator and a row of labelled binders'
-socialImage: /images/website-cost-two-years-social.jpg
-socialImageAlt: 'A miniature house with a website panel beside stacked coins, a balance scale, an hourglass, a calculator and a row of labelled binders'
+imageAlt: 'Business website costs in 2027: a business website on a laptop beside a website quotation, a calculator and a pound coin.'
+socialImage: /images/blog/how-much-does-a-professional-business-website-cost-in-2027.jpg
+socialImageAlt: 'Business website costs in 2027: a business website on a laptop beside a website quotation, a calculator and a pound coin.'
 published: '2026-11-13'
 draft: false
 seoTitle: 'How Much Does a Website Cost in the UK? (2027 Guide)'

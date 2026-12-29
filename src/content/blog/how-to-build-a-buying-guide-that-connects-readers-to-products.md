@@ -5,9 +5,9 @@ description: 'Build an ecommerce buying guide with a worked desk lamp comparison
 category: 'E-commerce'
 readingTime: 4
 image: how-to-build-a-buying-guide-that-connects-readers-to-products-editorial.webp
-imageAlt: 'A woman imagining a mountain hike while a glowing funnel narrows the choice to a display of hiking backpacks'
-socialImage: /images/buying-guide-product-links-social.jpg
-socialImageAlt: 'A woman imagining a mountain hike while a glowing funnel narrows the choice to a display of hiking backpacks'
+imageAlt: 'Build a better buying guide: an ecommerce buying guide comparing desk lamps, linked to a task desk lamp product card with an add to cart button.'
+socialImage: /images/blog/how-to-build-a-buying-guide-that-connects-readers-to-products.jpg
+socialImageAlt: 'Build a better buying guide: an ecommerce buying guide comparing desk lamps, linked to a task desk lamp product card with an add to cart button.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'How to Write a Product Buying Guide That Drives Clicks'

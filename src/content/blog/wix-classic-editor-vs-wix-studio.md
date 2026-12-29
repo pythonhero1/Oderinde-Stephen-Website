@@ -5,9 +5,9 @@ description: 'Compare Wix Classic Editor and Wix Studio with a routine client ed
 category: Website Strategy
 readingTime: 4
 image: wix-classic-editor-vs-wix-studio-photo-editorial.webp
-imageAlt: 'Two visual site editors on one monitor show desktop and mobile layouts side by side.'
-socialImage: /images/wix-editor-test-social.jpg
-socialImageAlt: 'Two visual site editors on one monitor show desktop and mobile layouts side by side.'
+imageAlt: 'Wix Classic vs Wix Studio: the same café website in the Wix Classic editor and in Wix Studio, with desktop and phone views.'
+socialImage: /images/blog/wix-classic-editor-vs-wix-studio.jpg
+socialImageAlt: 'Wix Classic vs Wix Studio: the same café website in the Wix Classic editor and in Wix Studio, with desktop and phone views.'
 published: '2026-12-08'
 draft: false
 seoTitle: 'Wix Classic Editor vs Wix Studio | Stay or Switch?'

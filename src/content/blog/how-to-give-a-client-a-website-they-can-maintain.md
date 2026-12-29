@@ -5,9 +5,9 @@ description: 'Hand over a website clients can maintain. Test CMS permissions, pr
 category: 'Agency and Freelance'
 readingTime: 3
 image: how-to-give-a-client-a-website-they-can-maintain-editorial.webp
-imageAlt: 'A woman editing a website on a desktop computer while a man watches, with a tray of three keys on the desk'
-socialImage: /images/client-website-handover-social.jpg
-socialImageAlt: 'A woman editing a website on a desktop computer while a man watches, with a tray of three keys on the desk'
+imageAlt: 'A website your client can maintain: a laptop showing an editable page, a client training checklist, a key and edit, update and restore buttons.'
+socialImage: /images/blog/how-to-give-a-client-a-website-they-can-maintain.jpg
+socialImageAlt: 'A website your client can maintain: a laptop showing an editable page, a client training checklist, a key and edit, update and restore buttons.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Client Website Handover Checklist for CMS Editors'

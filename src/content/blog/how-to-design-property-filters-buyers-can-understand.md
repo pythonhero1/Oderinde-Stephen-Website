@@ -5,9 +5,9 @@ description: 'Design property search filters for price, floor area and availabil
 category: 'Industry Websites'
 readingTime: 4
 image: how-to-design-property-filters-buyers-can-understand-editorial.webp
-imageAlt: 'A paper-craft filter panel with sliders and toggles beside a house photo card and a tag listing chosen filters, with house keys on a dish'
-socialImage: /images/property-filter-test-social.jpg
-socialImageAlt: 'A paper-craft filter panel with sliders and toggles beside a house photo card and a tag listing chosen filters, with house keys on a dish'
+imageAlt: 'Better property filters: a property search site on a laptop and phone with price, area and availability filters above home listings.'
+socialImage: /images/blog/how-to-design-property-filters-buyers-can-understand.jpg
+socialImageAlt: 'Better property filters: a property search site on a laptop and phone with price, area and availability filters above home listings.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Real Estate Search Filters Buyers Can Understand'

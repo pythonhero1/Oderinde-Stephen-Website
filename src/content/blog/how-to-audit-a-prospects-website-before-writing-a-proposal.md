@@ -5,9 +5,9 @@ description: 'Audit a prospect’s website before quoting. Follow a mobile enqui
 category: 'Agency and Freelance'
 readingTime: 4
 image: how-to-audit-a-prospects-website-before-writing-a-proposal-editorial.webp
-imageAlt: 'A paper-craft woman studying a web page on a laptop beside a board of website checks, binoculars and a magnifying glass'
-socialImage: /images/prospect-website-audit-social.jpg
-socialImageAlt: 'A paper-craft woman studying a web page on a laptop beside a board of website checks, binoculars and a magnifying glass'
+imageAlt: 'Audit before you quote: a magnifying glass over a creative studio website with mobile, forms and speed checks and a proposal checklist.'
+socialImage: /images/blog/how-to-audit-a-prospects-website-before-writing-a-proposal.jpg
+socialImageAlt: 'Audit before you quote: a magnifying glass over a creative studio website with mobile, forms and speed checks and a proposal checklist.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Prospect Website Audit Checklist for Web Design Proposals'

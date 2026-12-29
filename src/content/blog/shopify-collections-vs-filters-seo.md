@@ -5,14 +5,14 @@ description: 'Decide which Shopify collections should rank. Compare filter URLs,
 category: 'E-commerce SEO'
 readingTime: 7
 image: shopify-collections-vs-filters-seo-editorial.webp
-imageAlt: 'A paper-craft shopfront of clothing beside a signpost and a tag-shaped filter panel with checkboxes and sliders, a shopping trolley, a clipboard and a laptop showing a product grid'
+imageAlt: 'Shopify collections vs filters: a men’s essentials collection page with size, colour and price filters and a collection URL in the address bar.'
 draft: false
 seoTitle: 'Shopify Collections vs Filters for SEO and Indexing'
 summary: 'Use a lighting catalogue to decide which searches deserve a page and which choices can stay inside the filter drawer.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/shopify-collection-decisions-social.jpg
-socialImageAlt: 'A paper-craft shopfront and a signpost beside a tag-shaped filter panel with checkboxes and sliders and a laptop product grid'
+socialImage: /images/blog/shopify-collections-vs-filters-seo.jpg
+socialImageAlt: 'Shopify collections vs filters: a men’s essentials collection page with size, colour and price filters and a collection URL in the address bar.'
 related:
   - how-to-improve-category-navigation-in-a-large-catalogue
   - shopify-checkout-abandonment-audit

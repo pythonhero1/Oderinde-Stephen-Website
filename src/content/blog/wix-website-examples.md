@@ -5,9 +5,9 @@ description: 'Real Wix website examples from my client work: a Wix store, a salo
 category: 'Platform Guide'
 readingTime: 6
 image: wix-website-examples-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a gallery of Wix website examples for a children’s product store, a beauty salon, a skin clinic and a plant gift shop, beside a potted plant and a calendar'
-socialImage: /images/wix-website-examples-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a gallery of Wix website examples'
+imageAlt: 'Wix website examples: salon, skincare, boutique and plant gift shop websites shown on desktop and phone screens.'
+socialImage: /images/blog/wix-website-examples.jpg
+socialImageAlt: 'Wix website examples: salon, skincare, boutique and plant gift shop websites shown on desktop and phone screens.'
 published: '2026-12-24'
 updated: '2026-12-26'
 draft: false

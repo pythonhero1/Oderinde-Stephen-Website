@@ -5,9 +5,9 @@ description: 'Check a customer journey with a keyboard, zoom and a free accessib
 category: 'Design and Development'
 readingTime: 4
 image: small-business-website-accessibility-check-editorial.webp
-imageAlt: 'A person using a keyboard beside a laptop and phone showing the same shop website, with a notebook checklist for focus, headings, form fields and images'
-socialImage: /images/accessibility-walkthrough-social.jpg
-socialImageAlt: 'A person using a keyboard beside a laptop and phone showing the same shop website, with a notebook checklist for focus, headings, form fields and images'
+imageAlt: 'Your first accessibility check: a business website on a laptop beside a keyboard with the Tab key highlighted and keyboard, zoom and check badges.'
+socialImage: /images/blog/small-business-website-accessibility-check.jpg
+socialImageAlt: 'Your first accessibility check: a business website on a laptop beside a keyboard with the Tab key highlighted and keyboard, zoom and check badges.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Small Business Website Accessibility Checklist'

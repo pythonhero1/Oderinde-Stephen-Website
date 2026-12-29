@@ -5,9 +5,9 @@ description: 'Download Elementor Pro for January 2027: the latest GPL version fo
 category: 'WordPress'
 readingTime: 9
 image: elementor-pro-photo-editorial.webp
-imageAlt: 'A developer reviewing a page layout in a visual builder with a widget panel and an update dialog.'
-socialImage: /images/elementor-plan-check-social.jpg
-socialImageAlt: 'A developer reviewing a page layout in a visual builder with a widget panel and an update dialog.'
+imageAlt: 'Elementor Pro download guide: the Elementor editor on a laptop beside an Elementor Pro box with a download icon and GPL and original licence badges.'
+socialImage: /images/blog/elementor-pro.jpg
+socialImageAlt: 'Elementor Pro download guide: the Elementor editor on a laptop beside an Elementor Pro box with a download icon and GPL and original licence badges.'
 published: '2026-12-12'
 draft: false
 seoTitle: 'Free Elementor Pro Download Jan 2027 | Latest Original License or GPL'

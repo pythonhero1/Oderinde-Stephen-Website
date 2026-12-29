@@ -5,14 +5,14 @@ description: Compare email and client portals for file approvals. Test version c
 category: 'Business Systems'
 readingTime: 5
 image: when-to-build-a-client-portal-editorial.webp
-imageAlt: 'A stack of emails with sticky notes beside three wooden reviewer figures under view, edit and approve icons, and a row of design versions on paper with one marked approved'
+imageAlt: 'Email approvals or client portal: scattered approval emails and drafts flowing into a client portal showing a project file, version history and approval status.'
 draft: false
 seoTitle: 'Client Portal vs Email for Approvals: When to Switch'
 summary: Compare staff effort, version mistakes and client access problems before committing to a portal.
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/approval-pilot-social.jpg
-socialImageAlt: 'A pile of emails beside wooden figures under view, edit and approve icons and a sequence of design versions with one approved'
+socialImage: /images/blog/when-to-build-a-client-portal.jpg
+socialImageAlt: 'Email approvals or client portal: scattered approval emails and drafts flowing into a client portal showing a project file, version history and approval status.'
 related:
   - collect-actionable-website-design-feedback
   - white-label-website-development-handoff

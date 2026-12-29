@@ -5,9 +5,9 @@ description: 'Compare Wix Studio and Wix Headless for editing, hosting and relea
 category: Website Strategy
 readingTime: 5
 image: wix-studio-vs-wix-headless-photo-editorial.webp
-imageAlt: 'A visual site editor on a desktop monitor beside a laptop with a code editor and a web preview.'
-socialImage: /images/wix-frontend-trial-social.jpg
-socialImageAlt: 'A visual site editor on a desktop monitor beside a laptop with a code editor and a web preview.'
+imageAlt: 'Wix Studio vs Wix Headless: a booking page built in the Wix Studio editor and the same booking app fed by a headless API.'
+socialImage: /images/blog/wix-studio-vs-wix-headless.jpg
+socialImageAlt: 'Wix Studio vs Wix Headless: a booking page built in the Wix Studio editor and the same booking app fed by a headless API.'
 published: '2026-12-08'
 draft: false
 seoTitle: 'Wix Studio vs Wix Headless | Who Manages the Frontend?'

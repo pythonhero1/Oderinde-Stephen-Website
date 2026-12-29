@@ -5,14 +5,14 @@ description: 'Choose a landing page, full website or both. Compare ad traffic, S
 category: 'Website Planning'
 readingTime: 5
 image: landing-page-or-full-website-editorial.webp
-imageAlt: 'A florist and a warehouse owner comparing three laptops showing a bouquet campaign page, a full shop website and a product catalogue'
+imageAlt: 'Landing page or full website: a florist landing page on a tablet in front of the florist’s full website on a laptop.'
 draft: false
 seoTitle: 'Landing Page vs Full Website for a Small Business'
 summary: 'Use a florist’s seasonal offer and everyday enquiries to choose what to launch now and what to add later.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/landing-page-decision-social.jpg
-socialImageAlt: 'A florist and a warehouse owner comparing three laptops showing a bouquet campaign page, a full shop website and a product catalogue'
+socialImage: /images/blog/landing-page-or-full-website.jpg
+socialImageAlt: 'Landing page or full website: a florist landing page on a tablet in front of the florist’s full website on a laptop.'
 related:
   - how-to-write-a-website-brief
   - prepare-website-content-before-design

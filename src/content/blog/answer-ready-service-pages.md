@@ -5,9 +5,9 @@ description: 'Write a service page with a clear offer, exclusions, pricing conte
 category: 'SEO and AI Search'
 readingTime: 8
 image: answer-ready-service-pages-editorial.webp
-imageAlt: 'A woman looking at a laptop page that pairs a customer question with a ticked answer and a call-to-action button, beside a phone showing a search result'
-socialImage: /images/service-page-questions-social.jpg
-socialImageAlt: 'A woman looking at a laptop page that pairs a customer question with a ticked answer and a call-to-action button, beside a phone showing a search result'
+imageAlt: 'Write a better service page: a consulting service page with offer, proof and price sections and an FAQ that answers buyer questions.'
+socialImage: /images/blog/answer-ready-service-pages.jpg
+socialImageAlt: 'Write a better service page: a consulting service page with offer, proof and price sections and an FAQ that answers buyer questions.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'How to Write a Service Page That Answers Buyer Questions'

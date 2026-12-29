@@ -5,14 +5,14 @@ description: 'Build a quote request form for a trades website, with sample quest
 category: 'Industry Websites'
 readingTime: 5
 image: trade-website-quote-request-form-editorial.webp
-imageAlt: 'A tradesperson at a laptop showing a quote request form with service icons, a location field and photo uploads, with a tape measure, plans and work gloves on the table'
+imageAlt: 'Build a better quote request form: a trade services website and a phone quote request form with photo upload, a quote request sent message and tools.'
 draft: false
 seoTitle: 'Quote Request Form for Tradespeople With Sample Fields'
 summary: 'Follow a decorating enquiry from the first postcode question to the estimator’s queue, including a photo that fails to upload.'
 published: '2026-12-06'
 updated: '2026-12-15'
-socialImage: /images/trade-quote-form-fields-social.jpg
-socialImageAlt: 'A tradesperson using a quote request form on a laptop, with service icons, a location field and photo uploads, beside a tape measure and plans'
+socialImage: /images/blog/trade-website-quote-request-form.jpg
+socialImageAlt: 'Build a better quote request form: a trade services website and a phone quote request form with photo upload, a quote request sent message and tools.'
 related:
   - accessible-form-error-messages
   - ga4-form-submission-tracking

@@ -5,9 +5,9 @@ description: 'Add a shop to the WordPress website you already have. A step-by-st
 category: 'E-commerce'
 readingTime: 9
 image: add-woocommerce-to-existing-wordpress-site-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a staging checklist for adding a shop to an existing WordPress website, with a new Shop page beside Home, Services, Blog and Contact, next to a shopping bag and a security shield'
-socialImage: /images/add-woocommerce-existing-site-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a staging checklist for adding a shop to an existing WordPress website'
+imageAlt: 'Add WooCommerce to WordPress: an existing WordPress site gaining a shop of prints and décor, with a backup and restore shield.'
+socialImage: /images/blog/add-woocommerce-to-existing-wordpress-site.jpg
+socialImageAlt: 'Add WooCommerce to WordPress: an existing WordPress site gaining a shop of prints and décor, with a backup and restore shield.'
 published: '2026-12-17'
 updated: '2026-12-17'
 draft: false

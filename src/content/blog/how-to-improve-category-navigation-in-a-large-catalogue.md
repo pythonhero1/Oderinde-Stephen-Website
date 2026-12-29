@@ -5,9 +5,9 @@ description: 'Improve ecommerce category navigation with a desk lamp example. Te
 category: 'E-commerce'
 readingTime: 4
 image: how-to-improve-category-navigation-in-a-large-catalogue-editorial.webp
-imageAlt: 'A woman studying a category tree on her laptop, with a matching board of category cards and sticky notes behind her'
-socialImage: /images/catalogue-navigation-audit-social.jpg
-socialImageAlt: 'A woman studying a category tree on her laptop, with a matching board of category cards and sticky notes behind her'
+imageAlt: 'Better catalogue navigation: a lighting store with filters and categories branching into lighting, desk lamps and floor lamps.'
+socialImage: /images/blog/how-to-improve-category-navigation-in-a-large-catalogue.jpg
+socialImageAlt: 'Better catalogue navigation: a lighting store with filters and categories branching into lighting, desk lamps and floor lamps.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Ecommerce Category Navigation for Large Catalogues'

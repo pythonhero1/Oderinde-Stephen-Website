@@ -5,9 +5,9 @@ description: 'Find out why Google impressions rose while clicks fell. Split bran
 category: 'SEO and Analytics'
 readingTime: 5
 image: why-search-console-impressions-up-clicks-down-editorial.webp
-imageAlt: 'A balance scale weighing a rising bar chart against a falling one, beside a magnifying glass over search results and phone and tablet charts'
-socialImage: /images/search-console-ctr-social.jpg
-socialImageAlt: 'A balance scale weighing a rising bar chart against a falling one, beside a magnifying glass over search results and phone and tablet charts'
+imageAlt: 'Impressions up, clicks down: a search chart with impressions rising and clicks falling, a falling CTR card and a magnifying glass over a search result.'
+socialImage: /images/blog/why-search-console-impressions-up-clicks-down.jpg
+socialImageAlt: 'Impressions up, clicks down: a search chart with impressions rising and clicks falling, a falling CTR card and a magnifying glass over a search result.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Search Console Impressions Up but Clicks Down? Check CTR'

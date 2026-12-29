@@ -6,7 +6,9 @@ description: 'Want to migrate your online store to WooCommerce? Compare the thre
 category: 'E-commerce'
 readingTime: 7
 image: migrate-online-store-to-woocommerce-photo-editorial.webp
-imageAlt: 'A shop owner scans a parcel beside a shipping scale and a screen showing the store catalogue.'
+imageAlt: 'Move your store to WooCommerce: Shopify, Wix and Squarespace stores flowing into a WooCommerce shop on a laptop, with a migration plan for products, customers and orders.'
+socialImage: /images/blog/migrate-online-store-to-woocommerce.jpg
+socialImageAlt: 'Move your store to WooCommerce: Shopify, Wix and Squarespace stores flowing into a WooCommerce shop on a laptop, with a migration plan for products, customers and orders.'
 updated: '2026-12-13'
 published: '2026-12-13'
 draft: false

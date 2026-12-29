@@ -5,9 +5,9 @@ description: 'Framer, Wix or Squarespace for a graphic design, photography or cr
 category: 'Platform Guide'
 readingTime: 6
 image: framer-vs-wix-vs-squarespace-portfolio-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop comparing Framer, Wix and Squarespace for a creative portfolio on motion, galleries, editing and cost, beside a fan of colour swatches and a vase'
-socialImage: /images/framer-vs-wix-vs-squarespace-portfolio-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop comparing Framer, Wix and Squarespace for a portfolio'
+imageAlt: 'Framer vs Wix vs Squarespace: three creative portfolio websites built on each platform, with a VS badge between the Wix and Squarespace screens.'
+socialImage: /images/blog/framer-vs-wix-vs-squarespace-portfolio.jpg
+socialImageAlt: 'Framer vs Wix vs Squarespace: three creative portfolio websites built on each platform, with a VS badge between the Wix and Squarespace screens.'
 published: '2026-12-24'
 updated: '2026-12-26'
 draft: false

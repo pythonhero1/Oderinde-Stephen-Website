@@ -5,9 +5,9 @@ description: 'Decide if WordPress suits your small business. Compare annual runn
 category: 'WordPress'
 readingTime: 14
 image: why-wordpress-is-still-a-game-changer-for-small-businesses-in-2026-editorial.webp
-imageAlt: 'A laptop showing the WordPress logo on a desk beside a small shopfront model, blocks marked with a key, a cog and a document, and a notebook'
-socialImage: /images/wordpress-ownership-costs-social.jpg
-socialImageAlt: 'A laptop showing the WordPress logo on a desk beside a small shopfront model, blocks marked with a key, a cog and a document, and a notebook'
+imageAlt: 'Why WordPress still matters: a bakery website on a desktop and phone with a WordPress logo and ownership, editing and backups tiles.'
+socialImage: /images/blog/why-wordpress-is-still-a-game-changer-for-small-businesses-in-2026.jpg
+socialImageAlt: 'Why WordPress still matters: a bakery website on a desktop and phone with a WordPress logo and ownership, editing and backups tiles.'
 published: '2026-08-18'
 draft: false
 seoTitle: 'WordPress for Small Business in 2026 | Costs and Fit'

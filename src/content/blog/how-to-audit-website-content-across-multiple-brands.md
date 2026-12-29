@@ -5,9 +5,9 @@ description: 'Audit content across multiple websites with one CSV inventory. Com
 category: 'Business Systems'
 readingTime: 4
 image: how-to-audit-website-content-across-multiple-brands-editorial.webp
-imageAlt: 'Labelled binders, a clipboard comparison grid with ticks and a laptop showing several brand websites, with photos pinned to a map'
-socialImage: /images/multi-brand-content-audit-social.jpg
-socialImageAlt: 'Labelled binders, a clipboard comparison grid with ticks and a laptop showing several brand websites, with photos pinned to a map'
+imageAlt: 'Multi-brand content audit: three brand websites feeding a content inventory table with a magnifying glass highlighting a duplicate.'
+socialImage: /images/blog/how-to-audit-website-content-across-multiple-brands.jpg
+socialImageAlt: 'Multi-brand content audit: three brand websites feeding a content inventory table with a magnifying glass highlighting a duplicate.'
 published: '2026-12-06'
 draft: false
 seoTitle: 'Multi-Brand Website Content Audit Template and Example'
