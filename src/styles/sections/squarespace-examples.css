@@ -1,0 +1,313 @@
+/* /squarespace-website-examples/: picture wall, six examples, business picker, code table,
+   checker card and closing call to action. Loaded only on that article. */
+
+/* Picture wall */
+.tm-prose .sx-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 14px;
+}
+.sx-wall a {
+  display: block;
+  color: var(--tm-ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+.sx-wall img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow:
+    0 1px 0 rgb(25 37 58 / 8%),
+    0 14px 30px -18px rgb(23 36 61 / 45%);
+  transition: translate 0.3s var(--tm-ease, ease);
+}
+.sx-wall a:hover img {
+  translate: 0 -4px;
+}
+.sx-wall span {
+  display: block;
+  padding-top: 8px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.sx-wall a:hover span {
+  text-decoration: underline;
+}
+
+/* The six examples */
+.tm-prose .sx-examples {
+  display: grid;
+  gap: 56px;
+  margin-top: 28px;
+}
+.sx-ex {
+  scroll-margin-top: calc(var(--rx-header) + 28px);
+}
+.sx-ex > * + * {
+  margin-top: 14px;
+}
+.tm-prose .sx-ex h3 {
+  margin-top: 26px;
+}
+.tm-prose .sx-ex__shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 0 rgb(25 37 58 / 8%),
+    0 24px 60px -24px rgb(23 36 61 / 40%);
+  text-decoration: none;
+}
+.sx-ex__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sx-ex__shot img + img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.sx-ex__shot:is(:hover, :focus-visible) img + img {
+  opacity: 1;
+}
+.sx-steal {
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--tm-sky, #eef3ff);
+}
+.tm-prose .sx-steal p {
+  margin: 0;
+}
+.tm-prose .sx-steal__label {
+  margin-bottom: 4px;
+  color: var(--tm-electric-ink);
+  font-family: var(--tm-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.tm-prose .sx-ex__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  align-items: center;
+  margin-top: 20px;
+}
+.tm-prose .sx-ex__actions .rx-btn {
+  text-decoration: none;
+}
+
+/* Pick your business: the radios show one type at a time with :has(). Browsers without :has()
+   simply show every type. All the text stays in the HTML either way. */
+.tm-prose .sx-types {
+  margin-top: 44px;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 22px;
+  background: var(--tm-ink);
+  color: #dfe6f5;
+}
+.tm-prose .sx-types h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  color: #fff;
+}
+.tm-prose .sx-types h2::before {
+  color: #8fb1ff;
+}
+.tm-prose .sx-types :is(p, li, dt) {
+  color: #dfe6f5;
+}
+.tm-prose .sx-types :is(h3, strong, dd) {
+  color: #fff;
+}
+.tm-prose .sx-types a {
+  color: #a9c2ff;
+  text-decoration-color: rgb(169 194 255 / 45%);
+}
+.sx-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+}
+.sx-pick legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sx-pick label {
+  position: relative;
+  cursor: pointer;
+}
+.sx-pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.sx-pick span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid #6d7c9c;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 650;
+}
+.sx-pick input:checked + span {
+  border-color: #61e3ba;
+  background: #61e3ba;
+  color: var(--tm-ink);
+}
+.sx-pick input:hover + span {
+  border-color: #fff;
+}
+.sx-pick input:focus-visible + span {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.tm-prose .sx-type h3 {
+  margin-top: 28px;
+}
+.sx-tips {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+.sx-tips div {
+  padding-top: 10px;
+  border-top: 1px solid #46536f;
+}
+.tm-prose .sx-tips dt {
+  font-size: 14px;
+}
+.tm-prose .sx-tips dd {
+  margin: 2px 0 0;
+  font-family: var(--tm-display);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+@supports selector(:has(*)) {
+  .sx-types:has(#sx-ty-0:checked) .sx-type:not([data-type='0']),
+  .sx-types:has(#sx-ty-1:checked) .sx-type:not([data-type='1']),
+  .sx-types:has(#sx-ty-2:checked) .sx-type:not([data-type='2']),
+  .sx-types:has(#sx-ty-3:checked) .sx-type:not([data-type='3']),
+  .sx-types:has(#sx-ty-4:checked) .sx-type:not([data-type='4']),
+  .sx-types:has(#sx-ty-5:checked) .sx-type:not([data-type='5']),
+  .sx-types:has(#sx-ty-6:checked) .sx-type:not([data-type='6']),
+  .sx-types:has(#sx-ty-7:checked) .sx-type:not([data-type='7']) {
+    display: none;
+  }
+}
+
+/* Do you need code for that? */
+.insight-article-content.tm-prose .sx-code table {
+  display: table;
+  width: 100%;
+  overflow: hidden;
+}
+.insight-article-content.tm-prose .sx-code td:last-child {
+  color: #0f7a5a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.insight-article-content.tm-prose .sx-code tr:nth-child(n + 6) td:last-child {
+  color: var(--tm-electric-ink);
+}
+
+/* Is that site built with Squarespace? and the closing line */
+.tm-prose :is(.sx-check, .sx-end) {
+  margin-top: 44px;
+  padding: clamp(24px, 4vw, 36px);
+  border-radius: 22px;
+}
+.tm-prose .sx-check {
+  background: #61e3ba;
+}
+.tm-prose .sx-end {
+  background: var(--rx-blue, #2563eb);
+}
+.tm-prose :is(.sx-check, .sx-end) h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.tm-prose .sx-check h2::before {
+  color: var(--tm-ink);
+}
+.tm-prose .sx-check :is(h2, p) {
+  color: var(--tm-ink);
+}
+.tm-prose .sx-end :is(h2, p),
+.tm-prose .sx-end h2::before {
+  color: #fff;
+}
+.tm-prose .sx-check .rx-btn {
+  border-color: var(--tm-ink);
+  background: var(--tm-ink);
+  text-decoration: none;
+}
+.tm-prose .sx-end .rx-btn {
+  border-color: #fff;
+  background: #fff;
+  color: var(--tm-ink) !important;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .tm-prose .sx-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .insight-article-content.tm-prose .sx-code td:last-child {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx-wall img,
+  .sx-ex__shot img + img {
+    transition: none;
+  }
+}
+
+/* The site's light theme forces text colours with !important (preferences.css). These panels
+   have their own backgrounds, so they set their text colours the same way, more specifically. */
+html #site-root .tm-prose .sx-types :is(p, li, dt) {
+  color: #dfe6f5 !important;
+}
+html #site-root .tm-prose .sx-types :is(h2, h3, strong, dd) {
+  color: #fff !important;
+}
+html #site-root .tm-prose .sx-types a {
+  color: #a9c2ff !important;
+}
+html #site-root .tm-prose .sx-check :is(h2, p) {
+  color: var(--tm-ink) !important;
+}
+html #site-root .tm-prose .sx-end :is(h2, p, p a:not(.rx-btn)) {
+  color: #fff !important;
+}
+html #site-root .tm-prose .sx-check .rx-btn {
+  color: #fff !important;
+}
+html #site-root .tm-prose .sx-end .rx-btn {
+  color: var(--tm-ink) !important;
+}

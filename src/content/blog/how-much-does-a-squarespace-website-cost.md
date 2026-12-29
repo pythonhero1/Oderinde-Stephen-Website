@@ -5,9 +5,9 @@ description: 'How much is a Squarespace website? See the Basic, Core and Advance
 category: 'Platform Guide'
 readingTime: 6
 image: how-much-does-a-squarespace-website-cost-editorial.webp
-imageAlt: 'Paper-craft illustration of a laptop showing a Squarespace website budget with the plan fee, domain, design and build, and transaction fees, beside a calendar, a calculator and a pen'
-socialImage: /images/squarespace-website-cost-social.jpg
-socialImageAlt: 'Paper-craft illustration of a laptop showing a Squarespace website budget with the plan fee, domain, design and build, and transaction fees'
+imageAlt: 'Squarespace website costs: a creative portfolio on a laptop with plans, fees and design price tags and a calculator.'
+socialImage: /images/blog/how-much-does-a-squarespace-website-cost.jpg
+socialImageAlt: 'Squarespace website costs: a creative portfolio on a laptop with plans, fees and design price tags and a calculator.'
 published: '2026-12-23'
 updated: '2026-12-23'
 draft: false
@@ -83,6 +83,8 @@ My own Squarespace prices, from the [pricing page](/pricing/):
 - **Ongoing care:** [website maintenance](/website-maintenance/) from £60 a month, if you want someone to handle updates and changes after launch.
 
 The Squarespace plan, domain and any extensions are always billed to your own Squarespace account, so you own the website and can change designer at any time.
+
+To see what custom code adds to a build, try the six [Squarespace website examples](/squarespace-website-examples/) I designed and built, each with a live copy of the design.
 
 ## Worked example: a five-page Squarespace website
 

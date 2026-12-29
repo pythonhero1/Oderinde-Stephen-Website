@@ -30,7 +30,7 @@ style.textContent = `
 .cc-switch{width:44px;height:24px;margin:0;accent-color:#3d5ce6;cursor:pointer}
 .cc-gpc{padding:10px 12px;border-radius:12px;background:#eef2ff;color:#253b93}
 [data-consent-open]{flex:none;min-height:0;padding:0;border:0;background:none;color:inherit;font-weight:inherit;text-decoration:underline}
-@media (max-width:640px){.cc{right:12px;left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto}}
+@media (max-width:640px){.cc{right:12px;left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:12px 14px;border-radius:16px;font-size:12.5px;line-height:1.35}.cc-title{margin-bottom:2px!important;font-size:15px}.cc-actions{gap:6px;margin-top:10px}.cc-actions .cc-link{flex-basis:100%;min-height:32px}}
 html.cc-on{--cc-space:calc(var(--cc-h) + max(16px,env(safe-area-inset-bottom)) + 12px);scroll-padding-bottom:var(--cc-space)}
 html.cc-on .nx-footer::after{content:"";display:block;height:var(--cc-space)}
 @media (max-width:640px){html.cc-on{--cc-space:calc(var(--cc-h) + max(12px,env(safe-area-inset-bottom)) + 12px)}html.cc-on .chat-launch{bottom:var(--cc-space)}}`;

@@ -24,6 +24,9 @@ import { breadcrumbParents } from '../../lib/breadcrumbs';
 import { pageFaqs, faqText } from '../../data/page-faqs';
 import { videos, videoForPage } from '../../data/videos';
 import { videoChapters } from '../../data/video-transcripts';
+import { squarespaceExamples } from '../../data/squarespace-examples';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
 const { page } = Astro.props;
 // seoTitle / seoDescription (pages.json) are search-only overrides: they change what search
@@ -408,6 +411,31 @@ if (serviceData) {
     })
     .filter(([question, answer]) => question && answer);
   if (postFaqs.length) extra.push(faqPage(postFaqs));
+  // The Squarespace examples page lists its six builds, with their pictures and case studies.
+  if (page.path === 'squarespace-website-examples') {
+    const assets = import.meta.glob('../../assets/images/*', { eager: true, import: 'default' });
+    const items = await Promise.all(
+      squarespaceExamples.map(async (example, index) => {
+        const source = assets[`../../assets/images/${example.images[0][0]}`] as ImageMetadata;
+        // The same 1440-wide file the example blocks show, so the build keeps it.
+        const picture = await getImage({ src: source, format: 'avif', width: 1440, quality: 75 });
+        return {
+          '@type': 'ListItem',
+          position: index + 1,
+          name: example.title,
+          url: `${site.origin}${example.caseStudy}`,
+          image: `${site.origin}${picture.src}`,
+        };
+      }),
+    );
+    extra.push({
+      '@type': 'ItemList',
+      '@id': `${canonical}#examples`,
+      name: 'Squarespace website examples',
+      numberOfItems: items.length,
+      itemListElement: items,
+    });
+  }
   if (page.path === 'elementor-pro') {
     const release = elementorRelease;
     extra.push({

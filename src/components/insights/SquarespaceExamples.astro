@@ -1,0 +1,69 @@
+---
+// Pictures for /squarespace-website-examples/, from the owner's approved preview. The article's
+// Markdown holds two markers: <div data-insight-tool="squarespace-wall"></div> for the picture
+// wall under the heading and <div data-insight-tool="squarespace-examples"></div> for the six
+// examples. Everything else on the page, including the business picker, stays in the Markdown,
+// so its text and links are always in the HTML. No JavaScript: the second screenshot swaps in
+// with CSS on hover or keyboard focus.
+import ResponsiveImage from '../content/ResponsiveImage.astro';
+import { exampleVideoLength, squarespaceExamples } from '../../data/squarespace-examples';
+import examplesCss from '../../styles/sections/squarespace-examples.css?url';
+
+interface Props {
+  part?: string;
+}
+const { part } = Astro.props;
+---
+
+{part === 'squarespace-wall' ? (
+  <>
+    <link rel="stylesheet" href={examplesCss} />
+    <nav class="sx-wall" aria-label="Squarespace website examples by business">
+      {squarespaceExamples.map((example, index) => (
+        <a href={`#${example.id}`}>
+          <ResponsiveImage
+            source={example.images[0][0]}
+            alt={example.images[0][1]}
+            priority={index < 2}
+            sizes="(max-width: 720px) 45vw, 240px"
+          />
+          <span>{example.business}</span>
+        </a>
+      ))}
+    </nav>
+  </>
+) : (
+  <div class="sx-examples">
+    {squarespaceExamples.map((example) => (
+      <article class="sx-ex" id={example.id} aria-labelledby={`${example.id}-title`}>
+        <a
+          class="sx-ex__shot"
+          href={example.live}
+          target="_blank"
+          rel="noopener"
+          aria-label={`Try ${example.name} live (opens a copy of the design in a new tab)`}
+        >
+          {example.images.map(([source, alt]) => (
+            <ResponsiveImage source={source} alt={alt} sizes="(max-width: 1080px) 90vw, 760px" />
+          ))}
+        </a>
+        <h3 id={`${example.id}-title`}>{example.title}</h3>
+        <p>{example.text}</p>
+        <div class="sx-steal">
+          <p class="sx-steal__label">Steal this idea</p>
+          <p>
+            <strong>{example.steal[0]}</strong> {example.steal[1]}
+          </p>
+        </div>
+        <p class="sx-ex__actions">
+          <a class="rx-btn" href={example.live} target="_blank" rel="noopener">
+            Try {example.name} live
+          </a>
+          <a href={example.caseStudy}>
+            Watch the {exampleVideoLength(example)} video and see how it was built
+          </a>
+        </p>
+      </article>
+    ))}
+  </div>
+)}
