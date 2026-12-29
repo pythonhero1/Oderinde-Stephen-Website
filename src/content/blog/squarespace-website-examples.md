@@ -146,6 +146,8 @@ Portfolios are one of the things Squarespace is best known for, and its portfoli
 
 ## Squarespace ecommerce and online store examples
 
+Each of the six Squarespace sites also has a working store set up, with products and a cart, but checkout is switched off, so no payments can be taken. The live links show copies of the designs; the stores are on the private Squarespace sites.
+
 Here is what to look for when you judge a Squarespace store, and the ideas from the six above that carry over to a shop.
 
 - **A small, clear catalogue.** Squarespace Commerce suits shops with a modest number of products. Each product page should show sharp photos, the price, delivery costs and the returns policy without scrolling far.
