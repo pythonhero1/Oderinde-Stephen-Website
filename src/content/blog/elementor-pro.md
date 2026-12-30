@@ -30,7 +30,7 @@ Below the downloads you will find what changed in Elementor this month, the diff
 | Question                           | Answer                                                                                                                                    |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Latest Elementor release           | Version 4.4.5, released 29 December 2026                                                                                                  |
-| Elementor Pro version on this page | 4.4.4 (the download above)                                                                                                                |
+| Elementor Pro version on this page | 4.4.5 (the download above)                                                                                                                |
 | Requirements                       | WordPress 6.8 or later, PHP 7.4 or later and the free Elementor plugin, version 4.2 or later                                              |
 | Tested with                        | WordPress up to 7.2                                                                                                                       |
 | Elementor Pro price (per year)     | Essential $60 (1 site), Advanced Solo $84 (1 site), Advanced $108 (3 sites), Expert $204 (25 sites); discounted plans renew at list price |
@@ -89,7 +89,16 @@ Whichever copy you use:
 
 ## Elementor Pro update news: January 2027
 
-Elementor Pro runs on top of the free Elementor plugin, so most new features arrive in the free plugin first. The January 2027 download above is **Elementor Pro 4.4.4**. It needs the free Elementor plugin version 4.2 or later, and Elementor recommends 4.4. The matching free release, **Elementor 4.4.4**, came out on 21 December 2026. These are the recent releases from the official changelog:
+Elementor Pro runs on top of the free Elementor plugin, so most new features arrive in the free plugin first. The January 2027 download above is **Elementor Pro 4.4.5**. It needs the free Elementor plugin version 4.2 or later, and Elementor recommends 4.4.
+
+### Elementor Pro changelog
+
+- **4.4.5** — [Download the current version](#download-elementor-pro).
+- **4.4.4** — [Download Elementor Pro 4.4.4 (ZIP)](https://drive.usercontent.google.com/download?id=10m-wZxRZd8jxs5vCy5ZudbMGfhJpbG0_&export=download).
+
+### Free Elementor release notes
+
+These are the recent releases from the official changelog:
 
 - **Elementor 4.4.5 (29 December 2026).** A small update. Elementor lists one issue as still in progress: Pro licence information may not carry over when a site moves to Elementor One.
 - **Elementor 4.4.4 (21 December 2026).** Security hardening in permissions and data handling, plus fixes for image IDs, lazy-loading on WordPress 6.9 and later, and the Theme Builder not closing with X or Esc.
@@ -128,7 +137,7 @@ If an agency supplies the licence, agree who handles renewals and what a change 
 
 ## How to install Elementor Pro
 
-Elementor Pro 4.4.4 needs WordPress 6.8 or later, PHP 7.4 or later and the free Elementor plugin, version 4.2 or later.
+Elementor Pro 4.4.5 needs WordPress 6.8 or later, PHP 7.4 or later and the free Elementor plugin, version 4.2 or later.
 
 1. **Install the free Elementor plugin.** In WordPress, go to Plugins → Add New, search for Elementor, then install and activate it.
 2. **[Download the Elementor Pro zip](#download-elementor-pro)** from the panel above. Do not unzip it.
@@ -174,7 +183,7 @@ The GPL allows it, but I do not recommend it for a live business website. Withou
 
 ### What is the latest version of Elementor Pro?
 
-The latest Elementor release is **version 4.4.5**, from 29 December 2026. The [download panel](#download-elementor-pro) above has **Elementor Pro 4.4.4** and is updated each month; for anything newer, check the official [Elementor Pro changelog](https://elementor.com/pro/changelog/).
+The latest Elementor release is **version 4.4.5**, from 29 December 2026. The [download panel](#download-elementor-pro) above has **Elementor Pro 4.4.5** and is updated each month; for anything newer, check the official [Elementor Pro changelog](https://elementor.com/pro/changelog/).
 
 ### How much does Elementor Pro cost?
 

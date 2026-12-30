@@ -6,7 +6,7 @@
 export const elementorRelease = {
   month: 'January 2027',
   /** Elementor Pro version inside the hosted zip, e.g. '4.4.4'. Empty shows "Latest Elementor Pro". */
-  proVersion: '4.4.4',
+  proVersion: '4.4.5',
   /** Lowest free Elementor version the Pro release accepts (ELEMENTOR_PRO_REQUIRED_CORE_VERSION). */
   requiredCore: '4.2',
   /** Size of the zip, shown beside the button. */
@@ -14,7 +14,7 @@ export const elementorRelease = {
   /** Direct download link to the hosted GPL zip (Google Drive's usercontent link, so the file
    *  downloads without opening Drive). Empty disables the download button. */
   downloadUrl:
-    'https://drive.usercontent.google.com/download?id=10m-wZxRZd8jxs5vCy5ZudbMGfhJpbG0_&export=download',
+    'https://drive.usercontent.google.com/download?id=1ikJN30l6oFszKOulbe1ERL1lh3deMsQB&export=download',
   /** Requirements from the free Elementor plugin, which Pro needs. */
   wordpress: '6.8',
   php: '7.4',
