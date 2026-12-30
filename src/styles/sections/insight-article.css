@@ -614,3 +614,25 @@
     justify-content: center;
   }
 }
+
+.insight-article-content.tm-prose .tm-youtube {
+  margin: 1.8rem 0;
+}
+
+.insight-article-content.tm-prose .tm-youtube iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 18px;
+  background: #0f172a;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.insight-article-content.tm-prose .tm-youtube figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  text-align: center;
+  opacity: 0.8;
+}

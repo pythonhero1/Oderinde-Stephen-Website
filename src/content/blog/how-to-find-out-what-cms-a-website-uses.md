@@ -23,16 +23,10 @@ related:
 
 A CMS (content management system) is the software a website is built and edited with, such as WordPress, Shopify, Wix, Squarespace or Webflow. Knowing which one a site uses helps when you are choosing a platform for your own business, researching a competitor, quoting for work on someone else's site or planning a move to a new platform.
 
-<div class="tm-download">
-  <span class="tm-download__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-  <p class="tm-download__title">CMS detection cheat sheet</p>
-  <p class="tm-download__meta">CSV · 4 columns · 19 platform signs</p>
-  <p class="tm-download__note">What to search for in a page's source to identify WordPress, Shopify, Wix, Squarespace, Webflow, Framer and more, and how reliable each sign is.</p>
-  <div class="tm-download__actions">
-    <a class="rx-btn" href="/downloads/cms-detection-cheat-sheet.csv" download="cms-detection-cheat-sheet.csv" type="text/csv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the CMS detection cheat sheet</a>
-    <small>Free · no sign-up · opens in any spreadsheet app</small>
-  </div>
-</div>
+<figure class="tm-youtube">
+  <iframe src="https://www.youtube-nocookie.com/embed/00K0rJLMrvE" srcdoc="<style>*{margin:0;padding:0}html,body,a{display:block;height:100%;overflow:hidden;background:#0f172a}a{background:url(/images/blog/how-to-find-out-what-cms-a-website-uses-video.webp) center/cover}span{position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:14px;background:#ff0033;box-shadow:0 6px 24px rgba(0,0,0,.35)}span::after{content:'';position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}a:hover span{background:#cc0029}</style><a href='https://www.youtube-nocookie.com/embed/00K0rJLMrvE?autoplay=1' aria-label='Play the video: How to Find Out What CMS a Website Is Using (4 Free Ways). Thumbnail: a magnifying glass showing a fingerprint over a website and its code.'><span></span></a>" title="How to Find Out What CMS a Website Is Using (4 Free Ways)" width="560" height="315" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <figcaption>Watch: the four free ways to find out what CMS a website uses, step by step.</figcaption>
+</figure>
 
 ## 1. Use a free CMS detector
 
