@@ -12,7 +12,7 @@ published: '2026-12-12'
 draft: false
 seoTitle: 'Free Elementor Pro Download Jan 2027 | Latest Original License or GPL'
 summary: 'Get the latest Elementor Pro as a GPL download for staging and test sites, or request the original licensed plugin installed on your website. Updated every month.'
-updated: '2026-12-22'
+updated: '2026-12-30'
 related:
   - top-1-divi-5-new-features-for-wordpress-designer-2025
   - free-wordpress-themes-and-plugins
@@ -24,6 +24,22 @@ This page has the latest Elementor Pro, updated every month, in two forms. Downl
 Below the downloads you will find what changed in Elementor this month, the difference between a GPL copy and a licence, Elementor Pro’s features and how to install and update it safely.
 
 <div data-insight-tool="elementor-download"></div>
+
+## Elementor Pro at a glance
+
+| Question                           | Answer                                                                                                                                    |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Latest Elementor release           | Version 4.4.5, released 29 December 2026                                                                                                  |
+| Elementor Pro version on this page | 4.4.4 (the download above)                                                                                                                |
+| Requirements                       | WordPress 6.8 or later, PHP 7.4 or later and the free Elementor plugin, version 4.2 or later                                              |
+| Tested with                        | WordPress up to 7.2                                                                                                                       |
+| Elementor Pro price (per year)     | Essential $60 (1 site), Advanced Solo $84 (1 site), Advanced $108 (3 sites), Expert $204 (25 sites); discounted plans renew at list price |
+| Money-back guarantee               | 30 days, on annual plans                                                                                                                  |
+| Licence of the plugin code         | GPL, the same licence as WordPress                                                                                                        |
+| Free Elementor installs            | More than 10 million active installs on WordPress.org                                                                                     |
+| Last checked                       | 30 December 2026, against Elementor’s changelog, pricing page and WordPress.org listing                                                   |
+
+Prices are Elementor’s own, in US dollars, and can change; check the [Elementor pricing page](https://elementor.com/pricing/) before you buy.
 
 ## Who the Elementor Pro GPL download is for
 
@@ -75,6 +91,7 @@ Whichever copy you use:
 
 Elementor Pro runs on top of the free Elementor plugin, so most new features arrive in the free plugin first. The January 2027 download above is **Elementor Pro 4.4.4**. It needs the free Elementor plugin version 4.2 or later, and Elementor recommends 4.4. The matching free release, **Elementor 4.4.4**, came out on 21 December 2026. These are the recent releases from the official changelog:
 
+- **Elementor 4.4.5 (29 December 2026).** A small update. Elementor lists one issue as still in progress: Pro licence information may not carry over when a site moves to Elementor One.
 - **Elementor 4.4.4 (21 December 2026).** Security hardening in permissions and data handling, plus fixes for image IDs, lazy-loading on WordPress 6.9 and later, and the Theme Builder not closing with X or Esc.
 - **Elementor 4.4.3 (8 December 2026).** Fixes for the new Agent Ready features, Elementor menu styles and the top-bar language switcher.
 - **Elementor 4.4.2 (24 November 2026).** Agent Ready caching and login-redirect fixes, and a fix for the SVG icon library picker.
@@ -157,7 +174,11 @@ The GPL allows it, but I do not recommend it for a live business website. Withou
 
 ### What is the latest version of Elementor Pro?
 
-The latest version is **Elementor Pro 4.4.4**, available in the [download panel](#download-elementor-pro) above. The panel is updated each month, and you can also check the official [Elementor Pro changelog](https://elementor.com/pro/changelog/).
+The latest Elementor release is **version 4.4.5**, from 29 December 2026. The [download panel](#download-elementor-pro) above has **Elementor Pro 4.4.4** and is updated each month; for anything newer, check the official [Elementor Pro changelog](https://elementor.com/pro/changelog/).
+
+### How much does Elementor Pro cost?
+
+Elementor Pro costs from $60 a year for one website (Essential), $84 for Advanced Solo (one site), $108 for Advanced (three sites) and $204 for Expert (25 sites), as listed by Elementor on 30 December 2026. Discounted first-year prices renew at the list price, and annual plans have a 30-day money-back guarantee.
 
 ### Will the Elementor Pro template kits work with the GPL download?
 

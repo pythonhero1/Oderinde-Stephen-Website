@@ -37,6 +37,9 @@ jobs:
       - name: Validate generated site
         run: npm run validate
 
+      - name: Save the live sitemap for IndexNow
+        run: curl -sf https://oderindestephen.com/sitemap.xml -o "$RUNNER_TEMP/live-sitemap.xml" || true
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
@@ -44,3 +47,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=oderinde-stephen-preview --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Send new and updated pages to IndexNow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs "$RUNNER_TEMP/live-sitemap.xml"

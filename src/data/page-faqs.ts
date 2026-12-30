@@ -310,6 +310,356 @@ export const pageFaqs: Record<string, PageFaq> = {
       ],
     ],
   },
+  'case-studies/midwife-divi-template-system': {
+    title: 'Divi midwife template case study FAQs',
+    intro: 'What the template includes, how it is reused and how availability is shown.',
+    faqs: [
+      [
+        'What is a reusable Divi website template?',
+        'A set of Divi layouts saved in the WordPress Divi Library that share one design, so each new client site starts from the same tested pages instead of a blank canvas. Here it is a German one-page Divi 5 template for midwives.',
+      ],
+      [
+        'What was delivered with the midwife template?',
+        'A German one-page Divi 5 template, five JSON layout files, three header and three footer styles, and guides for importing the template and keeping it in light mode.',
+      ],
+      [
+        'Which sections does a midwife website need?',
+        'The template follows the questions an expectant parent has: who the midwife is, what she offers, whether she has space and how to reach her. That gives a hero with an availability badge and booking button, services, about, availability and contact.',
+      ],
+      [
+        'How long did the project take to refine?',
+        'The template was refined with the client over three rounds of feedback, then fixed on her own WordPress installation so it imports cleanly for every new client.',
+      ],
+    ],
+  },
+  'case-studies/glowbeat-women-fitness-studio-homepage': {
+    title: 'Glowbeat Elementor homepage FAQs',
+    intro: 'How the homepage was built, what it includes and what else was fixed.',
+    faqs: [
+      [
+        'Which builder was the Glowbeat homepage made with?',
+        'Elementor, on the studio’s existing WordPress website. The owner supplied the structure and copy, and the page was built, made responsive for phones and refined over five rounds of feedback.',
+      ],
+      [
+        'What should a fitness studio homepage include?',
+        'This one follows the questions a woman has before joining: a hero with two booking buttons, common doubts answered, why the studio exists, the four-step method, the plans, real photos of the studio and testimonials, leading to a free assessment or a WhatsApp message.',
+      ],
+      [
+        'What else was delivered besides the homepage?',
+        'A separate Glowbeat Holos page, fixes to the menu and contact form, and corrected page titles for Google. The homepage is live at glowbeat.it.',
+      ],
+    ],
+  },
+  'case-studies/wix-catering-website': {
+    title: 'Plated Wix catering website FAQs',
+    intro: 'The pages, the forms and how long the build took.',
+    faqs: [
+      [
+        'Is Wix a good platform for a catering website?',
+        'For Plated it was: a five-page Wix site with four forms, built so the owner can edit it, and designed around one clear path from first look to quote request.',
+      ],
+      [
+        'What pages does a catering website need?',
+        'Plated has Home, Service, About & Contact, FAQ and Booking & Payment. The service page explains full service and drop-off catering, and the FAQ answers the questions people ask before they call.',
+      ],
+      [
+        'How does the catering quote form work?',
+        'One booking form collects the event type, date, guest count and catering style, so every quote request arrives with the details needed to price it.',
+      ],
+      [
+        'How long did the Wix catering website take?',
+        'The first message arrived on 8 December 2026 and the site was delivered on 25 December 2026, ready for a January launch.',
+      ],
+    ],
+  },
+  'case-studies/wix-author-website-redesign': {
+    title: 'Wix author website redesign FAQs',
+    intro: 'What changed, how books are sold and how the newsletter grows.',
+    faqs: [
+      [
+        'What should an author website include?',
+        'The newest book first, with its story and places to buy it on one screen; every book in the series in reading order, each with its own card and buy buttons; an about page; news and events; contact; and one clear newsletter offer.',
+      ],
+      [
+        'What was wrong with the old author website?',
+        'The home page opened with a very tall header and one cover, buy buttons needed scrolling and one was cut off, books were spread over several pages without descriptions, and the free story offer was split across two pages.',
+      ],
+      [
+        'Which platform was the author website redesigned on?',
+        'Wix. The redesign kept the colours the author loves and covered design, website copy, the build and the phone layout. It launched on 25 December 2026.',
+      ],
+    ],
+  },
+  'case-studies/3d-ecommerce-website-example': {
+    title: '3D ecommerce website example FAQs',
+    intro: 'What Emberlund is, how the 3D store works and what it was built with.',
+    faqs: [
+      [
+        'Is Emberlund a real store?',
+        'No. Emberlund is a concept project: a made-up lighting brand with no client and no sales. The brand and the store were designed and built to show what a 3D ecommerce website can do.',
+      ],
+      [
+        'What was the 3D ecommerce website built with?',
+        'Next.js, React, Tailwind CSS and three.js, with the 12 lamps modelled in Blender.',
+      ],
+      [
+        'What does 3D add to an online store?',
+        'Shoppers can switch each lamp on, turn it around on the product page, make its light warmer or cooler, and filter the showroom by room. A simple list view with standard filters is one click away for anyone who prefers it.',
+      ],
+      [
+        'Does the checkout work?',
+        'The checkout is a demo, but it works all the way through. The store is built for phones, keyboards and screen readers.',
+      ],
+    ],
+  },
+  'case-studies/hotel-website-design-example': {
+    title: 'Hotel website design example FAQs',
+    intro: 'What Wrackney is, how booking works and what it was built with.',
+    faqs: [
+      [
+        'Is Wrackney a real hotel?',
+        'No. Wrackney is a concept project: a made-up hotel on a made-up tidal island, with no client and no bookings. The brand and website were designed and built as a hotel website design example.',
+      ],
+      [
+        'What was the hotel website built with?',
+        'Next.js, React, TypeScript, Tailwind CSS and WebGL, with 3D models made in Blender, plus motion and sound.',
+      ],
+      [
+        'How does booking work on the hotel website?',
+        'Booking works around the tide, so every day shows when the road to the island is dry. It is a demo, but it works all the way through.',
+      ],
+      [
+        'What makes a hotel website memorable?',
+        'Here the story is the site: visitors bring the tide up the window themselves, step through four rooms and walk from the car park to the front door before the sea takes the road back. It still works on phones, with keyboards and with screen readers.',
+      ],
+    ],
+  },
+  'case-studies/restaurant-website-design-example': {
+    title: 'Restaurant website design example FAQs',
+    intro: 'What Foldaway is, what visitors can do and what it was built with.',
+    faqs: [
+      [
+        'Is Foldaway a real restaurant?',
+        'No. Foldaway is a concept project: a made-up restaurant with no client and no bookings. The brand, illustrations and website were designed and built as a restaurant website design example.',
+      ],
+      [
+        'What was the restaurant website built with?',
+        'Next.js, React, TypeScript, Tailwind CSS and three.js. The whole site is one paper pop-up book with six pages.',
+      ],
+      [
+        'What can visitors do on the restaurant website?',
+        'Change the season or bring on the evening, choose a starter, main and pudding while the bill adds itself up, explore the kitchen and garden, and read every page as normal content below the book.',
+      ],
+    ],
+  },
+  'case-studies/perfume-website-design-example': {
+    title: 'Perfume website design example FAQs',
+    intro: 'What Dropwise is, how the scent mixer works and what it was built with.',
+    faqs: [
+      [
+        'Is Dropwise a real perfume brand?',
+        'No. Dropwise is a concept project: a made-up perfume house with no client, and the perfumes cannot be bought. The brand, the bottles and the website were designed and built as a perfume website design example.',
+      ],
+      [
+        'How does the perfume mixer work?',
+        'Visitors pick three notes, and each pours into a glass bottle as a coloured ink: light notes rise, heavy ones sink, and you can stir the bottle and engrave a name on the glass. Twelve notes sit on the shelf, and you can search them by feeling.',
+      ],
+      [
+        'What was the perfume website built with?',
+        'Next.js, React, TypeScript, Tailwind CSS and WebGL, with the bottles modelled in Blender.',
+      ],
+    ],
+  },
+  'case-studies/dashboard-design-examples': {
+    title: 'Dashboard design examples FAQs',
+    intro: 'What Wholehouse is, what the dashboards show and what they were built with.',
+    faqs: [
+      [
+        'Is Wholehouse a real app?',
+        'It is a working concept app. Every business, person and figure in it is made up, and the numbers are samples; there was no client.',
+      ],
+      [
+        'Which dashboard design examples are included?',
+        'Ten businesses in one app, including a hospital, a record label, an online shop, a sales team and a blog. Each has its own colour and tools, and one menu moves between them.',
+      ],
+      [
+        'What makes a business dashboard easy to use?',
+        'Here, one frame that feels the same in every business, dates that update every number and chart at once, and actions done where the data is: free a hospital bed, or drag a deal to Won and watch the money move.',
+      ],
+      [
+        'What were the dashboards built with?',
+        'Next.js, React, TypeScript and Tailwind CSS, covering product design, interface design, charts, motion and development.',
+      ],
+    ],
+  },
+  'case-studies/food-delivery-app-design-example': {
+    title: 'Food delivery app design example FAQs',
+    intro: 'What Hotfoot is, how ordering works and what it was built with.',
+    faqs: [
+      [
+        'Is Hotfoot a real food delivery app?',
+        'No. The Hotfoot brand, town, restaurants, riders, prices and reviews are made up, there was no client, and nothing is charged or delivered. It is a working concept web app.',
+      ],
+      [
+        'How does ordering work in the app?',
+        'You spin a table of eight plates to choose a cuisine, see the restaurants nearby, customise a dish, then check out from a paper-ticket basket with a promo code and rider tip, and follow your rider street by street.',
+      ],
+      [
+        'Is it a web app or a phone app?',
+        'A web app built with Next.js, React, TypeScript and Tailwind CSS. It opens in any browser and can be added to a phone’s home screen.',
+      ],
+    ],
+  },
+  'case-studies/fashion-app-design-example': {
+    title: 'Fashion app design example FAQs',
+    intro: 'What Otherhalf is, how outfit matching works and what it was built with.',
+    faqs: [
+      [
+        'Is Otherhalf a real fashion app?',
+        'No. The Otherhalf brand, shops, clothes, sizes, prices, followers and reviews are made up, there was no client, and nothing is charged or sent. The people are 3D figures, not photographs of real people.',
+      ],
+      [
+        'How does the outfit matching work?',
+        'The screen is cut at the waist, so you swipe the top and the bottom separately until they match. You can set age, skin, hair and a different size above and below, and every piece is draped in 3D on real body shapes.',
+      ],
+      [
+        'What was the fashion app built with?',
+        'Next.js, React, TypeScript, Tailwind CSS and three.js. It opens in any browser and can be added to a phone’s home screen.',
+      ],
+    ],
+  },
+  'case-studies/squarespace-dental-website-example': {
+    title: 'Squarespace dental website example FAQs',
+    intro: 'What Pearmain is, how it was built and what to take from it.',
+    faqs: [
+      [
+        'Is Pearmain a real business?',
+        `No. Pearmain is a concept project for a made-up dental practice, with no client. The Pearmain practice, its prices and its opening hours are made up, and the people in the photos are from stock photos on Pexels.`,
+      ],
+      [
+        'What should a dental website answer?',
+        `The three reasons people put off the dentist: the bill, the lecture and the waiting. Pearmain answers all three before anyone picks up the phone, then leads to a booking form.`,
+      ],
+      [
+        'Was Pearmain built in Squarespace?',
+        `Yes. The site was named, written, designed and built in Squarespace. The header, form and footer are standard Squarespace parts the owner can change, and the standout moments are custom HTML and CSS.`,
+      ],
+      [
+        'Why is the live link a static copy?',
+        `The Squarespace site itself is private, so the live link shows a static copy of the design. The 1:00 walkthrough video shows it working.`,
+      ],
+    ],
+  },
+  'case-studies/squarespace-architecture-website-example': {
+    title: 'Squarespace architecture website example FAQs',
+    intro: 'What Halfstorey is, how it was built and what to take from it.',
+    faqs: [
+      [
+        'Is Halfstorey a real business?',
+        `No. Halfstorey is a concept project for a made-up architecture studio, with no client. The Halfstorey studio, its projects and its figures are made up, and the buildings in the photos are real ones by other architects, from stock photos on Pexels.`,
+      ],
+      [
+        'How is an architecture website different from a photo grid?',
+        `Halfstorey is laid out as a building: visitors start on the roof and take the lift down to the front door, and the menu is the lift.`,
+      ],
+      [
+        'Was Halfstorey built in Squarespace?',
+        `Yes. The site was named, written, designed and built in Squarespace. The header, form and footer are standard Squarespace parts the owner can change, and the standout moments are custom HTML and CSS.`,
+      ],
+      [
+        'Why is the live link a static copy?',
+        `The Squarespace site itself is private, so the live link shows a static copy of the design. The 0:56 walkthrough video shows it working.`,
+      ],
+    ],
+  },
+  'case-studies/squarespace-law-firm-website-example': {
+    title: 'Squarespace law firm website example FAQs',
+    intro: 'What Aforesaid is, how it was built and what to take from it.',
+    faqs: [
+      [
+        'Is Aforesaid a real business?',
+        `No. Aforesaid is a concept project for a made-up law firm, with no client. The Aforesaid law firm, its clauses, prices and lawyers are made up, and the people in the photos are models from stock photos on Pexels. Nothing on the site is legal advice.`,
+      ],
+      [
+        'How should a law firm website be written?',
+        `In plain words. People visit a lawyer’s website on a bad day, so Aforesaid covers the legal wording in red tape until only the plain answer is left.`,
+      ],
+      [
+        'Was Aforesaid built in Squarespace?',
+        `Yes. The site was named, written, designed and built in Squarespace. The header, form and footer are standard Squarespace parts the owner can change, and the standout moments are custom HTML and CSS.`,
+      ],
+      [
+        'Why is the live link a static copy?',
+        `The Squarespace site itself is private, so the live link shows a static copy of the design. The 0:58 walkthrough video shows it working.`,
+      ],
+    ],
+  },
+  'case-studies/squarespace-pilates-website-example': {
+    title: 'Squarespace Pilates website example FAQs',
+    intro: 'What Elbow Room is, how it was built and what to take from it.',
+    faqs: [
+      [
+        'Is Elbow Room a real business?',
+        `No. Elbow Room is a concept project for a made-up Pilates studio, with no client. The Elbow Room studio, its classes, prices and address are made up, and the people in the photos are models from stock photos on Pexels. Nothing on the site is medical advice.`,
+      ],
+      [
+        'Who is a beginner-friendly Pilates website for?',
+        `Elbow Room is for people who are not already good at Pilates, so instead of showing experts, the page does the first stretch: the headline breathes in and out.`,
+      ],
+      [
+        'Was Elbow Room built in Squarespace?',
+        `Yes. The site was named, written, designed and built in Squarespace. The header, form and footer are standard Squarespace parts the owner can change, and the standout moments are custom HTML and CSS.`,
+      ],
+      [
+        'Why is the live link a static copy?',
+        `The Squarespace site itself is private, so the live link shows a static copy of the design. The 0:56 walkthrough video shows it working.`,
+      ],
+    ],
+  },
+  'case-studies/squarespace-wedding-photography-website-example': {
+    title: 'Squarespace wedding photography website example FAQs',
+    intro: 'What Meanwhile is, how it was built and what to take from it.',
+    faqs: [
+      [
+        'Is Meanwhile a real business?',
+        `No. Meanwhile is a concept project for a made-up pair of wedding photographers, with no client. The Meanwhile photographers, their prices and the photo captions are made up, and the people in the photos are models from stock photos on Pexels.`,
+      ],
+      [
+        'What makes a wedding photography website stand out?',
+        `A clear idea. Couples never see most of their own wedding, so Meanwhile shows what they missed: press the shutter, and the same minute plays twice: the couple on one side, everyone else on the other.`,
+      ],
+      [
+        'Was Meanwhile built in Squarespace?',
+        `Yes. The site was named, written, designed and built in Squarespace. The header, form and footer are standard Squarespace parts the owner can change, and the standout moments are custom HTML and CSS.`,
+      ],
+      [
+        'Why is the live link a static copy?',
+        `The Squarespace site itself is private, so the live link shows a static copy of the design. The 0:51 walkthrough video shows it working.`,
+      ],
+    ],
+  },
+  'case-studies/squarespace-building-company-website-example': {
+    title: 'Squarespace building company website example FAQs',
+    intro: 'What Thud is, how it was built and what to take from it.',
+    faqs: [
+      [
+        'Is Thud a real business?',
+        `No. Thud is a concept project for a made-up building company, with no client. Thud, its prices and its timings are made up, and the people in the photos are models from stock photos on Pexels.`,
+      ],
+      [
+        'What should a building company website show?',
+        `More than the finished kitchen. Thud lets visitors knock a brick wall down, scroll through nine weeks of work one over the next, and check a dust forecast that shows how messy each stage gets and what it costs.`,
+      ],
+      [
+        'Was Thud built in Squarespace?',
+        `Yes. The site was named, written, designed and built in Squarespace. The header, form and footer are standard Squarespace parts the owner can change, and the standout moments are custom HTML and CSS.`,
+      ],
+      [
+        'Why is the live link a static copy?',
+        `The Squarespace site itself is private, so the live link shows a static copy of the design. The 0:50 walkthrough video shows it working.`,
+      ],
+    ],
+  },
 };
 
 export const faqText = (answer: string) => answer.replace(/<[^>]+>/g, '');
