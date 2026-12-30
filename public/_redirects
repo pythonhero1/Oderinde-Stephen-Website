@@ -302,6 +302,7 @@
 /images/website-account-register-social.jpg /images/blog/who-should-own-your-website-accounts.jpg 301
 /images/hero-image-lcp-diagnosis.jpg /images/blog/why-hero-image-lcp-is-still-slow.jpg 301
 /images/woocommerce-shopify-redirect-map.jpg /images/blog/woocommerce-to-shopify-redirect-map.jpg 301
+/downloads/cms-detection-cheat-sheet.csv /how-to-find-out-what-cms-a-website-uses/ 301
 
 # Wildcard rules. Keep every rule with * or :placeholder below this line: Cloudflare counts
 # every rule after the first wildcard as dynamic and allows only 100 of those.

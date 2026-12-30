@@ -411,6 +411,25 @@ if (serviceData) {
     })
     .filter(([question, answer]) => question && answer);
   if (postFaqs.length) extra.push(faqPage(postFaqs));
+  // The CMS detection post embeds its YouTube video (loaded on click).
+  if (page.path === 'how-to-find-out-what-cms-a-website-uses')
+    extra.push({
+      '@type': 'VideoObject',
+      '@id': `${canonical}#video`,
+      name: 'How to Find Out What CMS a Website Is Using (4 Free Ways)',
+      description:
+        'Four free ways to find out what CMS or platform a website is built with: a CMS detector, the page source, the generator tag and the response headers.',
+      thumbnailUrl: [
+        `${site.origin}/images/blog/how-to-find-out-what-cms-a-website-uses-video.webp`,
+        'https://i.ytimg.com/vi/00K0rJLMrvE/maxresdefault.jpg',
+      ],
+      uploadDate: '2026-12-29',
+      embedUrl: 'https://www.youtube.com/embed/00K0rJLMrvE',
+      url: 'https://www.youtube.com/watch?v=00K0rJLMrvE',
+      inLanguage: 'en',
+      author: { '@id': id.person },
+      publisher: { '@id': id.business },
+    });
   // The Squarespace examples page lists its six builds, with their pictures and case studies.
   if (page.path === 'squarespace-website-examples') {
     const assets = import.meta.glob('../../assets/images/*', { eager: true, import: 'default' });
