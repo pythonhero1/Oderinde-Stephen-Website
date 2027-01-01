@@ -1194,6 +1194,250 @@ covers['squarespace-website-examples'] = {
   front: () => `${notepad(1080, 650, 240, 140, 3)}${pen(150, 760, 200, -18)}`,
 };
 
+// ---------- January 2027 batch ----------
+const greenTick = (x, y) => tick(x, y, 1.1, '#6f8f67', 3.2);
+Object.assign(screens, {
+  'how-to-hire-a-wordpress-developer': (x, y, w, h) => {
+    const rows = [0, 1, 2]
+      .map((i) => {
+        const ry = y + 150 + i * 74;
+        return `${r(x + 24, ry, w - 300, 62, 10, c.cream, `stroke="#e1d7c4"`)}${circle(x + 56, ry + 31, 20, i === 0 ? c.gold : c.mist)}${r(x + 86, ry + 16, 150, 10, 5, '#5b6986')}${bars(x + 86, ry + 36, 220, 1, { last: 1 })}${stars(x + 86, ry + 52, 5, 6)}${r(x + w - 394, ry + 20, 74, 24, 12, i === 0 ? c.navy : '#ece4d4')}${t(x + w - 357, ry + 37, 11, i === 0 ? 'Hire' : 'View', { fill: i === 0 ? c.cream : c.slate, weight: 700, anchor: 'middle' })}`;
+      })
+      .join('');
+    return `${chrome(x, y, w, 'Hire a WordPress developer')}
+${t(x + 24, y + 78, 22, 'WordPress developers', { weight: 800 })}${r(x + 24, y + 88, 150, 6, 3, c.gold)}
+${r(x + w - 250, y + 58, 226, 30, 15, '#ece4d4')}${circle(x + w - 230, y + 73, 6, 'none', `stroke="${c.soft}" stroke-width="2"`)}${r(x + w - 214, y + 70, 120, 6, 3, '#cfc6b4')}
+${rows}
+${shadow(`${r(x + w - 250, y + 150, 226, 210, 12, c.cream, `stroke="#e1d7c4"`)}`, 'sh2')}${r(x + w - 250, y + 150, 226, 40, 12, c.navy)}${t(x + w - 137, y + 175, 13, 'Shortlist', { fill: c.cream, weight: 700, anchor: 'middle' })}${[0, 1, 2].map((i) => `${greenTick(x + w - 222, y + 216 + i * 34)}${r(x + w - 204, y + 210 + i * 34, 150, 8, 4, '#cfc6b4')}`).join('')}${r(x + w - 226, y + 318, 178, 30, 15, c.gold)}${t(x + w - 137, y + 338, 12, 'Send brief', { fill: c.night, weight: 800, anchor: 'middle' })}`;
+  },
+  'how-to-build-a-shopify-website': (x, y, w, h) => {
+    const steps = [0, 1, 2, 3]
+      .map((i) => {
+        const sy = y + 118 + i * 62;
+        return `${circle(x + 44, sy + 14, 15, i < 2 ? c.gold : c.mist)}${i < 2 ? greenTick(x + 44, sy + 16) : t(x + 44, sy + 19, 13, String(i + 1), { fill: c.cream, weight: 800, anchor: 'middle' })}${r(x + 72, sy + 2, 220, 11, 5, i < 2 ? c.navy : c.steel)}${bars(x + 72, sy + 22, 200, 1, { last: 1 })}`;
+      })
+      .join('');
+    return `${chrome(x, y, w, 'Shopify admin')}
+${r(x, y + 34, 200, h - 34, 0, '#1f3a34')}${t(x + 20, y + 70, 14, 'Set up store', { fill: c.cream, weight: 700 })}${r(x + 20, y + 80, 90, 4, 2, c.gold)}
+${steps}
+${r(x + 226, y + 58, w - 252, 150, 12, '#3b4f77')}${r(x + 252, y + 86, 170, 16, 8, c.cream)}${r(x + 252, y + 112, 120, 10, 5, '#8597ba')}${r(x + 252, y + 150, 120, 30, 15, c.gold)}${t(x + 312, y + 170, 12, 'Add product', { fill: c.night, weight: 800, anchor: 'middle' })}${circle(x + w - 90, y + 130, 42, '#56709a')}<path d="M${x + w - 110} ${y + 150} l20 -26 l14 16 l10 -8 l20 26 Z" fill="#8ea3c5"/>
+${[0, 1, 2].map((i) => `${r(x + 226 + i * ((w - 252) / 3 + 14), y + 226, (w - 252) / 3 - 14, 132, 10, c.cream, `stroke="#e0d6c3"`)}${r(x + 242 + i * ((w - 252) / 3 + 14), y + 242, (w - 252) / 3 - 46, 64, 6, ['#c9d3e3', '#e3d6bd', '#b7c4da'][i])}${r(x + 242 + i * ((w - 252) / 3 + 14), y + 318, 70, 8, 4, '#c9bfa9')}${r(x + 242 + i * ((w - 252) / 3 + 14), y + 334, 44, 8, 4, c.gold)}`).join('')}`;
+  },
+  'how-much-does-shopify-cost-per-month': (x, y, w, h) => {
+    const plans = [
+      ['Basic', '$19', c.mist],
+      ['Grow', '$54', c.gold],
+      ['Advanced', '$299', c.mist],
+    ];
+    const cw = (w - 48 - 2 * 18) / 3;
+    const cards = plans
+      .map(([name, price, tint], i) => {
+        const cx = x + 24 + i * (cw + 18);
+        const cy = y + 108;
+        const feat = [0, 1, 2, 3]
+          .map(
+            (j) =>
+              `${greenTick(cx + 24, cy + 150 + j * 30)}${r(cx + 40, cy + 144 + j * 30, cw - 64, 7, 3, '#cfc6b4')}`,
+          )
+          .join('');
+        return `${shadow(`${r(cx, cy, cw, 272, 14, c.cream, `stroke="${i === 1 ? c.gold : '#e1d7c4'}" stroke-width="${i === 1 ? 2.5 : 1}"`)}`)}${i === 1 ? `${r(cx + cw / 2 - 34, cy - 14, 68, 24, 12, c.gold)}${t(cx + cw / 2, cy + 2, 10, 'POPULAR', { fill: c.night, weight: 800, anchor: 'middle', ls: 1 })}` : ''}${t(cx + 24, cy + 44, 16, name, { weight: 800 })}${t(cx + 24, cy + 92, 34, price, { weight: 800, fill: c.navy })}${t(cx + 24 + price.length * 20, cy + 92, 12, '/mo', { fill: c.soft, weight: 600 })}${r(cx + 24, cy + 110, cw - 48, 1.5, 0, '#e0d6c3')}${feat}`;
+      })
+      .join('');
+    return `${chrome(x, y, w, 'Shopify pricing')}
+${t(x + 24, y + 78, 22, 'Plans per month', { weight: 800 })}${r(x + 24, y + 88, 150, 6, 3, c.gold)}
+${cards}`;
+  },
+  'is-squarespace-free': (x, y, w, h) => {
+    return `${chrome(x, y, w, 'squarespace.com/pricing')}
+${t(x + 24, y + 80, 24, 'Start with a free trial', { weight: 800 })}${r(x + 24, y + 92, 180, 6, 3, c.gold)}
+${r(x + 24, y + 116, w - 48, 72, 12, '#3b4f77')}${t(x + 48, y + 150, 16, '14-day free trial', { fill: c.cream, weight: 800 })}${t(x + 48, y + 174, 12, 'Build your site, no card needed', { fill: '#b8c4da', weight: 500 })}${r(x + w - 190, y + 134, 150, 36, 18, c.gold)}${t(x + w - 115, y + 157, 12, 'Start free trial', { fill: c.night, weight: 800, anchor: 'middle' })}
+${[
+  ['Basic', '$12'],
+  ['Core', '$17'],
+  ['Advanced', '$25'],
+]
+  .map(([n, p], i) => {
+    const cx = x + 24 + i * ((w - 48) / 3 + 0);
+    const cw = (w - 48) / 3 - 16;
+    const cy = y + 210;
+    return `${r(cx, cy, cw, 150, 12, c.cream, `stroke="#e1d7c4"`)}${t(cx + 20, cy + 38, 15, n, { weight: 800 })}${t(cx + 20, cy + 78, 26, p, { weight: 800, fill: c.navy })}${t(cx + 20 + p.length * 15, cy + 78, 11, '/mo', { fill: c.soft, weight: 600 })}${[0, 1].map((j) => `${greenTick(cx + 30, cy + 108 + j * 26)}${r(cx + 44, cy + 102 + j * 26, cw - 64, 7, 3, '#cfc6b4')}`).join('')}`;
+  })
+  .join('')}`;
+  },
+  'is-squarespace-bad-for-seo': (x, y, w, h) => {
+    const checks = [
+      ['Clean page titles', true],
+      ['Meta descriptions', true],
+      ['Fast on mobile', true],
+      ['Custom URLs', false],
+      ['Full control of code', false],
+    ];
+    const rows = checks
+      .map(([label, ok], i) => {
+        const ry = y + 150 + i * 44;
+        return `${ok ? greenTick(x + 40, ry) : `<path d="M${x + 34} ${ry - 6} l12 12 m0 -12 l-12 12" stroke="#b07a6a" stroke-width="3" stroke-linecap="round"/>`}${t(x + 62, ry + 5, 13, label, { fill: c.ink, weight: 600 })}${r(x + 300, ry - 5, 150, 10, 5, ok ? '#c7d3c2' : '#e2cfc8')}`;
+      })
+      .join('');
+    return `${chrome(x, y, w, 'Squarespace SEO')}
+${t(x + 24, y + 80, 22, 'Is it bad for SEO?', { weight: 800 })}${r(x + 24, y + 90, 150, 6, 3, c.gold)}
+${rows}
+${shadow(`${r(x + w - 258, y + 130, 234, 230, 14, c.cream, `stroke="#e1d7c4"`)}`, 'sh2')}${r(x + w - 258, y + 130, 234, 44, 14, c.navy)}${t(x + w - 141, y + 158, 13, 'Search result', { fill: c.cream, weight: 700, anchor: 'middle' })}${r(x + w - 236, y + 196, 120, 8, 4, '#6f8f67')}${r(x + w - 236, y + 214, 190, 12, 6, c.navy)}${r(x + w - 236, y + 238, 200, 8, 4, '#bcb19c')}${r(x + w - 236, y + 256, 160, 8, 4, '#bcb19c')}${r(x + w - 236, y + 292, 90, 26, 13, c.gold)}${t(x + w - 191, y + 309, 11, 'Rank check', { fill: c.night, weight: 700, anchor: 'middle' })}`;
+  },
+  'how-to-improve-seo-on-wordpress': (x, y, w, h) => {
+    const checks = [
+      ['Focus keyword set', '#6f8f67'],
+      ['Title and meta length', '#6f8f67'],
+      ['Internal links added', '#6f8f67'],
+      ['Image alt text', c.gold],
+    ];
+    const rows = checks
+      .map(([label, col], i) => {
+        const ry = y + 150 + i * 48;
+        const done = col !== c.gold;
+        return `${circle(x + 212, ry, 11, col)}${done ? tick(x + 212, ry + 2, 1, c.cream, 2.6) : ''}${t(x + 232, ry + 5, 13, label, { fill: c.ink, weight: 600 })}${r(x + 232, ry + 16, 230, 8, 4, '#ece4d4')}${r(x + 232, ry + 16, done ? 230 : 150, 8, 4, col)}`;
+      })
+      .join('');
+    return `${chrome(x, y, w, 'WordPress · SEO')}
+${r(x, y + 34, 178, h - 34, 0, '#24324f')}${t(x + 18, y + 66, 13, 'Dashboard', { fill: c.cream, weight: 700 })}${[0, 1, 2, 3].map((i) => `${r(x + 18, y + 90 + i * 34, 14, 14, 3, i === 1 ? c.gold : '#45597f')}${r(x + 40, y + 94 + i * 34, 110, 7, 3, '#6c7fa3')}`).join('')}
+${t(x + 200, y + 80, 20, 'SEO analysis', { weight: 800 })}${r(x + 200, y + 90, 120, 6, 3, c.gold)}
+${rows}
+${shadow(`${r(x + w - 204, y + 124, 180, 236, 14, c.cream, `stroke="#e1d7c4"`)}`, 'sh2')}${t(x + w - 114, y + 158, 14, 'SEO score', { weight: 800, anchor: 'middle' })}<path d="M${x + w - 114} ${y + 292} a54 54 0 1 1 52 -68" fill="none" stroke="#6f8f67" stroke-width="13" stroke-linecap="round"/>${t(x + w - 114, y + 256, 34, '82', { weight: 800, fill: c.navy, anchor: 'middle' })}${t(x + w - 114, y + 330, 11, 'Good', { fill: '#6f8f67', weight: 700, anchor: 'middle' })}`;
+  },
+  'how-to-secure-a-wordpress-site': (x, y, w, h) => {
+    const items = [
+      ['Two-factor sign-in', 'On'],
+      ['Firewall', 'On'],
+      ['Core updated', 'Done'],
+      ['Strong passwords', 'Check'],
+    ];
+    const rows = items
+      .map(([label, state], i) => {
+        const ry = y + 150 + i * 56;
+        const on = state !== 'Check';
+        return `${r(x + 24, ry, w - 300, 46, 10, c.cream, `stroke="#e1d7c4"`)}${on ? greenTick(x + 52, ry + 23) : `${circle(x + 52, ry + 23, 11, 'none', `stroke="${c.gold}" stroke-width="3"`)}`}${t(x + 78, ry + 28, 13, label, { fill: c.ink, weight: 600 })}${r(x + w - 388, ry + 12, 64, 22, 11, on ? '#d7e2d2' : c.gold)}${t(x + w - 356, ry + 27, 10, state, { fill: on ? '#486a42' : c.night, weight: 800, anchor: 'middle' })}`;
+      })
+      .join('');
+    return `${chrome(x, y, w, 'Security')}
+${t(x + 24, y + 80, 22, 'Site security', { weight: 800 })}${r(x + 24, y + 90, 130, 6, 3, c.gold)}
+${rows}
+${shadow(`${r(x + w - 250, y + 140, 226, 220, 14, '#24324f')}`, 'sh2')}${`<path d="M${x + w - 137} ${y + 178} l40 14 v36 q0 44 -40 62 q-40 -18 -40 -62 v-36 Z" fill="url(#goldG)"/>`}${tick(x + w - 137, y + 238, 2.4, c.night, 6)}${t(x + w - 137, y + 318, 13, 'Protected', { fill: c.cream, weight: 800, anchor: 'middle' })}${r(x + w - 196, y + 334, 118, 6, 3, '#45597f')}`;
+  },
+  'how-to-back-up-a-wordpress-site': (x, y, w, h) => {
+    const list = [
+      ['Daily full backup', 'Today 03:00'],
+      ['Off-site copy', 'Stored'],
+      ['Database', 'Today 03:00'],
+      ['Restore test', 'Passed'],
+    ];
+    const rows = list
+      .map(([label, when], i) => {
+        const ry = y + 150 + i * 52;
+        return `${greenTick(x + 44, ry)}${t(x + 66, ry + 5, 13, label, { fill: c.ink, weight: 600 })}${t(x + w - 300, ry + 5, 11, when, { fill: c.soft, weight: 600 })}`;
+      })
+      .join('');
+    return `${chrome(x, y, w, 'Backups')}
+${t(x + 24, y + 80, 22, 'Backup schedule', { weight: 800 })}${r(x + 24, y + 90, 150, 6, 3, c.gold)}
+${rows}
+${shadow(`${r(x + w - 250, y + 136, 226, 224, 14, c.cream, `stroke="#e1d7c4"`)}`, 'sh2')}${r(x + w - 250, y + 136, 226, 42, 14, c.navy)}${t(x + w - 137, y + 163, 13, 'Restore point', { fill: c.cream, weight: 700, anchor: 'middle' })}${[0, 1, 2].map((i) => `${circle(x + w - 222, y + 212 + i * 42, 8, i === 0 ? c.gold : c.mist)}${r(x + w - 204, y + 206 + i * 42, 150, 8, 4, '#cfc6b4')}${r(x + w - 204, y + 220 + i * 42, 90, 6, 3, '#ddd3c0')}`).join('')}${r(x + w - 226, y + 332, 178, 0, 0, 'none')}${r(x + w - 210, y + 322, 146, 28, 14, c.gold)}${t(x + w - 137, y + 341, 11, 'Restore', { fill: c.night, weight: 800, anchor: 'middle' })}`;
+  },
+  'how-to-automate-email-with-ai': (x, y, w, h) => {
+    const nodeY = y + 150;
+    const node = (nx, label, fill, glyph) =>
+      `${shadow(`${r(nx, nodeY, 150, 96, 14, c.cream, `stroke="#e1d7c4"`)}`)}${r(nx, nodeY, 150, 34, 14, fill)}${t(nx + 75, nodeY + 22, 11, label, { fill: c.cream, weight: 700, anchor: 'middle' })}${glyph(nx + 75, nodeY + 66)}`;
+    const arrow = (ax) =>
+      `<path d="M${ax} ${nodeY + 48} h34 m-10 -7 l10 7 l-10 7" stroke="${c.goldDark}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return `${chrome(x, y, w, 'Automation · AI email')}
+${t(x + 24, y + 80, 22, 'Email automation', { weight: 800 })}${r(x + 24, y + 90, 160, 6, 3, c.gold)}
+${node(x + 40, 'Trigger', c.slate, (gx, gy) => `${circle(gx, gy, 16, 'none', `stroke="${c.slate}" stroke-width="3"`)}<path d="M${gx} ${gy - 16} v16 l10 6" stroke="${c.slate}" stroke-width="3" fill="none" stroke-linecap="round"/>`)}
+${arrow(x + 190)}
+${node(x + 224, 'AI writes', c.gold, (gx, gy) => `${star(gx, gy, 16, c.goldDark)}`)}
+${arrow(x + 374)}
+${node(x + 408, 'Send email', c.navy, (gx, gy) => `${r(gx - 22, gy - 14, 44, 28, 4, 'none', `stroke="${c.navy}" stroke-width="3"`)}<path d="M${gx - 22} ${gy - 12} l22 16 l22 -16" fill="none" stroke="${c.navy}" stroke-width="3"/>`)}
+${r(x + 40, y + 282, w - 80, 80, 12, '#3b4f77')}${t(x + 64, y + 312, 13, 'Draft', { fill: c.cream, weight: 700 })}${r(x + 64, y + 326, 300, 8, 4, '#8597ba')}${r(x + 64, y + 342, 240, 8, 4, '#8597ba')}${r(x + w - 168, y + 308, 110, 30, 15, c.gold)}${t(x + w - 113, y + 328, 11, 'Approve', { fill: c.night, weight: 800, anchor: 'middle' })}`;
+  },
+  'how-to-use-shopify-flow-to-build-ai-workflows': (x, y, w, h) => {
+    const card = (cx, cardY, label, fill) =>
+      `${shadow(`${r(cx, cardY, 168, 74, 12, c.cream, `stroke="#e1d7c4"`)}`)}${r(cx, cardY, 10, 74, 5, fill)}${t(cx + 26, cardY + 30, 12, label, { fill: c.ink, weight: 700 })}${bars(cx + 26, cardY + 46, 110, 2, { gap: 11 })}`;
+    const down = (dx, dy) =>
+      `<path d="M${dx} ${dy} v22 m-7 -9 l7 9 l7 -9" stroke="${c.goldDark}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const colX = x + 56;
+    const topY = y + 120;
+    const midY = y + 216;
+    return `${chrome(x, y, w, 'Shopify Flow')}
+${t(x + 24, y + 80, 20, 'Workflow builder', { weight: 800 })}${r(x + 24, y + 90, 150, 6, 3, c.gold)}${r(x + w - 152, y + 58, 128, 28, 14, c.gold)}${t(x + w - 88, y + 77, 11, '+ Add step', { fill: c.night, weight: 800, anchor: 'middle' })}
+${card(colX, topY, 'Order placed', c.slate)}${down(colX + 84, topY + 74)}
+${card(colX, midY, 'AI: risk check', c.gold)}${down(colX + 84, midY + 74)}
+${card(colX, y + 312, 'Tag + email', c.navy)}
+${card(colX + 220, topY, 'Condition', c.steel)}
+<path d="M${colX + 220} ${topY + 37} h-20 v${midY + 37 - (topY + 37)} h20" fill="none" stroke="${c.goldDark}" stroke-width="3" stroke-dasharray="6 5"/>
+${card(colX + 220, midY, 'Notify team', c.steel)}
+${shadow(`${r(x + w - 210, y + 120, 186, 240, 14, c.cream, `stroke="#e1d7c4"`)}`, 'sh2')}${r(x + w - 210, y + 120, 186, 40, 14, '#1f3a34')}${t(x + w - 117, y + 145, 12, 'Run history', { fill: c.cream, weight: 700, anchor: 'middle' })}${[0, 1, 2, 3].map((i) => `${greenTick(x + w - 192, y + 192 + i * 38)}${r(x + w - 174, y + 186 + i * 38, 110, 8, 4, '#cfc6b4')}${r(x + w - 174, y + 200 + i * 38, 70, 6, 3, '#ddd3c0')}`).join('')}`;
+  },
+});
+
+Object.assign(covers, {
+  'how-to-hire-a-wordpress-developer': {
+    seed: 6.1,
+    alt: 'Paper-craft illustration of a laptop showing a shortlist of WordPress developers with star ratings and a send-brief button, beside a potted plant, a notepad and a pen',
+    back: () => `${plant(170, 600, 1.05)}${tagCard(1300, 480, 'Hire', 12)}`,
+    front: () => `${notepad(70, 640, 230, 150, 3)}${pen(330, 760)}`,
+  },
+  'how-to-build-a-shopify-website': {
+    seed: 7.3,
+    alt: 'Paper-craft illustration of a laptop showing the Shopify admin with store set-up steps and a storefront preview, beside a paper shopping bag, a potted plant and a coffee mug',
+    back: () => `${plant(160, 600, 1)}${bag(1300, 600)}`,
+    front: () => `${mug(1120, 760)}${magnifier(160, 700, 54, 28)}`,
+  },
+  'how-much-does-shopify-cost-per-month': {
+    seed: 8.2,
+    alt: 'Paper-craft illustration of a laptop showing three Shopify monthly pricing plans with the popular plan highlighted, beside a paper shopping bag and a price tag',
+    back: () => `${vase(170, 600)}${bag(1300, 600)}`,
+    front: () => `${tagCard(1140, 720, '$', 12)}${notepad(70, 650, 220, 140, 3)}`,
+  },
+  'is-squarespace-free': {
+    seed: 9.4,
+    alt: 'Paper-craft illustration of a laptop showing a Squarespace pricing page with a free trial and three paid plans, beside a vase of paper flowers and a price tag',
+    back: () => `${plant(170, 600, 1)}${vase(1290, 600)}`,
+    front: () => `${tagCard(1130, 720, 'Free', 10)}${pen(160, 760, 200, -18)}`,
+  },
+  'is-squarespace-bad-for-seo': {
+    seed: 10.6,
+    alt: 'Paper-craft illustration of a laptop showing a Squarespace SEO checklist and a search result preview, beside books, a vase and a magnifying glass',
+    back: () => `${books(180, 600)}${vase(1290, 600)}`,
+    front: () => `${magnifier(1110, 710, 58, 30)}${mug(200, 762)}`,
+  },
+  'how-to-improve-seo-on-wordpress': {
+    seed: 11.3,
+    alt: 'Paper-craft illustration of a laptop showing a WordPress dashboard with an SEO analysis checklist and an 82 out of 100 score gauge, beside books and a magnifying glass',
+    back: () => `${vase(170, 600)}${books(1290, 600)}`,
+    front: () => `${magnifier(1120, 700, 60, 32)}${notepad(70, 650, 220, 140, 3)}`,
+  },
+  'how-to-secure-a-wordpress-site': {
+    seed: 12.5,
+    alt: 'Paper-craft illustration of a laptop showing a WordPress security dashboard with two-factor sign-in, a firewall and a protected shield, beside a gold padlock, a key and a potted plant',
+    back: () => `${plant(170, 600, 1)}${padlock(1300, 460, 1.05)}`,
+    front: () => `${key(1080, 720, 0.95, -12)}${mug(200, 762)}`,
+  },
+  'how-to-back-up-a-wordpress-site': {
+    seed: 13.7,
+    alt: 'Paper-craft illustration of a laptop showing a WordPress backup schedule with restore points and a passed restore test, beside a paper cloud, a clock and a padlock',
+    back: () => `${cloud(1300, 330, 1)}${plant(170, 600, 1)}${clock(1290, 520, 58)}`,
+    front: () => `${padlock(1110, 760, 0.88)}${notepad(70, 650, 220, 140, 3)}`,
+  },
+  'how-to-automate-email-with-ai': {
+    seed: 14.2,
+    alt: 'Paper-craft illustration of a laptop showing an email automation flow from a trigger to an AI writing step to a sent email, beside a megaphone, an envelope and a coffee mug',
+    back: () => `${plant(160, 600, 1)}${megaphone(1290, 470, 0.95)}`,
+    front: () => `${envelope(1100, 730, 8)}${mug(190, 760)}`,
+  },
+  'how-to-use-shopify-flow-to-build-ai-workflows': {
+    seed: 15.8,
+    alt: 'Paper-craft illustration of a laptop showing a Shopify Flow workflow builder with connected steps and a run history, beside gears, a paper shopping bag and a coffee mug',
+    back: () => `${gear(1250, 440, 52)}${gear(1350, 520, 34, 'url(#goldG)')}${bag(180, 600)}`,
+    front: () => `${mug(1120, 760)}${notepad(70, 650, 210, 140, 3)}`,
+  },
+});
+
 const only = process.argv.slice(2);
 for (const [slug, cover] of Object.entries(covers)) {
   if (only.length && !only.includes(slug)) continue;
